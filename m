@@ -1,141 +1,155 @@
-Delivery-date: Tue, 01 Dec 2026 11:24:47 +0100
-Received: from mx1.white.stw.pengutronix.de ([185.203.200.13])
+Delivery-date: Tue, 01 Dec 2026 11:38:53 +0100
+Received: from mx1.white.stw.pengutronix.de ([2a0a:edc0:0:b01:1d::107])
 	by lore.white.stw.pengutronix.de with esmtps  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.96)
 	(envelope-from <barebox-bounces+lore=pengutronix.de@lists.infradead.org>)
-	id 1xYL2V-005BRn-2X
+	id 1xYLG9-005BaP-2E
 	for lore@lore.pengutronix.de;
-	Tue, 01 Dec 2026 11:24:47 +0100
+	Tue, 01 Dec 2026 11:38:53 +0100
 Received: from bombadil.infradead.org (bombadil.infradead.org [IPv6:2607:7c80:54:3::133])
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPS id 436232027E3
-	for <lore@pengutronix.de>; Tue, 01 Dec 2026 11:24:47 +0100 (CET)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPS id DC1362027E3
+	for <lore@pengutronix.de>; Tue, 01 Dec 2026 11:38:52 +0100 (CET)
 Authentication-Results: mx1.white.stw.pengutronix.de;
-	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b="JF/4Es9a";
-	dkim=pass header.d=gmail.com header.s=20260707 header.b="WJ/EsUFa";
+	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=jU52ksvc;
+	dkim=pass header.d=pengutronix.de header.s=20260414 header.b=C7PpCLU+;
 	spf=pass (mx1.white.stw.pengutronix.de: domain of "barebox-bounces+lore=pengutronix.de@lists.infradead.org" designates 2607:7c80:54:3::133 as permitted sender) smtp.mailfrom="barebox-bounces+lore=pengutronix.de@lists.infradead.org";
-	dmarc=pass (policy=none) header.from=gmail.com
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796120687;
+	dmarc=none;
+	arc=pass ("pengutronix.de:s=20260414:i=1")
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796121533;
 	h=from:from:sender:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:list-id:list-help:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:list-id:list-help:
 	 list-unsubscribe:list-subscribe:list-post:dkim-signature;
-	bh=LLMtYvqndyPTaPCL23Sc6UNoAe61Px37JOulf80+bzY=;
-	b=gASUDS1Mt0G+MV45JMwzjcGfyzuHNHkp9hob5Km11bNZTBQ4yRo6J4cK0nYgzhhOO62liX
-	YDn5huZpi9f+CH9MCrrjWlUOJft05juhWm1r0AAbIGf13dFZMX2FwBDDItBDG1l5sJDHcj
-	/+olJ9djdBpdN3q5M5AGsur2caWKmJcJYBb8ThZEWk2zV+Pq8xf1mqdXk+cG7fr9QxFR4c
-	w++1WSJE218HWBY+8LMGU7fu1w+3DsYl97H5DEEa3Z4OCWeHlfH0M0+VMu0Mf7UX58XsRX
-	ddaogmQJVYdH39atVoJtwGTFY66p/DeQCDe0Nnfq10OaTV2Sr+5wG0/KZlOSmA==
-ARC-Authentication-Results: i=1;
+	bh=Lho9+9xqPU7gHlSI/J8YB0k9egXl8N1hp4tevDQnrqA=;
+	b=OwfffV1BptTGBLaJk9UbqZHGORBGxIenR+ujUnRZWWAW3vAIDW2wjRKaPhPtIEnxX3geZA
+	m7bPd6p7h28vJrngHjpkn2Cx5lohWN2BaULmD19o7PG86JhnYGG5JkjpJEWPf+ErsIMgua
+	ROkugmndwf8Idcs3P3E8NB+GKxt9zDKm9r4giYgQ/cIS6aCavuvzTD2dSgDTcS1jGKC/Xl
+	Eqay7uOO86mDmdwYG7BJz/s+yDv2cF0HJpWCmiR6fR7aUyC0FzKWXOrzGn8406/+rUxGm6
+	Z8i2N+4QBPkgVWsxZXM0TQjIuSRKJ0CFcYPjg2sS2W25Ni3l8UEcWgN77YzATg==
+ARC-Authentication-Results: i=2;
 	mx1.white.stw.pengutronix.de;
-	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b="JF/4Es9a";
-	dkim=pass header.d=gmail.com header.s=20260707 header.b="WJ/EsUFa";
+	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=jU52ksvc;
+	dkim=pass header.d=pengutronix.de header.s=20260414 header.b=C7PpCLU+;
 	spf=pass (mx1.white.stw.pengutronix.de: domain of "barebox-bounces+lore=pengutronix.de@lists.infradead.org" designates 2607:7c80:54:3::133 as permitted sender) smtp.mailfrom="barebox-bounces+lore=pengutronix.de@lists.infradead.org";
-	dmarc=pass (policy=none) header.from=gmail.com
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796120687; a=rsa-sha256;
-	cv=none;
-	b=OpOjAjlZNQryMAEfpTQnH1yQSH8TgN8v6dfBafUyGoZzKEg0rjSidqLxQ5VG+2SAeb0VNb
-	e0PnhFo/ya8KpfPuuZg6ZfXlUEbkIf80BDR/72Chn0LDfV19jYGklfK3hcqV5fdYKsngSG
-	D8dahZzKDyqXPpWN8c1eBXQbNQ8dlxS/XhLEOErvaqWlpVfVjIko0/Otp0lVGORZD0OXd/
-	V4vJx6bPmixolUVRYigeGbDjbMa0PK75S/LL3MGhowh1DRNnHsi0k+sL+eGJOVfEmbgAbM
-	gSe3e15KV5DDX2YLrXVgUCR8bS0wM9LBfTN3SFB03Htn1tPCID8JPaqnzhpOsA==
+	dmarc=none;
+	arc=pass ("pengutronix.de:s=20260414:i=1")
+ARC-Seal: i=2; s=20260414; d=pengutronix.de; t=1796121533; a=rsa-sha256;
+	cv=pass;
+	b=K499Mi/CSUy+56jsDAz/+QmBXUU73alPOXu8PlIHDOOjZWqDgSFvXYbxwN94mYT9gQLu6g
+	dzhU5Jef4SqJ78URhfpYl1O4LOHqIg9SWSVKkvUnuKyP1AZilRuxx/xoA9YC7JDhO25O5i
+	G+gjJxKknbVPzpEUQDWOh54fCN/ivdU/ELSHTeHHIK0Pw4aDnoHI8p+kygSbiNwBbtYlWe
+	wHRzjCRXfwP+7dDhwvjwbINzfHgbV3byGCsUaRSgs6dSW/CF2ISDL97PIquxTPneQc2tW3
+	P+iJ5m/TSPFfiRMyYYmerRoZ3PTUuaSni5HF7yZ2Bxrtu9TObDQMuse/8OYbgA==
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=LLMtYvqndyPTaPCL23Sc6UNoAe61Px37JOulf80+bzY=; b=JF/4Es9aL4fTZ4s5WfWHFCtxbI
-	UiwJ06wBlFKxzb2sYzBivp+hPNbHhXoQ+BMCWfK+X9tPMtIIljH7407Xw6pcujVJXZ5+ein7ZIEkG
-	p/2+1wG/W1m9a1hD8jgNv45FSQ01Vk9ZZB+SNNS1oPxs3LNe1kJlFVyTGJIHDOt9IHuASKAxYpyHg
-	+4pYuUfSADHeUImZHZr1/ZT6gZINR9M8hLp2ObT2ZwhLowuvyfkpyJCh3dMUg256t/0CrSHV7Ak7c
-	vTojJTIr6oLzb+Mv0wL725tgOpx6P2wdINRvFSu1TEtoO7sh7kXvnyASn2gFx5z6yfqehgvkn1pHQ
-	Cy4rceIw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
+	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
+	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=Lho9+9xqPU7gHlSI/J8YB0k9egXl8N1hp4tevDQnrqA=; b=jU52ksvcn5qxfg
+	97ef7VvVBqqg/KVuvb4/ijsVaM9q2NtZvgomzfLxu2NcHnuxPpOeBqQb59fe8Aw1DFnbttD9TP2Bo
+	YOuoniHCS5HuGs92adOyVWisnoA9DoYJYXdKb9wEIp72BR/AgInnS6ZNpyi7sMmdIBwBDY5+FvleM
+	UUWSSLJSOi6ODaWuBX+M/RvS8v3QXm8odq4CJT6AHekuEu+VGP3jpR6veceCZuxH6BK61TFF5E+Kl
+	B9srCK9sRI4V4XvUce1+3UygzS576NbWvRxkospiIGpuNPbZkyJW2L+5WIGC5q7brMEUfKbP8vf19
+	NUY4ehbR213t9JFwzv5w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYJqJ-000000078mb-19nW;
-	Tue, 01 Dec 2026 09:08:07 +0000
-Received: from mail-wm1-x335.google.com ([2a00:1450:4864:20::335])
+	id 1xYLF2-00000007QVl-1Otw;
+	Tue, 01 Dec 2026 10:37:44 +0000
+Received: from mx1.white.stw.pengutronix.de ([185.203.200.13])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYJqB-000000078hd-3gGn
+	id 1xYLEz-00000007QUH-2mML
 	for barebox@lists.infradead.org;
-	Tue, 01 Dec 2026 09:08:03 +0000
-Received: by mail-wm1-x335.google.com with SMTP id 5b1f17b1804b1-4a5177d78c7so118292835e9.2
-        for <barebox@lists.infradead.org>; Tue, 01 Dec 2026 01:07:59 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796116078; x=1796720878; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=LLMtYvqndyPTaPCL23Sc6UNoAe61Px37JOulf80+bzY=;
-        b=WJ/EsUFathLzA+59TQejCV4RvrEKFJb46cUOruv5FQBF8cbsXq413OjvZQCGBPWLCP
-         0U3JrOYm69itovhrtDoq6C4bn40LV6ycgM5lDGOK9rV5h9nWTBBlzh2Tu2LewyTLHSCP
-         slHqL0+BC20ktG8VtQVmHNPedzrYQI5OnOQnndteUShhYH7fRjLgNJdWQoip3curK7Rs
-         MLrI4JY8cjfRfLW5twptyhKIvp4PWl/mDcHtvPtExpakJ/P2ovTKwPQVCrV1qKMwq5Lv
-         +hloiRAJd7RJkxbUqunvC9eFyqnqrsqJYJHkchS9gguUNmzUr6HkInms+5Iqr5rWSuL3
-         bD+g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796116078; x=1796720878;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=LLMtYvqndyPTaPCL23Sc6UNoAe61Px37JOulf80+bzY=;
-        b=KAESc/XOn4nS7HhTVablyj+7Zdhq2SbQlMXER5TGMjNuDjnCWCW/lShmHH0rZ9pYbV
-         b9NeArhwiuGCDYcmxo4pDeM8Ih/M/Hal0xuuF8Ufbx7IovArQJQW2EDMFk5npjJK/WZ/
-         PyIdPMbJU/qTF8rxY52DjE805z8tj0rUreiKfbE0oz6cVSmEjxxg4MTWzHtvdwN+YCEl
-         4h3WVsPIP0YQeB+x3LtoZHXQDKDiSfMCUS3Lklu6oGn0fYns2hufIKIJG15iDojWV0ZL
-         1wj2e3NYWZ7W9PbnjJxzLaTVqt7YmWlJTN3HMAFxiV0TDbT87MqjrogcRcWuqgEqlTgz
-         IHjA==
-X-Gm-Message-State: APuU4Z8MTvmGEkquSRVZ+h02+QWedJ4n4L1xklTAiDGgubJ6z3f4B4+Z
-	/78klqnUuAieniEIeSov/9giiE+ljakEbt889VpHZPa8urP7WW1DjB2caArb6B47eA0=
-X-Gm-Gg: AZFdTZfrCKmEpKkGsq8AQJXhKXcAPDHI6Psw6USMzZqXx0cKxqn0LmzHPY+Zw5/P9ZG
-	xksyu3vEjo99ltRGzftI9S+u9l6hJd7mVKHjEaRt3ncMQi64WBnx4xbobYz/LwuuuNCml6KHsFn
-	3KB9B6kd9Kpo3E+oiQm/DJeOjOFTa+G1OkMgDA2zTKJ85bEXzhxATlgRHSJprUdsVVO/vIr9F5g
-	i+CniNHI8/4bQYMXSbe9yvpcvkzSpPuPh13JV+gNf42umw2XdscONGML0/aBSOUAdYTwRb/TrT+
-	FYzVBIdm0qvNhOmlNz0rlH7+Vy0UvGkvu5dhQVP8CNA3QNIqWX+q58/z1AAPamg5YYm43ihDu/z
-	6rlWdUcQPUV1JUUM0zD+t8UNDSIjIKHhaizlpBSRZwH0uhvKCP+4BZ6sI/wgZFo+lW8YTgBd3Pm
-	pe1DGD5gWdfyaZNBn5Qtw7HST5x7aZ+5foK7FdV4YS3Ww8YB0pANeWAzUY75DPgIiwxe0WGY79Y
-	Fmd+nFbi+ZK5MXkvgqXANwdEwg4y+lbWCPgr3h9ZnbFQ6mfrlmv4x7Y+u5EKU+bqj/fs+RFlgTO
-	WLBuVHqREnbb1wet3C6bhzQUgaNUuIAHMtcp5lo=
-X-Received: by 2002:a05:600c:3b84:b0:4bb:6f45:2a6d with SMTP id 5b1f17b1804b1-4bb888074bbmr858541375e9.12.1796116077631;
-        Tue, 01 Dec 2026 01:07:57 -0800 (PST)
-Received: from shc.sknt.ru ([188.243.23.53])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb8849e598sm1010512775e9.8.2026.12.01.01.07.56
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 01:07:56 -0800 (PST)
-From: Alexander Shiyan <eagle.alexander923@gmail.com>
-To: barebox@lists.infradead.org
-Cc: Alexander Shiyan <eagle.alexander923@gmail.com>
-Subject: [PATCH] crypto: caam: don't build blobgen helper without the CAAM driver
-Date: Tue,  1 Dec 2026 12:07:37 +0300
-Message-ID: <20261201090737.124059-1-eagle.alexander923@gmail.com>
-X-Mailer: git-send-email 2.54.0
+	Tue, 01 Dec 2026 10:37:43 +0000
+Received: from drehscheibe.grey.stw.pengutronix.de (drehscheibe.grey.stw.pengutronix.de [IPv6:2a0a:edc0:0:c01:1d::a2])
+	(Authenticated sender: relay-from-drehscheibe.grey.stw.pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id D17EC20200B;
+	Tue, 01 Dec 2026 11:37:37 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796121457;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Lho9+9xqPU7gHlSI/J8YB0k9egXl8N1hp4tevDQnrqA=;
+	b=C7PpCLU+u86nAq+oXX9Qy0HH6WuqRUcyWsOCeaR144UrMIUWiVGF53Nz9UENcKdCX1W5H5
+	J3WvS4XZh1221GJFw4RCkeftE8/OH7oz/Q9BOE1gVAKN5qCl5maKjvE35YUfhJ7zoXXT6C
+	qB4MrlIbQHVdNuJJeS7nA/WHoEgwW1F6e4rFqGtaPvBsbk2yAnBpNo1hQ2HytD9dh+qx/X
+	9OCNrzNLYnPirOdU/oHHAS2ppFO5CtIy7BYMJJo8kqkTSDNUo97qnupDV1kgMFzliFetAy
+	vErP8/AD+DCHfbFpp50qxae+PGNh5hs7ifGpY/Fmw2DyZkGdvH1qKgJhXzxPzg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796121457;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Lho9+9xqPU7gHlSI/J8YB0k9egXl8N1hp4tevDQnrqA=;
+	b=VpQBVrIx/K7VANWr2mdvrPanzP80mMugdEtoTqVcmzCNvbDyfz5hYxTu7rYx04QppSgi+w
+	WLJsVAI4izCNSNzUCJjjJ0vQgm8ejIWrln3b4H5k8TK1+29MZMyvoe8595c9rZWrgxp766
+	fAXVYO2ncZs6Vgj/j4AbQbCcSGMcm12eIALA7650g2LBVuImLOEKL2sWCWzmMyGvJFbYKM
+	XTDvbjhwBIOiK3jRGPec8vZO0V0VPzKmLCdm9EtJjFMIHKzCfLYcqNG85rC4eKxpNltKZF
+	6kvdi/gLFJVDZLOXNcpmK+Fy6fMxCzO0oUOwt1IERE4Ol8NGC5Q81B+35RE5rA==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=relay-from-drehscheibe.grey.stw.pengutronix.de smtp.mailfrom=m.tretter@pengutronix.de
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796121457; a=rsa-sha256;
+	cv=none;
+	b=FNu5actcaR1iomZTskYykSa8TNKTBtySC5X/Vp9wVIOrASk5Q8aNcTTkA9L/SxQ9WuVWgK
+	qPFquJ7k0V9MzCCzvTOwsuNFFUzdrPiByqMbCtvNlRHUvc6aK6VtkpuiY/1J4yI+4r0SNd
+	6aO1XCq9L9x00Dzlz1rT71MXxUH6ivTTG2ilmgmQoHej+sMLeeBWRBXLT7AXmGL6GvLec7
+	hcZeYb5u1Z47DnwunpO6SUGIKsiNrNHoG1ckyGHm7zhgOzJ361W1bMABnpJbdeClBtw5Ct
+	XPEXqPHQYlBvweVgKdx6BcRS6M0pMw2olqD1UQE1fCcyS4De4MH+Y4UUuc+9rw==
+Received: from dude05.red.stw.pengutronix.de ([2a0a:edc0:0:1101:1d::54])
+	by drehscheibe.grey.stw.pengutronix.de with esmtp (Exim 4.96)
+	(envelope-from <m.tretter@pengutronix.de>)
+	id 1xYLEv-002LdU-2V;
+	Tue, 01 Dec 2026 11:37:37 +0100
+From: Michael Tretter <m.tretter@pengutronix.de>
+Date: Tue, 01 Dec 2026 11:37:35 +0100
+Subject: [PATCH v2 1/2] arm: socfpga: mailbox_s10: add certificate
+ validation
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261201-socfpga-agilex5-verify-ssbl-v2-1-36f8f7d9a724@pengutronix.de>
+References: <20261201-socfpga-agilex5-verify-ssbl-v2-0-36f8f7d9a724@pengutronix.de>
+In-Reply-To: <20261201-socfpga-agilex5-verify-ssbl-v2-0-36f8f7d9a724@pengutronix.de>
+To: Sascha Hauer <s.hauer@pengutronix.de>, 
+ BAREBOX <barebox@lists.infradead.org>
+Cc: Michael Tretter <m.tretter@pengutronix.de>
+X-Mailer: b4 0.14.3
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261201_010802_120428_C6ACB6BB 
-X-CRM114-Status: GOOD (  15.57  )
-X-Spam-Score: -1.9 (-)
+X-CRM114-CacheID: sfid-20261201_023741_861912_A5C924F4 
+X-CRM114-Status: GOOD (  14.98  )
+X-Spam-Score: -2.1 (--)
 X-Spam-Report: Spam detection software, running on the system "bombadil.infradead.org",
  has NOT identified this incoming email as spam.  The original
  message has been attached to this so you can view it or label
  similar future email.  If you have any questions, see
  the administrator of that system for details.
  
- Content preview:  caam-blobgen.o is an integral part of the CAAM driver: it
-   calls into caam_jr_enqueue() and uses the caam_little_end, caam_imx and caam_ptr_sz
-    globals, all of which are provided by ctrl.o/jr.o. It was [...] 
+ Content preview:  The SDM firmware is able to verify a certificate in the proprietary
+    certificate format against the programmed root key. Add a wrapper function
+    for the MBOX_VAB_SRC_CERT mailbox command to be able to verify a certificate
+    more easily. 
  
- Content analysis details:   (-1.9 points, 5.0 required)
+ Content analysis details:   (-2.1 points, 5.0 required)
  
   pts rule name              description
  ---- ---------------------- --------------------------------------------------
  -0.0 RCVD_IN_DNSWL_NONE     RBL: Sender listed at https://www.dnswl.org/, no
                              trust
-                             [2a00:1450:4864:20:0:0:0:335 listed in]
-                             [list.dnswl.org]
-  0.0 SPF_HELO_NONE          SPF: HELO does not publish an SPF Record
+                             [185.203.200.13 listed in list.dnswl.org]
+  0.0 URIBL_BLOCKED          ADMINISTRATOR NOTICE: The query to URIBL was blocked.
+                             See
+                             http://wiki.apache.org/spamassassin/DnsBlocklists#dnsbl-block
+                              for more information.
+                             [URI: pengutronix.de]
  -0.0 SPF_PASS               SPF: sender matches SPF record
+ -0.0 SPF_HELO_PASS          SPF: HELO matches SPF record
  -0.1 DKIM_VALID_AU          Message has a valid DKIM or DK signature from author's
                              domain
  -0.1 DKIM_VALID             Message has at least one valid DKIM or DK signature
@@ -144,12 +158,7 @@ X-Spam-Report: Spam detection software, running on the system "bombadil.infradea
   0.1 DKIM_SIGNED            Message has a DKIM or DK signature, not necessarily valid
  -1.9 BAYES_00               BODY: Bayes spam probability is 0 to 1%
                              [score: 0.0000]
-  0.2 FREEMAIL_ENVFROM_END_DIGIT Envelope-from freemail username ends in
-                             digit
-                             [eagle.alexander923(at)gmail.com]
-  0.0 FREEMAIL_FROM          Sender email is commonly abused enduser mail provider
-                             [eagle.alexander923(at)gmail.com]
- -0.0 DMARC_PASS             DMARC pass policy
+  0.0 DMARC_MISSING          Missing DMARC policy
 X-BeenThere: barebox@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -162,117 +171,144 @@ List-Help: <mailto:barebox-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/barebox>,
  <mailto:barebox-request@lists.infradead.org?subject=subscribe>
 Sender: "barebox" <barebox-bounces@lists.infradead.org>
-X-Stat-Signature: 83dd8d51wormddxjubummhgydiubiiq3
-X-Spamd-Result: default: False [-7.41 / 15.00];
+X-Stat-Signature: t9oagnu13qg44etiunmhgbhkerfwuhox
+X-Spamd-Result: default: False [-60.81 / 15.00];
+	RECEIVED_AUTHENTICATED_BY_MX1(-50.00)[];
 	BAYES_HAM(-3.00)[99.99%];
+	ARC_ALLOW_TRUSTED(-2.00)[pengutronix.de:s=20260414:i=1];
 	DWL_DNSWL_MED(-2.00)[infradead.org:dkim];
 	KNOWN_LIST_ID(-1.00)[barebox.lists.infradead.org];
-	R_MISSING_CHARSET(0.50)[];
+	ARC_ALLOW(-1.00)[pengutronix.de:s=20260414:i=1];
+	RCVD_IN_DNSWL_MED(-0.60)[2607:7c80:54:3::133:from,2a0a:edc0:0:c01:1d::a2:received,2a0a:edc0:0:1101:1d::54:received];
 	RCVD_DKIM_ARC_DNSWL_MED(-0.50)[];
-	DMARC_POLICY_ALLOW(-0.50)[gmail.com,none];
-	R_DKIM_ALLOW(-0.20)[lists.infradead.org:s=bombadil.20210309,gmail.com:s=20260707];
 	R_SPF_ALLOW(-0.20)[+mx:c];
 	MAILLIST(-0.20)[mailman];
-	RCVD_IN_DNSWL_MED(-0.20)[2607:7c80:54:3::133:from];
+	R_DKIM_ALLOW(-0.20)[lists.infradead.org:s=bombadil.20210309,pengutronix.de:s=20260414];
 	MIME_GOOD(-0.10)[text/plain];
 	HAS_LIST_UNSUB(-0.01)[];
-	RECEIVED_HELO_LOCALHOST(0.00)[];
-	ARC_SIGNED(0.00)[pengutronix.de:s=20260414:i=1];
-	RCPT_COUNT_TWO(0.00)[2];
-	ARC_NA(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	TO_DN_SOME(0.00)[];
-	RCVD_IN_DNSWL_NONE(0.00)[2a00:1450:4864:20::335:received];
 	RCVD_COUNT_THREE(0.00)[4];
-	FROM_HAS_DN(0.00)[];
-	FREEMAIL_FROM(0.00)[gmail.com];
-	RECEIVED_SPAMHAUS_PBL(0.00)[188.243.23.53:received];
-	TAGGED_FROM(0.00)[lore=pengutronix.de];
-	PREVIOUSLY_DELIVERED(0.00)[barebox@lists.infradead.org];
-	TAGGED_RCPT(0.00)[];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	MID_RHS_MATCH_FROM(0.00)[];
-	NEURAL_HAM(-0.00)[-1.000];
+	RECEIVED_HELO_LOCALHOST(0.00)[];
+	FORGED_SENDER(0.00)[m.tretter@pengutronix.de,barebox-bounces@lists.infradead.org];
+	FORWARDED(0.00)[barebox@lists.infradead.org];
+	DMARC_NA(0.00)[pengutronix.de];
+	ARC_SIGNED(0.00)[pengutronix.de:s=20260414:i=2];
+	MIME_TRACE(0.00)[0:+];
 	RCVD_TLS_LAST(0.00)[];
+	RCPT_COUNT_THREE(0.00)[3];
+	TAGGED_FROM(0.00)[lore=pengutronix.de];
+	FORGED_SENDER_FORWARDING(0.00)[];
+	NEURAL_HAM(-0.00)[-1.000];
+	FROM_NEQ_ENVFROM(0.00)[m.tretter@pengutronix.de,barebox-bounces@lists.infradead.org];
+	FROM_HAS_DN(0.00)[];
+	TO_DN_ALL(0.00)[];
+	MID_RHS_MATCH_FROM(0.00)[];
 	ASN(0.00)[asn:7247, ipnet:2607:7c80:54::/48, country:US];
-	FORGED_RECIPIENTS_MAILLIST(0.00)[];
-	FROM_NEQ_ENVFROM(0.00)[eaglealexander923@gmail.com,barebox-bounces@lists.infradead.org];
-	DWL_DNSWL_NONE(0.00)[gmail.com:dkim];
-	FREEMAIL_CC(0.00)[gmail.com];
-	DKIM_TRACE(0.00)[lists.infradead.org:+,gmail.com:+];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	DKIM_TRACE(0.00)[lists.infradead.org:+,pengutronix.de:+];
+	RCVD_IN_DNSWL_NONE(0.00)[185.203.200.13:received];
 	FORGED_SENDER_MAILLIST(0.00)[]
 X-Rspamd-Action: no action
 X-Rspamd-Server: mx1
-X-Rspamd-Queue-Id: 436232027E3
+X-Rspamd-Queue-Id: DC1362027E3
 
-caam-blobgen.o is an integral part of the CAAM driver: it calls into
-caam_jr_enqueue() and uses the caam_little_end, caam_imx and caam_ptr_sz
-globals, all of which are provided by ctrl.o/jr.o. It was nevertheless
-built whenever the generic CONFIG_BLOBGEN core was enabled, so a
-COMPILE_TEST configuration with BLOBGEN=y and CRYPTO_DEV_FSL_CAAM=n
-failed to link:
+The SDM firmware is able to verify a certificate in the proprietary
+certificate format against the programmed root key.
 
-  ld: caam-blobgen.c:(.text+0x4ea): undefined reference to
-  `caam_little_end'
-  ld: caam-blobgen.c:(.text+0xdde): undefined reference to `caam_imx'
-  ld: caam-blobgen.c:(.text+0x7e4): undefined reference to `caam_ptr_sz'
+Add a wrapper function for the MBOX_VAB_SRC_CERT mailbox command to be
+able to verify a certificate more easily.
 
-The reverse combination is fine, so introduce a hidden symbol expressing
-the conjunction of both and use it for the Makefile entry and for the
-call site in caam_probe(), which previously compiled a call to a
-non-existent caam_blob_gen_probe() in the same configuration.
+Note that the certificate has to be passed in a slighly different format
+than what is produced by the signing tools provided by Altera.
 
-Fixes: 1e951027d89c ("crypto: caam: add blobgen driver")
-Signed-off-by: Alexander Shiyan <eagle.alexander923@gmail.com>
+Signed-off-by: Michael Tretter <m.tretter@pengutronix.de>
 ---
- drivers/crypto/caam/Kconfig  | 9 +++++++++
- drivers/crypto/caam/Makefile | 2 +-
- drivers/crypto/caam/ctrl.c   | 2 +-
- 3 files changed, 11 insertions(+), 2 deletions(-)
+Changes in v2:
+- None
+---
+ arch/arm/mach-socfpga/mailbox_s10.c | 53 +++++++++++++++++++++++++++++++++++++
+ include/mach/socfpga/mailbox_s10.h  |  2 ++
+ 2 files changed, 55 insertions(+)
 
-diff --git a/drivers/crypto/caam/Kconfig b/drivers/crypto/caam/Kconfig
-index e7f57708f3..137e6e908a 100644
---- a/drivers/crypto/caam/Kconfig
-+++ b/drivers/crypto/caam/Kconfig
-@@ -38,3 +38,12 @@ config CRYPTO_DEV_FSL_CAAM_RNG
- config FSL_CAAM_RNG_PBL_INIT
- 	bool "Setup CAAM in EL3"
- 	depends on ARCH_IMX8M
-+
-+config CRYPTO_DEV_FSL_CAAM_BLOB_GEN
-+	def_bool BLOBGEN
-+	depends on CRYPTO_DEV_FSL_CAAM
-+	help
-+	  The CAAM blob generator is an integral part of the CAAM driver
-+	  and needs the blobgen core, but it must not be built when the
-+	  CAAM driver itself is disabled, as it references CAAM internals.
-+	  This hidden symbol expresses the conjunction of both.
-diff --git a/drivers/crypto/caam/Makefile b/drivers/crypto/caam/Makefile
-index 5ab7892d95..1427cfbdcc 100644
---- a/drivers/crypto/caam/Makefile
-+++ b/drivers/crypto/caam/Makefile
-@@ -5,5 +5,5 @@
- obj-$(CONFIG_CRYPTO_DEV_FSL_CAAM) += ctrl.o error.o jr.o
- obj-$(CONFIG_CRYPTO_DEV_FSL_CAAM_RNG) += caamrng.o
- obj-$(CONFIG_CRYPTO_DEV_FSL_CAAM) += rng_self_test.o
--obj-$(CONFIG_BLOBGEN) += caam-blobgen.o
-+obj-$(CONFIG_CRYPTO_DEV_FSL_CAAM_BLOB_GEN) += caam-blobgen.o
- pbl-$(CONFIG_FSL_CAAM_RNG_PBL_INIT) += pbl-init.o
-diff --git a/drivers/crypto/caam/ctrl.c b/drivers/crypto/caam/ctrl.c
-index 24a01ca094..73529ec33d 100644
---- a/drivers/crypto/caam/ctrl.c
-+++ b/drivers/crypto/caam/ctrl.c
-@@ -665,7 +665,7 @@ static int caam_probe(struct device *dev)
- 		}
- 	}
+diff --git a/arch/arm/mach-socfpga/mailbox_s10.c b/arch/arm/mach-socfpga/mailbox_s10.c
+index 1cf92813b5a7..11804969c29f 100644
+--- a/arch/arm/mach-socfpga/mailbox_s10.c
++++ b/arch/arm/mach-socfpga/mailbox_s10.c
+@@ -287,6 +287,59 @@ int socfpga_mailbox_s10_init(void)
+ 	return 0;
+ }
  
--	if (IS_ENABLED(CONFIG_BLOBGEN)) {
-+	if (IS_ENABLED(CONFIG_CRYPTO_DEV_FSL_CAAM_BLOB_GEN)) {
- 		ret = caam_blob_gen_probe(dev, ctrlpriv->jrpdev[0]);
- 		if (ret) {
- 			dev_err(dev, "failed to instantiate blobgen device");
++/*
++ * The SDM firmware apparently has an off-by-one error when verifying the
++ * certificate. The passed address must be one word before the actual start of
++ * the certificate, otherwise the firmware reports a 0x80 error with response
++ * set to 0x2. If the first word in the buffer isn't 0, the firmware reports a
++ * 0x3ff error code.
++ *
++ * Therefore, data has to start with a zero word and the actual certificate has
++ * to start with a 32 bit offset.
++ *
++ * The downstream U-Boot and TF-A allocate a temporary buffer, and copy the
++ * certificate with a start offset of -1 in the source buffer. The
++ * documentation in U-Boot and the TF-A seems to be wrong.
++ */
++int mbox_vab_src_cert(void *data, size_t size)
++{
++	int ret;
++	u32 *buf = (u32 *)data;
++	u32 buf_len = size / sizeof(*buf);
++	u32 resp_buf;
++	u32 resp_buf_len = 1;
++
++	ret = mbox_send_cmd(MBOX_ID_BAREBOX,
++			    MBOX_VAB_SRC_CERT,
++			    MBOX_CMD_DIRECT,
++			    buf_len, buf, 0,
++			    &resp_buf_len, &resp_buf);
++	switch (ret) {
++	case MBOX_RESP_STATOK:
++		ret = 0;
++		break;
++	case MBOX_RESP_NOT_ALLOWED_UNDER_SECURITY_SETTINGS:
++		pr_warn("Authentication bypass\n");
++		ret = 0;
++		break;
++	case MBOX_RESP_AUTH_FAIL:
++		pr_err("Authentication failed\n");
++		break;
++	case MBOX_RESP_UNKNOWN:
++		pr_err("Authentication not supported\n");
++		break;
++	case 0x80:
++		pr_err("Authentication command specific error: 0x%x (0x%x)\n",
++		       ret, resp_buf & 0x1ff);
++		break;
++	default:
++		pr_err("VAB_SRC_CERT failed: 0x%x (0x%x)\n", ret, resp_buf);
++		break;
++	}
++
++	return ret;
++}
++
+ int socfpga_mailbox_s10_qspi_close(void)
+ {
+ 	return mbox_send_cmd(MBOX_ID_BAREBOX, MBOX_QSPI_CLOSE, MBOX_CMD_DIRECT,
+diff --git a/include/mach/socfpga/mailbox_s10.h b/include/mach/socfpga/mailbox_s10.h
+index bc0fd97ff0fc..abe770b8128f 100644
+--- a/include/mach/socfpga/mailbox_s10.h
++++ b/include/mach/socfpga/mailbox_s10.h
+@@ -186,6 +186,8 @@ enum ALT_SDM_MBOX_RESP_CODE {
+ 
+ int socfpga_mailbox_s10_init(void);
+ 
++int mbox_vab_src_cert(void *data, size_t size);
++
+ int socfpga_mailbox_s10_qspi_close(void);
+ int socfpga_mailbox_s10_qspi_open(unsigned long *master_ref_clk);
+ int socfpga_mailbox_s10_qspi_get_device_info(u32 *resp_buf, u32 resp_buf_len);
+
 -- 
-2.54.0
+2.47.3
 
 
 
