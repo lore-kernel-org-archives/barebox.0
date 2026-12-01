@@ -1,126 +1,126 @@
-Delivery-date: Tue, 01 Dec 2026 11:17:44 +0100
+Delivery-date: Tue, 01 Dec 2026 11:17:54 +0100
 Received: from mx1.white.stw.pengutronix.de ([2a0a:edc0:0:b01:1d::107])
 	by lore.white.stw.pengutronix.de with esmtps  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.96)
 	(envelope-from <barebox-bounces+lore=pengutronix.de@lists.infradead.org>)
-	id 1xYKvg-005BMa-2O
+	id 1xYKvq-005BN3-2p
 	for lore@lore.pengutronix.de;
-	Tue, 01 Dec 2026 11:17:44 +0100
+	Tue, 01 Dec 2026 11:17:54 +0100
 Received: from bombadil.infradead.org (bombadil.infradead.org [IPv6:2607:7c80:54:3::133])
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPS id 06F5220200B
-	for <lore@pengutronix.de>; Tue, 01 Dec 2026 11:17:44 +0100 (CET)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPS id 326DA201911
+	for <lore@pengutronix.de>; Tue, 01 Dec 2026 11:17:54 +0100 (CET)
 Authentication-Results: mx1.white.stw.pengutronix.de;
-	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=dWhJWgad;
-	dkim=pass header.d=pengutronix.de header.s=20260414 header.b=hJ9Q6YqK;
+	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=gdZlHmeS;
+	dkim=pass header.d=pengutronix.de header.s=20260414 header.b="gk5+oe7/";
 	spf=pass (mx1.white.stw.pengutronix.de: domain of "barebox-bounces+lore=pengutronix.de@lists.infradead.org" designates 2607:7c80:54:3::133 as permitted sender) smtp.mailfrom="barebox-bounces+lore=pengutronix.de@lists.infradead.org";
 	dmarc=none;
 	arc=pass ("pengutronix.de:s=20260414:i=1")
 ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796120264;
+	s=20260414; t=1796120274;
 	h=from:from:sender:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:list-id:list-help:
 	 list-unsubscribe:list-subscribe:list-post:dkim-signature;
-	bh=poF4MPANJNBB4Ifd8/XDFZruMvkmmAIslMAlUoeAO9I=;
-	b=Sj2/i+W5OCwlMYZjLkKY/z9PAayh8V3+8VHtTf3ILpaDrEL+JvmKhU+qpuMC3uiU3cjEC/
-	nab0uIEkbYH8GvHZtDrS4EhZ37j/2EuoGyOT2zfwLRpCClqp4uVfLFcDD+zcN0q2t61wWT
-	vSBpi2PmEwv7vLNB9cmfJ1wskaOhQL51zpdfxuntU8wcD0JTH0LzQ1nLgOpnhi3oT2sloe
-	vqC9+5DrLZ9u21gDxWEX3NT1zqrNsnfua50c24xg6Sm6mr5A7W39qL6CCakrAJoGKGTZQQ
-	QFuUhtWIEVemSsbR9PzH5DlayWtKR4WljZagF/ac4iX7d5t2p2PVnm7v82MDGA==
+	bh=sTbFnHRINn2oYLf8PBYKfNc2uO1RprfglzoXWeF4saA=;
+	b=CKMgwl5qLqzGhQMFai1GEfm0GUioH+f/dCPvFusWsXM1gGDM5ruqgKV1TeBNMa5gIIsOQh
+	NChDQIzJL+cA0g6lb0fFECvBy8IIFBiyg7W7/h6NoSFJHc4N7Cze71h7Hk/p9UVEy8aNZ5
+	8zxiRlRHgSWjLvU6BRutIPlgK57C+rT1bvOEXFP9YmI7ApDFXsgHmL/JOH18h9k+0qaQeS
+	r3wZOq3sZNIqkrn/Pc70TJQxff3PFEce8JEqp19uv6JmINP+pZSl+BCsV/ZXWZg27hrvED
+	UVNQpbbPPuUHsDLusADumRYO3GTgS/un2VYHlGwVZDBqvWz/rHMJB4e2ym7gig==
 ARC-Authentication-Results: i=2;
 	mx1.white.stw.pengutronix.de;
-	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=dWhJWgad;
-	dkim=pass header.d=pengutronix.de header.s=20260414 header.b=hJ9Q6YqK;
+	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=gdZlHmeS;
+	dkim=pass header.d=pengutronix.de header.s=20260414 header.b="gk5+oe7/";
 	spf=pass (mx1.white.stw.pengutronix.de: domain of "barebox-bounces+lore=pengutronix.de@lists.infradead.org" designates 2607:7c80:54:3::133 as permitted sender) smtp.mailfrom="barebox-bounces+lore=pengutronix.de@lists.infradead.org";
 	dmarc=none;
 	arc=pass ("pengutronix.de:s=20260414:i=1")
-ARC-Seal: i=2; s=20260414; d=pengutronix.de; t=1796120264; a=rsa-sha256;
+ARC-Seal: i=2; s=20260414; d=pengutronix.de; t=1796120274; a=rsa-sha256;
 	cv=pass;
-	b=G8+aFqe9aE/SnvT0ORfvoNXUTz35Xz9LDn8inpoCE10hYRhc9aBIwkCy+7ea4/bS7M0lx+
-	LmXEHjna0kcczaKl8ce/t+jqe0moak1idE4k3nyuPqJFBXnT0BEX1i/YrVgKFDOjkczQ/h
-	OsKk5Mv9H47y+mICKkbcQ0T2fzj9cyAktlDA7b/oedJisnHTuMrs3wR1kXZBXkXoez7gdp
-	sWQYA6LvIOYFWq1ZB08tdKkeXUZ1h+XrupedRyfd/pG5On0qQmkgsNy46EhsRfMQKQlNKW
-	XnSS/yv0ohp/majFQZugdSd+TIMucbS4F9uqvH/MP9XoOUoPYdvPPnRxWpGQCw==
+	b=BlJk+tfrm/v8uB9rr0CVQxoxdwCDdhG79PC2gQo6l/wAi9Nl5DBYOlwSRUR4q+6BxMs56U
+	WYsx/j/b0vvqx3+SVW7l9PI3OcYuFLtVV0bY6c4+x6TNF8O7/1tjUqVij5HhOm/XHk9vJB
+	P8oUioaRw7hxOeGFoJew4OMWbYp3mtOjqQPIcwJRd2xVxkJyTASpTfWlG4Qi+9kPqvueBO
+	VAowId8fT9P5CHM16Tbpeab3GmTgwbvaz9tbR6Rd4vnhK7DBlOvtgB5hyJhPP9t10W9ie+
+	RsqG2hPbAirh28NOt8DLCYVN5jfdA6Z5ZK8bbDM4FFTYl36icUSLGHYdkFtvUg==
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:In-Reply-To:From:References:To:Subject:MIME-Version:Date:
 	Message-ID:Reply-To:Cc:Content-ID:Content-Description:Resent-Date:Resent-From
 	:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=poF4MPANJNBB4Ifd8/XDFZruMvkmmAIslMAlUoeAO9I=; b=dWhJWgadgjH3VE
-	tHubi4zXe/gDIwxBEN/fVEepMvgiyXNw/yK61l8vrk84S19L5lE8Vpu8Yx9qHEF/7DWq+Av3qqMlx
-	nrKjA/7H+XX/giM2y8L1/5BTskF7zW+0x044thsnd1YJs1zcapbKP0Xmrkg3rKPFyWhFaMMWnHqqu
-	wg2pE2sPufLg/NtlylkuxwOYAQfF6kb/XCa7TLJYjpI/7ldj8da5/RUXA4Q/+3ane5ZX54JiY2Do5
-	KtOVdjosU2nwGaKcEN58lYE3cCK27VTyQZkVS9lLhakWKHeTFxJc1Pg65TRTwRbwjS/Xw1a1+EoUL
-	067BptOF53glBwOGBhWA==;
+	List-Owner; bh=sTbFnHRINn2oYLf8PBYKfNc2uO1RprfglzoXWeF4saA=; b=gdZlHmeS6hgxNA
+	JPiPep/1qny76Sv6EK/VEBJ8w7X1M4sD6bW3MAfv+Vjjk8H9FH0h5KptTw+o7ayr2yolggatEDA9W
+	CgesY/tdRo6jLtuKSGT7wu6SpHxG6fSa5bn65Dw3Z5quKnko6K6F/wD47IJ5o9pcBS3cs4mU4NoT1
+	5m66HN2wNr+bwB9TS8rZpblDsiGZj+RTLqwo92okrlRwoFTnix7Hv1Co+GcHmvB96oZnyfhp/rIm3
+	0osoWfC47QEETqvXX95OK2a1vzocZHZpztOURdHnXhpNzsZo/BxOadk7V+4v3D3E42MEYfoUZ+Smi
+	wRM2N+Whew+Q/BACC1aQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYKFx-00000007D7w-2GtG;
-	Tue, 01 Dec 2026 09:34:37 +0000
+	id 1xYKLx-00000007Eij-0OYU;
+	Tue, 01 Dec 2026 09:40:49 +0000
 Received: from mx1.white.stw.pengutronix.de ([185.203.200.13])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYKFu-00000007D6F-0AWm
+	id 1xYKLr-00000007Ehd-14Zg
 	for barebox@lists.infradead.org;
-	Tue, 01 Dec 2026 09:34:36 +0000
+	Tue, 01 Dec 2026 09:40:48 +0000
 Received: from [0.0.0.0] (ptz.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::77])
 	(Authenticated sender: afa@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id B355A201BD1;
-	Tue, 01 Dec 2026 10:34:30 +0100 (CET)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 364E7201A9C;
+	Tue, 01 Dec 2026 10:40:41 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796117670;
+	s=20260414; t=1796118041;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=poF4MPANJNBB4Ifd8/XDFZruMvkmmAIslMAlUoeAO9I=;
-	b=hJ9Q6YqKFP4L+KWPlq1dUoanIElDrx2kwm4q3sB8qFCaoB+pMrEXteNrNeNV4SXtbPA3k9
-	7YE+yRAm0StMvHsjN2c8nd8pyBSVIAvpJm3Q1gt3mvjvxIyLK9cvIZo/04rsIWUM5gGaP2
-	1ymrooKSz5Y5EMTcPlWI8YH+n/jotK941t1Y6p7NS6zqX3VZqKPfdnO095piSLfEO4UK90
-	WgH2uny/ZD4Kxni3Njt3v7ToEGNdhInDK10LZdqqWMhjqrqg7SB++TuA99FBwsVy+Ev25w
-	l0+ztPVSKvm0+m6JlMit8TYVSlwsJMKdi6tjp8zvJ+YH9kxBHsn9tXIeF9q9qA==
+	bh=sTbFnHRINn2oYLf8PBYKfNc2uO1RprfglzoXWeF4saA=;
+	b=gk5+oe7/kZLC+O8JHlxu0dsqrn/WQyXTIJc0tuERp+kelkoNGEriTyRrijF9IF37whTxd0
+	tmmGS7zmpe8ZoefTZoHnLGQpYDlDMfYGo2//HBTFPrdAoCqnjeBKJR6l7vFQD+XbTJ8z48
+	V0S66xOmT4Go0gHB7Sdjf6bJcC734Bkj8jQpt8XlNGuzA877vfZc0OnjmRJ3j9pLjW1Kd2
+	ZiWjEuhhbiBVUB+kzMDSrfzAgwu204M9rk3h372uc2GjqliRoBx+AVXKQsNqaPnmt1ezsH
+	r9trWG4+N54RGgB2k2143TZoj2ZlYtZXODChnJMM4bEbtK+wsiL/YYCoMVYaww==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796117670;
+	s=20260414; t=1796118041;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=poF4MPANJNBB4Ifd8/XDFZruMvkmmAIslMAlUoeAO9I=;
-	b=Xreaf3PtJ+1frT3ZU066QEY8hQ5m5ed+8Rb6ypxUI1rKHSYmkVcQ458Gu3qJzwbpFLH9Oq
-	BSFwOGGeHjjyDqm5DBAyYMhq1sNulI9gUGWEs/MTvWMRkUcrA5rCQZU7ryhH2lgy1Nfx/o
-	SgVgD5sV2J8h0cVBWAO+QQAYwu7D65cNSlrx06lUtX3eWf+lwSsf117sDJha/YeorwFnoy
-	cbtCXz9jxRyTfanUB469DadkddDtIE/mlfyj+YdJbg+JTfCrHsgiE3PMZ8CABjld+mW+l2
-	z95/ljmntgFIbz1kuMmZoWc5GeJPhhSVwsCM5bpkLtnJbeeO56eifI+pKHPtTA==
+	bh=sTbFnHRINn2oYLf8PBYKfNc2uO1RprfglzoXWeF4saA=;
+	b=LkNXyQUbXeA/0g02tNDLR6ykvS44XpFndIXgAdJJfxWRXtcGljuW1MQ7y+9WVjO+8Jn9EE
+	1cFmc7jD7PjIHcnfsag0GlQPIgn9FZ3uZGncmwSkTUseNGgH3Bqv719ucO4qy4FLStukMl
+	3z0140BIdES5eicrh4/Y6Ajz3hyTtqAVUlEYm8hJzinrb2PQr/01Tmdf3XQpjGWvcXlhUF
+	440c1O1RvBX1PSzZfl+Qc3MH7zLzDRH9WnCTKAzbNGcPDawvGh/QLCTclt0777f6MM/Gho
+	W2nhOUbtvRwy5GOXzl7A4vJfAKCpJmzCFyStAb5+853lIrk7pDTBd/PLxbjzQw==
 ARC-Authentication-Results: i=1;
 	ORIGINATING;
 	auth=pass smtp.auth=afa@pengutronix.de smtp.mailfrom=a.fatoum@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796117670; a=rsa-sha256;
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796118041; a=rsa-sha256;
 	cv=none;
-	b=UJwsG445A+E8bjYI8wyjLu5EbEY3rAGH1IyP+o5/taSOTJ54frQ/Lasxj6V608Y6u3HAG8
-	ylo6pG6bVSFIIpGBnjcc0k4vZl5KxgxXikNOYjXVOv2T52cXHjExZSxbtjypGaQBt1zssQ
-	cXQ9+vm8dhtuNUTO14Tm4ch/k9F/q07/9rAoLMd0m3vUEO3WFVmFaAigoJSpw6PhlM5XOG
-	jLaQG9/owWSjR+1uk8yCIEJxJxU2MgCkxn8F4OhWa3SS/TvsQit8tw1hnNVjLBafRCbvjA
-	tkesEXZman+4NbhPxnqTsYEl/4bRw5Dp0RDQOen8gx4S8wYfpYTIFLh+EOZjYw==
-Message-ID: <d13a3481-6c5e-467c-a522-c2d70ef62781@pengutronix.de>
-Date: Tue, 1 Dec 2026 10:34:30 +0100
+	b=c6ePjythLgt+M9Die0qpKgx7Aiu04iWALCD2v2TgS5OPNKkIc8DrKzsTiS6jjW8uF4GyfX
+	aasILaeWFChOd7YF1jlRzq+xsIrHf2zOE9YW9F5m7zqtgMZNvARR+LLMqnicb5K7Pckacb
+	SCOv3TDMB8v5YPGTQwxKPj+6/t7P9PN6t2xIp54/7T7MZAFGz/6mzEUtftnlAon4JAjIm4
+	OPt7WP0Cpuym66XjhYOwLGpuP0pPqbfzdP8fGz8zghhwvP021BxBGlZYY1DcTEPVzN9XAj
+	JNN4TlNfLGf9AmsSpSIYeWhhkzaXy12IrjFxBwJuA6VsFxIb4TWV3B/o56WVZQ==
+Message-ID: <e8718670-1b80-43f4-b44d-a037a42bc3a9@pengutronix.de>
+Date: Tue, 1 Dec 2026 10:40:40 +0100
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 3/5] ARM: nxp-imx93-frdm: adapt the 2CS DDR timings for
- barebox
+Subject: Re: [PATCH 4/5] ddr: imx9: allow DDR PHY training errors to propagate
 To: Freimut Diener <f.diener@pengutronix.de>,
  Sascha Hauer <s.hauer@pengutronix.de>,
- "open list:BAREBOX" <barebox@lists.infradead.org>
+ "open list:BAREBOX" <barebox@lists.infradead.org>,
+ Andrei Lalaev <andrey.lalaev@gmail.com>
 References: <20261127-imx93-frdm-2cs-ddr-v1-0-64f5a99b3e4b@pengutronix.de>
- <20261127-imx93-frdm-2cs-ddr-v1-3-64f5a99b3e4b@pengutronix.de>
+ <20261127-imx93-frdm-2cs-ddr-v1-4-64f5a99b3e4b@pengutronix.de>
 Content-Language: en-US, de-DE, de-BE
 From: Ahmad Fatoum <a.fatoum@pengutronix.de>
-In-Reply-To: <20261127-imx93-frdm-2cs-ddr-v1-3-64f5a99b3e4b@pengutronix.de>
+In-Reply-To: <20261127-imx93-frdm-2cs-ddr-v1-4-64f5a99b3e4b@pengutronix.de>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261201_013434_244288_12CFACC5 
-X-CRM114-Status: GOOD (  21.20  )
+X-CRM114-CacheID: sfid-20261201_014043_629722_66D8477B 
+X-CRM114-Status: GOOD (  23.02  )
 X-Spam-Score: -2.1 (--)
 X-Spam-Report: Spam detection software, running on the system "bombadil.infradead.org",
  has NOT identified this incoming email as spam.  The original
@@ -128,9 +128,9 @@ X-Spam-Report: Spam detection software, running on the system "bombadil.infradea
  similar future email.  If you have any questions, see
  the administrator of that system for details.
  
- Content preview:  Hi, On 11/27/26 10:42 AM, Freimut Diener wrote: > Use the
-   barebox i.MX9 DDR header and give the imported timing data a > board-specific
-    symbol so the FRDM board code can select it separately > from the ex [...]
+ Content preview:  Hi, On 11/27/26 10:42 AM, Freimut Diener wrote: > The i.MX93
+    FRDM needs to try alternative DDR timings when PHY training > fails. The
+   shared training code currently hangs on failure, preventing > the erro [...]
     
  
  Content analysis details:   (-2.1 points, 5.0 required)
@@ -144,6 +144,7 @@ X-Spam-Report: Spam detection software, running on the system "bombadil.infradea
                              See
                              http://wiki.apache.org/spamassassin/DnsBlocklists#dnsbl-block
                               for more information.
+                             [URI: barebox.org]
                              [URI: pengutronix.de]
  -0.0 SPF_PASS               SPF: sender matches SPF record
  -0.0 SPF_HELO_PASS          SPF: HELO matches SPF record
@@ -168,7 +169,7 @@ List-Help: <mailto:barebox-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/barebox>,
  <mailto:barebox-request@lists.infradead.org?subject=subscribe>
 Sender: "barebox" <barebox-bounces@lists.infradead.org>
-X-Stat-Signature: 4qk5kt5dsnishyuqzkmgtf99rnh9gr4k
+X-Stat-Signature: 8qox9d4zoj1z9ohb1i7nrs4p1ehckqa1
 X-Spamd-Result: default: False [-60.61 / 15.00];
 	RECEIVED_AUTHENTICATED_BY_MX1(-50.00)[];
 	BAYES_HAM(-3.00)[100.00%];
@@ -183,15 +184,16 @@ X-Spamd-Result: default: False [-60.61 / 15.00];
 	R_DKIM_ALLOW(-0.20)[lists.infradead.org:s=bombadil.20210309,pengutronix.de:s=20260414];
 	MIME_GOOD(-0.10)[text/plain];
 	HAS_LIST_UNSUB(-0.01)[];
-	FORGED_SENDER(0.00)[a.fatoum@pengutronix.de,barebox-bounces@lists.infradead.org];
-	RECEIVED_HELO_LOCALHOST(0.00)[];
-	ARC_SIGNED(0.00)[pengutronix.de:s=20260414:i=2];
-	FORWARDED(0.00)[barebox@lists.infradead.org];
-	RCVD_COUNT_THREE(0.00)[3];
-	MIME_TRACE(0.00)[0:+];
 	DMARC_NA(0.00)[pengutronix.de];
+	RCVD_COUNT_THREE(0.00)[3];
+	RECEIVED_HELO_LOCALHOST(0.00)[];
+	FORGED_SENDER(0.00)[a.fatoum@pengutronix.de,barebox-bounces@lists.infradead.org];
+	FORWARDED(0.00)[barebox@lists.infradead.org];
+	FREEMAIL_TO(0.00)[pengutronix.de,lists.infradead.org,gmail.com];
+	ARC_SIGNED(0.00)[pengutronix.de:s=20260414:i=2];
+	MIME_TRACE(0.00)[0:+];
 	RCVD_TLS_LAST(0.00)[];
-	RCPT_COUNT_THREE(0.00)[3];
+	RCPT_COUNT_THREE(0.00)[4];
 	TAGGED_FROM(0.00)[lore=pengutronix.de];
 	FORGED_SENDER_FORWARDING(0.00)[];
 	NEURAL_HAM(-0.00)[-1.000];
@@ -199,175 +201,112 @@ X-Spamd-Result: default: False [-60.61 / 15.00];
 	FROM_HAS_DN(0.00)[];
 	TO_DN_ALL(0.00)[];
 	MID_RHS_MATCH_FROM(0.00)[];
-	ASN(0.00)[asn:7247, ipnet:2607:7c80:54::/48, country:US];
 	RCVD_VIA_SMTP_AUTH(0.00)[];
 	DKIM_TRACE(0.00)[lists.infradead.org:+,pengutronix.de:+];
+	TAGGED_RCPT(0.00)[];
 	RCVD_IN_DNSWL_NONE(0.00)[185.203.200.13:received];
+	ASN(0.00)[asn:7247, ipnet:2607:7c80:54::/48, country:US];
 	FORGED_SENDER_MAILLIST(0.00)[]
 X-Rspamd-Action: no action
 X-Rspamd-Server: mx1
-X-Rspamd-Queue-Id: 06F5220200B
+X-Rspamd-Queue-Id: 326DA201911
 
 Hi,
 
 On 11/27/26 10:42 AM, Freimut Diener wrote:
-> Use the barebox i.MX9 DDR header and give the imported timing data a
-> board-specific symbol so the FRDM board code can select it separately
-> from the existing 1CS timings.
+> The i.MX93 FRDM needs to try alternative DDR timings when PHY training
+> fails. The shared training code currently hangs on failure, preventing
+> the error from propagating to the caller.
 > 
-> Follow the 1CS configuration by training only at 3733 MT/s, with both
-> 1D and 2D training. Drop the 1866 and 625 MT/s training messages and
-> remove those rates from the advertised frequency table so it only
-> lists the operating point that was trained.
+> Allow the i.MX9 DDR controller to return -EINVAL on training failure
+> while preserving the existing i.MX8M behavior.
+> 
+> Keep imx93_ddr_init() fatal on training failure, as existing callers
+> ignore its return value. This allows a subsequent patch to implement
+> DDR timing selection using the lower-level initialization function.
 
-But why? Did it break anything to have these extra training points?
+Andrei (Cc'd) had the same need for an i.MX8MP[1], so if you ask me, we
+should just go ahead and return the error code unconditionally.
+
+Boards that depended on a hang will now hang in a less reliable manner,
+but I don't mind. Not sure if anyone does?
+
+[1]:
+https://lore.barebox.org/barebox/489b74af-bb47-4c1c-a969-094b9ff3e9ba@gmail.com/
 
 Cheers,
 Ahmad
 
-
 > 
 > Signed-off-by: Freimut Diener <f.diener@pengutronix.de>
 > ---
->  .../boards/nxp-imx93-frdm/lpddr4x_2cs_2gb_timing.c | 96 ++--------------------
->  1 file changed, 5 insertions(+), 91 deletions(-)
+>  drivers/ddr/imx/ddrphy_utils.c  | 2 ++
+>  drivers/ddr/imx/imx9_ddr_init.c | 1 +
+>  include/soc/imx/ddr.h           | 1 +
+>  include/soc/imx9/ddr.h          | 6 +++++-
+>  4 files changed, 9 insertions(+), 1 deletion(-)
 > 
-> diff --git a/arch/arm/boards/nxp-imx93-frdm/lpddr4x_2cs_2gb_timing.c b/arch/arm/boards/nxp-imx93-frdm/lpddr4x_2cs_2gb_timing.c
-> index 6dfa637a1c..4aaadf5bcc 100644
-> --- a/arch/arm/boards/nxp-imx93-frdm/lpddr4x_2cs_2gb_timing.c
-> +++ b/arch/arm/boards/nxp-imx93-frdm/lpddr4x_2cs_2gb_timing.c
-> @@ -8,8 +8,10 @@
->   * Align with uboot version:
->   * imx_v2022 and above version
->   */
+> diff --git a/drivers/ddr/imx/ddrphy_utils.c b/drivers/ddr/imx/ddrphy_utils.c
+> index fa88ab83a5..4f07dbb50c 100644
+> --- a/drivers/ddr/imx/ddrphy_utils.c
+> +++ b/drivers/ddr/imx/ddrphy_utils.c
+> @@ -93,6 +93,8 @@ int wait_ddrphy_training_complete(struct dram_controller *dram)
+>  		case PMC_TRAIN_SUCCESS:
+>  			return 0;
+>  		case PMC_TRAIN_FAIL:
+> +			if (dram->return_training_error)
+> +				return -EINVAL;
+>  			hang();
+>  		}
+>  	}
+> diff --git a/drivers/ddr/imx/imx9_ddr_init.c b/drivers/ddr/imx/imx9_ddr_init.c
+> index 086827d9b3..9163b289ce 100644
+> --- a/drivers/ddr/imx/imx9_ddr_init.c
+> +++ b/drivers/ddr/imx/imx9_ddr_init.c
+> @@ -619,6 +619,7 @@ struct dram_controller imx9_dram_controller = {
+>  	.phy_remap = ddrphy_addr_remap,
+>  	.get_trained_CDD = get_trained_CDD,
+>  	.set_dfi_clk = ddrphy_init_set_dfi_clk,
+> +	.return_training_error = true,
+>  };
+>  
+>  int imx9_ddr_init(struct dram_timing_info *dram_timing, enum dram_type dram_type)
+> diff --git a/include/soc/imx/ddr.h b/include/soc/imx/ddr.h
+> index 4039b8d6e6..cc91e0ed32 100644
+> --- a/include/soc/imx/ddr.h
+> +++ b/include/soc/imx/ddr.h
+> @@ -113,6 +113,7 @@ struct dram_controller {
+>  	void (*get_trained_CDD)(struct dram_controller *dram, u32 fsp);
+>  	void (*set_dfi_clk)(struct dram_controller *dram, unsigned int drate_mhz);
+>  	bool imx8m_ddr_old_spreadsheet;
+> +	bool return_training_error;
+>  };
+>  
+>  void ddr_get_firmware_lpddr4(void);
+> diff --git a/include/soc/imx9/ddr.h b/include/soc/imx9/ddr.h
+> index 6435ce9d6d..bb3864f8c6 100644
+> --- a/include/soc/imx9/ddr.h
+> +++ b/include/soc/imx9/ddr.h
+> @@ -1,6 +1,7 @@
+>  #ifndef __SOC_IMX9_DDR_H
+>  #define __SOC_IMX9_DDR_H
+>  
+> +#include <barebox.h>
+>  #include <io.h>
+>  #include <asm/types.h>
+>  #include <soc/imx/ddr.h>
+> @@ -12,7 +13,10 @@ static inline int imx93_ddr_init(struct dram_timing_info *dram_timing,
+>  {
+>  	ddr_get_firmware(dram_type);
+>  
+> -	return imx9_ddr_init(dram_timing, dram_type);
+> +	if (imx9_ddr_init(dram_timing, dram_type))
+> +		hang();
 > +
->  #include <linux/kernel.h>
-> -#include <asm/arch/ddr.h>
-> +#include <common.h>
-> +#include <soc/imx9/ddr.h>
+> +	return 0;
+>  }
 >  
->  static struct dram_cfg_param ddr_ddrc_cfg[] = {
->  	/** Initialize DDRC registers **/
-> @@ -1280,80 +1282,6 @@ static struct dram_cfg_param ddr_fsp0_cfg[] = {
->  	{ 0xd0000, 0x1},
->  };
->  
-> -static struct dram_cfg_param ddr_fsp1_cfg[] = {
-> -	{ 0xd0000, 0x0},
-> -	{ 0x54002, 0x1},
-> -	{ 0x54003, 0x74a},
-> -	{ 0x54004, 0x4},
-> -	{ 0x54006, 0x15},
-> -	{ 0x54008, 0x121f},
-> -	{ 0x54009, 0xc8},
-> -	{ 0x5400b, 0x4},
-> -	{ 0x5400d, 0x100},
-> -	{ 0x5400f, 0x100},
-> -	{ 0x54012, 0x310},
-> -	{ 0x54019, 0x1bb4},
-> -	{ 0x5401a, 0x32},
-> -	{ 0x5401b, 0x1126},
-> -	{ 0x5401c, 0x1108},
-> -	{ 0x5401e, 0x4},
-> -	{ 0x5401f, 0x1bb4},
-> -	{ 0x54020, 0x32},
-> -	{ 0x54021, 0x1126},
-> -	{ 0x54022, 0x1108},
-> -	{ 0x54024, 0x4},
-> -	{ 0x54032, 0xb400},
-> -	{ 0x54033, 0x321b},
-> -	{ 0x54034, 0x2600},
-> -	{ 0x54035, 0x811},
-> -	{ 0x54036, 0x11},
-> -	{ 0x54037, 0x400},
-> -	{ 0x54038, 0xb400},
-> -	{ 0x54039, 0x321b},
-> -	{ 0x5403a, 0x2600},
-> -	{ 0x5403b, 0x811},
-> -	{ 0x5403c, 0x11},
-> -	{ 0x5403d, 0x400},
-> -	{ 0xd0000, 0x1},
-> -};
-> -
-> -static struct dram_cfg_param ddr_fsp2_cfg[] = {
-> -	{ 0xd0000, 0x0},
-> -	{ 0x54002, 0x102},
-> -	{ 0x54003, 0x270},
-> -	{ 0x54004, 0x4},
-> -	{ 0x54006, 0x15},
-> -	{ 0x54008, 0x121f},
-> -	{ 0x54009, 0xc8},
-> -	{ 0x5400b, 0x4},
-> -	{ 0x5400d, 0x100},
-> -	{ 0x5400f, 0x100},
-> -	{ 0x54012, 0x310},
-> -	{ 0x54019, 0x994},
-> -	{ 0x5401a, 0x32},
-> -	{ 0x5401b, 0x1126},
-> -	{ 0x5401c, 0x1100},
-> -	{ 0x5401e, 0x4},
-> -	{ 0x5401f, 0x994},
-> -	{ 0x54020, 0x32},
-> -	{ 0x54021, 0x1126},
-> -	{ 0x54022, 0x1100},
-> -	{ 0x54024, 0x4},
-> -	{ 0x54032, 0x9400},
-> -	{ 0x54033, 0x3209},
-> -	{ 0x54034, 0x2600},
-> -	{ 0x54035, 0x11},
-> -	{ 0x54036, 0x11},
-> -	{ 0x54037, 0x400},
-> -	{ 0x54038, 0x9400},
-> -	{ 0x54039, 0x3209},
-> -	{ 0x5403a, 0x2600},
-> -	{ 0x5403b, 0x11},
-> -	{ 0x5403c, 0x11},
-> -	{ 0x5403d, 0x400},
-> -	{ 0xd0000, 0x1},
-> -};
-> -
->  static struct dram_cfg_param ddr_fsp0_2d_cfg[] = {
->  	{ 0xd0000, 0x0},
->  	{ 0x54003, 0xe94},
-> @@ -1967,20 +1895,6 @@ static struct dram_fsp_msg ddr_dram_fsp_msg[] = {
->  		.fsp_cfg = ddr_fsp0_cfg,
->  		.fsp_cfg_num = ARRAY_SIZE(ddr_fsp0_cfg),
->  	},
-> -	{
-> -		/* P1 1866mts 1D */
-> -		.drate = 1866,
-> -		.fw_type = FW_1D_IMAGE,
-> -		.fsp_cfg = ddr_fsp1_cfg,
-> -		.fsp_cfg_num = ARRAY_SIZE(ddr_fsp1_cfg),
-> -	},
-> -	{
-> -		/* P2 625mts 1D */
-> -		.drate = 625,
-> -		.fw_type = FW_1D_IMAGE,
-> -		.fsp_cfg = ddr_fsp2_cfg,
-> -		.fsp_cfg_num = ARRAY_SIZE(ddr_fsp2_cfg),
-> -	},
->  	{
->  		/* P0 3733mts 2D */
->  		.drate = 3733,
-> @@ -1991,7 +1905,7 @@ static struct dram_fsp_msg ddr_dram_fsp_msg[] = {
->  };
->  
->  /* ddr timing config params */
-> -struct dram_timing_info dram_timing_2CS_2GB = {
-> +struct dram_timing_info frdm_imx93_dram_timing_2cs = {
->  	.ddrc_cfg = ddr_ddrc_cfg,
->  	.ddrc_cfg_num = ARRAY_SIZE(ddr_ddrc_cfg),
->  	.ddrphy_cfg = ddr_ddrphy_cfg,
-> @@ -2002,7 +1916,7 @@ struct dram_timing_info dram_timing_2CS_2GB = {
->  	.ddrphy_trained_csr_num = ARRAY_SIZE(ddr_ddrphy_trained_csr),
->  	.ddrphy_pie = ddr_phy_pie,
->  	.ddrphy_pie_num = ARRAY_SIZE(ddr_phy_pie),
-> -	.fsp_table = { 3733, 1866, 625, },
-> +	.fsp_table = { 3733, },
->  	.fsp_cfg = ddr_dram_fsp_cfg,
->  	.fsp_cfg_num = ARRAY_SIZE(ddr_dram_fsp_cfg),
->  };
+>  #endif /* __SOC_IMX9_DDR_H */
 > 
 
 -- 
