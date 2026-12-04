@@ -1,47 +1,45 @@
-Delivery-date: Fri, 04 Dec 2026 07:52:33 +0100
+Delivery-date: Fri, 04 Dec 2026 07:54:01 +0100
 Received: from mx1.white.stw.pengutronix.de ([185.203.200.13])
 	by lore.white.stw.pengutronix.de with esmtps  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.96)
 	(envelope-from <barebox-bounces+lore=pengutronix.de@lists.infradead.org>)
-	id 1xZN9l-0068XB-0w
+	id 1xZNBB-0068YO-04
 	for lore@lore.pengutronix.de;
-	Fri, 04 Dec 2026 07:52:33 +0100
+	Fri, 04 Dec 2026 07:54:01 +0100
 Received: from bombadil.infradead.org (bombadil.infradead.org [IPv6:2607:7c80:54:3::133])
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPS id BADA020128A
-	for <lore@pengutronix.de>; Fri, 04 Dec 2026 07:52:32 +0100 (CET)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPS id D288F201E6E
+	for <lore@pengutronix.de>; Fri, 04 Dec 2026 07:54:00 +0100 (CET)
 Authentication-Results: mx1.white.stw.pengutronix.de;
-	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=1LTaXu3S;
-	dkim=fail ("headers rsa verify failed") header.d=infradead.org header.s=desiato.20200630 header.b=nEkwUxJw;
-	dkim=pass header.d=pengutronix.de header.s=20260414 header.b=a4ldmwb7;
+	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=wv6sGy68;
+	dkim=pass header.d=pengutronix.de header.s=20260414 header.b=InyQL3C5;
 	spf=pass (mx1.white.stw.pengutronix.de: domain of "barebox-bounces+lore=pengutronix.de@lists.infradead.org" designates 2607:7c80:54:3::133 as permitted sender) smtp.mailfrom="barebox-bounces+lore=pengutronix.de@lists.infradead.org";
 	arc=pass ("pengutronix.de:s=20260414:i=1");
 	dmarc=none
 ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796367153;
+	s=20260414; t=1796367240;
 	h=from:from:sender:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:list-id:list-help:
 	 list-unsubscribe:list-subscribe:list-post:dkim-signature;
-	bh=Ua1yi973ZHLIxN8xJ8ifIIyEeHq2O+9+PLjtJLDWZSY=;
-	b=bQUjPQ9PD9LX5E5TgbnvOfO7cf2rGPjAWCLFTcg3uEv0AUatU51hDGBjSpl3qZ0Tgjrp3C
-	ztK5oMBh/OZGjj1ElGtZvWz+buCxDg3Cnj+7PrIwCG6tESJkIpIU4LkwMs/INSYttuhHYv
-	OLn5DDlO8mBAQKgSYq/Ghuu/fB7Jzf/F+ZwH2djC5HDWl8LVq+u6JIFLqMDhCENzNgB/fk
-	HLqGiwDtIeBQpq2NToYWy3Cu+7nWhQGaEJKrSkX2U47cdq946Ork+ablH4FvN2qQE1Nvcp
-	Ta4OYSmmmxTKJZkNhK3kbSFbzbQSVzuLgADDpQmAIhfPH0ycL5pZZKtlNZM4jg==
-ARC-Seal: i=2; s=20260414; d=pengutronix.de; t=1796367153; a=rsa-sha256;
+	bh=8+EF1qsLlU8kWGr0NeP552/CnegzTrqk7o7BZmVGk90=;
+	b=K6Urt2pW1KsByt0WLPaK6ih+aG62T8z6QvBbQ2QI9kIlyvxVy2/behYG18Bz8kBjkcCK2m
+	CYbs2pfir45agkWM1NpunTak0org2Pglxy0JaWYNjPRP6Jq5Z2zv5DmiZNc9Ov0AVf+1qh
+	h5gD/aGhPDtaGMv9Awr4lnJ7YDeWA7+pr3W+Nr/VeViC54yUU78XAtl4tGaGlxLi7QR+Sz
+	xIC3iNCRDYLYwn3JihR8YWOMsWXzr8kLFbYJdbcLtPQm540SsNDjZg17zdhBUDAXBXPYYR
+	N8d4oG1BmsdVh3Cb/RCFERSoYVuSaXW5dqvO/f7JwzUcezW3NjZ48uB6rd3iww==
+ARC-Seal: i=2; s=20260414; d=pengutronix.de; t=1796367240; a=rsa-sha256;
 	cv=pass;
-	b=gGQrsrIty3yQ/4PuYLOne+M8XmgOj5oG+FZplBCfrS+ivMHP289drFZviK4vYQdSSi7SaF
-	fvvlM7YImcQqF4WgU02h8zIqcN54Lph9tK6ea/0XUxlUF3eCAbGsOzdHentM90UWY2mTUM
-	2sSqk2s8tYREsTF/cRyNW0cJdNji67pb/XRTNRt8wG/0piTIBWoZzVgP7EcDoN/lXJJvyV
-	k+n4r+lPpPOFSWdKaG9xb3Nfa9m0xevUS/Ciwoq+AGvSmvF4YI6L0Pi84skiiG8A3AA8GN
-	WrYxI6fFTZuW7lym/4zDfqS9yd5Jf1FrcMKbAeSM8OEb2JrHfz0v6g4e7g3nLg==
+	b=S03EBlM6g7ofs0hbIFrtBzPN6BmBY94ujvP4ApLtFkG8CiiMqemb3G/hosLR/4KVh1bU0S
+	1WysjvubvYlPw/U2H7bwUZgFCZokqsBHG5HePjW0Hpg0WXA8rKeGsoBk3saybSIqRWeZA/
+	MqQlchyE4I/tFRxx1wNCpdr+UjISm80fh1+9QDJADNKHKl9AMMN4NYF69Pye/WSjlOxmpT
+	NM4LwPBLZIgCsE8pUcV2s8NdjnO2ktuQVx1+Wysg8EMqoygUk0ay1rPZqiyhwHHs6D5uyQ
+	o4s7orwPXfJdGw1yywI28O6NoaFGvxSs6o/w4ivdiQdotgIAJ3EGwRN4gSXGVQ==
 ARC-Authentication-Results: i=2;
 	mx1.white.stw.pengutronix.de;
-	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=1LTaXu3S;
-	dkim=fail ("headers rsa verify failed") header.d=infradead.org header.s=desiato.20200630 header.b=nEkwUxJw;
-	dkim=pass header.d=pengutronix.de header.s=20260414 header.b=a4ldmwb7;
+	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=wv6sGy68;
+	dkim=pass header.d=pengutronix.de header.s=20260414 header.b=InyQL3C5;
 	spf=pass (mx1.white.stw.pengutronix.de: domain of "barebox-bounces+lore=pengutronix.de@lists.infradead.org" designates 2607:7c80:54:3::133 as permitted sender) smtp.mailfrom="barebox-bounces+lore=pengutronix.de@lists.infradead.org";
 	arc=pass ("pengutronix.de:s=20260414:i=1");
 	dmarc=none
@@ -51,118 +49,112 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Type:MIME-Version:Date:Message-Id:Subject:References:In-Reply-To:To:
 	From:Reply-To:Cc:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=Ua1yi973ZHLIxN8xJ8ifIIyEeHq2O+9+PLjtJLDWZSY=; b=1LTaXu3Sqw2G4z
-	0ub0MZU0pSi3TF5dDUQu30WXrStW9GrEq4WdbDc6iogSofcBCxJWwNIAs9c+b0qr4UcV6Y9TtVMEd
-	Z0AInOdDIPhQU5/6JyykA4yZNFhYFB6mHSVru17P2iglbhrkasKNSygn669KAW+u/xkHPpv4ei6RS
-	IYNGgYLJAs0IZ7lKQUMqHGEusuhQBYWoH61a4Phks29bhp03uF7X6TUui2MkjSPSRA1m6IRIgB9pY
-	xOLZ8MuyQ5N9xuOivbqiU2BWtxfB4Ete7ImUD02YpUfM3+ejiK8OvEVh5rTbOmP4/Iu5lq7iGiyyX
-	E4qchGemLMv+tlkCfgzg==;
+	List-Owner; bh=8+EF1qsLlU8kWGr0NeP552/CnegzTrqk7o7BZmVGk90=; b=wv6sGy68X3fRHH
+	jWa/NkWpvUlOCjlstocXBatM/Fb70XF+OxkJUVF7dkGw0kCZnZWY5BH/pG6CHMGP+Je2RYbKWdrqS
+	NoU2cejokJmoCx+JdVvWW/hHpGrhHup3IRi1p5uxtjrEBHGaG1GZF7Zev+YZisWLFk6AGZ9UTpCMa
+	8qUTGwosihnMsEMJ3+YU3ZKFU7XNCmco92Px5ebIa20m/4ydNHJy/yBCVX3LtbDPD+2uNaDKI7OLK
+	w1NCvJ1KsTzp1ILGdb2AV5okwpWXNSVJCRb8sPjdlz9I/NZDvx6rEp2zh71tFw+zN6fbTUKdVbBf6
+	g7ySlzZiV3/FvqS4q7lA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZN7o-0000000GqTv-1nXO;
-	Fri, 04 Dec 2026 06:50:32 +0000
-Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
-	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZN7B-0000000GqPX-3cgw
-	for barebox@bombadil.infradead.org;
-	Fri, 04 Dec 2026 06:50:27 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=desiato.20200630; h=Content-Transfer-Encoding:Content-Type
-	:MIME-Version:Date:Message-Id:Subject:References:In-Reply-To:To:From:Sender:
-	Reply-To:Cc:Content-ID:Content-Description;
-	bh=Ua1yi973ZHLIxN8xJ8ifIIyEeHq2O+9+PLjtJLDWZSY=; b=nEkwUxJwt5Z/3nG6HfoTemWC16
-	H1qq7xXVfn1iP5fykEAnWPizuRrWxdSzvaeeR1Td+DqnoCxvJaOP/Iw6LW/K3fbsjvF31SAdB6Ztd
-	pPm4gEUFBOkveOv6OzVTGE50iHO9P0sN4009SFsDunimGleA6tPUPJtX2UL7D5G6BtfxfrmFH+pY5
-	PXiVd36XHuQMCGepkUHHR6U2q7jElXZ57Xnwk/h66IMluhtMbQcQigqo1J0fzJ2BqyvDeaRpovluX
-	1YBxTGxYzBHMy4WdHiY1TMlXLTjWGHnQZHCxg+SApJRMg4BpSTyW3P6/8p6CL/mRYr6odTu2OdHgx
-	1ycWpoEg==;
+	id 1xZN9A-0000000GqfP-3xvc;
+	Fri, 04 Dec 2026 06:52:15 +0000
 Received: from mx1.white.stw.pengutronix.de ([185.203.200.13])
-	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZN78-0000000E4fZ-2IwI
+	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xZN8R-0000000GqYs-0NdV
 	for barebox@lists.infradead.org;
-	Fri, 04 Dec 2026 06:49:52 +0000
+	Fri, 04 Dec 2026 06:51:38 +0000
 Received: from dude02.red.stw.pengutronix.de (dude02.red.stw.pengutronix.de [IPv6:2a0a:edc0:0:1101:1d::28])
 	(Authenticated sender: relay-from-dude02.red.stw.pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id A7DEF201E6E;
-	Fri, 04 Dec 2026 07:49:46 +0100 (CET)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 8E935201838;
+	Fri, 04 Dec 2026 07:51:01 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796366986;
+	s=20260414; t=1796367061;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=Ua1yi973ZHLIxN8xJ8ifIIyEeHq2O+9+PLjtJLDWZSY=;
-	b=a4ldmwb7KktUKuhBahR+DWbH1ifHtJ50hkHVl1pGfUc/Be4r+UOBjXyw4SmEM2EFYwNomy
-	V3CQEPwYceF5BZ+CPLfXzPLuIaDZR8c1XX5NODlSo/JTbmE9Y7phKUl2JDl+snhFt5TJGx
-	sXEeFfjrU583/xG3VwbIwRtMqCaSqqsiF6jbKqErMkBww7jc8PlfhJSdZXBivf1rcISWWF
-	qm5gICJReB7CjvKynQX0pOr2sA11Z3ELy/qcFYJukxYtR6BvqrRW0x3hx/m5fDkjZnciCn
-	RrxyuTos4BjR9H6PgSFzkYbf5qT0KFfVSB+GRApckf7oA1aSB+lPbMxqa8nQJA==
+	bh=8+EF1qsLlU8kWGr0NeP552/CnegzTrqk7o7BZmVGk90=;
+	b=InyQL3C55J7hOTH5GRxNoWsqaDQlmJ8HPOR5SAFC5kYNQEkGJmbtw4BOO26Bi+CacEJ+Ru
+	F8bLpMdzNoQDV9JNZtpdTxJMUwzau63VDrTgUjASCDLmwi7MJcn8+PAQnZUJGBFl47hAYo
+	P2NNQLMU235NuRLnQbQ2/pnlFpcjcW0bWPwSrEDcCxg4WdQjmgnpMgsprPmmoCn9CP2zgM
+	tHcRPFVN8XYjav1m0OcS0FUz1Rt+b44CVl5wbhLJbqmHErlyPQhBgaOIL+pGRYr94JXddt
+	tPg58HX7L3tolgwdlnNABmoLrS5nRgPLkFpQV4HcD1fbhvW/3U5zU0rvgDsIkA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796366986;
+	s=20260414; t=1796367061;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=Ua1yi973ZHLIxN8xJ8ifIIyEeHq2O+9+PLjtJLDWZSY=;
-	b=F987Y+YV/OkLXiWopYmhXc4tZ8NOtU6KQys4CQq1+METmDyFs6esiMReVmxsP4CeBCX6RO
-	j6J55v1lWf5cJsBXHzzpJsf+yj+O7//Zp5gtOIgN20VdohVC3MCFOYrUijuLnRj4rW4xJ0
-	5v1r0e9odJfZokYFoYiNHdr+Z8FIE73pcqvhNoQMjz8MXGhIG5/4ohk3G1pYixQk/ZmOHD
-	u17vWcdv1BvH0pv326jZG5fbaCucvOBEmb6OWiYxYMFSmPEJMQGLDg11UMM9pHbCTkOHHj
-	zD86eiLnAqFdSEU8WI0M718U+ZPhY9jy7YJFqi2nn4+0iBGGcvYiqv0Z1o+Uiw==
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796366986; a=rsa-sha256;
+	bh=8+EF1qsLlU8kWGr0NeP552/CnegzTrqk7o7BZmVGk90=;
+	b=Qi7WrUJ0WlSy1EmmEpzz96mm5D9/yODmht6THRBQwiBUrfSOn5tXAcGdG7+Ml2zmc2NJ7W
+	P0+e51BPZ3G1Q5N7ZxVF+7v9a6Nbw28Nu1+1oZwaQLUV0/KrXtwTP2Ps14VFGkbPY/Muta
+	VR3sEoSnBAD3ZVZp4gkpx9N/bM6Z2GTKSPgEMKhH8bKdGq6+fkVhYWx86GgyAB4ladi3Jo
+	WLGMH8KKUoEZ5ViWpDuhXQeW5yg4xEDy+FhEfQc34DSPS7cdS22BZXbXLjD1itkDVlTYVY
+	vkqIShtPOt1mPBRkHgVadqHYFWnOpUMIqxh8WO2ZTOrxOjgMmnAIMpgwnEsTRg==
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796367061; a=rsa-sha256;
 	cv=none;
-	b=N6cz6G7P6nN+s8hajSbbMIhgaLq1zN3ITDEysHXrsCXenicWomIee5y8XBb7TFXJbr30NT
-	0WFLqKGL2er0PYNP558+XJ/3b0HNI8kUsb8qE+gQY7vyKfkwmU6kWy7d1f2dOz6HuE1J+f
-	++JK/cOphTrABAFKoXOmHWb3+jZm6PLm+w+ubLweYa9EeAVlrlcv74+chCa9Fml7cpA6FL
-	VlIn+dSUv0jOoh7Dic4s4U3jZSa1BFzXhgzDThCtF6wTVyvp/2ybBDsai3JYJl5advZQ/X
-	7f1VK8AQcoZ2Ka5qz7ZYUOB5V9xajBBkP3IPJLlfLPvKMAsLjz5GbjG2EvB2wA==
+	b=QLw3pSOPI6YA2C91yHf4TZ3UZO6j168HsLYGyK8litcvJmm0WWnqtUZ6cJemIVWC4sDnVV
+	nElFWQwf13xeXdi5KTftDI/WJsUJs1+Zd8fdoa/Wu8jcVrZ0C8u1Nek5ZMjh1v9k3N/be8
+	OCk/aJnAEqducmayvvswjqTv+fmQcEqGhTEcZZcO4N8MhwfQQBnkAeBsgT9QKz1HUqeVEw
+	K2a2YOKL6KdEIM4EFz9K1D114HZ7qCug8+YEg6st5J9geRyYaYXA7MOG2bdHXxBdo6oD2n
+	kkO8SzUThd5bwoHsUtvhZBY3mxyyt2vW7hPn58wAK+BzZZdm/Lhm7hY8tA3m/Q==
 ARC-Authentication-Results: i=1;
 	ORIGINATING;
 	auth=pass smtp.auth=relay-from-dude02.red.stw.pengutronix.de smtp.mailfrom=s.hauer@pengutronix.de
 Received: from dude02.red.stw.pengutronix.de (localhost [IPv6:::1])
-	by dude02.red.stw.pengutronix.de (Postfix) with ESMTP id 92FD4FF88C;
-	Fri, 04 Dec 2026 07:49:46 +0100 (CET)
+	by dude02.red.stw.pengutronix.de (Postfix) with ESMTP id 7E727FF86F;
+	Fri, 04 Dec 2026 07:51:01 +0100 (CET)
 From: Sascha Hauer <s.hauer@pengutronix.de>
-To: barebox@lists.infradead.org, Roland Hieber <rhi@pengutronix.de>
-In-Reply-To: <20261130132508.455855-1-rhi@pengutronix.de>
-References: <20261130132508.455855-1-rhi@pengutronix.de>
-Subject: Re: [PATCH] ARM: i.MX6: support HABv4 Fast Authentication
-Message-Id: <179636698659.1232845.14473160911510283035.b4-ty@pengutronix.de>
-Date: Fri, 04 Dec 2026 07:49:46 +0100
+To: barebox@lists.infradead.org, 
+ Alexander Shiyan <eagle.alexander923@gmail.com>
+In-Reply-To: <20261201090737.124059-1-eagle.alexander923@gmail.com>
+References: <20261201090737.124059-1-eagle.alexander923@gmail.com>
+Subject: Re: [PATCH] crypto: caam: don't build blobgen helper without the
+ CAAM driver
+Message-Id: <179636706151.1233258.10378285262861125602.b4-ty@pengutronix.de>
+Date: Fri, 04 Dec 2026 07:51:01 +0100
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.14.3
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261204_064950_584565_91FD5E9B 
-X-CRM114-Status: UNSURE (   8.43  )
+X-CRM114-CacheID: sfid-20261203_225126_517312_4537276A 
+X-CRM114-Status: UNSURE (   7.88  )
 X-CRM114-Notice: Please train this message.
-X-Spam-Score: -0.2 (/)
-X-Spam-Report: Spam detection software, running on the system "desiato.infradead.org",
+X-Spam-Score: -2.1 (--)
+X-Spam-Report: Spam detection software, running on the system "bombadil.infradead.org",
  has NOT identified this incoming email as spam.  The original
  message has been attached to this so you can view it or label
  similar future email.  If you have any questions, see
  the administrator of that system for details.
  
- Content preview:  On Mon, 30 Nov 2026 14:25:01 +0100, Roland Hieber wrote:
-   > Recent i.MX6 silicon revisions contain HAB ≥ v4.1.2 and therefore > support
-    Fast Authentication (refer to NXP AN4581 Appendix A for a > ma [...] 
+ Content preview:  On Tue, 01 Dec 2026 12:07:37 +0300, Alexander Shiyan wrote:
+    > caam-blobgen.o is an integral part of the CAAM driver: it calls into >
+   caam_jr_enqueue() and uses the caam_little_end, caam_imx and caam_ [...] 
  
- Content analysis details:   (-0.2 points, 5.0 required)
+ Content analysis details:   (-2.1 points, 5.0 required)
  
   pts rule name              description
  ---- ---------------------- --------------------------------------------------
+  0.0 URIBL_BLOCKED          ADMINISTRATOR NOTICE: The query to URIBL was blocked.
+                             See
+                             http://wiki.apache.org/spamassassin/DnsBlocklists#dnsbl-block
+                              for more information.
+                             [URI: pengutronix.de]
+ -0.0 SPF_HELO_PASS          SPF: HELO matches SPF record
+ -0.0 SPF_PASS               SPF: sender matches SPF record
+ -0.1 DKIM_VALID_AU          Message has a valid DKIM or DK signature from author's
+                             domain
+  0.1 DKIM_SIGNED            Message has a DKIM or DK signature, not necessarily valid
+ -0.1 DKIM_VALID             Message has at least one valid DKIM or DK signature
+ -0.1 DKIM_VALID_EF          Message has a valid DKIM or DK signature from
+                             envelope-from domain
  -0.0 RCVD_IN_DNSWL_NONE     RBL: Sender listed at https://www.dnswl.org/, no
                              trust
                              [185.203.200.13 listed in list.dnswl.org]
- -0.0 SPF_PASS               SPF: sender matches SPF record
- -0.0 SPF_HELO_PASS          SPF: HELO matches SPF record
- -0.1 DKIM_VALID             Message has at least one valid DKIM or DK signature
-  0.1 DKIM_SIGNED            Message has a DKIM or DK signature, not necessarily valid
- -0.1 DKIM_VALID_AU          Message has a valid DKIM or DK signature from author's
-                             domain
- -0.1 DKIM_VALID_EF          Message has a valid DKIM or DK signature from
-                             envelope-from domain
+ -1.9 BAYES_00               BODY: Bayes spam probability is 0 to 1%
+                             [score: 0.0000]
   0.0 DMARC_MISSING          Missing DMARC policy
 X-BeenThere: barebox@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -176,63 +168,61 @@ List-Help: <mailto:barebox-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/barebox>,
  <mailto:barebox-request@lists.infradead.org?subject=subscribe>
 Sender: "barebox" <barebox-bounces@lists.infradead.org>
-X-Spamd-Result: default: False [-64.81 / 15.00];
+X-Spamd-Result: default: False [-64.41 / 15.00];
 	RECEIVED_AUTHENTICATED_BY_MX1(-50.00)[];
 	KNOWN_LIST_ID(-5.00)[barebox.lists.infradead.org];
-	BAYES_HAM(-3.00)[99.99%];
+	BAYES_HAM(-2.80)[99.15%];
 	ARC_ALLOW_TRUSTED(-2.00)[pengutronix.de:s=20260414:i=1];
 	DWL_DNSWL_MED(-2.00)[infradead.org:dkim];
 	ARC_ALLOW(-1.00)[pengutronix.de:s=20260414:i=1];
-	RCVD_IN_DNSWL_MED(-0.60)[2001:8b0:10b:1:d65d:64ff:fe57:4e05:received,2a0a:edc0:0:1101:1d::28:received,2607:7c80:54:3::133:from];
 	RCVD_DKIM_ARC_DNSWL_MED(-0.50)[];
-	R_SPF_ALLOW(-0.20)[+mx:c];
+	RCVD_IN_DNSWL_MED(-0.40)[2a0a:edc0:0:1101:1d::28:received,2607:7c80:54:3::133:from];
 	R_DKIM_ALLOW(-0.20)[lists.infradead.org:s=bombadil.20210309,pengutronix.de:s=20260414];
+	R_SPF_ALLOW(-0.20)[+mx:c];
 	MAILLIST(-0.20)[mailman];
 	MIME_GOOD(-0.10)[text/plain];
 	HAS_LIST_UNSUB(-0.01)[];
-	RECEIVED_HELO_LOCALHOST(0.00)[];
-	ARC_SIGNED(0.00)[pengutronix.de:s=20260414:i=2];
 	RCPT_COUNT_TWO(0.00)[2];
-	FORGED_SENDER(0.00)[s.hauer@pengutronix.de,barebox-bounces@lists.infradead.org];
-	TO_DN_SOME(0.00)[];
+	ARC_SIGNED(0.00)[pengutronix.de:s=20260414:i=2];
+	RECEIVED_HELO_LOCALHOST(0.00)[];
+	FREEMAIL_TO(0.00)[lists.infradead.org,gmail.com];
 	DMARC_NA(0.00)[pengutronix.de];
+	TO_DN_SOME(0.00)[];
+	RCVD_COUNT_THREE(0.00)[4];
 	MIME_TRACE(0.00)[0:+];
-	FORWARDED(0.00)[barebox@bombadil.infradead.org];
-	RCVD_TLS_LAST(0.00)[];
-	DKIM_MIXED(0.00)[];
-	R_DKIM_REJECT(0.00)[infradead.org:s=desiato.20200630];
-	FORGED_SENDER_FORWARDING(0.00)[];
-	RCVD_COUNT_FIVE(0.00)[5];
-	FROM_NEQ_ENVFROM(0.00)[s.hauer@pengutronix.de,barebox-bounces@lists.infradead.org];
-	FROM_HAS_DN(0.00)[];
+	FORGED_RECIPIENTS_MAILLIST(0.00)[];
 	TAGGED_FROM(0.00)[lore=pengutronix.de];
 	NEURAL_HAM(-0.00)[-1.000];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	DKIM_TRACE(0.00)[lists.infradead.org:+,infradead.org:-,pengutronix.de:+];
 	MID_RHS_MATCH_FROM(0.00)[];
-	RCVD_IN_DNSWL_NONE(0.00)[185.203.200.13:received];
+	FROM_NEQ_ENVFROM(0.00)[s.hauer@pengutronix.de,barebox-bounces@lists.infradead.org];
+	FROM_HAS_DN(0.00)[];
+	RCVD_TLS_LAST(0.00)[];
+	TAGGED_RCPT(0.00)[];
 	ASN(0.00)[asn:7247, ipnet:2607:7c80:54::/48, country:US];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	DKIM_TRACE(0.00)[lists.infradead.org:+,pengutronix.de:+];
+	RCVD_IN_DNSWL_NONE(0.00)[185.203.200.13:received];
 	FORGED_SENDER_MAILLIST(0.00)[]
 X-Rspamd-Action: no action
-X-Rspamd-Queue-Id: BADA020128A
+X-Rspamd-Queue-Id: D288F201E6E
 X-Rspamd-Server: mx1
-X-Stat-Signature: 7khz5yig4e8ctpoid7budwrqkqymsfwp
+X-Stat-Signature: jxiizmc9q8rcraday9m76jtrzda7r4br
 
 
-On Mon, 30 Nov 2026 14:25:01 +0100, Roland Hieber wrote:
-> Recent i.MX6 silicon revisions contain HAB ≥ v4.1.2 and therefore
-> support Fast Authentication (refer to NXP AN4581 Appendix A for a
-> mapping of ROM revisions to HAB versions), but the i.MX6 flash header
-> template didn't set up Fast Auth yet. Do the same for i.MX6 as commit
-> 086d01264d9a (2026-05-18, "ARM: i.MX: add support for fast
-> authentication") did for i.MX8.
+On Tue, 01 Dec 2026 12:07:37 +0300, Alexander Shiyan wrote:
+> caam-blobgen.o is an integral part of the CAAM driver: it calls into
+> caam_jr_enqueue() and uses the caam_little_end, caam_imx and caam_ptr_sz
+> globals, all of which are provided by ctrl.o/jr.o. It was nevertheless
+> built whenever the generic CONFIG_BLOBGEN core was enabled, so a
+> COMPILE_TEST configuration with BLOBGEN=y and CRYPTO_DEV_FSL_CAAM=n
+> failed to link:
 > 
 > [...]
 
 Applied, thanks!
 
-[1/1] ARM: i.MX6: support HABv4 Fast Authentication
-      https://git.pengutronix.de/cgit/barebox/commit/?id=22913e39cd0b (link may not be stable)
+[1/1] crypto: caam: don't build blobgen helper without the CAAM driver
+      https://git.pengutronix.de/cgit/barebox/commit/?id=bb510a267d04 (link may not be stable)
 
 Best regards,
 -- 
