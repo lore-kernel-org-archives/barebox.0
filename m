@@ -1,139 +1,141 @@
-Delivery-date: Mon, 07 Dec 2026 14:48:22 +0100
-Received: from mx1.white.stw.pengutronix.de ([2a0a:edc0:0:b01:1d::107])
+Delivery-date: Mon, 07 Dec 2026 15:06:04 +0100
+Received: from mx1.white.stw.pengutronix.de ([185.203.200.13])
 	by lore.white.stw.pengutronix.de with esmtps  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.96)
 	(envelope-from <barebox-bounces+lore=pengutronix.de@lists.infradead.org>)
-	id 1xaZ4o-007Jht-2e
+	id 1xaZLw-007Jrp-0h
 	for lore@lore.pengutronix.de;
-	Mon, 07 Dec 2026 14:48:22 +0100
+	Mon, 07 Dec 2026 15:06:04 +0100
 Received: from bombadil.infradead.org (bombadil.infradead.org [IPv6:2607:7c80:54:3::133])
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPS id 355B22020B9
-	for <lore@pengutronix.de>; Mon, 07 Dec 2026 14:48:18 +0100 (CET)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPS id 8A6E2202228
+	for <lore@pengutronix.de>; Mon, 07 Dec 2026 15:05:59 +0100 (CET)
 Authentication-Results: mx1.white.stw.pengutronix.de;
-	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=u6eKcMCm;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=0ex7uJYT;
+	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=buwY67nK;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b="PnO/B1GP";
 	spf=pass (mx1.white.stw.pengutronix.de: domain of "barebox-bounces+lore=pengutronix.de@lists.infradead.org" designates 2607:7c80:54:3::133 as permitted sender) smtp.mailfrom="barebox-bounces+lore=pengutronix.de@lists.infradead.org";
 	dmarc=pass (policy=none) header.from=gmail.com
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796651298;
+	s=20260414; t=1796652359;
 	h=from:from:sender:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:list-id:list-help:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:list-id:list-help:
 	 list-unsubscribe:list-subscribe:list-post:dkim-signature;
-	bh=B1dDXSZGRztxfPq76k//iYLKro8ytaq5iRtR4ezq0Ug=;
-	b=hDJVjz8IkRHXqG7hv2TxGgHHGaUS+9cWWurLZCbAk2hfwgyJEqlmbU7ilXYQ4EyE6zKiJc
-	vAYiHGd19QREYtj+EqHYP+A43Elu44b7nnhMEUTKid2y95eBAt9Tb9KYSYGrJkPYmC0z5k
-	xQ4cYhe1FkuSFxx+bGBGSwo3hRxPdU5wPGahfgLj7+xn7cQNRDI4E2fBoYzl+M2GtT2Bg9
-	4Gvx+Km57q69G6mC4euUOnIdb3+60s4MAgPDEoEcTqNsxri+MIHubfNIjBOt8nLQa6YBn8
-	1QEhxHgdeS28+6HHRWk9/iCbCaYS1KP/JO1pjWBTgGEjrZbsE+jOJeQwY76NQw==
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796651298; a=rsa-sha256;
+	bh=BItA9ArFKzWnhI0uTzGmIAvnMqUc5u7aWU350AwiEB8=;
+	b=CbP8076AmKTU3bzSR3aUgkeeUg2gJwE3TG9nZjo4bp3U04uzz2YRupRwWEJXhtiq4LYqln
+	NZqfD4+ea+HdWGSFIG/13ywmOe0YglvQfcHkobnL7iDhqpjgY0s+4+0iHfbBDD5RVumQFo
+	iGG5ifGITKNppg4YmMZ3mQMVh+bRm1ZGtjRpbC3TmwFgGWCk41eyxZDF9r54Qglk1qGWM1
+	Tlt16AzJabITqEvJilJP8GSEgOzyeHE1ZnNxP8ou63/jJkGfkly8EIYwVi0vzU/Q4KFkAd
+	V/4XSk2GZfbODMnV/DyNRWhwn6Lbxxpc/bRuVn6ltSDpz8QJiH5TJ1iMObtYzg==
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796652359; a=rsa-sha256;
 	cv=none;
-	b=R5cM2AjldHuWmnYX8mR/hVI0eIlX9Cs0JLOviiWpIqrUXtSfSiCvUCCi+EMdyBt7hM6qD5
-	3MuYFYNMC3hSYDW4DA8V9gh2Q0UO0hRPdpMlFiMRt1QyDYf1MtYUsCqiPDamGhEoU2XFX2
-	MpUO8Jh7hKlbZOl5Bs1Fe+xwKx0XWaUwL4mMGjUkv99xk8I2MGC3k286+Cjtw3tj1wHL4y
-	6RtBgj7w5d3cr9FeRebA+NwAOGzVg9F47MMt0gTbZE3L+mg/+PhbEr6vV0HGKGhH7Y7bqF
-	ZPowvzXZAwGM4JSr1sPIjM8bGE0mlQ2HCdY47RlasuC+LvOAeGX0qPCFNp+EhQ==
+	b=TFfq0Nvb4HcoeFI4h+LlokjrumWu2KrhNE8OeX86/aPFY+QKx1q1OJOsjnb1ofGkN5MFPs
+	/KBtH6nxcmHzc4M0njJuNBpaofS0D4yyTaTxCSLJe9Dvlk/sTKRxmRhYl9TsU96hFwWIxp
+	EXdDEcLzxpkNm7ysMi33FJHqitfqEDSUz1255seDH6xcpM2evYgdC6LfcfD+iNE7qwjR1L
+	7yxGaefCPvoOoTCi6rkgbSTaXdhQiAIz6wtE1XMPtYpBeBdgPZgRzG8gmHZYbPWEvl00Fb
+	bGAvyJQU8qFp2ZHx5DrY0Y2a0HpQY7kdyVXL3cl3ww/TmsT/6/vzWB+2TYo9yA==
 ARC-Authentication-Results: i=1;
 	mx1.white.stw.pengutronix.de;
-	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=u6eKcMCm;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=0ex7uJYT;
+	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=buwY67nK;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b="PnO/B1GP";
 	spf=pass (mx1.white.stw.pengutronix.de: domain of "barebox-bounces+lore=pengutronix.de@lists.infradead.org" designates 2607:7c80:54:3::133 as permitted sender) smtp.mailfrom="barebox-bounces+lore=pengutronix.de@lists.infradead.org";
 	dmarc=pass (policy=none) header.from=gmail.com
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=B1dDXSZGRztxfPq76k//iYLKro8ytaq5iRtR4ezq0Ug=; b=u6eKcMCmAoNp3Q2xVGQQfh5Vhd
-	CnpDsPMhgrJGaGitknD1dlvtR0KWGuVTzCSw/Sa74MfDV9uKgUH6iCUf8ZbpJYE+KphyLO0vsCEB0
-	tJavTvVxNPN9OxvRHA8NK7JKDFF5C1P3L0fy93/5fucGH2juS1syNbrydJA5uHAFcUcrnmbO04npF
-	HLEFOYXSWnRMbSC9JC0UoorfiYgI8dqis/7iIJmu8ITu9ukVabeKjMdZVSnTVhJY3RGr1QAnGJ8CD
-	980wXG4X3L0sWURU5vuzp1kJ+4FiubmShzEcNnArl9KiJFdbmXdCpoTk1Xhg4gtLT6xIIwJBZsY3o
-	/BbM/3Lw==;
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=BItA9ArFKzWnhI0uTzGmIAvnMqUc5u7aWU350AwiEB8=; b=buwY67nK2Aoptx
+	Ca1j25egIFgZ4J2ATRKmKJ4qbDRPY4vYpRVaoOraSHByGGCQKla7xaj+z/Mv7dCkDTq85Wjyrrvbf
+	shTa+msrVMh0J0aC4boXb72QHQWZqJKls0pYhYcGEZMc67cqIMCCHQBg4PwO2TP3NJFAzlMf4+xLN
+	NBNyuPrIoHymi6HSKXNRDBzpeYvU24c+SKO4W1tP4L1KSaV1sZUqmFu1QJEOEodkoQI9hS1UR+dNR
+	fRrtNlgvymZbRasxQ5vIhNM2sS30dxxR785HG8glTk2lM9unL67s/x7zfLXHIoDuZ3jz2GMK2+ifW
+	DCnTkV7Zu2XgWjxlniSQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaZ3X-00000005r5C-27AU;
-	Mon, 07 Dec 2026 13:47:03 +0000
-Received: from mail-wr1-x42d.google.com ([2a00:1450:4864:20::42d])
+	id 1xaXQb-00000005VU4-2iTV;
+	Mon, 07 Dec 2026 12:02:45 +0000
+Received: from mail-wm1-f44.google.com ([209.85.128.44])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaZ3U-00000005r3T-23iR
+	id 1xaXQU-00000005VCd-1Rut
 	for barebox@lists.infradead.org;
-	Mon, 07 Dec 2026 13:47:01 +0000
-Received: by mail-wr1-x42d.google.com with SMTP id ffacd0b85a97d-4c4b8e58cfeso2809649f8f.3
-        for <barebox@lists.infradead.org>; Mon, 07 Dec 2026 05:46:59 -0800 (PST)
+	Mon, 07 Dec 2026 12:02:41 +0000
+Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bb9d8e8e90so34108935e9.3
+        for <barebox@lists.infradead.org>; Mon, 07 Dec 2026 04:02:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796651217; x=1797256017; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=B1dDXSZGRztxfPq76k//iYLKro8ytaq5iRtR4ezq0Ug=;
-        b=0ex7uJYTYv4TGQnnBQhQeguIbr4jDlpGiB4b0XaLYw58bO7V7K1RZnY8jqNm14I//N
-         vOUo9YgkIumCTiVIvrGw+JPwg1eKFkS3LSo5mDZUxK9GzMfRx8oyBREj+Ula78GPWAZR
-         w8q7onlhVOcgYFrwiYkWlRsb1olEh0fB2ffr+Yckhdv2N5K8fmLEHtLWEU0/zW9ZCxsm
-         w0gM4I6VYKYtW0SGKo3ID6l7MI4MUDtIcsQS2+P7zxvHFyk/GtMbN7AWGl3/YbrMtReD
-         deE//SbXIUqRtxi/qu/A4cMMqAKIVbPeQyje2RxJRBUZDt33GNf+blG1OQL6gPXzKep8
-         dNcQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796651217; x=1797256017;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796644954; x=1797249754; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=B1dDXSZGRztxfPq76k//iYLKro8ytaq5iRtR4ezq0Ug=;
-        b=ln5UemyZ3ZA3pDS0a0pB17qKnQbDzhBYuhwluTM+2PIjAzCaVnjfnNMA58xJDSfLf2
-         8MmVMfB7mTab7aZgABo5YRL287HXeWRRUupteDmZZhVMA8LIClY+TjKT3Fyd9qqzA8Ps
-         bFmJQ+5SMyeL4ZDCtpGATkJsDSS3H7QTKIkM/hYWgLntdAiVj392dGnj5t4zqiZtid3u
-         Kxk7wyavWdZ6nO6V3DhtBwkeCxtMdP/GjRFNyK6YFf0XemCGaqls3w9YkEL3tAH4rRT2
-         iX8BuDiI0OA9EOpQB2grACt8MVU5vFAZiLHV0PjkrIyndtBkf62ueq+D28X+IdfPFiBM
-         5quQ==
-X-Gm-Message-State: AB4q+uEZzZ2EBgSHl2WUFQ2rjKxTECftRgSkTFfQuTMGGr9q+lEHns7W
-	0exmk5w38IJfqRtrOGMhLfkj8+j2FGTHLiXyMr3j3V2+1hPyupJNNQ+PyAVhjpDC
-X-Gm-Gg: AZFdTZd8Ro2QFjIH3uq1fEXHCQ/FHnb42P/O65i7l1RZEvImhh2G7r5admr7YfZTcWn
-	+dA4DS84sbpyZvvEOuVD1WAbZuUHNj0cmOYCIFL8vqGOzX+kqEJQdGjUdPaXdKGl83uEZcfttET
-	SptCvc5dDD3q4w5R8sQAnjgXGjcgwM4dQmu5A7E9RRzyBrXP5FK0JwvYVpuzXvVuO9Tzo/E+cRo
-	HtxTvak16WYmxHL8UE2FeDP/7IhZ0K9Lbg7HUlYmb8favTSaqeM0qmisabVxD8Fyn+mu+JpnDIN
-	ng3s6JtQCM9BLM8D6EW1Ja3ClP3SKGppJKtzFAk3tu0RSyOweUWX7o8HEX6AfUOpGvQy7yNIQ7+
-	y68a7Q344wPiTLuNe4IFaWBXb+rKQPUa0sCIwdjQvJnE4q5eUlsucqF2BwfXPWzTRRb4z1Z1gBT
-	fQJhhkgc6Z98RQ9xcflqdqtroAbPLFlvsRSWiCpcqwAzYPp48jabYYlX9dmeFo7J78TFaS16GPm
-	E3Yz9S6hRfj2CN4jkD1hWPnoIrXL5P5CBsHoxMB020OuO4eTG76nBDTi+Sr0gc70hlGbV8jiSeJ
-	p8tPiPWHshmr7r5uo9Ti2WHE8rdEM/ZQFg==
-X-Received: by 2002:a05:6000:4b1e:b0:492:dddc:64df with SMTP id ffacd0b85a97d-4d1e8cc3643mr20024883f8f.16.1796651216971;
-        Mon, 07 Dec 2026 05:46:56 -0800 (PST)
+        bh=BItA9ArFKzWnhI0uTzGmIAvnMqUc5u7aWU350AwiEB8=;
+        b=PnO/B1GPrq9ngx1SbwztFSqQkRLoa82ds2qK6Ua4uFizI0OHZQhVzkxVJXh1aSWTUd
+         9F+PejCW6RZQ5DYiu71NkOloAtwnrfxOXvKTLGk6v5CML5Fc+/Od+Cfq8M2APkXL8oEQ
+         djbwODou/dWAS1NPvs8V7qq74D7X/nkgSchj4htDhph8uQavRMrVqa+tIPEGoxq8gW+L
+         c1a60O9ysNZRJkI5uLaWTqdHkyXSXKdcg8T7Vnph1jswEmgnTj/Gf7qYrMulNR0RWWBh
+         mTTXVGTBdIx1w9MmWqWNrxHpvUkpnTBsFsl85UsefTD8/jPo9G2WKnjD5pSXzFVgpYa4
+         m/Rg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796644954; x=1797249754;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=BItA9ArFKzWnhI0uTzGmIAvnMqUc5u7aWU350AwiEB8=;
+        b=k3bnOlJI5tiehuAUjOFQ/zUy8EZ0HKJ8abU2lokeWwKdLi4QjDM6SxHbEle8VojL2t
+         pBvPWIUhWXEOWhgpmnpllkL0RevyjOs8miOh2JmygJnAaEw7A+Lpd6iIzhEp4Qcgnfjz
+         FziF70k2BRc+tl4a3QrEs9yj6F6EjS853rgf6e+jTkTDTRGtF/Qpb/yYK2aKlOvfHpi+
+         +puob4fwvqil9IHeo/cXiHp52jGqL9WNqwHx+IUVWpQkubu3k9lGHKs3yz8qs2nV7IW8
+         VBq5oyH5yUn9BiEePK7MmIQdHimLWUjGuTbOcJHeQrvAkZNGSS19fbq2FA5EeFAe1U9V
+         3FrA==
+X-Gm-Message-State: APuU4Z+0yxSlf3zDbtqliU8Ow2amUUCzM1x2ufvFLALfxj7f9uan93mp
+	wuGwXIY1VaWKPltaJKP6e/Dc0jmJdbzhiJEo5sGZrfn1f9jnWsnRqiudBEZRDJb6
+X-Gm-Gg: AZFdTZcrqoVRGsG2qr4fmKZIj1VjIgJOuov7VTKeALcjb4SLW9AX6WTNNHISkcbH2sG
+	aziCP1AiXNHEQyR452s5pBj5EW+I511ywsIe0JPcHZUL7cy+3sohV1F7d7iWZtrxJv4ANUt5qr+
+	lIxp0nLEoFfYUI+Zwi0j84At9mJz29z9Ar5XUUxX85N6HV9lKkF0BS8sCDKe2CWqO9J4xQ7wrV4
+	znyctidjx7z+VUdwGmqN4ir4uBxBKy88QZQfks1zJxd6ojc3a/8RYz1oR5m4vf/FBBnAqaxuRQU
+	Ad7RyFSNkii1itY5oUGj0bQSeguPgeEXO4mmANx2p8U8ADW14PBO11kym5sVDg+UfCW0JVzI4Q7
+	qtR9oD7PjylNB9B6jv/Psq3nNsHkOnY5GNKnT2CiFcOgS+ecDqnJKyiaJIYxdLh+shmHGBrZZMb
+	C+WWEkz5+Y+vQjgDveM92vLKLAdTjJKUHovo5owwehJSXfWPVb21ab1yGHZdsKu/0P3HaNw4WIF
+	vcNYT5lZPaL1bRH3Yxd9s8GpQaHD16Bf+H1C941KllJ3DbsAJWJF9Rz98//M+q9To1UegaMhQ7h
+	3OjgtJOuHtPDCxpEEKiqsDaxJWRce8HVMHgUfIBVWV1FI94EiQgDsag=
+X-Received: by 2002:a05:600c:1d15:b0:49f:e772:6ddf with SMTP id 5b1f17b1804b1-4bbeb8cfb96mr214257095e9.32.1796644953412;
+        Mon, 07 Dec 2026 04:02:33 -0800 (PST)
 Received: from gentoo ([95.161.223.236])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1724ad3a5sm30503998f8f.9.2026.12.07.05.46.55
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4dce37dc3aesm250637f8f.42.2026.12.07.04.02.32
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 05:46:56 -0800 (PST)
+        Mon, 07 Dec 2026 04:02:32 -0800 (PST)
 From: Alexander Shiyan <eagle.alexander923@gmail.com>
 To: barebox@lists.infradead.org
 Cc: Alexander Shiyan <eagle.alexander923@gmail.com>
-Subject: [PATCH] checkpatch: force the C locale when calling git
-Date: Mon,  7 Dec 2026 16:46:48 +0300
-Message-ID: <20261207134648.2130956-1-eagle.alexander923@gmail.com>
+Subject: [PATCH 19/30] arm: use 64-bit operands for the arm64 system register accesses
+Date: Mon,  7 Dec 2026 15:01:54 +0300
+Message-ID: <20261207120205.1383217-20-eagle.alexander923@gmail.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261207120205.1383217-1-eagle.alexander923@gmail.com>
+References: <20261207120205.1383217-1-eagle.alexander923@gmail.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_054700_540608_46DF2F55 
-X-CRM114-Status: GOOD (  11.86  )
-X-Spam-Score: -1.9 (-)
+X-CRM114-CacheID: sfid-20261207_040238_520958_634BEFA2 
+X-CRM114-Status: GOOD (  16.05  )
+X-Spam-Score: -1.8 (-)
 X-Spam-Report: Spam detection software, running on the system "bombadil.infradead.org",
  has NOT identified this incoming email as spam.  The original
  message has been attached to this so you can view it or label
  similar future email.  If you have any questions, see
  the administrator of that system for details.
  
- Content preview:  checkpatch resolves the commit ids mentioned in the changelog
-    through git_commit_info(). To get English messages out of git it overrides
-    LANGUAGE, but that does not change LC_ALL: with a locale that i [...] 
+ Content preview:  An ARCH=arm64 build with clang's integrated assembler and
+   CONFIG_WERROR=y cannot compile most of arch/arm: the system register helpers
+    move 64-bit values through 32-bit operands, and clang diagnoses t [...] 
  
- Content analysis details:   (-1.9 points, 5.0 required)
+ Content analysis details:   (-1.8 points, 5.0 required)
  
   pts rule name              description
  ---- ---------------------- --------------------------------------------------
  -0.0 RCVD_IN_DNSWL_NONE     RBL: Sender listed at https://www.dnswl.org/, no
                              trust
-                             [2a00:1450:4864:20:0:0:0:42d listed in]
-                             [list.dnswl.org]
+                             [209.85.128.44 listed in list.dnswl.org]
   0.0 SPF_HELO_NONE          SPF: HELO does not publish an SPF Record
  -0.0 SPF_PASS               SPF: sender matches SPF record
  -0.1 DKIM_VALID_AU          Message has a valid DKIM or DK signature from author's
@@ -142,6 +144,8 @@ X-Spam-Report: Spam detection software, running on the system "bombadil.infradea
  -0.1 DKIM_VALID_EF          Message has a valid DKIM or DK signature from
                              envelope-from domain
  -0.1 DKIM_VALID             Message has at least one valid DKIM or DK signature
+  0.0 RCVD_IN_MSPIKE_H2      RBL: Average reputation (+2)
+                             [209.85.128.44 listed in wl.mailspike.net]
  -1.9 BAYES_00               BODY: Bayes spam probability is 0 to 1%
                              [score: 0.0000]
   0.0 FREEMAIL_FROM          Sender email is commonly abused enduser mail provider
@@ -162,86 +166,179 @@ List-Help: <mailto:barebox-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/barebox>,
  <mailto:barebox-request@lists.infradead.org?subject=subscribe>
 Sender: "barebox" <barebox-bounces@lists.infradead.org>
-X-Spamd-Result: default: False [-11.40 / 15.00];
+X-Spamd-Result: default: False [-11.41 / 15.00];
 	KNOWN_LIST_ID(-5.00)[barebox.lists.infradead.org];
-	BAYES_HAM(-2.99)[99.97%];
+	BAYES_HAM(-3.00)[100.00%];
 	DWL_DNSWL_MED(-2.00)[infradead.org:dkim];
 	DMARC_POLICY_ALLOW(-0.50)[gmail.com,none];
 	RCVD_DKIM_ARC_DNSWL_MED(-0.50)[];
 	R_MISSING_CHARSET(0.50)[];
-	RCVD_IN_DNSWL_MED(-0.20)[2607:7c80:54:3::133:from];
 	R_SPF_ALLOW(-0.20)[+mx:c];
-	MAILLIST(-0.20)[mailman];
 	R_DKIM_ALLOW(-0.20)[lists.infradead.org:s=bombadil.20210309,gmail.com:s=20260707];
+	MAILLIST(-0.20)[mailman];
+	RCVD_IN_DNSWL_MED(-0.20)[2607:7c80:54:3::133:from];
 	MIME_GOOD(-0.10)[text/plain];
 	HAS_LIST_UNSUB(-0.01)[];
-	PREVIOUSLY_DELIVERED(0.00)[barebox@lists.infradead.org];
+	RECEIVED_HELO_LOCALHOST(0.00)[];
 	RCVD_COUNT_THREE(0.00)[4];
 	RCPT_COUNT_TWO(0.00)[2];
-	RECEIVED_HELO_LOCALHOST(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	TO_DN_SOME(0.00)[];
-	RCVD_IN_DNSWL_NONE(0.00)[2a00:1450:4864:20::42d:received];
 	ARC_NA(0.00)[];
+	PREVIOUSLY_DELIVERED(0.00)[barebox@lists.infradead.org];
+	TO_DN_SOME(0.00)[];
+	ARC_SIGNED(0.00)[pengutronix.de:s=20260414:i=1];
+	MIME_TRACE(0.00)[0:+];
 	DWL_DNSWL_NONE(0.00)[gmail.com:dkim];
 	FREEMAIL_FROM(0.00)[gmail.com];
 	RCVD_TLS_LAST(0.00)[];
 	FROM_HAS_DN(0.00)[];
 	FREEMAIL_CC(0.00)[gmail.com];
 	MID_RHS_MATCH_FROM(0.00)[];
-	TAGGED_RCPT(0.00)[];
 	NEURAL_HAM(-0.00)[-1.000];
+	FORGED_SENDER_MAILLIST(0.00)[];
 	RECEIVED_SPAMHAUS_PBL(0.00)[95.161.223.236:received];
 	TAGGED_FROM(0.00)[lore=pengutronix.de];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	ARC_SIGNED(0.00)[pengutronix.de:s=20260414:i=1];
-	FROM_NEQ_ENVFROM(0.00)[eaglealexander923@gmail.com,barebox-bounces@lists.infradead.org];
+	TAGGED_RCPT(0.00)[];
 	ASN(0.00)[asn:7247, ipnet:2607:7c80:54::/48, country:US];
-	FORGED_SENDER_MAILLIST(0.00)[];
+	FROM_NEQ_ENVFROM(0.00)[eaglealexander923@gmail.com,barebox-bounces@lists.infradead.org];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	RCVD_IN_DNSWL_NONE(0.00)[209.85.128.44:received];
 	FORGED_RECIPIENTS_MAILLIST(0.00)[];
 	DKIM_TRACE(0.00)[lists.infradead.org:+,gmail.com:+]
 X-Rspamd-Action: no action
-X-Rspamd-Queue-Id: 355B22020B9
+X-Rspamd-Queue-Id: 8A6E2202228
 X-Rspamd-Server: mx1
-X-Stat-Signature: c7ohcgmoac9jigafaay7yjpeiudtnud7
+X-Stat-Signature: faq9hm8m6159zbzio6ig4s1puti4ewp5
 
-checkpatch resolves the commit ids mentioned in the changelog through
-git_commit_info(). To get English messages out of git it overrides
-LANGUAGE, but that does not change LC_ALL: with a locale that is installed
-in the language list but missing from the locale archive, git prints
+An ARCH=arm64 build with clang's integrated assembler and CONFIG_WERROR=y
+cannot compile most of arch/arm: the system register helpers move 64-bit
+values through 32-bit operands, and clang diagnoses that as a width
+mismatch:
 
-    warning: setlocale: LC_ALL: cannot change locale (xx_XX.UTF-8)
+  arch/arm/include/asm/system.h:183:44: error: value size does not match
+      register size specified by the constraint and modifier
+      [-Werror,-Wasm-operand-widths]
+  arch/arm/include/asm/system.h:115:43: error: value size does not match
+      register size specified by the constraint and modifier
 
-to stderr, the warning is merged into the captured output and becomes the
-first line of git_commit_info()'s result. The unknown-revision check then
-never matches, so the bogus string is taken as commit subject and a valid
-changelog reference is reported as
+The affected reads are CurrentEL, SCTLR_EL1/2/3 and the ARMv8 variant of
+read_cpuid(), which reads MIDR_EL1 and friends through a macro shared with
+the 32-bit MRC path. In all cases the destination is an unsigned int while
+the register is 64 bits wide, so the compiler has to place the value in a
+64-bit register anyway; only the declared type is wrong.
 
-    ERROR: Please use git commit description style 'commit <12+ chars of
-    sha1> ("<title line>")'
+Declare the temporaries as unsigned long and narrow where the result is
+consumed. current_el() and get_cr() already return unsigned int, and
+read_cpuid() keeps its unsigned int result for the 32-bit path. set_cr()
+writes a 32-bit value into SCTLR_ELx, so widen the value once instead of
+relying on the operand to be 64 bits wide.
 
-Force LC_ALL=C next to LANGUAGE so the child process cannot fall back to
-an unavailable locale.
+Same file, same class: __arch_swab16() has no armv8 variant while
+__arch_swab32() got one in 10bf671754 ("arm: include: swab: use rigth
+assembly for armv8"). rev16 on a 16-bit operand needs the "w" register
+modifier on armv8, otherwise the build stops with
 
+  arch/arm/include/asm/swab.h:31:34: error: value size does not match
+      register size specified by the constraint and modifier
+
+GCC accepts both spellings for the 32-bit architectures, so the existing
+form is kept for them and the modifier is only used for armv8.
+
+The generated objects are unchanged for the 32-bit architectures; the
+aarch64 build reproduces exactly the 32-bit instructions clang previously
+refused to emit (rev16, mrs, msr).
+
+Fixes: a5501914e6de ("arm: include: system: add arm64 helper functions")
+Fixes: a38be63831aa ("ARM64: asm: implement read_cpuid_id()")
+Fixes: 10bf671754cb ("arm: include: swab: use rigth assembly for armv8")
 Signed-off-by: Alexander Shiyan <eagle.alexander923@gmail.com>
 ---
- scripts/checkpatch.pl | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ arch/arm/include/asm/cputype.h |  4 ++--
+ arch/arm/include/asm/swab.h    |  4 ++++
+ arch/arm/include/asm/system.h  | 13 +++++++++----
+ 3 files changed, 15 insertions(+), 6 deletions(-)
 
-diff --git a/scripts/checkpatch.pl b/scripts/checkpatch.pl
-index 5d20e5e317..6d298abc3f 100755
---- a/scripts/checkpatch.pl
-+++ b/scripts/checkpatch.pl
-@@ -75,7 +75,9 @@ my $typedefsfile;
- my $color = "auto";
- my $allow_c99_comments = 1; # Can be overridden by --ignore C99_COMMENT_TOLERANCE
- # git output parsing needs US English output, so first set backtick child process LANGUAGE
--my $git_command ='export LANGUAGE=en_US.UTF-8; git';
-+# and force the C locale: with a locale that is not installed git warns on stderr and
-+# the warning ends up in the captured output, breaking the commit id lookup
-+my $git_command ='export LANGUAGE=en_US.UTF-8 LC_ALL=C; git';
- my $tabsize = 8;
- my ${CONFIG_} = "CONFIG_";
+diff --git a/arch/arm/include/asm/cputype.h b/arch/arm/include/asm/cputype.h
+index 38012fb1ec..6fce15c00c 100644
+--- a/arch/arm/include/asm/cputype.h
++++ b/arch/arm/include/asm/cputype.h
+@@ -14,12 +14,12 @@
  
+ #define read_cpuid(reg)							\
+ 	({								\
+-		unsigned int __val;					\
++		unsigned long __val;					\
+ 		asm("mrs	%0, " __stringify(reg)			\
+ 		    : "=r" (__val)					\
+ 		    :							\
+ 		    : "cc");						\
+-		__val;							\
++		(unsigned int)__val;					\
+ 	})
+ #else
+ 
+diff --git a/arch/arm/include/asm/swab.h b/arch/arm/include/asm/swab.h
+index 8dbde9b307..59d55c4f9c 100644
+--- a/arch/arm/include/asm/swab.h
++++ b/arch/arm/include/asm/swab.h
+@@ -28,7 +28,11 @@
+ 
+ static inline __attribute_const__ __u16 __arch_swab16(__u16 x)
+ {
++#if __LINUX_ARM_ARCH__ == 8
++	__asm__ ("rev16 %w0, %w1" : "=r" (x) : "r" (x));
++#else
+ 	__asm__ ("rev16 %0, %1" : "=r" (x) : "r" (x));
++#endif
+ 	return x;
+ }
+ #define __arch_swab16 __arch_swab16
+diff --git a/arch/arm/include/asm/system.h b/arch/arm/include/asm/system.h
+index 9648a2b128..ba3d84be5e 100644
+--- a/arch/arm/include/asm/system.h
++++ b/arch/arm/include/asm/system.h
+@@ -111,7 +111,7 @@
+ #if __LINUX_ARM_ARCH__ > 7
+ static inline unsigned int current_el(void)
+ {
+-	unsigned int el;
++	unsigned long el;
+ 	asm volatile("mrs %0, CurrentEL" : "=r" (el) : : "cc");
+ 	return el >> 2;
+ }
+@@ -175,7 +175,11 @@ static inline unsigned long long get_cntpct(void)
+ #endif
+ static inline unsigned int get_cr(void)
+ {
++#ifdef CONFIG_CPU_64v8
++	unsigned long val;
++#else
+ 	unsigned int val;
++#endif
+ 
+ #ifdef CONFIG_CPU_64v8
+ 	unsigned int el = current_el();
+@@ -195,15 +199,16 @@ static inline unsigned int get_cr(void)
+ static inline void set_cr(unsigned int val)
+ {
+ #ifdef CONFIG_CPU_64v8
++	unsigned long v = val;
+ 	unsigned int el;
+ 
+ 	el = current_el();
+ 	if (el == 1)
+-		asm volatile("msr sctlr_el1, %0" : : "r" (val) : "cc");
++		asm volatile("msr sctlr_el1, %0" : : "r" (v) : "cc");
+ 	else if (el == 2)
+-		asm volatile("msr sctlr_el2, %0" : : "r" (val) : "cc");
++		asm volatile("msr sctlr_el2, %0" : : "r" (v) : "cc");
+ 	else
+-		asm volatile("msr sctlr_el3, %0" : : "r" (val) : "cc");
++		asm volatile("msr sctlr_el3, %0" : : "r" (v) : "cc");
+ #else
+ 	asm volatile("mcr p15, 0, %0, c1, c0, 0 @ set CR"
+ 	  : : "r" (val) : "cc");
+-- 
+2.54.0
+
 
 
