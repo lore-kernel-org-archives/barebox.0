@@ -1,136 +1,132 @@
 Delivery-date: Mon, 07 Dec 2026 09:30:51 +0100
-Received: from mx1.white.stw.pengutronix.de ([2a0a:edc0:0:b01:1d::107])
+Received: from mx1.white.stw.pengutronix.de ([185.203.200.13])
 	by lore.white.stw.pengutronix.de with esmtps  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.96)
 	(envelope-from <barebox-bounces+lore=pengutronix.de@lists.infradead.org>)
-	id 1xaU7X-007EdE-1g
+	id 1xaU7X-007EdP-2r
 	for lore@lore.pengutronix.de;
 	Mon, 07 Dec 2026 09:30:51 +0100
 Received: from bombadil.infradead.org (bombadil.infradead.org [IPv6:2607:7c80:54:3::133])
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPS id EFD60201F7C
-	for <lore@pengutronix.de>; Mon, 07 Dec 2026 09:30:50 +0100 (CET)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPS id 5D3CB201774
+	for <lore@pengutronix.de>; Mon, 07 Dec 2026 09:30:51 +0100 (CET)
 Authentication-Results: mx1.white.stw.pengutronix.de;
-	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=CMzbqUCm;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=aCxBrTyI;
+	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=pw7IYKpc;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=ltNP1LBD;
 	spf=pass (mx1.white.stw.pengutronix.de: domain of "barebox-bounces+lore=pengutronix.de@lists.infradead.org" designates 2607:7c80:54:3::133 as permitted sender) smtp.mailfrom="barebox-bounces+lore=pengutronix.de@lists.infradead.org";
 	dmarc=pass (policy=none) header.from=gmail.com
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
 	s=20260414; t=1796632251;
 	h=from:from:sender:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:list-id:list-help:
+	 content-transfer-encoding:content-transfer-encoding:list-id:list-help:
 	 list-unsubscribe:list-subscribe:list-post:dkim-signature;
-	bh=kkUhMxJi3y1DQsCsZgVZJPIxB8QVATPjkdKfKyiCfKQ=;
-	b=SjsuadUSMK4T7e8iDkbpSyn8MJocm0VWsLEca3WnC4zE0fKLE6O/Or74Faa/aXe1YckNM2
-	5UKn5hy2M/mXnvJE0DVaqls470EZcwALBAcqx8rgSm7C3hyVpnVVXKmnr5QRaZisx9z7m9
-	MrfOiSDvOv8AS7zrXcy61CgHS1x3oMQ72etCZm50zx9zY6kfWiaIdMMkskhdj7rVV7G6O5
-	A/XVzd9r48m+AGBfJ8g7jspSJdRvDLa3cfRsKtRnzDjB+LBlkZP+HfIryhRAPtkPtSRVD/
-	WqSF0xPDwNDUoewqVsiDW1qV0dNUBxbF4PbLTGTtXAoFc87U5yZrShLXFg9fUg==
+	bh=j22d/v30actnnvrXVtSI7GVOks/hSql0Dfnix96KYbo=;
+	b=L7tPw7aQ9PdhR3aaMrJXDWwsynW0geDmJXHk1wPc0km1BwBWXaxoVNJ4sjajo7kg/Yh7ec
+	LxnZjg55euOtCk8T+65BrA+ERWLYv2y7zffOP81yWWG26bVsXtfPxvJ6SnNh7jukPaeXAf
+	UX4jzCMwiTBQCE6fdIVEtOw9c2PXpfszdddOtB+bJ0fv77OQXNZoVwO+WXiLBTcO7iq7Us
+	zMataw1WrreHeXJCgwgWDpuKzAN6liQ0JC1KjNd3WErmqmxcKu+hyY7Mnpe98p2dTTBDgZ
+	AbyhRI1/nNA5IbnER4pO1dCUhdBpncsNLeUTchWKTS4PapaknEaCPJ6jlnyxMw==
 ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796632251; a=rsa-sha256;
 	cv=none;
-	b=CKaT88Kj5Xml8Q8fSSCDpTTmhYEvPR/qIx9llux29N46cVRro57uBAZMZkWPMnERWVT2ju
-	zw6IlRn5u8XVcj/EsS+PaXdLC/I3wmuz1tequOZc6peQKm3BeCC16H1/P0qPDQw8UwKEb+
-	MlvhxDcYw1qAXYdN0mYnxNPafrXr0r032Kko+luAkyovPOqpTmqWZWIUN9XSNS2hKaO1ZW
-	MxUEqaDnDpE973DWM7ejgF/mIokHPPv8BjwdBXS2j4nxYeSf4QROMVQ/4UMgWcrFDcPJ6L
-	9kM2+/yHD6BZsRrfPErJ4Aj82f7/ODgEMJJ1n7+1ixM8vIlTHohPolpW3XS7PQ==
+	b=dNdZEMJUvQcTwwyrpCtEYg8cMT5J3o6bSWU2e1Owd9hXArcj5W3Dg3F7sSYGnEvbH9fw0E
+	4byljcAu0a5dbi3fQ8pELoZFzEk2ptE0Jsl11v1SuNHjJ4ih0G3M8d9N3IQ2NLm7/fN3S/
+	V6mf13M2hkiD0+gOjxWAfTatA3Us5IZ0FEAaqTMGYSDxYn0T8xs4ttyxqRN8PcrAXaDVWB
+	1YJSOmayyZhOZAOOF4HdwzemnnYbyyhoIEfutBbpK5xsXbRQk2XnQiaKqw5iW0i0Qi2FMg
+	PTixvqpEycKAYE4h5JXnvc3rGXQEYbvuiZHwFJbbwzdg7YytFOKzxM1o83tB5A==
 ARC-Authentication-Results: i=1;
 	mx1.white.stw.pengutronix.de;
-	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=CMzbqUCm;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=aCxBrTyI;
+	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=pw7IYKpc;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=ltNP1LBD;
 	spf=pass (mx1.white.stw.pengutronix.de: domain of "barebox-bounces+lore=pengutronix.de@lists.infradead.org" designates 2607:7c80:54:3::133 as permitted sender) smtp.mailfrom="barebox-bounces+lore=pengutronix.de@lists.infradead.org";
 	dmarc=pass (policy=none) header.from=gmail.com
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=kkUhMxJi3y1DQsCsZgVZJPIxB8QVATPjkdKfKyiCfKQ=; b=CMzbqUCmhNfOHK
-	2KWDsKK0KyQtrWuHJu/ALCDsK1d2Age0qLaFIYMnQ4NTezDi+JM7WXlmCCLe/DEFhXmIA0gG1o6+F
-	ROPQbMQZc0tKTZ0+Lg0bJIG6gS5wLNxJ5FWzuoYIba8hM/SVC8oVqXf7LKHzcgJr0Z976MoL8CV46
-	RrG0+YsitnJjXdo66Nh+1n6BkQaTVzfcyO/7tB/8G0mXNbIBBFojW3fEQBS1OfYE0joKFMmtDXZ0W
-	3RO5B03R+jjYcVUEbijmbQjDDNFl1CCdRzAn0UTmV7tKU4dFIEAoe00lv/CyANkAK1/H54/QW6isT
-	jS08fm9pWk3lZPhlmI2w==;
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=j22d/v30actnnvrXVtSI7GVOks/hSql0Dfnix96KYbo=; b=pw7IYKpc7HsrpN0FRGH/RqvJYk
+	ozO2BXb92DROlpd8eJ/2cOrIm+MyMQmSdfA37J+kkVQQ8Susa87bK4P7dABjxNXBuU4pjDAnYpUad
+	VDzUNejCg1rgg6fjKb+W6RqvsmGl2ZHGHY/10I0pqu5zkkMCmYoFDEueqW9+Q9DeWKSgqfBq9ixtl
+	7KtC46vhIRYEUKKcJpPx0Au1iA6nhMHTTdI45+TwbToqLYx106Tb77VaDi+iRnniNtY78CluZhoH2
+	2gixvtsWnK1rBVPsUTiPEQfFNStw40RLwm7dVDpN6ubo4edkTuS+d61k9TNEqGYsrYx6SIUr0Nt+C
+	6HqjJdPA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaU6X-00000004vPd-3wPO;
+	id 1xaU6X-00000004vPW-3b8V;
 	Mon, 07 Dec 2026 08:29:49 +0000
-Received: from mail-wr1-x433.google.com ([2a00:1450:4864:20::433])
+Received: from mail-wm1-x336.google.com ([2a00:1450:4864:20::336])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaU6V-00000004vO3-3Fdc
+	id 1xaU6U-00000004vNb-1aVz
 	for barebox@lists.infradead.org;
 	Mon, 07 Dec 2026 08:29:48 +0000
-Received: by mail-wr1-x433.google.com with SMTP id ffacd0b85a97d-4a34ffd3e39so1776582f8f.0
-        for <barebox@lists.infradead.org>; Mon, 07 Dec 2026 00:29:47 -0800 (PST)
+Received: by mail-wm1-x336.google.com with SMTP id 5b1f17b1804b1-4a207b02a2cso25616895e9.1
+        for <barebox@lists.infradead.org>; Mon, 07 Dec 2026 00:29:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796632186; x=1797236986; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=kkUhMxJi3y1DQsCsZgVZJPIxB8QVATPjkdKfKyiCfKQ=;
-        b=aCxBrTyIjjIuJ2RxTOEz11u2NcG6RvT387tF0p7Q2K/ln1R01bWB1NEeibtAZVJH//
-         /aUOuqPZjX7d7ZfIoHVXAwgHWnwbrlCy24Tu4k6B2V24sLkegsbh2dYixuTK216Yt9tn
-         km6GJz/jiEt8TlygS8Svz5zcgnndDPf74pO1mTfVlDevt/M0zg0kS/sqnDro8l5ZpMGZ
-         x0iUbsm0uL+4G4mEiqT7FjJM9a/ONlQqQkErmxuDCC1arN77Cy9vX6cM2j2eE/gHbqF2
-         +fr5LEEcwSrUNk8tQ7PXpDmJAqF6s9SlEO8v67GKxZnZTe/y2xMS0ZpH+0fIjRtPrMG4
-         PpkA==
+        d=gmail.com; s=20260707; t=1796632184; x=1797236984; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=j22d/v30actnnvrXVtSI7GVOks/hSql0Dfnix96KYbo=;
+        b=ltNP1LBDVXeKuoSN1NjMjUkkMju91GsPZrB5aRC79R8BVE5ww8eNhMNb8pKSQ87lHD
+         3l1UbzgcRuEApVie8v6djQyvilU1dIKzQGyxWuIWZRZO7qUB4tyKZ/GBjuoXn1X3M7be
+         ocLbyYhWjLiKHcEZM48927Ltql2UfENyJjI20SEJfRSdvExXaqsh0EL21QWvnEX9CZRY
+         RuA0EbbPuM2t5HTWhwKrR33mEtmWzVfLBrvs0tGF+cENUy/SdJIprKkAY+2Oz06XB+4X
+         dpH+vF6BIeo4Nt9W6jAu9xSv9IYCFvNO8R98vthYywwLICuw1y6kbbKTIBipL6sW+Fkd
+         yVVQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796632186; x=1797236986;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=kkUhMxJi3y1DQsCsZgVZJPIxB8QVATPjkdKfKyiCfKQ=;
-        b=fqJlBZQZjth6wXFGWDRuXc6ozn0Q1giQk5V40tut0WTb18apNWDNBo87XhPpqpUY82
-         yovQB2vqtM7OuziQF3o3/MxXgvCtsci3zlyjdxt8p/79FabLlBY2qNpB91gq9ZXoalaK
-         SmPIzMmHgU816UddPsHgUQ2tzAbEaidJ5N1cihvtbQH2uQO8VGfFuu7x0BIPIjMvRsg0
-         nyAPKReDYuoMSZ68ptJIoXaG6lTqh/+/E31CEQ8Aeo1Xw5PNU4dnoW+Hs3lnf6qyOw4Z
-         dIEg1ARJbzEl6EdpBwQZvqDvGZ3sjBPHkD8TegLobZtvYFOvAo1/gxS1v4lGkP2H9Td5
-         pHiw==
-X-Gm-Message-State: AB4q+uHx9K4Cf4BaYvcc/D2KL9USZ9tqnIlPrUq1DEwvtlcj6W66n7ec
-	t3bqroQi/elgUUdqWxi1tQZ5aA23Y89KW7n7tYBKLdc5Hw2L1xaR1SNkndCNv5PYgfw=
-X-Gm-Gg: AZFdTZfzJTEqYyLOEe3K1TIhL0qnvcI9sAbSf4C6XdCEIa8Kjdyg6hGfuyk+UB3q0GV
-	JhInVevTYdAjrxmkgpPbE/w/9gy51Igi92bMDwbgfV5sxlFnjPVBOqm1bz07ej382jcyPMxo8OS
-	2bSIl8q22Ir7dvDYiH/A4vqikfZHzNfYD7plzrXuWuAm9jd4Sc6B63CkEd6PZmKgkzoROUg5Szr
-	0i+KYEQP08ar6zdDZSUxBKi49g93rjnLpSMe+X9urvEj3NDaWBuUsf4H0ZknKoqnsP/tDwbl0CM
-	G8KY3bQ0AKEhsB8frXyqTmUENc4JV9jvUIEW/pO7MgPU+yATe14kKh2rDtflek8FuzMGTRyGsMg
-	8ato+0bwMv8gICLlYonTbQLdnZEIdkJV+T3McZy+hj9gO/J4NYXz+oukGz0DRk+miYaiS94WyRO
-	dT09O+om7lHbbjfuS8QRnFUFtEs/eARs+HUvet5YqMMj6ZZAALMsh5Xs66jHNBAYqNLClFWr1WY
-	nhlQvrEY8r9J1LWDZKIkq+z9vxsbz+GPGPU486Ef+avnjw9fJ3DW3QMfNTPEvV3yh0gfGd/68a5
-	hIxCjSaAVcfTw6FVSJeuGaj2mTXRVQekSv+QWZs=
-X-Received: by 2002:a5d:5502:0:b0:4aa:5396:a7bc with SMTP id ffacd0b85a97d-4d1ebc9fe2cmr16301702f8f.40.1796632185605;
-        Mon, 07 Dec 2026 00:29:45 -0800 (PST)
-Received: from shc.sknt.ru ([188.243.23.53])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1724ad151sm22180760f8f.15.2026.12.07.00.29.44
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        d=1e100.net; s=20260707; t=1796632184; x=1797236984;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=j22d/v30actnnvrXVtSI7GVOks/hSql0Dfnix96KYbo=;
+        b=EC+88WHxMrIb+MHG5B6zX0EAAUTfy8zLoj/OVWnjtHvB0HWNSy2L2lu7INNH0s1JAw
+         gwl32PHrILP1aTwQ8h5g6PWjaqzZFutGEeYzoJ2ElU20UFkGoJw6yld7+0dWiC/g6u8Y
+         Ypf+9CPZonF8e9YUOOm9PuywIY+cl3NiH4VFd8MsO5KHOfU+strJnaLflt+G6TwDNZbi
+         tRY6LawTPYoLBCk/0jY4GlVjXr5lSAMtFvZJbT1NjRIuhXGYx1Nwp3NAChaJINHeYZRC
+         hywbEEhpHFGzAlglDiBNXwfHoA3ek1nrGbM7wDiOOc9r5IQGM7jl1lEqbP3mi7Annqkx
+         eu8A==
+X-Gm-Message-State: APuU4Z+9Y0FcnOsV0EwngcaBPCn3MUxF0Y2bWIbgFDImZ/dRCTvgyzYq
+	CMnCQN5fiIRxpD9KiQeiMGoWllRUQC/N1/RPa1IO+O1eC4rLgJ8CVpXuSd3l9zakbYU=
+X-Gm-Gg: AZFdTZcumodxZQH8XKP/3Qxc8gZM2tF/C9Ocmfr6AMv7fiB9Ytx5brLgSeUz39XqHE5
+	ti4ZSWzolfT8yCugDJcHbALOOS3FVa7cWfJsIgg+3nvzLRT4MHfOtNECmvvJS6vicERPsBnX/FX
+	ac4WRWhisDnShUT/MKvlGZCGDa7wo0ql6O0TaN0GXfsOFGiaJ+VIs5PrIB+lSfGRU3VTjAgU19E
+	ttCk8Y3wvXU1YMdCXxsdeoHsyz5opBkb/y4jFWemK6tfrNcUnM8PHugN1CG+U+oTdg4YgLLQcTE
+	EhwURyABO+s8cQf1UmqhdQMNpo5czOHsVE5MYioZ+gBObY79kHEQ1H4OCS1gFDAKw3gGHdX7q/4
+	IOTresQ8wrl3hTZInRZSVUNTMHl928xLoerfNHr1/9aVOiD6r5hB2QoylkMLSbRCiHJVOsNipZX
+	hT59Q2KdP6yR06PoU4c/C3Dxdpc0w61ErctvjDQoJiUwtyedKfrPHoIlwFDSNpGCh4v14WqJOre
+	XturnAUjhje5MHD5nrUbGFhUM2N5Rz7J4BJ0Ngp+8YJC76jFeXa3NfPEIfEkvoFW3i/LAlr3LfB
+	uH/FtQD7K0mAAxMa131qcMLEJFYQAWtSej45T2E=
+X-Received: by 2002:a05:600c:3114:b0:4bb:665f:7e52 with SMTP id 5b1f17b1804b1-4bbeb8bc05dmr212122125e9.10.1796632184424;
         Mon, 07 Dec 2026 00:29:44 -0800 (PST)
+Received: from shc.sknt.ru ([188.243.23.53])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1724ad151sm22180760f8f.15.2026.12.07.00.29.43
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 00:29:43 -0800 (PST)
 From: Alexander Shiyan <eagle.alexander923@gmail.com>
 To: barebox@lists.infradead.org
 Cc: Alexander Shiyan <eagle.alexander923@gmail.com>
-Subject: [PATCH 1/3] kbuild: restore pattern rules for compressed files
-Date: Mon,  7 Dec 2026 11:29:37 +0300
-Message-ID: <20261207082939.451885-2-eagle.alexander923@gmail.com>
+Subject: [PATCH 0/3] kbuild: fix compression of the default environment
+Date: Mon,  7 Dec 2026 11:29:36 +0300
+Message-ID: <20261207082939.451885-1-eagle.alexander923@gmail.com>
 X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261207082939.451885-1-eagle.alexander923@gmail.com>
-References: <20261207082939.451885-1-eagle.alexander923@gmail.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_002947_831291_618A02FA 
-X-CRM114-Status: UNSURE (   9.29  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -0.8 (/)
+X-CRM114-CacheID: sfid-20261207_002946_434794_2FFCA7C2 
+X-CRM114-Status: GOOD (  11.59  )
+X-Spam-Score: -1.9 (-)
 X-Spam-Report: Spam detection software, running on the system "bombadil.infradead.org",
  has NOT identified this incoming email as spam.  The original
  message has been attached to this so you can view it or label
  similar future email.  If you have any questions, see
  the administrator of that system for details.
  
- Content preview:  commit 48d0d0cc28ed ("kbuild: sync with Linux v6.17") replaced
-    the barebox-specific wildcard rules for compressed files with Linux-style
-    command definitions, but did not carry over the pattern rules. [...] 
+ Content preview:  Testing the fixes for the x86_64 randconfig breaks exposed
+    that the default environment compression is broken in three independent ways
+    on top of next 2cdf953929. All three predate the current cycle a [...] 
  
- Content analysis details:   (-0.8 points, 5.0 required)
+ Content analysis details:   (-1.9 points, 5.0 required)
  
   pts rule name              description
  ---- ---------------------- --------------------------------------------------
@@ -149,10 +145,9 @@ X-Spam-Report: Spam detection software, running on the system "bombadil.infradea
                              [eagle.alexander923(at)gmail.com]
   0.0 FREEMAIL_FROM          Sender email is commonly abused enduser mail provider
                              [eagle.alexander923(at)gmail.com]
-  1.0 FORGED_GMAIL_RCVD      'From' gmail.com does not match 'Received' headers
  -0.0 RCVD_IN_DNSWL_NONE     RBL: Sender listed at https://www.dnswl.org/, no
                              trust
-                             [2a00:1450:4864:20:0:0:0:433 listed in]
+                             [2a00:1450:4864:20:0:0:0:336 listed in]
                              [list.dnswl.org]
  -0.0 DMARC_PASS             DMARC pass policy
 X-BeenThere: barebox@lists.infradead.org
@@ -174,118 +169,79 @@ X-Spamd-Result: default: False [-11.41 / 15.00];
 	DMARC_POLICY_ALLOW(-0.50)[gmail.com,none];
 	RCVD_DKIM_ARC_DNSWL_MED(-0.50)[];
 	R_MISSING_CHARSET(0.50)[];
-	RCVD_IN_DNSWL_MED(-0.20)[2607:7c80:54:3::133:from];
 	R_SPF_ALLOW(-0.20)[+mx:c];
-	MAILLIST(-0.20)[mailman];
 	R_DKIM_ALLOW(-0.20)[lists.infradead.org:s=bombadil.20210309,gmail.com:s=20260707];
+	MAILLIST(-0.20)[mailman];
+	RCVD_IN_DNSWL_MED(-0.20)[2607:7c80:54:3::133:from];
 	MIME_GOOD(-0.10)[text/plain];
 	HAS_LIST_UNSUB(-0.01)[];
-	PREVIOUSLY_DELIVERED(0.00)[barebox@lists.infradead.org];
+	RECEIVED_HELO_LOCALHOST(0.00)[];
 	RCVD_COUNT_THREE(0.00)[4];
 	RCPT_COUNT_TWO(0.00)[2];
-	RECEIVED_HELO_LOCALHOST(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	TO_DN_SOME(0.00)[];
-	RCVD_IN_DNSWL_NONE(0.00)[2a00:1450:4864:20::433:received];
 	ARC_NA(0.00)[];
+	PREVIOUSLY_DELIVERED(0.00)[barebox@lists.infradead.org];
+	TO_DN_SOME(0.00)[];
 	ARC_SIGNED(0.00)[pengutronix.de:s=20260414:i=1];
+	MIME_TRACE(0.00)[0:+];
+	DWL_DNSWL_NONE(0.00)[gmail.com:dkim];
 	FREEMAIL_FROM(0.00)[gmail.com];
 	RCVD_TLS_LAST(0.00)[];
 	FROM_HAS_DN(0.00)[];
 	FREEMAIL_CC(0.00)[gmail.com];
 	MID_RHS_MATCH_FROM(0.00)[];
-	TAGGED_RCPT(0.00)[];
 	NEURAL_HAM(-0.00)[-1.000];
+	FORGED_SENDER_MAILLIST(0.00)[];
 	RECEIVED_SPAMHAUS_PBL(0.00)[188.243.23.53:received];
 	TAGGED_FROM(0.00)[lore=pengutronix.de];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	DWL_DNSWL_NONE(0.00)[gmail.com:dkim];
-	FROM_NEQ_ENVFROM(0.00)[eaglealexander923@gmail.com,barebox-bounces@lists.infradead.org];
+	TAGGED_RCPT(0.00)[];
 	ASN(0.00)[asn:7247, ipnet:2607:7c80:54::/48, country:US];
-	FORGED_SENDER_MAILLIST(0.00)[];
+	FROM_NEQ_ENVFROM(0.00)[eaglealexander923@gmail.com,barebox-bounces@lists.infradead.org];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	RCVD_IN_DNSWL_NONE(0.00)[2a00:1450:4864:20::336:received];
 	FORGED_RECIPIENTS_MAILLIST(0.00)[];
 	DKIM_TRACE(0.00)[lists.infradead.org:+,gmail.com:+]
 X-Rspamd-Action: no action
-X-Rspamd-Queue-Id: EFD60201F7C
+X-Rspamd-Queue-Id: 5D3CB201774
 X-Rspamd-Server: mx1
-X-Stat-Signature: 5jc33w1tw5fyjd794jcuijs8rajfhgtb
+X-Stat-Signature: ow7ch1g7hb36mbwkw7jncypeisc3ntua
 
-commit 48d0d0cc28ed ("kbuild: sync with Linux v6.17") replaced the
-barebox-specific wildcard rules for compressed files with Linux-style
-command definitions, but did not carry over the pattern rules. The rules
-are the only way the build system knows how to turn
-defaultenv/barebox_default_env into barebox_default_env.gz, which
-defaultenv/Makefile lists in extra-y whenever CONFIG_DEFAULT_COMPRESSION_*
-selects a compression.
+Testing the fixes for the x86_64 randconfig breaks exposed that the
+default environment compression is broken in three independent ways on
+top of next 2cdf953929. All three predate the current cycle and none of
+them produces a warning, so the build looks fine while the selected
+compression is silently not applied.
 
-The result is a hard build failure for every configuration that enables
-the default environment and a compression type, e.g.
+1/3 restores the pattern rules for compressed files that the v6.17 sync
+    dropped. Every configuration with a default environment and a
+    compression type currently fails with "No rule to make target
+    defaultenv/barebox_default_env.gz".
+2/3 fixes a typo in the bzip2 suffix test. The symbol has been
+    CONFIG_DEFAULT_COMPRESSION_BZIP2 since 2014, so the .bz2 suffix was
+    unreachable and a bzip2 environment was generated uncompressed.
+3/3 adds the missing .xz suffix and rule, so selecting xz compresses the
+    default environment instead of ignoring the option.
 
-  make[1]: *** No rule to make target 'defaultenv/barebox_default_env.gz',
-          needed by 'defaultenv/'.  Stop.
+The three are kept separate so the typo fix can be backported on its own
+and because each fixes a distinct defect. 1/3 and 2/3 are independent of
+each other; 3/3 needs 1/3 for the %.xz rule to be usable.
 
-Restore the rules, using the *_with_size variants for bzip2/lzo/lz4 as
-those formats carry no length header, so the default environment loader
-in defaultenv/defaultenv.c can read the trailing uncompressed size.
+Tested with ARCH=x86_64, each compression type in its own output
+directory: after 1/3 and 2/3, defaultenv/ builds for gzip, bzip2, lzo and
+lz4, and each artifact is a real stream of that format ending with the
+trailing u32 size of 28 that defaultenv/defaultenv.c expects. After 3/3,
+DEFAULT_COMPRESSION_XZ=y produces defaultenv/barebox_default_env.xz
+starting with the xz magic and the same trailing size, and a full build
+returns 0.
 
-The new if_changed implementation additionally requires a FORCE
-prerequisite, so add it.
+Alexander Shiyan (3):
+  kbuild: restore pattern rules for compressed files
+  kbuild: fix CONFIG_DEFAULT_COMPRESSION_BZIP2 typo in Makefile.env
+  kbuild: compress the default environment with xz
 
-Tested on x86_64 with the four corresponding decompressors enabled:
-gzip, bzip2, lzo and lz4 each build defaultenv/barebox_default_env.<ext>
-as a real stream, and every artifact ends with 0x1c as the trailing u32,
-i.e. 28, the size of the uncompressed environment.
+ scripts/Makefile.env |  3 ++-
+ scripts/Makefile.lib | 19 +++++++++++++++++++
+ 2 files changed, 21 insertions(+), 1 deletion(-)
 
-Fixes: 48d0d0cc28ed ("kbuild: sync with Linux v6.17")
-Signed-off-by: Alexander Shiyan <eagle.alexander923@gmail.com>
----
- scripts/Makefile.lib | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
-
-diff --git a/scripts/Makefile.lib b/scripts/Makefile.lib
-index 384de38629..d4cd90b274 100644
---- a/scripts/Makefile.lib
-+++ b/scripts/Makefile.lib
-@@ -267,6 +267,9 @@ quiet_cmd_sha256sum ?= SHA     $@
- quiet_cmd_gzip = GZIP    $@
-       cmd_gzip = cat $(real-prereqs) | $(KGZIP) -n -f -9 > $@
- 
-+%.gz: % FORCE
-+	$(call if_changed,gzip)
-+
- # Bzip2
- # ---------------------------------------------------------------------------
- 
-@@ -296,6 +299,9 @@ quiet_cmd_bzip2 = BZIP2   $@
- quiet_cmd_bzip2_with_size = BZIP2   $@
-       cmd_bzip2_with_size = { cat $(real-prereqs) | $(KBZIP2) -9; $(size_append); } > $@
- 
-+%.bz2: % FORCE
-+	$(call if_changed,bzip2_with_size)
-+
- # Lzma
- # ---------------------------------------------------------------------------
- 
-@@ -311,6 +317,9 @@ quiet_cmd_lzo = LZO     $@
- quiet_cmd_lzo_with_size = LZO     $@
-       cmd_lzo_with_size = { cat $(real-prereqs) | $(KLZOP) -9; $(size_append); } > $@
- 
-+%.lzo: % FORCE
-+	$(call if_changed,lzo_with_size)
-+
- quiet_cmd_lz4 = LZ4     $@
-       cmd_lz4 = cat $(real-prereqs) | $(LZ4) -l -9 - - > $@
- 
-@@ -318,6 +327,9 @@ quiet_cmd_lz4_with_size = LZ4     $@
-       cmd_lz4_with_size = { cat $(real-prereqs) | $(LZ4) -l -9 - -; \
-                   $(size_append); } > $@
- 
-+%.lz4: % FORCE
-+	$(call if_changed,lz4_with_size)
-+
- # Flat Image Tree (FIT)
- # This allows for packaging of a kernel and all devicetrees files, using
- # compression.
 -- 
 2.56.1
 
