@@ -1,43 +1,43 @@
-Delivery-date: Mon, 07 Dec 2026 13:07:11 +0100
+Delivery-date: Mon, 07 Dec 2026 13:07:14 +0100
 Received: from mx1.white.stw.pengutronix.de ([2a0a:edc0:0:b01:1d::107])
 	by lore.white.stw.pengutronix.de with esmtps  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.96)
 	(envelope-from <barebox-bounces+lore=pengutronix.de@lists.infradead.org>)
-	id 1xaXUs-007I5C-2w
+	id 1xaXUw-007I5e-25
 	for lore@lore.pengutronix.de;
-	Mon, 07 Dec 2026 13:07:11 +0100
+	Mon, 07 Dec 2026 13:07:14 +0100
 Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPS id 687B62024B9
-	for <lore@pengutronix.de>; Mon, 07 Dec 2026 13:07:10 +0100 (CET)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPS id 1C2FE20002C
+	for <lore@pengutronix.de>; Mon, 07 Dec 2026 13:07:14 +0100 (CET)
 Authentication-Results: mx1.white.stw.pengutronix.de;
-	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=IlXiyXTh;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=B2uVo0As;
+	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=ySQJyRom;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b="LoDQU+k/";
 	spf=pass (mx1.white.stw.pengutronix.de: domain of "barebox-bounces+lore=pengutronix.de@lists.infradead.org" designates 198.137.202.133 as permitted sender) smtp.mailfrom="barebox-bounces+lore=pengutronix.de@lists.infradead.org";
 	dmarc=pass (policy=none) header.from=gmail.com
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796645230;
+	s=20260414; t=1796645234;
 	h=from:from:sender:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:list-id:list-help:
 	 list-unsubscribe:list-subscribe:list-post:dkim-signature;
-	bh=ZyYGL7LaEOeqso/8lIr+yhKslJTIgBxGtgQT1N39tuY=;
-	b=e6ZZrp6iXCsyZ/ny+HCH4zA4TQ4LBABgYSv1cuq01C+PhiWkPLaI/mSJhej8aN1eG3lnEG
-	RP1zHDr7fYy9M012ye7fvzAT8wQ+2fRvg0J4y+B3FOYXsjIYhBG7axj/ZnlVpyc58EMAMR
-	bfGYaPM757lAt7tuXSbT0RQrJb7c+iNR+GzCyi9TAuGgLMCKkvs1Xj/BA6Q4EwBCwEe0jk
-	mhcHgRSRa1hbSlJdc+zcOHVBjW9R6Pzegq4J/4SfC1uHPlAplYs/QgJ/xYJi8ouEZva2Jv
-	uWwQPF0HMpcIGs+Wchs1VZIhz7KruBh1VsyiHQBw2soHBWQvnj0ScLKE92j5NA==
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796645230; a=rsa-sha256;
+	bh=qBduOlBCsB6RFmPQkFSG74RB6kA3l+whs3CnAF3AMF0=;
+	b=cXLar5lWPS/HRbf9lQAnsTyZKmry0DKqP8yZwokUSKNwEcI6K6H00yCgm6gGayEufONyRT
+	wLhhX1DBRwuI4umsBMzlAbEfFAxc1nO2I34cGwdMQkkA8rfH4kssB2M/0UHFkqX5jaUj6H
+	Chobnca+fEw/GQMEmxU84gczpmF7T1jeMYON9EaLUzpY4KHimxN8UqjR9Q0+ugGpxafe1v
+	lsRqa8HY+kA5RxfeLcSsDfDkNgF7tdrcARIffMHYe9vwbCdoWuXKeI8JbRqNgzOcbAvynX
+	wIV0KjCnP8jiKt6+aUPwVzHw0rk6T6EYQxitGMxLhjZ4yCiNw8BEL6uWaI/QgA==
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796645234; a=rsa-sha256;
 	cv=none;
-	b=LBg0FmleiNdOG+fdtFkAwERdwD6PGM5ZGkgaFcMHiNPRnB5mJvxuAAy70uIyzP8Cgy5CXw
-	IP8L9WG46dw5DSKFs0WzIa/xA908TaEsEr4Jm4k4basdoj97NJ2Td8NyxEV6B1IfWPjLo1
-	rvavdng2yTyCUi7f9clA5De0EAfaxVyyzzf2O8Gxu2fZg0TsFQfn+tBXrCuwRCGCwpdBns
-	kg3QpcQoRP4UXigwy9nVSPAWNXpDyy3whp6An/5ampst5/HTxX3fqpGWux7r2SUgdbb0hQ
-	lT6zxy/NXkcA2enePBiaf65P8yaMhL4VTdxTN/CxBR9JZ3vnxAORjEF9Csf5Pg==
+	b=ZRItjc136DLauzp3zvAuAYzakm9bDohvyM2JeBaI+BDGV8+55Sni39s4231taMAXz99AXr
+	G+sTtKkoChXGcLYLRAxO3iIx3/87bxVGEvBjcEhLxjfSZgq+Y23mKCrbwpfkNOHpezc1pN
+	G3eNB+rX4A+mUjfAlhzRUgvjxGQf2Wk/TLNQRwjd1a8hRZh8ZDoWjLkzJHyx5QzOnTiaCG
+	i8oylx3/4CiLlNFH7FmxVhKR603zyuH1WU1IBy1hW/ihiMBLj3pk/mMYrPEsXc8Bd0/EAK
+	nn4JaYxDmHkb31xZbCiMvdsRmQPUSMtEJcXsa5DuF2sc8ni3zMB9YA8evZDUpg==
 ARC-Authentication-Results: i=1;
 	mx1.white.stw.pengutronix.de;
-	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=IlXiyXTh;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=B2uVo0As;
+	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=ySQJyRom;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b="LoDQU+k/";
 	spf=pass (mx1.white.stw.pengutronix.de: domain of "barebox-bounces+lore=pengutronix.de@lists.infradead.org" designates 198.137.202.133 as permitted sender) smtp.mailfrom="barebox-bounces+lore=pengutronix.de@lists.infradead.org";
 	dmarc=pass (policy=none) header.from=gmail.com
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
@@ -46,78 +46,78 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=ZyYGL7LaEOeqso/8lIr+yhKslJTIgBxGtgQT1N39tuY=; b=IlXiyXTh3Tzr6u
-	sfwNZc10MZBGlSQkU+shOCnOLMQrdViXD2dy/FzCtl0ItPh55xD0eLdJxPtb+WoEDAVaDWQ8cQ1Gb
-	KiWS6/ry+jfoE1AQGHKeUuZyLq/Ghaz+wZUHVNArRgHjg6j2wy6aRCXrqkEykF7UVSlaAR6ZF53R9
-	sXlxPSBrdtZZYMGAD+V/xQ2Iy49GuW6iF6RBDg/WkNNtxP6AncdpC6FccuV00O6ggecWD6bX1TB/Q
-	nkkZFSMnMnPGSStdhYZXwveU4MwkEH/zvS/rrZWR7WYhc6TxbsKKIRSLsfBZw+ahO+sk8sZ3dxpiP
-	2ntf3MStZ6mcjZH3W+Rw==;
+	List-Owner; bh=qBduOlBCsB6RFmPQkFSG74RB6kA3l+whs3CnAF3AMF0=; b=ySQJyRomip8ZKT
+	pbJWTpuwGxYIiYCMIKqOfJNgBL938xu4t35K7d7qrAzvXhr0jktgetZF/vyX/r26LX5ERtLLmY67Y
+	vdUgWkv6AolK/i6dFlYXrRvW1R3cIJZ/f4B3OIv6SSn5UOhqh/FIGrdyNUQgaSBEeonTGJN9nz9xz
+	GgBV8vsImpCJiY8rGONZyey6/sv67+7EfICV6ivzubOlCJ+ChG8Rv2Sd8FEfbHx3/ghoQFtObBLJi
+	ET1tFst6rjWzvPlZzid6VsFZkMatT7COnP204iaDSqVgaXoFvDKav5JHCShlhNBywn1Kkdxi0V6UO
+	2mkuQMi/jb6MQwCPUaJw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaXQN-00000005V7M-3W91;
-	Mon, 07 Dec 2026 12:02:31 +0000
-Received: from mail-wr1-x433.google.com ([2a00:1450:4864:20::433])
+	id 1xaXQI-00000005UwW-2Smf;
+	Mon, 07 Dec 2026 12:02:26 +0000
+Received: from mail-ej1-x634.google.com ([2a00:1450:4864:20::634])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaXQL-00000005UyW-039K
+	id 1xaXQG-00000005UpY-1Dpd
 	for barebox@lists.infradead.org;
-	Mon, 07 Dec 2026 12:02:30 +0000
-Received: by mail-wr1-x433.google.com with SMTP id ffacd0b85a97d-492f0a1b685so2828187f8f.0
-        for <barebox@lists.infradead.org>; Mon, 07 Dec 2026 04:02:28 -0800 (PST)
+	Mon, 07 Dec 2026 12:02:25 +0000
+Received: by mail-ej1-x634.google.com with SMTP id a640c23a62f3a-c5552e47aa3so125850066b.3
+        for <barebox@lists.infradead.org>; Mon, 07 Dec 2026 04:02:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796644947; x=1797249747; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1796644939; x=1797249739; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ZyYGL7LaEOeqso/8lIr+yhKslJTIgBxGtgQT1N39tuY=;
-        b=B2uVo0Asp3V5V200vq9wjATSCJhZ8FvCRU2gesUCvps6DVuPpt7+jB6ajPdUlC/NI1
-         Pt7BWT5fGTD/KeCYwqDFSWrlQa2A8Y0CapuwOziLDiYJvxhmKgbmW9gmnHo9EtcgtqX3
-         LskvxwiUUONF0UNXXsFvS4/29G5lsGw8TGaINS8LB55KllLhti0zul0Ml1lU1qPXDTk9
-         J0bl5jbXejlsoe5UzILe5DQKs1KM+EERG1hAL58JSMWPTzLhraEd8osTW0YWjZ2/Mt5l
-         2mBlHInlzFoiDKhAqzNC4dxXNhQInvqWWhbFN5y8vg7fQX61Ih4DDr+FwojqTjK8OqQu
-         gU+g==
+        bh=qBduOlBCsB6RFmPQkFSG74RB6kA3l+whs3CnAF3AMF0=;
+        b=LoDQU+k/vOM/703aEocmOBGDTL6714puZphxJXlVRAm0OCjYjPs0td3gC1T8b/pgUc
+         YfQ6LJioCbGsGfS4lyvowZmmP6x1GNN5eiRaEsyzgqIpVNu11wzHEiIyuuUO4IghcfGZ
+         6nTlt5VAJL6zUHuw6hrIgj1UWSKXlfv9HcER3Wal+j7RE2Il+6KzUdfWcnuJNgzYAzUi
+         HWBLsc4aHb8uLBU9XGg1a4x8n3oNZJ26KHWUJsypEO7BHd0K3bTWPwPRrik/ZZ3Io8M3
+         t1FmmhAhnFvE+JWpgMnScwBB670PI8r25zzxXJ0JKMhdZT+35VvVDwV1a3AjKQPsTw5L
+         5rDA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796644947; x=1797249747;
+        d=1e100.net; s=20260707; t=1796644939; x=1797249739;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ZyYGL7LaEOeqso/8lIr+yhKslJTIgBxGtgQT1N39tuY=;
-        b=brzn5mYItx6YD6YetiABmifBSdyDZzJCA5hfRCT9omlT6AUV4gmsBdPknJb3V4YBD2
-         ABQ8th/JJQrvs0OKLm4nWSoKjOz1eNEjLOk/II9xHSV0MyoDVwaYMt97qw2ROyiSIfSk
-         w9aZfksmwjc9+1c+nv4R+JBmIxRvI12wkPdRn0o53ap4XPCrWSkjXgu79LZg9TQZjnhu
-         eu6Ps2x/9tKmI4KNp5o6orRavc33oE99yBZ7kuDdfL7yFtRZtVa2+PdjLTtsrDGHZhXm
-         6BzSeKgAjTKtdUi0MdJJQttJPdDs0b8K3aAhWDv3ACC2qyALO0ZBki6Di7NbvmD1GOzc
-         fcwg==
-X-Gm-Message-State: AB4q+uEMMQblwute1uOd4UNZvEq2wrTvJi3tQYP0U9QA5byhu1I2tIMP
-	e1fGSq0Qzy4QYBtmDpuxgiHyVxfAOeSjBWwEm8+yTGfqx4R3H/FW4dPTGi0M0Sdn
-X-Gm-Gg: AZFdTZd0h2chHHwKLX5416fUxn3WudCdNj6YVk87qzYYzSvSTu5kSYahxCTCMt/A647
-	n11WPOroa0Ix+WBHbDx+ATsiunG3chBPtPpPvlo1Dp//E3Dtz1NO/sHUnyl+aWzGt7RYfyq3618
-	C072BghjePAU+tPtOapIQkbegZb+B/NbLif+HKt0FXP9ExcKjC87YDnfu1uXDlYYvufrOl2FAIj
-	gvHEb0Uu2dZcSmU84uCYCDUrrFFcY8vBDYLW3ySw4aJZRVQF4C/AD7B4PIxoWK0J3y/CMrYeDe4
-	bDfRn/ulA+QSh5/hOVstIkzAuzoSIETkw44Lxle2YDJR+ZByGM0U0dmYBLCC2n5xCFGxCmlN24V
-	t+EmxiBqpXx4kacClIwcf1lw3KE1GOLWdKkphU1u0T75A/iTzfkG08Jw3aBNcR+deFzQnoBiCkA
-	NNvvGyP+SXbbUdeMyGwObV/VECtvHrELpPHf8B5m5DVdNU/+sIBd13yo/qJJclbFZJ81ghwS5mk
-	HnmimjMNCcbW5q0L935Mf5Wf3nmyfiKqcfS4HX/49l1YBRtE9BQ7QhVn9Hd+r2+VZN2DDMdMUyj
-	M2o/GfTSvSSjwZMOTFWmz6+cGyYbpaUbHw==
-X-Received: by 2002:a05:6000:1866:b0:4a7:c7bb:5291 with SMTP id ffacd0b85a97d-4d1e89e5bc9mr19470582f8f.19.1796644946674;
-        Mon, 07 Dec 2026 04:02:26 -0800 (PST)
+        bh=qBduOlBCsB6RFmPQkFSG74RB6kA3l+whs3CnAF3AMF0=;
+        b=tTeUujlNVAFNy/jHu/l3jqwvzZY86AR+LReW0HDgymt81Sf8LcSbPoxjpZF4NynRgb
+         vvhxQvDXS9B7YIBiR5On+/ORg14WxnfFy8RzhWnrwlI7c8izZSvU1Vaeooo5potoBsGy
+         bv2G64nCHPLQF3o4N2iGZVXO+mp/orKzStYv018QGoELIGlq72l65hBCPrN6XV30je1b
+         iBYkEJyCErD9+Jm4fn6alzvkgPLawwsmnHNMSE37BIXnjnIN1DRh0ScccLz6+/cj4S7t
+         hVTf19gi24PztCU0FEx4rMKCFXWS6S2w6pfm05rEnn0Gydr50Fwix0L2lVlT/TrUXjxC
+         8NoA==
+X-Gm-Message-State: APuU4Z8oWMr+XyWMYmhd8jtZ4gtIhzStA1QArG/vf2P0MEUaGoWWHO5o
+	0h2wrsL2begeF0OKXgZ3oOSAMY9yqUSs5mfkXTCvPHm8IhEUyNg16Bor/AvE0UQV
+X-Gm-Gg: AZFdTZegH5NIjDwLTQOVvJcnMEkqXd+dT5ZrvDDVNntnx/5dhCxpLZIR41rP761PJpb
+	SaqlHdQ1lRVjXJdwLn7aYVWbcd0OWpFv/boPWmdJ6U7QJmGhrKlO2nuIquFhi4qFsOCk/O2S7Yi
+	7t3XXOSjaZTbRhMgkDHYBTWa/Bf0Xc0l4wuxyfvWtDlV/I52nGrB/mK4Am/V5C8Q3Hmk4PqG1Pb
+	0yXrJ3+LNHfVth8Fy3gSLAwyoGZArL0yugJw2wAxAVVvMiq7hlTtEm521N4vEU1cjN+A4M6KcJL
+	D6E8DOGdmy6wZlgm5M+XRvbiXhDbx9ouPDN2B/Vu+ut3UZqKItSRKFzRC8WeOl0KUYjr6VT6Jjt
+	QdE4TouGE8mIE2hYVcNYHdupgE87RADHhhx14b7vojhYYFtCHiEBLgeq7lyE+r476pILDx82N4a
+	jsDXSncL+mlziq+iVJU8XOYcfEMWfOadx3tB3e660v2AS5mA/SrCbincDCQ5FoB9IgKyGp1PWhD
+	XjtNpx67nt6Tf8pcuBxsC/ZM7BOtMr9jE7/KNYOU1k+S5ub+bQ4Q+tjd4IMHHzQAtZ4lxlGkGyt
+	i1Piq3Zsi2+HSiqJZzhyUozHB07s/rhUpg==
+X-Received: by 2002:a17:906:4789:b0:c4d:8e7:29b9 with SMTP id a640c23a62f3a-c5261ecb402mr575347566b.5.1796644939205;
+        Mon, 07 Dec 2026 04:02:19 -0800 (PST)
 Received: from gentoo ([95.161.223.236])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4dce37dc3aesm250637f8f.42.2026.12.07.04.02.25
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4dce37dc3aesm250637f8f.42.2026.12.07.04.02.18
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 04:02:25 -0800 (PST)
+        Mon, 07 Dec 2026 04:02:18 -0800 (PST)
 From: Alexander Shiyan <eagle.alexander923@gmail.com>
 To: barebox@lists.infradead.org
 Cc: Alexander Shiyan <eagle.alexander923@gmail.com>
-Subject: [PATCH 13/30] kconfig: fix discarded const qualifiers in confdata.c
-Date: Mon,  7 Dec 2026 15:01:48 +0300
-Message-ID: <20261207120205.1383217-14-eagle.alexander923@gmail.com>
+Subject: [PATCH 08/30] crypto: imx-scc: test the symbol that guards the blob generator
+Date: Mon,  7 Dec 2026 15:01:43 +0300
+Message-ID: <20261207120205.1383217-9-eagle.alexander923@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261207120205.1383217-1-eagle.alexander923@gmail.com>
 References: <20261207120205.1383217-1-eagle.alexander923@gmail.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_040229_120881_44204050 
-X-CRM114-Status: GOOD (  12.00  )
+X-CRM114-CacheID: sfid-20261207_040224_380146_40CFDD7A 
+X-CRM114-Status: GOOD (  12.25  )
 X-Spam-Score: -1.9 (-)
 X-Spam-Report: Spam detection software, running on the system "bombadil.infradead.org",
  has NOT identified this incoming email as spam.  The original
@@ -125,14 +125,18 @@ X-Spam-Report: Spam detection software, running on the system "bombadil.infradea
  similar future email.  If you have any questions, see
  the administrator of that system for details.
  
- Content preview:  glibc 2.43 provides a C23 type-generic strchr() overload when
-    _GNU_SOURCE is defined, which barebox preincludes for all host programs via
-    scripts/include/defines.h. With the const-qualified input, the [...] 
+ Content preview:  imx_scc_probe() calls imx_scc_blob_gen_probe() when CONFIG_BLOBGEN
+    is enabled, but the function is only compiled into scc-blobgen.o with CONFIG_CRYPTO_DEV_MXC_SCC_BLOB_GEN.
+    BLOBGEN is also selected by [...] 
  
  Content analysis details:   (-1.9 points, 5.0 required)
  
   pts rule name              description
  ---- ---------------------- --------------------------------------------------
+ -0.0 RCVD_IN_DNSWL_NONE     RBL: Sender listed at https://www.dnswl.org/, no
+                             trust
+                             [2a00:1450:4864:20:0:0:0:634 listed in]
+                             [list.dnswl.org]
   0.0 SPF_HELO_NONE          SPF: HELO does not publish an SPF Record
  -0.0 SPF_PASS               SPF: sender matches SPF record
  -0.1 DKIM_VALID_AU          Message has a valid DKIM or DK signature from author's
@@ -148,10 +152,6 @@ X-Spam-Report: Spam detection software, running on the system "bombadil.infradea
   0.2 FREEMAIL_ENVFROM_END_DIGIT Envelope-from freemail username ends in
                              digit
                              [eagle.alexander923(at)gmail.com]
- -0.0 RCVD_IN_DNSWL_NONE     RBL: Sender listed at https://www.dnswl.org/, no
-                             trust
-                             [2a00:1450:4864:20:0:0:0:433 listed in]
-                             [list.dnswl.org]
  -0.0 DMARC_PASS             DMARC pass policy
 X-BeenThere: barebox@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -167,7 +167,7 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/barebox>,
 Sender: "barebox" <barebox-bounces@lists.infradead.org>
 X-Spamd-Result: default: False [-11.41 / 15.00];
 	KNOWN_LIST_ID(-5.00)[barebox.lists.infradead.org];
-	BAYES_HAM(-3.00)[99.99%];
+	BAYES_HAM(-3.00)[100.00%];
 	DWL_DNSWL_MED(-2.00)[infradead.org:dkim];
 	DMARC_POLICY_ALLOW(-0.50)[gmail.com,none];
 	RCVD_DKIM_ARC_DNSWL_MED(-0.50)[];
@@ -184,7 +184,7 @@ X-Spamd-Result: default: False [-11.41 / 15.00];
 	RECEIVED_HELO_LOCALHOST(0.00)[];
 	MIME_TRACE(0.00)[0:+];
 	TO_DN_SOME(0.00)[];
-	RCVD_IN_DNSWL_NONE(0.00)[2a00:1450:4864:20::433:received];
+	RCVD_IN_DNSWL_NONE(0.00)[2a00:1450:4864:20::634:received];
 	ARC_NA(0.00)[];
 	ARC_SIGNED(0.00)[pengutronix.de:s=20260414:i=1];
 	FREEMAIL_FROM(0.00)[gmail.com];
@@ -204,49 +204,42 @@ X-Spamd-Result: default: False [-11.41 / 15.00];
 	FORGED_RECIPIENTS_MAILLIST(0.00)[];
 	DKIM_TRACE(0.00)[lists.infradead.org:+,gmail.com:+]
 X-Rspamd-Action: no action
-X-Rspamd-Queue-Id: 687B62024B9
+X-Rspamd-Queue-Id: 1C2FE20002C
 X-Rspamd-Server: mx1
-X-Stat-Signature: 5df6i49695sdd8y5oou71k61m3xyeyqn
+X-Stat-Signature: 8agr7pr9espmre4xqskjfrggapugpgqy
 
-glibc 2.43 provides a C23 type-generic strchr() overload when
-_GNU_SOURCE is defined, which barebox preincludes for all host programs
-via scripts/include/defines.h. With the const-qualified input, the
-generic returns a const char *, so assigning it to char * discards the
-qualifier. GCC 16 rejects this with -Werror=discarded-qualifiers, and
-every randconfig build that enables CONFIG_WERROR fails while building
-the kconfig bootstrap:
+imx_scc_probe() calls imx_scc_blob_gen_probe() when CONFIG_BLOBGEN is
+enabled, but the function is only compiled into scc-blobgen.o with
+CONFIG_CRYPTO_DEV_MXC_SCC_BLOB_GEN. BLOBGEN is also selected by
+CONFIG_CMD_BLOBGEN, which is available with COMPILE_TEST on architectures
+without an i.MX25, so the two symbols can disagree and the link fails:
 
-  scripts/kconfig/confdata.c:422:27: error: assignment discards
-  'const' qualifier from pointer target type [-Werror=discarded-qualifiers]
+  drivers/crypto/imx-scc/scc.o: in function `imx_scc_probe':
+  scc.c:(.text.imx_scc_probe+0x59c):
+  undefined reference to `imx_scc_blob_gen_probe'
 
-sym_name is declared const char * but is never used as a string literal
-and strchr() only takes its input for reading, so make it a plain char *
-like the neighbouring p and val. That keeps the result assignable to p,
-which is dereferenced to split the line in place.
+Test CONFIG_CRYPTO_DEV_MXC_SCC_BLOB_GEN instead, which is the option that
+actually controls whether the implementation is built.
 
-Fixes: 243abef11b8f ("kconfig: sync with Linux v6.18")
+Fixes: b62a31a9069b ("crypto: add new imx-scc driver")
 Signed-off-by: Alexander Shiyan <eagle.alexander923@gmail.com>
 ---
- scripts/kconfig/confdata.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/crypto/imx-scc/scc.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/scripts/kconfig/confdata.c b/scripts/kconfig/confdata.c
-index 9599a04088..b9c519ac5f 100644
---- a/scripts/kconfig/confdata.c
-+++ b/scripts/kconfig/confdata.c
-@@ -322,10 +322,10 @@ int conf_read_simple(const char *name, int def)
- 	FILE *in = NULL;
- 	char   *line = NULL;
- 	size_t  line_asize = 0;
--	char *p, *val;
-+	char *p, *val, *sym_name;
- 	struct symbol *sym;
- 	int def_flags;
--	const char *warn_unknown, *sym_name;
-+	const char *warn_unknown;
+diff --git a/drivers/crypto/imx-scc/scc.c b/drivers/crypto/imx-scc/scc.c
+index 77cd8057f7..61c3b4030a 100644
+--- a/drivers/crypto/imx-scc/scc.c
++++ b/drivers/crypto/imx-scc/scc.c
+@@ -466,7 +466,7 @@ static int imx_scc_probe(struct device *dev)
  
- 	warn_unknown = getenv("KCONFIG_WARN_UNKNOWN_SYMBOLS");
- 	if (name) {
+ 	scc_dev = scc;
+ 
+-	if (IS_ENABLED(CONFIG_BLOBGEN)) {
++	if (IS_ENABLED(CONFIG_CRYPTO_DEV_MXC_SCC_BLOB_GEN)) {
+ 		ret = imx_scc_blob_gen_probe(dev);
+ 		if (ret)
+ 			goto err_out;
 -- 
 2.54.0
 
