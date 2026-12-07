@@ -1,123 +1,120 @@
-Delivery-date: Mon, 07 Dec 2026 15:07:18 +0100
-Received: from mx1.white.stw.pengutronix.de ([185.203.200.13])
+Delivery-date: Mon, 07 Dec 2026 15:12:25 +0100
+Received: from mx1.white.stw.pengutronix.de ([2a0a:edc0:0:b01:1d::107])
 	by lore.white.stw.pengutronix.de with esmtps  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.96)
 	(envelope-from <barebox-bounces+lore=pengutronix.de@lists.infradead.org>)
-	id 1xaZN8-007Jt0-1I
+	id 1xaZS4-007Jw2-35
 	for lore@lore.pengutronix.de;
-	Mon, 07 Dec 2026 15:07:18 +0100
+	Mon, 07 Dec 2026 15:12:24 +0100
 Received: from bombadil.infradead.org (bombadil.infradead.org [IPv6:2607:7c80:54:3::133])
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPS id DA60C2017DC
-	for <lore@pengutronix.de>; Mon, 07 Dec 2026 15:07:13 +0100 (CET)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPS id 6891E201911
+	for <lore@pengutronix.de>; Mon, 07 Dec 2026 15:12:20 +0100 (CET)
 Authentication-Results: mx1.white.stw.pengutronix.de;
-	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=J+KHHy0U;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=f6gpwVUK;
+	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=FVzFiBrA;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=0R2pYWlR;
 	spf=pass (mx1.white.stw.pengutronix.de: domain of "barebox-bounces+lore=pengutronix.de@lists.infradead.org" designates 2607:7c80:54:3::133 as permitted sender) smtp.mailfrom="barebox-bounces+lore=pengutronix.de@lists.infradead.org";
 	dmarc=pass (policy=none) header.from=gmail.com
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796652434;
+	s=20260414; t=1796652740;
 	h=from:from:sender:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:list-id:list-help:
+	 content-transfer-encoding:content-transfer-encoding:list-id:list-help:
 	 list-unsubscribe:list-subscribe:list-post:dkim-signature;
-	bh=OfalWd2mu0g50DfeKqNBasCahhhEMccQXtou6NtQTVI=;
-	b=TXUSN+h8JJk8XYzoSJn2qKFrnKwdApGJAHVTO7poTHN2oDkk2GX03SYHEckPbhvXgC/ri5
-	tpNN4nztdMvVofWTVJmAwcAIiePNbcYxU3XT0plSENrVnqt4xXbJtIFjSfVHNQJ/mUOjAt
-	kSvP+ZjgaMSk0WnAPLPSfxoQn3uz8H+9PQPPZCrz5MBeYHoKxfzAdWiT2y/J2caSOIfA9Q
-	z+DnBc1warxgty/JVdutCADFGZTv4uK/x7xrmOXCXXgPPuUs0UldltOhSuCuOKcocz8RiT
-	nUeskUsTt2WnypZ9QvpgmJpi6w0k2bK6MjInnh0t62+37LslXewBBf7aRGU+7g==
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796652434; a=rsa-sha256;
+	bh=XIRo1goF6t5yD3GV3otvQjAIR3mRDYtUKsM+FO2bdvc=;
+	b=fW5pPcHcz4dYK7OXyijpKmDV6J9KnUEUNYAU8TcVkowpdEG6B8FOGtoPj9zYkViPtDaltF
+	BmiFgAA6jLqtatMIxlpv2v0K4n5S3YRFV+XcVrrSmcltc2QGSmYXS3FeOEa6i9jHFDK1df
+	20sXNfQMK0mcbu1TUr6TGJjtbYKjiJwS2vsNWOcK61Hvkjg9ri7brL+XZ4r6l7S2dSEFOM
+	9ehk1SHgcheVn2QzWBo+nGmlBhAlxDWlEicKY0XKgT27uvulpfabEJyLaxajwETVX6jiEG
+	8V7qVf8YVh7j2D6HmGbSYlukFvtfAsrRlfyralF3/1r+U2onCcnSqWkcnyIW4Q==
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796652740; a=rsa-sha256;
 	cv=none;
-	b=EXnm68d0dhUjxIGyXiqGQunYyFbxatxaJfuka9ySCTZEifCF/4ItAAAd5xFgnUKZ0+nYuL
-	cj4aJLuz8dgEyJlMB2zqeqrg2MERgJGft+YjjhCl99zSCdhktFrQDgeVViozRoum6uQkto
-	kScI/SMXvE/fCceh/RBEn9aqvdyUmHXS4VcYFJonF3m93wXUNtWxOcIjfY8H80BPz6GsLg
-	MfIAgwZ9QNHuvc7kzZs8I23/VvWX54ZODHwnYyDmfma4KUgOxwCfFbDq47r4e/zBu1BvS0
-	VkjgfuK6Tct8+fwVqQ5EgSBfHoQRmAvB4kZAWXJLlwfTUeRf/nNXL9EDPOlGEw==
+	b=Y/jZIPPmNFbByWlkUUF0af67DQ8KhrTxP6cwanf66yaSzYQ4uqkS48ATwxMlTHosK91Xnf
+	ax+Q9VSr/taG921S4eE85nisGbBTIGBUZCFEL8cVtkpjG/62NLP81YgQoTIrsnaR/pxLME
+	csAd/THlUXKCDylw1j8jidqo/VsX+h5gpb81ALf0QdgJxbaX15DcfXEbsBkl6Gnw7s+d+I
+	7xF4iJCs/JD5gdIdxRwh1hmDM9kBbyBtjRRwj6hNVbyroUYYR/HnMvhwg5GED6MYcHECfg
+	H8DLm0P7KYDmFt4AztYbMhzRoToYEble0hit4PpQ3TWBfOUGLCN7vH0SicACOQ==
 ARC-Authentication-Results: i=1;
 	mx1.white.stw.pengutronix.de;
-	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=J+KHHy0U;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=f6gpwVUK;
+	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=FVzFiBrA;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=0R2pYWlR;
 	spf=pass (mx1.white.stw.pengutronix.de: domain of "barebox-bounces+lore=pengutronix.de@lists.infradead.org" designates 2607:7c80:54:3::133 as permitted sender) smtp.mailfrom="barebox-bounces+lore=pengutronix.de@lists.infradead.org";
 	dmarc=pass (policy=none) header.from=gmail.com
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=OfalWd2mu0g50DfeKqNBasCahhhEMccQXtou6NtQTVI=; b=J+KHHy0UH3WEMw
-	e9KajIdkED4Sh2gbNIGX+ldqbTQLBpsH58MUzYwAbtZ0lafH8NPFxOEMnf7hU7RLTSyYQSsHGZERO
-	A/QuIXohzC2omKTfzbLRX2eaNV8UyJkew1etuDiFP1ZYxh5nFCnRuP32No2J4SgxDBYUQHsD94FR9
-	El+t8YwoIddDjs+qYuvq/QxX9QlVt0fH7yNGjTDgnjht8y01zaV6fojCzTxi4y68C8YbtUgmzEuDb
-	Cs5smC3E4TigQFMeYQ2Y7rJSRbW2YH92WJ46v7+JwZBQ/KW+mEJ2oe7Y3sP6+fIQF5tign+GFlESe
-	gaGNbEYMhpS+5PIcnU7g==;
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=XIRo1goF6t5yD3GV3otvQjAIR3mRDYtUKsM+FO2bdvc=; b=FVzFiBrAqFq4G+bpJINlCQ0Rem
+	tAGhuThrH9g8c1ImaCzGg01OFIQRnaZBqcrnGk0GU9Ge/AMQXKZ1u5GugDYLiyQAKwV7N+C5lw3rM
+	q2UnkZe8GwhTu7RIuLMgK8QB1XlHh4kqjPsG1XfDFA9uolMzNm15hbImZgXL2FXKejZ/8fw8RyKLb
+	2LSEsl8ay0xroaNvOinE3+pi2COqMGXyCONMd8ko/ukKKZro0FQirT9Yh7/1Zc3nJug/2URq27PL/
+	HlHih2BerK7wlUZxCMU9S8T5NTABkNiQU2i5PkJ1A7Gwe61HTIdFfmquLs0a2LmhqIoUmbd1PyNnH
+	UNBIBQhA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaXQb-00000005VUQ-3oe1;
-	Mon, 07 Dec 2026 12:02:45 +0000
-Received: from mail-ed1-x536.google.com ([2a00:1450:4864:20::536])
+	id 1xaZQr-00000005vU8-0gRi;
+	Mon, 07 Dec 2026 14:11:09 +0000
+Received: from mail-wr1-x436.google.com ([2a00:1450:4864:20::436])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaXQX-00000005VJN-26sm
+	id 1xaZQo-00000005vTM-2FrY
 	for barebox@lists.infradead.org;
-	Mon, 07 Dec 2026 12:02:44 +0000
-Received: by mail-ed1-x536.google.com with SMTP id 4fb4d7f45d1cf-6b887ca9f5cso4593828a12.0
-        for <barebox@lists.infradead.org>; Mon, 07 Dec 2026 04:02:40 -0800 (PST)
+	Mon, 07 Dec 2026 14:11:07 +0000
+Received: by mail-wr1-x436.google.com with SMTP id ffacd0b85a97d-4a7b8abe209so2246353f8f.0
+        for <barebox@lists.infradead.org>; Mon, 07 Dec 2026 06:11:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796644959; x=1797249759; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=OfalWd2mu0g50DfeKqNBasCahhhEMccQXtou6NtQTVI=;
-        b=f6gpwVUKPnWNq/iLvnO7Hnv3wUv9W0xG1fVTYe47zk4UXcvEfLQFL9+RLYXvV7psWR
-         bW+HzWLWoXZNYZeFk7mt6vK0WskbfklVTKqMazgyZF3iw0ldLEm4suUM1CLlfYzGxMiw
-         c/rM0JMnzLF2SR1f8Ox8lYD0ocR+6J8GBGWU9ypuXCMVOe27VXi4DM8NrlAhgKdGslsd
-         1jrW26NF7R04mpiDKW8ZrblOulsNycrQLRaNnjAfSjMEfJB6P78blRNkAtup66Kfap7c
-         tVzU0aZfRSFt7CSij4FP7qG2K4veXjxOZMwXip6+J75MUfrd2bmawPLgY1NRJmP7gsMd
-         NFqg==
+        d=gmail.com; s=20260707; t=1796652665; x=1797257465; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=XIRo1goF6t5yD3GV3otvQjAIR3mRDYtUKsM+FO2bdvc=;
+        b=0R2pYWlRp4/X7paMScUSRZWm53XschimCXmsQq/HIb6HE4zHltVFqUz0CCbLipEyaM
+         +Yqth4KO1ACcursSxBzbjqSD5NCi55tgxnqm0Mgcdn19Cq7/pqOxPpLgmgIzJa4kbez/
+         EAz6p+Kx85PqpIwkclFlU7UKUwi9kvFojzFczqI4EJbI6yC6ExWQ9+ySYwzPOv0UW8Ly
+         C7NFwLHX8fone0itJGEalnekK6n3NVYuZSczxfmGsiKe8A13F70fHxCIszOKd1yjGKMC
+         fJQUbv9VUVeGO39FQgSLFzVy4dwiZ0qb8C+v3TaA35ndEHc7n3IMdPQi3uDEam/fOEOC
+         j1/Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796644959; x=1797249759;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=OfalWd2mu0g50DfeKqNBasCahhhEMccQXtou6NtQTVI=;
-        b=Fn4RD6CPaa34IBvnTe2e0LiTqdh8Rf/bQXs3CVtk3gJOG33l4ceoVhqH2Sd4ryx3SG
-         r5TRLJ499CgC2nzafhItouLrnwmOBODy8aCgnXj5bDd0RHNiYBchtDP5/Ygu0xP0IycT
-         C4H4NaUMJnKXa3siYEsqx331u3H4ZjuVswzmaYWcIYOA9stu+vjJ5nY7U5dT1OWfxGX7
-         tmBR6Ivm5glu8iQvNmhg0n4dGWlSp2uczsb6ac2SI8j9X7NJh2YKyu8gFoehxwS4U5QS
-         9osoqORDg/liyhWPqKRyoHGcDPt9vA3epCNSCec1ijP6SV0TylaQz2zGJdECL0sf8SYf
-         +cRg==
-X-Gm-Message-State: AB4q+uHj8h3KZl51ZA1tH4zB+InaoaSCb2sQ25ocs5KtPgFhH3lKoqeA
-	k+BRZ3DAyGagdPtQLqD6dul8r/aP1DN075KxChkh5Ks+kd4J7Rk7I2X/Yr5+m5WC
-X-Gm-Gg: AZFdTZctFD4/aASzqL28d79N5l2K844JBW0mytT4s0diTDybEvDRVJLZzqe0owegEh6
-	LdHohTNS+NAXZhh6Mvus7LiecgKFtn7COK+QLry1xQsqRxZNw//K2fMrgMJU+H3gOYurzmPY7eP
-	UHHLI2Fymrm0j2/PgG0hnh9z+Bl2pp9NpLJTG64oj7EKXeT608H1FgZDs6C81q+/zm3BagBowAt
-	pbnzRIz9SCYxjtSFjB6eHWOOaV3lHthzW7PEOF6xDA0ZySwBcxFqX5ogouPiDH8R2bJTxrCBzb4
-	TBGzGBYQcF4pkVr2lVZJu4FQTgq/9swvdTu42j34ES15hFHnKUD12S63eYQYFO9AU/xa/hq5h76
-	H8aBzgtSqSv+msgx8D+IRfO2uAdR0kIz33ZHnOF2dNgx97GBZvlmSFahNLRiXryvrObNrMhukgX
-	vyLZefVLLjHFkVfZv0LKxhrC6qrOi+N5KdMQ4vJcbn79BWp+sJ7atWAxLE+qCuAhusxLYxn3tzO
-	+7Q8KUak6QahmhxSM0Nvz+BGTAt9yWAIhKJzltWRhzdDzgaAgNSnbG57E41ZYO/by6yW+bmcRF7
-	TRjyBdLYwQuE+3Z+/cYIwprCPt00shApbg==
-X-Received: by 2002:a05:6402:274b:b0:6bc:6dae:9b7a with SMTP id 4fb4d7f45d1cf-6bcc125a542mr4597968a12.30.1796644958850;
-        Mon, 07 Dec 2026 04:02:38 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796652665; x=1797257465;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=XIRo1goF6t5yD3GV3otvQjAIR3mRDYtUKsM+FO2bdvc=;
+        b=qrzWDwWL69a3umhuhYjbDiY8Tjbt5+LZj2OBBkVv8cjYxjrWP9Kl+v6PPJJeGfz95e
+         XrWlTHp0Ln1CaX1GtEEBPvEWleilewMqF9fUUw0MRWyx9OyYHcoGAYlUqd1T3golp/Ij
+         j79YS+D3KehPB4zFDjrapKEdvtWio43jtE5JRzEEbovl4HivYvdLuFmOAsAhwauxHA/c
+         TnaeeLGMrcHLNnKnV1Ww0EgzQMP+mn+po3qI0q7odrppBnTtNk2cQM8VlT7bKb3LPzCu
+         fMdWM4oyr4P92dCQUA+Mqzj8uMHj4cvONv8r0s/IE2hfAs5KrxpMm0eMoLEu2AM7WSqA
+         1zVg==
+X-Gm-Message-State: AB4q+uG6m5S3mSmb25ZPVMlt8wjSEuyxIqYCTVmSxXnMIffVnCPxZ6bN
+	c91q9CRR2l5e2y/WFVeGzW3vocH2f6MVRwvOfMUThmBNZU3GB2VNwPx0TktOMoXD
+X-Gm-Gg: AZFdTZf+k8/4BL/N8EjKHJhW9M9hhsstVhSeQS4q3cj8zx/KlsMI6fEQtDw6YC5MYzE
+	khl21AewkDXlgfZSx1XQzS95PkTH+NsuYDWj0pXW8yT+iT8S/yWGsYsvYggxCa9g0rwAkeeBfXj
+	FBEOA91UGi/RQ2V7eExtPaiAuvAnrS8nJYVUIbibpABWMlfE2UZ+TYiMMykEXjZTcF1/RUVU3Jk
+	qyh8GbjN8J1Uots0vezzP68eDUWdQJir6AuANm9VXEpnoKAY1ZAE0X4QZk0jSDTxvJ8tEFjqpjr
+	iVVw36KQ9AjEVrn8FH913DT2rZKgGhjy7zlCce0CWxAHt+w5VUgmJtIm2EnfNZBDfWCrX9FEYn0
+	g60gNsZD/yEUIVBiM1zkoIbV8HzO7JvvxChfyH/il2ooOFy/ZlBVh4nxKv5MgWYXODVK6VZAsGw
+	kvWBz3hVCJT0mK8QD/YQFW/gz0JQdNjB6eyVw8k4Cy+BkyFZELWV5cyAl14lgQ6jbb5tLCEQyp0
+	InWhlTH9Mh8yfFpcAgPw3/Xe+RAPiJsCHMitYFHgS2n6uWCHSCMFA0IP4nIa6gEzVrdG57wXlwo
+	qq7K0qsiqlG5Mcc59g+Zpkc7YHoOMLbnKA==
+X-Received: by 2002:a05:6000:2c04:b0:4ad:2699:74ec with SMTP id ffacd0b85a97d-4d1e9c157bfmr20992579f8f.39.1796652664638;
+        Mon, 07 Dec 2026 06:11:04 -0800 (PST)
 Received: from gentoo ([95.161.223.236])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4dce37dc3aesm250637f8f.42.2026.12.07.04.02.37
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1738cfa05sm25067004f8f.35.2026.12.07.06.11.03
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 04:02:38 -0800 (PST)
+        Mon, 07 Dec 2026 06:11:03 -0800 (PST)
 From: Alexander Shiyan <eagle.alexander923@gmail.com>
 To: barebox@lists.infradead.org
 Cc: Alexander Shiyan <eagle.alexander923@gmail.com>
-Subject: [PATCH 23/30] arm64: fix adr expression for the start of the image
-Date: Mon,  7 Dec 2026 15:01:58 +0300
-Message-ID: <20261207120205.1383217-24-eagle.alexander923@gmail.com>
+Subject: [PATCH] mfd: rk808: support the standard system-power-controller property
+Date: Mon,  7 Dec 2026 17:10:58 +0300
+Message-ID: <20261207141058.2166034-1-eagle.alexander923@gmail.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261207120205.1383217-1-eagle.alexander923@gmail.com>
-References: <20261207120205.1383217-1-eagle.alexander923@gmail.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_040241_621347_8199CA13 
-X-CRM114-Status: GOOD (  17.00  )
+X-CRM114-CacheID: sfid-20261207_061106_614797_F24041D0 
+X-CRM114-Status: GOOD (  10.94  )
 X-Spam-Score: -1.9 (-)
 X-Spam-Report: Spam detection software, running on the system "bombadil.infradead.org",
  has NOT identified this incoming email as spam.  The original
@@ -125,15 +122,18 @@ X-Spam-Report: Spam detection software, running on the system "bombadil.infradea
  similar future email.  If you have any questions, see
  the administrator of that system for details.
  
- Content preview:  clang's integrated assembler rejects adr x1, _text - . with
-    "invalid symbol kind for ADR relocation": adr only accepts a plain symbol
-    or a local label, the subtraction is left for the linker and the expression
-    ends up as a relocation the assembler cannot [...] 
+ Content preview:  DT prefix-less "system-power-controller" is the standard property
+    described in dts/Bindings/power/power-controller.txt. Linux made it the preferred
+    spelling in 2a46cd97f401 ("mfd: rk8xx: Add support f [...] 
  
  Content analysis details:   (-1.9 points, 5.0 required)
  
   pts rule name              description
  ---- ---------------------- --------------------------------------------------
+ -0.0 RCVD_IN_DNSWL_NONE     RBL: Sender listed at https://www.dnswl.org/, no
+                             trust
+                             [2a00:1450:4864:20:0:0:0:436 listed in]
+                             [list.dnswl.org]
   0.0 SPF_HELO_NONE          SPF: HELO does not publish an SPF Record
  -0.0 SPF_PASS               SPF: sender matches SPF record
  -0.1 DKIM_VALID_AU          Message has a valid DKIM or DK signature from author's
@@ -142,10 +142,6 @@ X-Spam-Report: Spam detection software, running on the system "bombadil.infradea
  -0.1 DKIM_VALID_EF          Message has a valid DKIM or DK signature from
                              envelope-from domain
  -0.1 DKIM_VALID             Message has at least one valid DKIM or DK signature
- -0.0 RCVD_IN_DNSWL_NONE     RBL: Sender listed at https://www.dnswl.org/, no
-                             trust
-                             [2a00:1450:4864:20:0:0:0:536 listed in]
-                             [list.dnswl.org]
  -1.9 BAYES_00               BODY: Bayes spam probability is 0 to 1%
                              [score: 0.0000]
   0.0 FREEMAIL_FROM          Sender email is commonly abused enduser mail provider
@@ -168,7 +164,7 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/barebox>,
 Sender: "barebox" <barebox-bounces@lists.infradead.org>
 X-Spamd-Result: default: False [-11.41 / 15.00];
 	KNOWN_LIST_ID(-5.00)[barebox.lists.infradead.org];
-	BAYES_HAM(-3.00)[99.99%];
+	BAYES_HAM(-3.00)[99.98%];
 	DWL_DNSWL_MED(-2.00)[infradead.org:dkim];
 	DMARC_POLICY_ALLOW(-0.50)[gmail.com,none];
 	RCVD_DKIM_ARC_DNSWL_MED(-0.50)[];
@@ -180,7 +176,7 @@ X-Spamd-Result: default: False [-11.41 / 15.00];
 	MIME_GOOD(-0.10)[text/plain];
 	HAS_LIST_UNSUB(-0.01)[];
 	RCVD_COUNT_THREE(0.00)[4];
-	DWL_DNSWL_NONE(0.00)[gmail.com:dkim];
+	ARC_SIGNED(0.00)[pengutronix.de:s=20260414:i=1];
 	RCVD_TLS_LAST(0.00)[];
 	RCPT_COUNT_TWO(0.00)[2];
 	TO_DN_SOME(0.00)[];
@@ -190,7 +186,7 @@ X-Spamd-Result: default: False [-11.41 / 15.00];
 	ARC_NA(0.00)[];
 	MIME_TRACE(0.00)[0:+];
 	DKIM_TRACE(0.00)[lists.infradead.org:+,gmail.com:+];
-	RCVD_IN_DNSWL_NONE(0.00)[2a00:1450:4864:20::536:received];
+	RCVD_IN_DNSWL_NONE(0.00)[2a00:1450:4864:20::436:received];
 	RECEIVED_SPAMHAUS_PBL(0.00)[95.161.223.236:received];
 	MID_RHS_MATCH_FROM(0.00)[];
 	PREVIOUSLY_DELIVERED(0.00)[barebox@lists.infradead.org];
@@ -201,68 +197,49 @@ X-Spamd-Result: default: False [-11.41 / 15.00];
 	RCVD_VIA_SMTP_AUTH(0.00)[];
 	FORGED_RECIPIENTS_MAILLIST(0.00)[];
 	TAGGED_RCPT(0.00)[];
-	ARC_SIGNED(0.00)[pengutronix.de:s=20260414:i=1];
+	DWL_DNSWL_NONE(0.00)[gmail.com:dkim];
 	ASN(0.00)[asn:7247, ipnet:2607:7c80:54::/48, country:US];
 	FORGED_SENDER_MAILLIST(0.00)[]
 X-Rspamd-Action: no action
-X-Rspamd-Queue-Id: DA60C2017DC
+X-Rspamd-Queue-Id: 6891E201911
 X-Rspamd-Server: mx1
-X-Stat-Signature: ci1ij3fourfu63x47xdixmmpyrtdrwkq
+X-Stat-Signature: jswjgt71jj9qndbbc1qyaxs35oha8jp8
 
-clang's integrated assembler rejects
+DT prefix-less "system-power-controller" is the standard property described
+in dts/Bindings/power/power-controller.txt. Linux made it the preferred
+spelling in 2a46cd97f401 ("mfd: rk8xx: Add support for standard
+system-power-controller property"), and all upstream Rockchip board DTs
+already use it: rk3568-easepi-r1, rk3588-turing-rk1, rk3568-radxa-cm3i,
+rk3588-rock-5-itx, rk3588-quartzpro64 and others.
 
-  adr x1, _text - .
+In barebox the driver only tests the vendor-prefixed name, so on these
+boards the RK8xx poweroff handler is registered with the plain default
+priority instead of the boosted one.
 
-with "invalid symbol kind for ADR relocation": adr only accepts a plain
-symbol or a local label, the subtraction is left for the linker and the
-expression ends up as a relocation the assembler cannot encode.
+Ported from Linux commit 2a46cd97f401 ("mfd: rk8xx: Add support for
+standard system-power-controller property").
 
-The intent is to load the address of _text into x1 so that the stack
-grows down from the start of the binary. adr x1, _text does exactly
-that: _text points at the ._text section, which the linker script places
-right after .image_start with the location counter at its start, so the
-value is the same one the subtraction was trying to compute relative to
-the program counter, and the assembler can encode it directly.
-
-The same construct is used for the Samsung Exynos entry point, fix it
-there as well.
-
-Fixes: cf7081c0771f ("ARM64: board-dt-2nd: grow stack down from start of binary")
-Fixes: b88ced1955e6 ("ARM: boards: add support for Samsung Galaxy S8 (dreamlte)")
 Signed-off-by: Alexander Shiyan <eagle.alexander923@gmail.com>
 ---
- arch/arm/boards/samsung-exynos/entry.S | 2 +-
- arch/arm/cpu/board-dt-2nd-aarch64.S    | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ drivers/mfd/rk808.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/arch/arm/boards/samsung-exynos/entry.S b/arch/arm/boards/samsung-exynos/entry.S
-index e9607f9f74..c40ceb37cd 100644
---- a/arch/arm/boards/samsung-exynos/entry.S
-+++ b/arch/arm/boards/samsung-exynos/entry.S
-@@ -21,7 +21,7 @@ ENTRY("start_exynos")
- 	.int   0                   /* reserved (PE-COFF offset) */
- 	.asciz "barebox"	   /* unused for now */
- 2:
--	adr x1, _text - .
-+	adr x1, _text
- 	mov sp, x1
- 	/* Stack now grows into the 0x80000 image load offset specified
- 	 * above. This is more than enough until FDT /memory is decoded.
-diff --git a/arch/arm/cpu/board-dt-2nd-aarch64.S b/arch/arm/cpu/board-dt-2nd-aarch64.S
-index 2ea13d20b4..bfe18dcfce 100644
---- a/arch/arm/cpu/board-dt-2nd-aarch64.S
-+++ b/arch/arm/cpu/board-dt-2nd-aarch64.S
-@@ -22,7 +22,7 @@ ENTRY("start_dt_2nd")
- 	.int   .Lpe_header_offset  /* reserved (PE-COFF offset) */
- 	.asciz "barebox"	   /* unused for now */
- 2:
--	adr x1, _text - .
-+	adr x1, _text
- 	mov sp, x1
- 	/* Stack now grows into the 0x80000 image load offset specified
- 	 * above. This is more than enough until FDT /memory is decoded.
+diff --git a/drivers/mfd/rk808.c b/drivers/mfd/rk808.c
+index d55bf10155..245d75e7fd 100644
+--- a/drivers/mfd/rk808.c
++++ b/drivers/mfd/rk808.c
+@@ -356,7 +356,8 @@ static int rk8xx_probe(struct device *dev, int variant, struct regmap *regmap)
+ 	rk808->poweroff.poweroff = rk808_poweroff;
+ 	rk808->poweroff.priority = 200;
+ 
+-	if (of_property_read_bool(np, "rockchip,system-power-controller"))
++	if (of_property_read_bool(np, "system-power-controller") ||
++	    of_property_read_bool(np, "rockchip,system-power-controller"))
+ 		rk808->poweroff.priority += 100;
+ 
+ 	poweroff_handler_register(&rk808->poweroff);
 -- 
-2.54.0
+2.56.1
 
 
 
