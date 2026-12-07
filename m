@@ -1,17 +1,17 @@
-Delivery-date: Mon, 07 Dec 2026 13:07:10 +0100
+Delivery-date: Mon, 07 Dec 2026 13:07:11 +0100
 Received: from mx1.white.stw.pengutronix.de ([2a0a:edc0:0:b01:1d::107])
 	by lore.white.stw.pengutronix.de with esmtps  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.96)
 	(envelope-from <barebox-bounces+lore=pengutronix.de@lists.infradead.org>)
-	id 1xaXUs-007I4u-1a
+	id 1xaXUs-007I5C-2w
 	for lore@lore.pengutronix.de;
-	Mon, 07 Dec 2026 13:07:10 +0100
+	Mon, 07 Dec 2026 13:07:11 +0100
 Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPS id EA5E920002C
-	for <lore@pengutronix.de>; Mon, 07 Dec 2026 13:07:09 +0100 (CET)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPS id 687B62024B9
+	for <lore@pengutronix.de>; Mon, 07 Dec 2026 13:07:10 +0100 (CET)
 Authentication-Results: mx1.white.stw.pengutronix.de;
-	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=MypqWMGo;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=0rwYr2dt;
+	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=IlXiyXTh;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=B2uVo0As;
 	spf=pass (mx1.white.stw.pengutronix.de: domain of "barebox-bounces+lore=pengutronix.de@lists.infradead.org" designates 198.137.202.133 as permitted sender) smtp.mailfrom="barebox-bounces+lore=pengutronix.de@lists.infradead.org";
 	dmarc=pass (policy=none) header.from=gmail.com
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
@@ -21,23 +21,23 @@ ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:list-id:list-help:
 	 list-unsubscribe:list-subscribe:list-post:dkim-signature;
-	bh=2MnYIHhI0+llv1758vLq5vkafW47FY/H7YANholL6G8=;
-	b=GE9fqjUn3DhRnsnROm+Ps1aVR95ZiHcfSGHpU/RppItX+DPUMyP4Rxb2U4ZZg9fI3dSCNv
-	Uz/HZfWrgmdIagyBcrKb5qzwZA632f797h6Ov3W/XOjHiN+U1HOEN2cgSxpzEkgfTONAz8
-	QJ5JgvRFQwa4xxXbj7kETb4SVwPtf8zfyY0UdwsIthdiscozRuE0LB1NmSWrIJ1F+xeiBe
-	ZTT29MMme4k0lNQAh3z/q1GpJ02jO1eAL/hdHKNSSt3UE8wrGCUHvBheJzU764jyIuEsdZ
-	X4JEiTKn2JT13XI1cHNb/pycy+UZLXTkM1VUbdf0/q9XLw+EcS8Q6jGC9IfHHA==
+	bh=ZyYGL7LaEOeqso/8lIr+yhKslJTIgBxGtgQT1N39tuY=;
+	b=e6ZZrp6iXCsyZ/ny+HCH4zA4TQ4LBABgYSv1cuq01C+PhiWkPLaI/mSJhej8aN1eG3lnEG
+	RP1zHDr7fYy9M012ye7fvzAT8wQ+2fRvg0J4y+B3FOYXsjIYhBG7axj/ZnlVpyc58EMAMR
+	bfGYaPM757lAt7tuXSbT0RQrJb7c+iNR+GzCyi9TAuGgLMCKkvs1Xj/BA6Q4EwBCwEe0jk
+	mhcHgRSRa1hbSlJdc+zcOHVBjW9R6Pzegq4J/4SfC1uHPlAplYs/QgJ/xYJi8ouEZva2Jv
+	uWwQPF0HMpcIGs+Wchs1VZIhz7KruBh1VsyiHQBw2soHBWQvnj0ScLKE92j5NA==
 ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796645230; a=rsa-sha256;
 	cv=none;
-	b=LKPsX6MrNKG6PZ5d+MrOpoXFPBSJOHYI/QnoP/b8mwOAU0PiN3V0WJPb+1TL9C5PjnRUa5
-	bYUasCTRDg+56yDijmlb55ywS9TT5SDgavSi7yzhBJ+dY5I3LADW5pcEgGngPnsuNCtdwu
-	mbgGjVkF56tb/IeznaID4FUTvzmXgBavhCjN0JJDJ3qVxdYswCnpanYG/R0uT1Y8O3hjGD
-	4prV3DQTJzgH7KcWELHRZPrqNUq7bISuI+W07gqeMQHZ3+AjkxIuvaBCKttBPZRZx9fMdx
-	EHw5JHz/gHQJ+ZVhL3SnKt/in/W245d2VU3oMRXwJNjl63xLniyH2K73y4OlSw==
+	b=LBg0FmleiNdOG+fdtFkAwERdwD6PGM5ZGkgaFcMHiNPRnB5mJvxuAAy70uIyzP8Cgy5CXw
+	IP8L9WG46dw5DSKFs0WzIa/xA908TaEsEr4Jm4k4basdoj97NJ2Td8NyxEV6B1IfWPjLo1
+	rvavdng2yTyCUi7f9clA5De0EAfaxVyyzzf2O8Gxu2fZg0TsFQfn+tBXrCuwRCGCwpdBns
+	kg3QpcQoRP4UXigwy9nVSPAWNXpDyy3whp6An/5ampst5/HTxX3fqpGWux7r2SUgdbb0hQ
+	lT6zxy/NXkcA2enePBiaf65P8yaMhL4VTdxTN/CxBR9JZ3vnxAORjEF9Csf5Pg==
 ARC-Authentication-Results: i=1;
 	mx1.white.stw.pengutronix.de;
-	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=MypqWMGo;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=0rwYr2dt;
+	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=IlXiyXTh;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=B2uVo0As;
 	spf=pass (mx1.white.stw.pengutronix.de: domain of "barebox-bounces+lore=pengutronix.de@lists.infradead.org" designates 198.137.202.133 as permitted sender) smtp.mailfrom="barebox-bounces+lore=pengutronix.de@lists.infradead.org";
 	dmarc=pass (policy=none) header.from=gmail.com
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
@@ -46,78 +46,78 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=2MnYIHhI0+llv1758vLq5vkafW47FY/H7YANholL6G8=; b=MypqWMGopq/wUk
-	mMsOlIINL5yoPQblfJ/9lvHP88HYUVhauY4OswQ6eanhqJVNVHu8j0Ch1uAhPZY7+btrXaPiePKeq
-	oc1PL6IzeEExftqy0Ni2uWxrA842WGoh2mEuu/nd38k/pR/jLqb5J0//btoSj4PNAh6bObnU2bLvE
-	upiJWPJVWdnJYFXtN5ZTQ5GL0XMVtXYD0+ZDxnSo/bfGjjwdcl9DG2R6hqO4Qh1b7lSQoSorGQNIl
-	S1G8GIcQrhrCX+xUPtwH9qVmEafcbI0JyZ7ha3CDyXV49HVDIDo2KcR5DA8VA2rfYLFWdwe+iEuiJ
-	iJkaS+CbFrOApqk0MpWQ==;
+	List-Owner; bh=ZyYGL7LaEOeqso/8lIr+yhKslJTIgBxGtgQT1N39tuY=; b=IlXiyXTh3Tzr6u
+	sfwNZc10MZBGlSQkU+shOCnOLMQrdViXD2dy/FzCtl0ItPh55xD0eLdJxPtb+WoEDAVaDWQ8cQ1Gb
+	KiWS6/ry+jfoE1AQGHKeUuZyLq/Ghaz+wZUHVNArRgHjg6j2wy6aRCXrqkEykF7UVSlaAR6ZF53R9
+	sXlxPSBrdtZZYMGAD+V/xQ2Iy49GuW6iF6RBDg/WkNNtxP6AncdpC6FccuV00O6ggecWD6bX1TB/Q
+	nkkZFSMnMnPGSStdhYZXwveU4MwkEH/zvS/rrZWR7WYhc6TxbsKKIRSLsfBZw+ahO+sk8sZ3dxpiP
+	2ntf3MStZ6mcjZH3W+Rw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaXQL-00000005V18-0VPZ;
-	Mon, 07 Dec 2026 12:02:29 +0000
-Received: from mail-ej1-x630.google.com ([2a00:1450:4864:20::630])
+	id 1xaXQN-00000005V7M-3W91;
+	Mon, 07 Dec 2026 12:02:31 +0000
+Received: from mail-wr1-x433.google.com ([2a00:1450:4864:20::433])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaXQI-00000005UsA-2doe
+	id 1xaXQL-00000005UyW-039K
 	for barebox@lists.infradead.org;
-	Mon, 07 Dec 2026 12:02:27 +0000
-Received: by mail-ej1-x630.google.com with SMTP id a640c23a62f3a-c5545be03dcso191217266b.2
-        for <barebox@lists.infradead.org>; Mon, 07 Dec 2026 04:02:26 -0800 (PST)
+	Mon, 07 Dec 2026 12:02:30 +0000
+Received: by mail-wr1-x433.google.com with SMTP id ffacd0b85a97d-492f0a1b685so2828187f8f.0
+        for <barebox@lists.infradead.org>; Mon, 07 Dec 2026 04:02:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796644943; x=1797249743; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1796644947; x=1797249747; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=2MnYIHhI0+llv1758vLq5vkafW47FY/H7YANholL6G8=;
-        b=0rwYr2dtMKZ9V5wc3ew+R/GPH9WnPm48C654ui0rWEtECe7RpohPav0JOX42m1i9w2
-         bD2fHFbXT+d4W+I1PDVs+kXEs0cBHSRyncM3/DU9wyQa+ljVsjgaj/kutdRaNZBEiO6i
-         be0xLPFaAAUmPXjRlV4wvj1WNsHBAT+PzjBeOAQ/V+naGzMgfFukAhvhhJmP0IUsw727
-         opGUPIXGwbqDJQ9vkHmCfdUK0QvtB6qu1qB/yuGF4072P53mAigPRIpZ88demw8UcLDn
-         ecu8n2c7Rr2GVaYrgnxtZMbEBvyJ/gIukZtbGIRYi8nAYzRuNQjNudwFsFS9u2USgh6m
-         AJJA==
+        bh=ZyYGL7LaEOeqso/8lIr+yhKslJTIgBxGtgQT1N39tuY=;
+        b=B2uVo0Asp3V5V200vq9wjATSCJhZ8FvCRU2gesUCvps6DVuPpt7+jB6ajPdUlC/NI1
+         Pt7BWT5fGTD/KeCYwqDFSWrlQa2A8Y0CapuwOziLDiYJvxhmKgbmW9gmnHo9EtcgtqX3
+         LskvxwiUUONF0UNXXsFvS4/29G5lsGw8TGaINS8LB55KllLhti0zul0Ml1lU1qPXDTk9
+         J0bl5jbXejlsoe5UzILe5DQKs1KM+EERG1hAL58JSMWPTzLhraEd8osTW0YWjZ2/Mt5l
+         2mBlHInlzFoiDKhAqzNC4dxXNhQInvqWWhbFN5y8vg7fQX61Ih4DDr+FwojqTjK8OqQu
+         gU+g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796644943; x=1797249743;
+        d=1e100.net; s=20260707; t=1796644947; x=1797249747;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=2MnYIHhI0+llv1758vLq5vkafW47FY/H7YANholL6G8=;
-        b=mfxG9LmsguvEF4vFZUQW5TJtzNwV7FZ/yQ1DndaY+dfmyKlg8mggWsjk8z8Fd1Kxoj
-         i40CdZnqZAMLzttG003GUEwLuy7pGiVbo+RW92zpGUE0eNN/bWARaeiqNXlRYbBnc4n/
-         Ks8vDWgS+0hoXsmcDWKnSLFfXWbcefyWvCizA84R+05g0nDHtVAfF1KaZ86F+sMVq3Pn
-         PwpqaFqNTSpEP3TegtXGLQrmbiNpUAVyr9uo9ge8kR7NPh87KHC7mBQFOVzjB+IlUZPj
-         uDfjyKDDLsZplfw3JQv91l3oE/sq2jdVka5vo0l+SvPBS5rntBJ87guzrO9cX+59IqEp
-         ed6A==
-X-Gm-Message-State: APuU4Z/hi9GQ3QChC958xkqzzuR6FuExfpg+c2K6V3SMnRXDcvLQOf8+
-	ciCh1mZKYRgewdURxeALCVu3wMngrpT+BUy/9WVMP9ntELcDxQLe+oNR0unQMe08
-X-Gm-Gg: AZFdTZcySzerlOYcNu8gJV0nOJZ5FjgP3w/rsjN4EVy0IY99CSkGFCsEPfq77Z0lkze
-	SjPB0Rx9zAst3utVVWOlEMwdxY+nUqBAwqxTC4XOFPxb6QRlddKHBSwkxhqsrjdYIc62C/aLCp2
-	16X30JKaZa3py+Vmbbl6Xl/zj/bzfHgTxtvqnVZPF7ony5WHjy5xC3Dd1NlNXsLujQ3PbNFIbI3
-	D3h+AaZUOe8TXEXHSJeTqWQF9+/N2opArIYGoZY4P46lpnO2NOCoFM+LY2+goMauc41OKJWOz0G
-	4kvDQyZk8flOoHWvpdBErJXWve4dhyTM6bqxDT6wRuEDAxXV9hMwPKL/v+3TFxko25UnTLquuD2
-	aZUZeYD7xLioYdUrtmWZko1ohzVDH3ygQtN00aCxgJz7ENXf7c8RQwGgIDTXJjpBLu+dosNPr1q
-	MKLh4YcoK4xe+/8eS7XbOACTjC4TRbMYlcS5TF3tgqgcI8yo3AgquUj0+IN2BzAOjhyy31Gz/8Q
-	jD/yUfi1PSw/AqGk1ZFvSFuCYxU1wbz8OFhslavMvxS1EUqUYfEH74BnEiiWpqZY2L9nfMO+NDD
-	T8Lq0NwP4kYZP7kgVl5xCcjz/9SPu4PHBeFC44Q6Iw==
-X-Received: by 2002:a17:906:c149:b0:c49:b393:f1ab with SMTP id a640c23a62f3a-c526247028cmr616684366b.30.1796644942391;
-        Mon, 07 Dec 2026 04:02:22 -0800 (PST)
+        bh=ZyYGL7LaEOeqso/8lIr+yhKslJTIgBxGtgQT1N39tuY=;
+        b=brzn5mYItx6YD6YetiABmifBSdyDZzJCA5hfRCT9omlT6AUV4gmsBdPknJb3V4YBD2
+         ABQ8th/JJQrvs0OKLm4nWSoKjOz1eNEjLOk/II9xHSV0MyoDVwaYMt97qw2ROyiSIfSk
+         w9aZfksmwjc9+1c+nv4R+JBmIxRvI12wkPdRn0o53ap4XPCrWSkjXgu79LZg9TQZjnhu
+         eu6Ps2x/9tKmI4KNp5o6orRavc33oE99yBZ7kuDdfL7yFtRZtVa2+PdjLTtsrDGHZhXm
+         6BzSeKgAjTKtdUi0MdJJQttJPdDs0b8K3aAhWDv3ACC2qyALO0ZBki6Di7NbvmD1GOzc
+         fcwg==
+X-Gm-Message-State: AB4q+uEMMQblwute1uOd4UNZvEq2wrTvJi3tQYP0U9QA5byhu1I2tIMP
+	e1fGSq0Qzy4QYBtmDpuxgiHyVxfAOeSjBWwEm8+yTGfqx4R3H/FW4dPTGi0M0Sdn
+X-Gm-Gg: AZFdTZd0h2chHHwKLX5416fUxn3WudCdNj6YVk87qzYYzSvSTu5kSYahxCTCMt/A647
+	n11WPOroa0Ix+WBHbDx+ATsiunG3chBPtPpPvlo1Dp//E3Dtz1NO/sHUnyl+aWzGt7RYfyq3618
+	C072BghjePAU+tPtOapIQkbegZb+B/NbLif+HKt0FXP9ExcKjC87YDnfu1uXDlYYvufrOl2FAIj
+	gvHEb0Uu2dZcSmU84uCYCDUrrFFcY8vBDYLW3ySw4aJZRVQF4C/AD7B4PIxoWK0J3y/CMrYeDe4
+	bDfRn/ulA+QSh5/hOVstIkzAuzoSIETkw44Lxle2YDJR+ZByGM0U0dmYBLCC2n5xCFGxCmlN24V
+	t+EmxiBqpXx4kacClIwcf1lw3KE1GOLWdKkphU1u0T75A/iTzfkG08Jw3aBNcR+deFzQnoBiCkA
+	NNvvGyP+SXbbUdeMyGwObV/VECtvHrELpPHf8B5m5DVdNU/+sIBd13yo/qJJclbFZJ81ghwS5mk
+	HnmimjMNCcbW5q0L935Mf5Wf3nmyfiKqcfS4HX/49l1YBRtE9BQ7QhVn9Hd+r2+VZN2DDMdMUyj
+	M2o/GfTSvSSjwZMOTFWmz6+cGyYbpaUbHw==
+X-Received: by 2002:a05:6000:1866:b0:4a7:c7bb:5291 with SMTP id ffacd0b85a97d-4d1e89e5bc9mr19470582f8f.19.1796644946674;
+        Mon, 07 Dec 2026 04:02:26 -0800 (PST)
 Received: from gentoo ([95.161.223.236])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4dce37dc3aesm250637f8f.42.2026.12.07.04.02.20
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4dce37dc3aesm250637f8f.42.2026.12.07.04.02.25
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 04:02:20 -0800 (PST)
+        Mon, 07 Dec 2026 04:02:25 -0800 (PST)
 From: Alexander Shiyan <eagle.alexander923@gmail.com>
 To: barebox@lists.infradead.org
 Cc: Alexander Shiyan <eagle.alexander923@gmail.com>
-Subject: [PATCH 10/30] rtc: test the symbol that guards rtc_nvmem_register()
-Date: Mon,  7 Dec 2026 15:01:45 +0300
-Message-ID: <20261207120205.1383217-11-eagle.alexander923@gmail.com>
+Subject: [PATCH 13/30] kconfig: fix discarded const qualifiers in confdata.c
+Date: Mon,  7 Dec 2026 15:01:48 +0300
+Message-ID: <20261207120205.1383217-14-eagle.alexander923@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261207120205.1383217-1-eagle.alexander923@gmail.com>
 References: <20261207120205.1383217-1-eagle.alexander923@gmail.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_040226_696898_FE2106DE 
-X-CRM114-Status: GOOD (  12.08  )
+X-CRM114-CacheID: sfid-20261207_040229_120881_44204050 
+X-CRM114-Status: GOOD (  12.00  )
 X-Spam-Score: -1.9 (-)
 X-Spam-Report: Spam detection software, running on the system "bombadil.infradead.org",
  has NOT identified this incoming email as spam.  The original
@@ -125,18 +125,14 @@ X-Spam-Report: Spam detection software, running on the system "bombadil.infradea
  similar future email.  If you have any questions, see
  the administrator of that system for details.
  
- Content preview:  include/linux/rtc.h only declares rtc_nvmem_register() as
-   a prototype under CONFIG_NVMEM, but the implementation in drivers/rtc/nvmem.c
-    is built with CONFIG_RTC_NVMEM. RTC_NVMEM is a user visible opti [...] 
+ Content preview:  glibc 2.43 provides a C23 type-generic strchr() overload when
+    _GNU_SOURCE is defined, which barebox preincludes for all host programs via
+    scripts/include/defines.h. With the const-qualified input, the [...] 
  
  Content analysis details:   (-1.9 points, 5.0 required)
  
   pts rule name              description
  ---- ---------------------- --------------------------------------------------
- -0.0 RCVD_IN_DNSWL_NONE     RBL: Sender listed at https://www.dnswl.org/, no
-                             trust
-                             [2a00:1450:4864:20:0:0:0:630 listed in]
-                             [list.dnswl.org]
   0.0 SPF_HELO_NONE          SPF: HELO does not publish an SPF Record
  -0.0 SPF_PASS               SPF: sender matches SPF record
  -0.1 DKIM_VALID_AU          Message has a valid DKIM or DK signature from author's
@@ -152,6 +148,10 @@ X-Spam-Report: Spam detection software, running on the system "bombadil.infradea
   0.2 FREEMAIL_ENVFROM_END_DIGIT Envelope-from freemail username ends in
                              digit
                              [eagle.alexander923(at)gmail.com]
+ -0.0 RCVD_IN_DNSWL_NONE     RBL: Sender listed at https://www.dnswl.org/, no
+                             trust
+                             [2a00:1450:4864:20:0:0:0:433 listed in]
+                             [list.dnswl.org]
  -0.0 DMARC_PASS             DMARC pass policy
 X-BeenThere: barebox@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -167,82 +167,86 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/barebox>,
 Sender: "barebox" <barebox-bounces@lists.infradead.org>
 X-Spamd-Result: default: False [-11.41 / 15.00];
 	KNOWN_LIST_ID(-5.00)[barebox.lists.infradead.org];
-	BAYES_HAM(-3.00)[100.00%];
+	BAYES_HAM(-3.00)[99.99%];
 	DWL_DNSWL_MED(-2.00)[infradead.org:dkim];
 	DMARC_POLICY_ALLOW(-0.50)[gmail.com,none];
 	RCVD_DKIM_ARC_DNSWL_MED(-0.50)[];
 	R_MISSING_CHARSET(0.50)[];
-	R_SPF_ALLOW(-0.20)[+mx:c];
-	R_DKIM_ALLOW(-0.20)[lists.infradead.org:s=bombadil.20210309,gmail.com:s=20260707];
-	MAILLIST(-0.20)[mailman];
 	RCVD_IN_DNSWL_MED(-0.20)[198.137.202.133:from];
+	R_SPF_ALLOW(-0.20)[+mx:c];
+	MAILLIST(-0.20)[mailman];
+	R_DKIM_ALLOW(-0.20)[lists.infradead.org:s=bombadil.20210309,gmail.com:s=20260707];
 	MIME_GOOD(-0.10)[text/plain];
 	HAS_LIST_UNSUB(-0.01)[];
-	RECEIVED_HELO_LOCALHOST(0.00)[];
+	PREVIOUSLY_DELIVERED(0.00)[barebox@lists.infradead.org];
 	RCVD_COUNT_THREE(0.00)[4];
 	RCPT_COUNT_TWO(0.00)[2];
-	ARC_NA(0.00)[];
-	PREVIOUSLY_DELIVERED(0.00)[barebox@lists.infradead.org];
-	TO_DN_SOME(0.00)[];
-	ARC_SIGNED(0.00)[pengutronix.de:s=20260414:i=1];
+	RECEIVED_HELO_LOCALHOST(0.00)[];
 	MIME_TRACE(0.00)[0:+];
-	DWL_DNSWL_NONE(0.00)[gmail.com:dkim];
+	TO_DN_SOME(0.00)[];
+	RCVD_IN_DNSWL_NONE(0.00)[2a00:1450:4864:20::433:received];
+	ARC_NA(0.00)[];
+	ARC_SIGNED(0.00)[pengutronix.de:s=20260414:i=1];
 	FREEMAIL_FROM(0.00)[gmail.com];
 	RCVD_TLS_LAST(0.00)[];
 	FROM_HAS_DN(0.00)[];
 	FREEMAIL_CC(0.00)[gmail.com];
 	MID_RHS_MATCH_FROM(0.00)[];
+	TAGGED_RCPT(0.00)[];
 	NEURAL_HAM(-0.00)[-1.000];
-	FORGED_SENDER_MAILLIST(0.00)[];
 	RECEIVED_SPAMHAUS_PBL(0.00)[95.161.223.236:received];
 	TAGGED_FROM(0.00)[lore=pengutronix.de];
-	TAGGED_RCPT(0.00)[];
-	ASN(0.00)[asn:7247, ipnet:198.137.202.0/24, country:US];
-	FROM_NEQ_ENVFROM(0.00)[eaglealexander923@gmail.com,barebox-bounces@lists.infradead.org];
 	RCVD_VIA_SMTP_AUTH(0.00)[];
-	RCVD_IN_DNSWL_NONE(0.00)[2a00:1450:4864:20::630:received];
+	DWL_DNSWL_NONE(0.00)[gmail.com:dkim];
+	FROM_NEQ_ENVFROM(0.00)[eaglealexander923@gmail.com,barebox-bounces@lists.infradead.org];
+	ASN(0.00)[asn:7247, ipnet:198.137.202.0/24, country:US];
+	FORGED_SENDER_MAILLIST(0.00)[];
 	FORGED_RECIPIENTS_MAILLIST(0.00)[];
 	DKIM_TRACE(0.00)[lists.infradead.org:+,gmail.com:+]
 X-Rspamd-Action: no action
-X-Rspamd-Queue-Id: EA5E920002C
+X-Rspamd-Queue-Id: 687B62024B9
 X-Rspamd-Server: mx1
-X-Stat-Signature: jc3hs4jjrh6btwcboo7i3azuckydaqer
+X-Stat-Signature: 5df6i49695sdd8y5oou71k61m3xyeyqn
 
-include/linux/rtc.h only declares rtc_nvmem_register() as a prototype
-under CONFIG_NVMEM, but the implementation in drivers/rtc/nvmem.c is
-built with CONFIG_RTC_NVMEM. RTC_NVMEM is a user visible option that
-depends on NVMEM and defaults to y, so with COMPILE_TEST it can be
-switched off while CONFIG_NVMEM stays enabled.
+glibc 2.43 provides a C23 type-generic strchr() overload when
+_GNU_SOURCE is defined, which barebox preincludes for all host programs
+via scripts/include/defines.h. With the const-qualified input, the
+generic returns a const char *, so assigning it to char * discards the
+qualifier. GCC 16 rejects this with -Werror=discarded-qualifiers, and
+every randconfig build that enables CONFIG_WERROR fails while building
+the kconfig bootstrap:
 
-rtc-pcf85063.c then calls the function through what is supposed to be a
-stub, which does not exist because the #else branch was never taken:
+  scripts/kconfig/confdata.c:422:27: error: assignment discards
+  'const' qualifier from pointer target type [-Werror=discarded-qualifiers]
 
-  drivers/rtc/rtc-pcf85063.c: in function `pcf85063_probe':
-  rtc-pcf85063.c:(.text+0x32f): undefined reference to
-      `rtc_nvmem_register'
+sym_name is declared const char * but is never used as a string literal
+and strchr() only takes its input for reading, so make it a plain char *
+like the neighbouring p and val. That keeps the result assignable to p,
+which is dereferenced to split the line in place.
 
-Test CONFIG_RTC_NVMEM instead, matching the Makefile that builds the
-implementation.
-
-Fixes: f3c6b3fb2dd8 ("rtc: add PCF85063 RTC and NVMEM support")
+Fixes: 243abef11b8f ("kconfig: sync with Linux v6.18")
 Signed-off-by: Alexander Shiyan <eagle.alexander923@gmail.com>
 ---
- include/linux/rtc.h | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ scripts/kconfig/confdata.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/include/linux/rtc.h b/include/linux/rtc.h
-index 43c8fb248f..4eaef7c595 100644
---- a/include/linux/rtc.h
-+++ b/include/linux/rtc.h
-@@ -64,7 +64,7 @@ static inline bool is_leap_year(unsigned int year)
- 	return (!(year % 4) && (year % 100)) || !(year % 400);
- }
+diff --git a/scripts/kconfig/confdata.c b/scripts/kconfig/confdata.c
+index 9599a04088..b9c519ac5f 100644
+--- a/scripts/kconfig/confdata.c
++++ b/scripts/kconfig/confdata.c
+@@ -322,10 +322,10 @@ int conf_read_simple(const char *name, int def)
+ 	FILE *in = NULL;
+ 	char   *line = NULL;
+ 	size_t  line_asize = 0;
+-	char *p, *val;
++	char *p, *val, *sym_name;
+ 	struct symbol *sym;
+ 	int def_flags;
+-	const char *warn_unknown, *sym_name;
++	const char *warn_unknown;
  
--#ifdef CONFIG_NVMEM
-+#if IS_ENABLED(CONFIG_RTC_NVMEM)
- int rtc_nvmem_register(struct rtc_device *rtc,
- 		       struct nvmem_config *nvmem_config);
- #else
+ 	warn_unknown = getenv("KCONFIG_WARN_UNKNOWN_SYMBOLS");
+ 	if (name) {
 -- 
 2.54.0
 
