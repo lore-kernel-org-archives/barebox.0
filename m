@@ -1,123 +1,120 @@
 Delivery-date: Mon, 07 Dec 2026 13:03:26 +0100
-Received: from mx1.white.stw.pengutronix.de ([2a0a:edc0:0:b01:1d::107])
+Received: from mx1.white.stw.pengutronix.de ([185.203.200.13])
 	by lore.white.stw.pengutronix.de with esmtps  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.96)
 	(envelope-from <barebox-bounces+lore=pengutronix.de@lists.infradead.org>)
-	id 1xaXRF-007HoG-3C
+	id 1xaXRF-007HoE-38
 	for lore@lore.pengutronix.de;
-	Mon, 07 Dec 2026 13:03:26 +0100
+	Mon, 07 Dec 2026 13:03:25 +0100
 Received: from bombadil.infradead.org (bombadil.infradead.org [IPv6:2607:7c80:54:3::133])
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPS id 4E183205ACC
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPS id 45DD5205AC8
 	for <lore@pengutronix.de>; Mon, 07 Dec 2026 13:03:25 +0100 (CET)
 Authentication-Results: mx1.white.stw.pengutronix.de;
-	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=HErHUQZM;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=REB3LnHE;
+	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=j0nbtxJU;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=u7YqdMU8;
 	spf=pass (mx1.white.stw.pengutronix.de: domain of "barebox-bounces+lore=pengutronix.de@lists.infradead.org" designates 2607:7c80:54:3::133 as permitted sender) smtp.mailfrom="barebox-bounces+lore=pengutronix.de@lists.infradead.org";
 	dmarc=pass (policy=none) header.from=gmail.com
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
 	s=20260414; t=1796645005;
 	h=from:from:sender:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:list-id:list-help:
+	 content-transfer-encoding:content-transfer-encoding:list-id:list-help:
 	 list-unsubscribe:list-subscribe:list-post:dkim-signature;
-	bh=rhlMvXYG4WMVAcb1zDqyuAjefSBee+0Tus3bVzwpu4U=;
-	b=C8j2O/d/ULcfneLJYTe5zZNqA+3QtENZfmoOVshQRMT7w97x/6jvLQpuaeXsnWqUuqT+wt
-	MVnRdzgpJUeUgiod3Xrmqym1YWcfN27+6kIqEtq07Yu03Gc1MEFCVB5bYrDOIjxR8OMW/9
-	odpJuYgY5gcGzxqf4gEcZo/oFqD9hutGlGUlgHlSU5puTjN3J0LxlFUwQXSkt4BwvmQHC1
-	E1D7FGvx6uldhxLcz1xm0A0/BTuzqvJ/Nb3Z5Uzz8u0L6IE1NXh1SDdk+Ce1afMs49ki+H
-	rwNW2UbgpxkMpYJSH8HPh1NBE5mO7HadrCx4qtrA8yFMnrrXYOwwtzoG4jyFfA==
+	bh=LlU9J13zBIInlE/BkS9P6Gszvx+3CR1qFLv3eyxNC4o=;
+	b=GYUFAUxvy2zbI4+W/xloo+hDADWfNFraXajD/umqD10T09TUaue77NATVnv8VtusCUMy6t
+	/Q+scAlCwVq85XiYTRtFTl/I0GUsF9npHMfSQAX8yz90rOMQrKMIBzN4sZP6+4mq3bi591
+	LR4psAg47PdxzL6DIKCiKFozlF6phapAI1mXnbCk7tpM2T9rk60mvZe4kGiNc4+4+0WJJd
+	QloNt96uWYt/eSvu82uZDRL66Uv/7cMR26GIghPxSU36VHdlZG0Vd0925SACBeiq/KA+a6
+	hYThneS9wuT591yBqdgoR8RkFhYn29U4mDyBLrsMeDykeYeMdQ8XQQdgrNv6iw==
 ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796645005; a=rsa-sha256;
 	cv=none;
-	b=dQcaEpJ2QwArYXKd3DYBTDcPaQQNyxK82CfIb2c3OYqnE7Sksz12DnXHn4PtyDUE9u4YkU
-	cO1lpwSP+ELRIJvnBq0ndHlcBpIPz2jp4TKwWH6OoKH4wAuYzEDD3D7chQu4CrA8Jr2lGR
-	BbedWOrV93i+QCUiYrV5ec/DlIpk8QBEo5nkPR/RimCJDuscsBY3pDxRMM36DEvBH5Fys7
-	gGJaKzhDn8RY/aqDFhRh4cojGn8U9kohWvu5A2cFKVN/oCyQouE+H0/QBO6lafhAsq26FV
-	v50jxSgLDzlHoi+lU9OXqVIOOuwCzia8WrB/f31nYNkeoDO4GeQZgmxTmlw3CQ==
+	b=HdzyE65u9oFi4d3AMkxd7Fbklw2VDJZn3aVX93m1McjHFLeqzn6SzyGacIz5Vrs6E89ook
+	QWCwAvysA7tLr799hkpNSi41Dg2lfHOGFwLmVMRS/OETiVLoLOvapo6Ym56n6dNASSduMa
+	a9tu+Hji1KVILBXikrBIGQE5XfRkpAFALHcDWgrW1iH22g5jUoMBmsr8NqmpoHfQcwXtkS
+	eH3fWUjLVG+zV2Ac5rspm+aE4rJxbkSLEyb0rswKvMVPSFRl1Q/OrMc6TOq89YSnx0shTS
+	5yicIs69AyIE9Hl0T1Jq8rrlV0kD296jqJOtW5719nBuwaafU+Hf+wGrEWofxA==
 ARC-Authentication-Results: i=1;
 	mx1.white.stw.pengutronix.de;
-	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=HErHUQZM;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=REB3LnHE;
+	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=j0nbtxJU;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=u7YqdMU8;
 	spf=pass (mx1.white.stw.pengutronix.de: domain of "barebox-bounces+lore=pengutronix.de@lists.infradead.org" designates 2607:7c80:54:3::133 as permitted sender) smtp.mailfrom="barebox-bounces+lore=pengutronix.de@lists.infradead.org";
 	dmarc=pass (policy=none) header.from=gmail.com
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=rhlMvXYG4WMVAcb1zDqyuAjefSBee+0Tus3bVzwpu4U=; b=HErHUQZMzD1odz
-	uZkOAdRUQ7EF5RZH9871UYVaVyHNRVf66CIwJJdMQ0yysORKEirwGiehWOtugnXN8j4aonjT3Eo8y
-	MRtXi2sVZMol35T7XBJgmR5c8btdRtqONHBNzRjaufUX9k1CJCXvEMP/OJiY6w6uXcnK64P+Gchel
-	Ul9Z0cIAhKhmE0Jnqp4oVivi/JlhhF59ZAkK/RG832GjzwXHdcFvp56W0ddafRLhtw4Ie1w8sjEfR
-	DRk/hUuenvv5FZe6ukW5PPkTHBN8u2LjGuGTOw+rYrQxEFFyxoT4O6g3HTydaRhvRIHxqYAqLxd8f
-	LJ+n0s+GPaJYjnig4JMw==;
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=LlU9J13zBIInlE/BkS9P6Gszvx+3CR1qFLv3eyxNC4o=; b=j0nbtxJU5Z5RJSeCpe/Ztlx94k
+	BShici7PPQwvGSEB45+qfz+ITomZ511P9ehRiFAr4tF2fieeoh+jlrXyuRDbw+a6Mp7KmaUfnE3Gq
+	ptAGKtXOBgjDlH+dqYE/CqPD1Fw1OAeTliVwI3iiH92L4coWU3L5hknZkqUgSDmmSmnONQ03YBuTT
+	BqoENTuajoHJS1i0szFTUSieKHLSaKgE8/4+k7iV14Sp2JfoYYXSloXXn/0mPbFoKDjodkFWmCghV
+	ks/FiyzlpXGSsmuDktU/LkB4yr8AilpriDgv+CgwiEoY0kxrdeYuFmll7y2dcCwlhrbzDU6L6nOGr
+	lF2flUuQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaXQC-00000005Uog-2XjD;
-	Mon, 07 Dec 2026 12:02:20 +0000
-Received: from mail-ed1-x52a.google.com ([2a00:1450:4864:20::52a])
+	id 1xaXQ6-00000005Ukm-44hN;
+	Mon, 07 Dec 2026 12:02:14 +0000
+Received: from mail-wr1-x430.google.com ([2a00:1450:4864:20::430])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaXQA-00000005Uls-2XLL
+	id 1xaXQ3-00000005Uk7-08Ot
 	for barebox@lists.infradead.org;
-	Mon, 07 Dec 2026 12:02:20 +0000
-Received: by mail-ed1-x52a.google.com with SMTP id 4fb4d7f45d1cf-6bab377105dso3795019a12.1
-        for <barebox@lists.infradead.org>; Mon, 07 Dec 2026 04:02:18 -0800 (PST)
+	Mon, 07 Dec 2026 12:02:13 +0000
+Received: by mail-wr1-x430.google.com with SMTP id ffacd0b85a97d-48dee593f18so3464708f8f.3
+        for <barebox@lists.infradead.org>; Mon, 07 Dec 2026 04:02:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796644936; x=1797249736; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=rhlMvXYG4WMVAcb1zDqyuAjefSBee+0Tus3bVzwpu4U=;
-        b=REB3LnHEoDbdlPA4W34c9Nm5/VOFa8vXaO7kcH8kh7Jmt0cx1Xrqp1eMlTH/xBiBkZ
-         yuIwrMw+mxo2URip1C9xwrWsa1AZvGanmRSnmNoQG+/Vxv5bTu/PSeGXVt85C7NA2uDx
-         rdW6aACgEoFuYa/1byyVqUzbCrydghmBKeBOaq/S7/9V2t4a7EYyZdZswP71kX6TyhHK
-         444srpoFIOleSunWgMLQGdx1j+gse5j2G1HDTJyJFUD2w+KV/ir/tyxfkT913rT5AnRs
-         lrSYLzJSvemnZwmbBpldqNU8KfUa8UcuP69XB1ztefzMqiTbvGrqOVZJ4S1RUG5CSvtk
-         87/Q==
+        d=gmail.com; s=20260707; t=1796644929; x=1797249729; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=LlU9J13zBIInlE/BkS9P6Gszvx+3CR1qFLv3eyxNC4o=;
+        b=u7YqdMU80L9XxCchUGMGNqdaoweiA2Oc+lHOKVbYzqbOi7frDVGLSKUCrcInjIMOV0
+         4869H9lA6thOPV9Uh7qCkuLGdatdMdCfWG88P0TOrpsNCUPxh/bAiB3trPfhs78JUGuS
+         oS4ZVc96KHQ5sVVjMIi0mpV8zPzJobjAmadSZ4HlSDcpmaG22me6xGFENB8icWzotdUJ
+         ZokPY2dTalalOpAXqyoDoNAyodhDBevBDMas0rQaERtkBGVKYuyOCY9/dV7tzP97HY5K
+         x/aAynwvPDsNvFYnXCyP6pKwpdJtOq83TThUghjwOqnMeg6oTr/tJaItmYIWNTN0hGC+
+         NdzA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796644936; x=1797249736;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=rhlMvXYG4WMVAcb1zDqyuAjefSBee+0Tus3bVzwpu4U=;
-        b=X8VlrlA01RgCDp9UyysTy6C/ZD7x9BC3ak13JZ8cLMNKHoiqQIz+WIIgiDUCpUyElw
-         s0B5kaTtQShrqxmK6IDZZtLOnOriwO2GoY5zs/LSsjJNNKo9aj+GzFz5iOC92qzFU6CY
-         lHqwwOJ0UFdLGYNQM7prmW+yXZ/N72G5FEJitiSelw7H9XoSWkXfHDHY5rsuziIadGa9
-         hQZ4GT90aEeOSnINnWhXHkKl1FLwdwQoXlSQS++uqSVsjtr9LWifxI35NVnWSTf0EzCp
-         krXIAZcHgZw3sxHwiPZSRV2QqoocNVXEc+EvKmsD2+HbIR/mFzGqk/VFMl8eTkqiE4DO
-         kVaA==
-X-Gm-Message-State: AB4q+uGYkx0zA3q/QBwYzt0SFwCOngU5f5U4OLWayvUPILTtR9dASd2y
-	2u7x2il9+WA/N6l4b+kfqQ/OGBMEy4tbMjRrBbyIxqvphuE0Ye8LvrDAKJLiI7QM
-X-Gm-Gg: AZFdTZdNuzTDdhcMOZL2lho4yR6aE+rRwE5dBOtjK9zO2v1CA1h2OPbGGGy2LCQrZ8S
-	3tb0FwNNcgpMMnPV77nU/1FRf3i8YNoY5v+H1lvS2Px+D8dHa0/AkPuBQ66jl87VIynvBW/4M81
-	vsaMcubSK6rIzE1uCLlX6qLL5w42MpOoCxDdmx9psidfFz5sJbuNuC6V1/KdUUm6b+5yfJAnnzP
-	KZuaC7HuZj/HORO5fZgW0CsMZGoujiOgU1uA0r3avw4bdn1dLzoxOBg62qoErJlGLnBQ/0IXtYw
-	RtIFVeoubBX7Jc0iFpBZx/PJIiU4hVFuhkNQTrIf0SX7GGkwTOsbcFVAMh/xHTzR1t6or9iWLm2
-	U46206lERurr7fRGKjM06R7Fn90ooQLtKk+ToKdfwNOMZJSl7IhtEX18vRKFaVocy2l4QtooG5r
-	VdPaPDugwau+U7XzUy/v5TpYrLWZ0Umdv4T3nFa2J3XlKzCfmzXGnPb3e6Xb48okVM+coqnadJb
-	oeRI2w0On5X1tfYiJhz9p339n9W82QoAIv3aBtlMk21zbO4iBcrg33M+pEjrLrifqIj6bRneN2Q
-	j06KeDF1qXVErucQvxPd8N49VB2KgVxH4A==
-X-Received: by 2002:a05:6402:11cd:b0:6b8:6d68:23dd with SMTP id 4fb4d7f45d1cf-6bcc04e62dcmr4900133a12.3.1796644935669;
-        Mon, 07 Dec 2026 04:02:15 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796644929; x=1797249729;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=LlU9J13zBIInlE/BkS9P6Gszvx+3CR1qFLv3eyxNC4o=;
+        b=uTtR5pcUlTwD4w0kuQKUkaB14X7/D4mGJ4SoxzFrdWCu6cnlvfoiykXYDcbyTwFoXA
+         rO6uIXG7kSoH6ssST5f7uifTW2dPkO7vIh6bVDcmN26khSs1Tn+ac4fwSZkqH9d1lG5j
+         ztDo9U/A1BE08VpJcRxaAE0qwqbqUrdqk2X3wL+hFUjhKe/TWQKo29L1QuV2MfNceuba
+         3kXES5fx10RS/Nc0gKgfNUSn5Z4uOGM8pPXHVxH6hI8t0k338XnQqQtuT/abwfQKX4xI
+         1wi6AdWvcgjz/K8PmSxksyKykrxgTp3bA/hUo7i6p4oEabFdg2AMvqitjSqfR1Uyjaj7
+         8OJw==
+X-Gm-Message-State: AB4q+uFfu3uPSP7YhTowbalxzgf9RsPoyeOtnhux/aiTjoC/04snj2/w
+	mK1ODeMcTdiF5mzErYdoVrWJ+Dwr+E1HNXJ3+M8usIisMvArVlwqbAq30/hVMnng
+X-Gm-Gg: AZFdTZfftOJ/ak1d68qtMAbIygmiP6In8a0NtJVqmbqyHUqwCVQO0UkQTAAAzjmHcmv
+	r6tFbvrqmHjHeM6bXxrl9kQOBHMK65s1CNq1nUnbOTWA6HShFXDdINKgPSPHAiDX9WQrdekwbJ3
+	t4z+QJuWwTWIvWVFJv7H2vhNNXslVOyLdrlFnzfwVoGpT2P81KVc1VC8gGCVNTb3Ge2UbJ3Cqjk
+	+i3iNFB6wkVC+U30/RyX12VIuB9TqzNaU6vQS1efP6YM2+ITYStmOblOFHMXlexGhBsCnup2Ary
+	hzkl/HOFBeQ+LTzZ36TTtJE0ceFbtJy7hk2WabA458/jRqpxJdQXyWZKTdxSlmMD1XTbeqi/lYJ
+	/odpkYM88IiE00ASMEOQ4zF3LZjtzg1TMYy8J13/uGDEwD5quxAA3Vu6jzmroBvPNpAURBycBnM
+	O6bMlFjh0+3n/trnfMVkW80oNFwE4uihh1ZaTKHNSVDv6Sapy14l/XrSWXQZSIEcfLQRsvEVSyT
+	il0eQOZoUwdL6DDninRXSOYPDDHOdQs3RJD36MGdfyQrtA7gypiZAMycZYwWBEBUbMfe9GAfoK9
+	etfjB6r0eeLeXp/ZbmHYziyFr6eEJtQji9wxHMbPQE89WcogWFt/T/Bb
+X-Received: by 2002:a05:6000:2c13:b0:4a6:dfe3:fd93 with SMTP id ffacd0b85a97d-4d1ebd96098mr20925807f8f.40.1796644928681;
+        Mon, 07 Dec 2026 04:02:08 -0800 (PST)
 Received: from gentoo ([95.161.223.236])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4dce37dc3aesm250637f8f.42.2026.12.07.04.02.14
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4dce37dc3aesm250637f8f.42.2026.12.07.04.02.07
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 04:02:15 -0800 (PST)
+        Mon, 07 Dec 2026 04:02:07 -0800 (PST)
 From: Alexander Shiyan <eagle.alexander923@gmail.com>
 To: barebox@lists.infradead.org
 Cc: Alexander Shiyan <eagle.alexander923@gmail.com>
-Subject: [PATCH 05/30] fuzz: fix build with CONFIG_CONSOLE_NONE
-Date: Mon,  7 Dec 2026 15:01:40 +0300
-Message-ID: <20261207120205.1383217-6-eagle.alexander923@gmail.com>
+Subject: [PATCH 00/30] build and link fixes found with randconfig
+Date: Mon,  7 Dec 2026 15:01:35 +0300
+Message-ID: <20261207120205.1383217-1-eagle.alexander923@gmail.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261207120205.1383217-1-eagle.alexander923@gmail.com>
-References: <20261207120205.1383217-1-eagle.alexander923@gmail.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_040218_666145_1FF10319 
-X-CRM114-Status: GOOD (  13.65  )
+X-CRM114-CacheID: sfid-20261207_040211_110891_39BE5FEF 
+X-CRM114-Status: GOOD (  15.04  )
 X-Spam-Score: -1.9 (-)
 X-Spam-Report: Spam detection software, running on the system "bombadil.infradead.org",
  has NOT identified this incoming email as spam.  The original
@@ -125,11 +122,9 @@ X-Spam-Report: Spam detection software, running on the system "bombadil.infradea
  similar future email.  If you have any questions, see
  the administrator of that system for details.
  
- Content preview:  CONFIG_FUZZ has no dependency on the console, so it can be
-    enabled with CONFIG_CONSOLE_NONE=y, but nothing then builds: lib/fuzz.c:108:25:
-    error: 'barebox_loglevel' undeclared barebox_loglevel is only declared in
-    include/console.h when CONFIG_CONSOLE_NONE is off, while barebox_set_loglevel()
-    has a stub for that case. Use the setter. 
+ Content preview:  A batch of build and link fixes found by running randconfig
+    builds for several architectures and by building the existing defconfigs
+   with clang. Most of them are configurations that the defconfigs do [...] 
  
  Content analysis details:   (-1.9 points, 5.0 required)
  
@@ -137,7 +132,7 @@ X-Spam-Report: Spam detection software, running on the system "bombadil.infradea
  ---- ---------------------- --------------------------------------------------
  -0.0 RCVD_IN_DNSWL_NONE     RBL: Sender listed at https://www.dnswl.org/, no
                              trust
-                             [2a00:1450:4864:20:0:0:0:52a listed in]
+                             [2a00:1450:4864:20:0:0:0:430 listed in]
                              [list.dnswl.org]
   0.0 SPF_HELO_NONE          SPF: HELO does not publish an SPF Record
  -0.0 SPF_PASS               SPF: sender matches SPF record
@@ -186,9 +181,9 @@ X-Spamd-Result: default: False [-11.41 / 15.00];
 	RECEIVED_HELO_LOCALHOST(0.00)[];
 	MIME_TRACE(0.00)[0:+];
 	TO_DN_SOME(0.00)[];
-	RCVD_IN_DNSWL_NONE(0.00)[2a00:1450:4864:20::52a:received];
+	RCVD_IN_DNSWL_NONE(0.00)[2a00:1450:4864:20::430:received];
 	ARC_NA(0.00)[];
-	DWL_DNSWL_NONE(0.00)[gmail.com:dkim];
+	ARC_SIGNED(0.00)[pengutronix.de:s=20260414:i=1];
 	FREEMAIL_FROM(0.00)[gmail.com];
 	RCVD_TLS_LAST(0.00)[];
 	FROM_HAS_DN(0.00)[];
@@ -199,76 +194,131 @@ X-Spamd-Result: default: False [-11.41 / 15.00];
 	RECEIVED_SPAMHAUS_PBL(0.00)[95.161.223.236:received];
 	TAGGED_FROM(0.00)[lore=pengutronix.de];
 	RCVD_VIA_SMTP_AUTH(0.00)[];
-	ARC_SIGNED(0.00)[pengutronix.de:s=20260414:i=1];
+	DWL_DNSWL_NONE(0.00)[gmail.com:dkim];
 	FROM_NEQ_ENVFROM(0.00)[eaglealexander923@gmail.com,barebox-bounces@lists.infradead.org];
 	ASN(0.00)[asn:7247, ipnet:2607:7c80:54::/48, country:US];
 	FORGED_SENDER_MAILLIST(0.00)[];
 	FORGED_RECIPIENTS_MAILLIST(0.00)[];
 	DKIM_TRACE(0.00)[lists.infradead.org:+,gmail.com:+]
 X-Rspamd-Action: no action
-X-Rspamd-Queue-Id: 4E183205ACC
+X-Rspamd-Queue-Id: 45DD5205AC8
 X-Rspamd-Server: mx1
-X-Stat-Signature: gnkfqxuuqgttyp6mmq1cckb5t6d7z9jh
+X-Stat-Signature: tfmrax16j6mnetx3gon7i8qq6zpkzy6g
 
-CONFIG_FUZZ has no dependency on the console, so it can be enabled with
-CONFIG_CONSOLE_NONE=y, but nothing then builds:
+A batch of build and link fixes found by running randconfig builds for
+several architectures and by building the existing defconfigs with clang.
+Most of them are configurations that the defconfigs do not cover; the
+rest are warnings that CONFIG_WERROR turns into build breaks.
 
-  lib/fuzz.c:108:25: error: 'barebox_loglevel' undeclared
+Everything here is a separate logical fix, so the series is meant to be
+picked up as a whole or split per subsystem, whatever is easier.
 
-barebox_loglevel is only declared in include/console.h when
-CONFIG_CONSOLE_NONE is off, while barebox_set_loglevel() has a stub for
-that case. Use the setter.
+The changes fall into four groups:
 
-With that fixed the link fails instead:
+Missing stubs and symbols. Helpers guarded by a CONFIG_* symbol need a
+static inline stub in the header, otherwise a config that includes the
+consumer but not the provider fails at link time. Same for
+dma_alloc_writecombine(), which is architecture specific.
 
-  fuzz.c:(.text+0x71b18): undefined reference to `log_set_max_messages'
+Kconfig and Makefile dependencies. A few options select or depend on
+symbols that do not exist in that configuration, the fuzz build breaks
+without a console, and bfetch does not build without CONFIG_BLOCK.
 
-The function lives in common/console_common.c, which is also only
-compiled without CONFIG_CONSOLE_NONE. Provide an empty stub next to the
-prototype, the same way console.h hides its helpers.
+Warnings that are errors under CONFIG_WERROR. Discarded const qualifiers
+in dtc and kconfig, format arguments that may be NULL, a renamed symbol, a
+32-bit mask for a 32-bit register, and a cache flush that clang wants
+spelled differently.
 
-Verified with an x86_64 randconfig that has CONFIG_FUZZ=y and
-CONFIG_CONSOLE_NONE=y: both symbols are unresolved before the change and
-the same configuration links cleanly afterwards.
+arm and arm64 assembly. clang's integrated assembler wants 64-bit operands
+for the system registers, does not accept an adr expression with a
+subtraction, and rejects the numeric coprocessor name. The TLS scratch
+area for rockchip and two arm64 warnings are here too. Thumb-2 and the
+SMCCC argument registers also conflict, so the frame pointer is omitted
+for ARM builds in that mode.
 
-Fixes: 3e0963489879 ("Add fuzzing infrastructure")
-Fixes: 7a21ec805435 ("fuzz: don't buffer log messages while fuzzing")
-Signed-off-by: Alexander Shiyan <eagle.alexander923@gmail.com>
----
- include/linux/printk.h | 5 +++++
- lib/fuzz.c             | 2 +-
- 2 files changed, 6 insertions(+), 1 deletion(-)
+Dead code and a few real bugs: the unused ddrphy_trained_csr tables, a
+label at the end of a compound statement, a redundant interleaving check,
+and the missing __iomem on the socfpga readl/writel argument.
 
-diff --git a/include/linux/printk.h b/include/linux/printk.h
-index 7da52c9a57..e1f707a406 100644
---- a/include/linux/printk.h
-+++ b/include/linux/printk.h
-@@ -218,7 +218,12 @@ struct log_entry {
- extern struct list_head barebox_logbuf;
- 
- extern void log_clean(unsigned int limit);
-+
-+#ifndef CONFIG_CONSOLE_NONE
- extern void log_set_max_messages(int max);
-+#else
-+static inline void log_set_max_messages(int max) {}
-+#endif
- 
- #define BAREBOX_LOG_PRINT_RAW		BIT(2)
- #define BAREBOX_LOG_DIFF_TIME		BIT(1)
-diff --git a/lib/fuzz.c b/lib/fuzz.c
-index 323a633d8d..274ecba075 100644
---- a/lib/fuzz.c
-+++ b/lib/fuzz.c
-@@ -105,7 +105,7 @@ int setup_external_fuzz(const char *fuzz_name,
- 		if (streq_ptr(test->name, fuzz_name)) {
- 			fuzz = test;
- 			barebox_main = fuzz_main;
--			barebox_loglevel = LOGLEVEL_CRIT;
-+			barebox_set_loglevel(LOGLEVEL_CRIT);
- 			return 0;
- 		}
- 	}
+Each patch was build tested individually on the configuration that
+triggered it, and the whole series applies to next and builds for
+ARCH=arm64 randconfig with clang.
+
+Alexander Shiyan (30):
+  arm: socfpga: pass an __iomem pointer to readl()/writel()
+  x86: <asm/io.h>: mark the MMIO accessors as macros for
+    asm-generic/io.h
+  mci: atmel_mci: use a 32-bit mask for ATMCI_IDR
+  net: ksz9477: allow building with only one of SPI/I2C
+  fuzz: fix build with CONFIG_CONSOLE_NONE
+  arch: x86: provide dma_alloc_writecombine()
+  commands: bfetch: fix build without CONFIG_BLOCK
+  crypto: imx-scc: test the symbol that guards the blob generator
+  gpio: fix reference to renamed HAVE_LIBFTDI symbol
+  rtc: test the symbol that guards rtc_nvmem_register()
+  of: provide reserve map stubs for !CONFIG_OFTREE
+  scripts/dtc: fix discarded const qualifiers in fdt_overlay.c
+  kconfig: fix discarded const qualifiers in confdata.c
+  net: arc_emac: drop the pointer to integer conversion warnings
+  ARM: i.MX: use the symbolic coprocessor name in the lowlevel asm
+  ARM: pass the endianness flags to the linker via KBUILD_LDFLAGS
+  ARM: probe the assembler flags with as-option
+  lib: add abort()
+  arm: use 64-bit operands for the arm64 system register accesses
+  arm: fix two arm64 warnings that break CONFIG_WERROR builds
+  rockchip: size the scratch area for the device tree passed to TF-A
+  ARM: imx93: remove unused ddrphy_trained_csr arrays
+  arm64: fix adr expression for the start of the image
+  dm: lvm: avoid a label at the end of a compound statement
+  arm: widen the DAIF operand to 64 bits
+  dm: lvm: include xfuncs.h for xmemdup()
+  ddr: fsl: drop the redundant interleaving check
+  usb: provide a stub for of_usb_get_maximum_speed()
+  usb: gadget: provide a stub for usbgadget_autostart()
+  ARM: omit the frame pointer in Thumb-2 builds
+
+ arch/arm/Makefile                             |  13 +-
+ .../arm/boards/congatec-qmx8p/lpddr4-timing.c | 725 -------------
+ arch/arm/boards/hgs-gs05/board.c              |   3 +-
+ .../nxp-imx93-frdm/lpddr4x_2gb_timing.c       | 982 ------------------
+ .../phytec-phycore-imx93/lpddr4_timing.c      | 749 -------------
+ arch/arm/boards/samsung-exynos/entry.S        |   2 +-
+ .../tqma93xx/lpddr4x_tqma93xxla_timing.c      | 725 -------------
+ arch/arm/cpu/Makefile                         |  19 +-
+ arch/arm/cpu/atf.c                            |   2 +-
+ arch/arm/cpu/board-dt-2nd-aarch64.S           |   2 +-
+ arch/arm/include/asm/cputype.h                |   4 +-
+ arch/arm/include/asm/swab.h                   |   4 +
+ arch/arm/include/asm/system.h                 |  13 +-
+ arch/arm/lib64/stacktrace.c                   |   4 +-
+ arch/arm/mach-imx/imx5.c                      |  10 +-
+ arch/arm/mach-imx/imx51.c                     |   4 +-
+ arch/x86/include/asm/dma.h                    |   7 +
+ arch/x86/include/asm/io.h                     |  13 +
+ commands/bfetch.c                             |  18 +-
+ common/Kconfig                                |   7 +
+ common/misc.c                                 |  12 +
+ drivers/block/dm/lvm/lvm-core.c               |   9 +-
+ drivers/block/dm/lvm/lvm-fuzz.c               |   1 +
+ drivers/crypto/imx-scc/scc.c                  |   2 +-
+ drivers/ddr/fsl/ctrl_regs.c                   |   2 +-
+ drivers/gpio/Kconfig                          |   2 +-
+ drivers/mci/atmel_mci.c                       |   2 +-
+ drivers/net/arc_emac.c                        |   4 +-
+ drivers/net/ksz9477.c                         |   8 +-
+ images/Makefile                               |   2 +-
+ include/linux/bug.h                           |   7 +
+ include/linux/printk.h                        |   5 +
+ include/linux/rtc.h                           |   2 +-
+ include/linux/usb/gadget-multi.h              |   4 +
+ include/linux/usb/usb.h                       |   8 +
+ include/mach/socfpga/soc64-system-manager.h   |   4 +-
+ include/of.h                                  |  15 +-
+ lib/fuzz.c                                    |   2 +-
+ scripts/dtc/libfdt/fdt_overlay.c              |   3 +-
+ scripts/kconfig/confdata.c                    |   4 +-
+ 40 files changed, 162 insertions(+), 3242 deletions(-)
+
 -- 
 2.54.0
 
