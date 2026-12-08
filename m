@@ -1,121 +1,125 @@
-Delivery-date: Tue, 08 Dec 2026 09:15:59 +0100
+Delivery-date: Tue, 08 Dec 2026 09:23:51 +0100
 Received: from mx1.white.stw.pengutronix.de ([2a0a:edc0:0:b01:1d::107])
 	by lore.white.stw.pengutronix.de with esmtps  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.96)
 	(envelope-from <barebox-bounces+lore=pengutronix.de@lists.infradead.org>)
-	id 1xaqMh-007ajw-1n
+	id 1xaqUJ-007apg-2w
 	for lore@lore.pengutronix.de;
-	Tue, 08 Dec 2026 09:15:59 +0100
+	Tue, 08 Dec 2026 09:23:51 +0100
 Received: from bombadil.infradead.org (bombadil.infradead.org [IPv6:2607:7c80:54:3::133])
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPS id 14EC6201ACF
-	for <lore@pengutronix.de>; Tue, 08 Dec 2026 09:15:59 +0100 (CET)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPS id 20D19205BD6
+	for <lore@pengutronix.de>; Tue, 08 Dec 2026 09:23:51 +0100 (CET)
 Authentication-Results: mx1.white.stw.pengutronix.de;
-	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=MwzyXHny;
-	dkim=pass header.d=pengutronix.de header.s=20260414 header.b=QUd1pay4;
+	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=bAw35BjP;
+	dkim=pass header.d=pengutronix.de header.s=20260414 header.b=GqHxi1pk;
 	dmarc=none;
 	arc=pass ("pengutronix.de:s=20260414:i=1");
 	spf=pass (mx1.white.stw.pengutronix.de: domain of "barebox-bounces+lore=pengutronix.de@lists.infradead.org" designates 2607:7c80:54:3::133 as permitted sender) smtp.mailfrom="barebox-bounces+lore=pengutronix.de@lists.infradead.org"
 ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796717759;
+	s=20260414; t=1796718231;
 	h=from:from:sender:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:list-id:list-help:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:list-id:list-help:
 	 list-unsubscribe:list-subscribe:list-post:dkim-signature;
-	bh=u12zX0IieUYmrCJoSgnOMJBkHs/XHNe7sV96O7fIjWQ=;
-	b=eq4v8jztpsx7UUv+q0goIgfk+DMkqyDWrzfTnCtxLWt1Yt1SzSE5hSQ9ThFNVqJMOlKram
-	e9SQU0enWWsTOd47XYQER4uM3jCw7z+MOAJMOn9b21NZWpthj4EegA7rkbsTWTji6bE0ES
-	EB8/KQ/tKPP5MfyNri1c7phcw7rys12R8kIJno8TIY1LrwAkqMP3xBU8aA+kMn/WBPCPa6
-	xejxSI9FWSm7xZ7OJOx7JcM3VryIVUMAGBKKdXgnw9dlV/U1yWLwVf3r0BTSkAOQzznW70
-	vlC5OKUHUfqD3ctAr7DsHI0L2tViUPe848r1jmZwYmrftR4DvlnJCb0RpoO41Q==
+	bh=GsMlW1RnOvvs2hXMMoE7w5ymipsFkBokqZaKh38aEPU=;
+	b=aC6r/ge0Rc7WP1QqL728HxlHjfvKKHI1EnCfpDiYthrKzJjTa5CTzDgVTqjYHeaHfbjmdJ
+	jMdsfhovHKrPwA/c0sGjkin4SaYnSJAjLc89Jdtjcd7Ssss026X1VmGOTQ4qG9qu9hATOY
+	/H/EkMfqKbL00kYSFDBIM2CzgWNED7WSO52z5jkNEksMFddinNaVQ1qxD++69CCaYgK/LQ
+	zBFGuVxLAIdseSofvF4tYV8f9+JTRBXgJ/AqpxKKVABsdKgvDeo3jRlQQ3at8kf5Aj+0K6
+	xKVCYZOONe/iAbmJhciw3KFZrzB5yLBi2+b2FZT74f0zrZB1kKbnS7nf7mnG8g==
 ARC-Authentication-Results: i=2;
 	mx1.white.stw.pengutronix.de;
-	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=MwzyXHny;
-	dkim=pass header.d=pengutronix.de header.s=20260414 header.b=QUd1pay4;
+	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=bAw35BjP;
+	dkim=pass header.d=pengutronix.de header.s=20260414 header.b=GqHxi1pk;
 	dmarc=none;
 	arc=pass ("pengutronix.de:s=20260414:i=1");
 	spf=pass (mx1.white.stw.pengutronix.de: domain of "barebox-bounces+lore=pengutronix.de@lists.infradead.org" designates 2607:7c80:54:3::133 as permitted sender) smtp.mailfrom="barebox-bounces+lore=pengutronix.de@lists.infradead.org"
-ARC-Seal: i=2; s=20260414; d=pengutronix.de; t=1796717759; a=rsa-sha256;
+ARC-Seal: i=2; s=20260414; d=pengutronix.de; t=1796718231; a=rsa-sha256;
 	cv=pass;
-	b=J8BuqY5VdoWuiA9faokDzNEkyD7MtO8QYOv7fTk2zamdNa3snBXHDqD3ovj3ZOgHyYt+J6
-	m5eEbEC6LMEIr1jVGGx5Q23Y2GDNaM/ngSLsgQmMjaQ9uEZrjarGJjsaYktzzjRplxoqjE
-	0/oTG/gValgUpLE34dAgofdHUlc0xJXXe5FhJrKTSnK8z++JGqqrvF4Zg6UBCBAu0Z3ynb
-	QXX5NNPV+1+LkgjaUBbe5sExEalpCL+7im/8WYG6FE47xptTB2FKvtXUdpOVtiL+cAdf/T
-	a1flQaqlnPQEeyN1k74pzzs/iuI7foqi5T6tQoXSU/oROJLQLE0EoToEadQBng==
+	b=XZwjBUW0pp+W2lDUsCUTM5o+R3SA3+6z3BfOpRNiP47EQNwiwcfdrQ9UqKTk10JfXlRBTO
+	azQriqrMn7bspQ9lExci+fZu4qU7xSU27qLSsasVId9o6UEwb3aonvM1oxpLJ4pp6zAaYl
+	4zp7kbD1l5WPluLa7tGFQacKnbvecOyfaMIoOZF/v16zeieDvUuLEefz8IH2I3/bEn/F5r
+	pGakFOjdeBV1hN7YinwlefhGPbzcUfrhA+SNCus4orqFV7mEaaSs+80JlQbKO9chPEHc7x
+	cviw1s+Dbr1PCjd5rPwnyEr8xfYclffU4D1K5sx0B9RvkwXjVpiQ72hK548J7Q==
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:To:From:Reply-To:Cc:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=u12zX0IieUYmrCJoSgnOMJBkHs/XHNe7sV96O7fIjWQ=; b=MwzyXHnyAc5TQee9orRIqYcxJ/
-	5LOBKKcnItbtKWNdrMH18yH9RXCUVDnnyW+LQec6ImXRHqGnWKIG3pJiwLQ9FIZPOKbnqdSN/NK+H
-	7vPprID245H2EUj5eTDcAiGGqMvS3sOfUPwVYpVNegU5Py1fW8YU8Q8D83YMiK541F66aQ2C1h08S
-	wkWJBaTPcHdS5btgGOp8x5GCKyCvkMLqGbGWd6pQwgDFkyk+2HakbzFFWkfIbFAyZo0fRgPfNXT/x
-	z+c78zpnkAAylQ1gQh+cq19hfmzpf1KDMoEaywIdlx8StJkLG64730X1XYw01sLuJoOzWK4fmp0O+
-	3AGKdXtw==;
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:To:From:Reply-To:
+	Cc:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=GsMlW1RnOvvs2hXMMoE7w5ymipsFkBokqZaKh38aEPU=; b=bAw35BjPkrKHDI
+	YeJJULco0YS8B+71r1HKIw07S9oJFEWLmYQh9BHcw9AWKtqohFW3eLCjAM3RamDFQqQJDZ8CahXiW
+	YRHlgAOLPoc3VCmbqrXylVuT/vbzQ9aTX/SyxLoDEUTWotBtpWVr/Msm727uAMVgb7crveXIqrqLk
+	02B97Kx5DlXuP+NjrtuXqzdg8mLPvxEqmnQOeNPfs7FfIm2/zdY8LZI8poGqZd5WyyH8DKygRIPKV
+	S7QSkW+hWCKgg6xl2H2QyBwRsCZ3nqKE36etjEfc2gLkWpksvI2CtYCkZlqKxh3MQ+ehtIyMSeZAa
+	a8awuzw2j0z/6nC5dCgw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaqLd-00000008SX1-1L2h;
-	Tue, 08 Dec 2026 08:14:53 +0000
+	id 1xaqPo-00000008TSz-1Kbg;
+	Tue, 08 Dec 2026 08:19:12 +0000
 Received: from mx1.white.stw.pengutronix.de ([185.203.200.13])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaqLa-00000008SVz-45Nl
+	id 1xaqPl-00000008TQ2-1eF1
 	for barebox@lists.infradead.org;
-	Tue, 08 Dec 2026 08:14:52 +0000
+	Tue, 08 Dec 2026 08:19:10 +0000
 Received: from drehscheibe.grey.stw.pengutronix.de (drehscheibe.grey.stw.pengutronix.de [IPv6:2a0a:edc0:0:c01:1d::a2])
 	(Authenticated sender: relay-from-drehscheibe.grey.stw.pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id BAFF8205BEC
-	for <barebox@lists.infradead.org>; Tue, 08 Dec 2026 09:14:47 +0100 (CET)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 75D78201ACF
+	for <barebox@lists.infradead.org>; Tue, 08 Dec 2026 09:19:07 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796717687;
+	s=20260414; t=1796717947;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=u12zX0IieUYmrCJoSgnOMJBkHs/XHNe7sV96O7fIjWQ=;
-	b=QUd1pay487iRXHLegKXaetBKngJzt5aL91yIFr5Pmgu/s86sY4Zjxs81lFGVeOLr4x2D26
-	yx8ca5zNbf6W+m5WkyoRZgYVuemBZxv4ed9+waroQbo2bcvudgr6sbyM8/1S1iB26R8X9A
-	inh8/m8UDTw6lJsy+9FYewsUkzcT8EkwVvhSaw20EGqtzXq8If4jfxVEdKDatz0/1iKEy4
-	OGHU+oiWll3pBgi+hQqHIPinsIZMxkewMmXi5hPyzPUWdSKXFJh3bif7nlHqnavxHsRZ4y
-	JvIMko5vC50b4frhkirj7K3y4C0PP+0YXeq5WjtjDbCbwChF5SyIGk77yiIb4w==
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=GsMlW1RnOvvs2hXMMoE7w5ymipsFkBokqZaKh38aEPU=;
+	b=GqHxi1pkT+W9x9g457IrB7NB3GtEfdCTfsDMIw9Kid1z6AAikVR0RK3ADxkYRFRIgvQVHw
+	3MPQhsY+ZWGtNNIf37P4PAH81EP9jwEoSNr9AyS3l+Q05Et546qWREGIDJbK8A+PomFOb+
+	oDyteBDMU/t0/C/rS4d1ULzwfxxAjKLirTzz8ecfQq+YAXvxiZysFNPN2Im5zEa8qfWNLH
+	e61cPtklUU7l31XVwWOMYYEFpREAOAzUmh3q9ZIuLX+Cej9t2Atfp0TcqCNVsmkLfBSWfu
+	wEjYqdmSEJ6C5jVQx9gmhTkH2xdzM61S0fcbv30N0jlnZJHHwaWEW8ORuWjd1A==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796717687;
+	s=20260414; t=1796717947;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=u12zX0IieUYmrCJoSgnOMJBkHs/XHNe7sV96O7fIjWQ=;
-	b=DzJRQQtJcdJMaJxFq7T6RZlqKWac/ze+wLmzWyWuuwpekotrhrR+ltF/BiLtXEU2ixTVBW
-	A+XIb2+30nDQHb/3w0dflc/n7e8WdXvQwDI7Qv7RsGyt/w7Vzuvukt6rfDSylMww3o949v
-	gTUW1+VbUmFfCR012vEMhgZYUpuqsscqVddCn7kIVawjq10A/1PqBrzWiLBuakDf14udjA
-	q7spIYp9HV+Eu1vUFCxoa/9WhI48TflyijuUPRXzZBHG56udTPqDBwvbAIsB1XwBJ/BN4y
-	s+gglyjfBQdv6fYXNQ8qJ06XakgahouWL3imHrRiTVPwCFc9wGPqQ8bEwkVIyA==
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=GsMlW1RnOvvs2hXMMoE7w5ymipsFkBokqZaKh38aEPU=;
+	b=WtIHbYk5nlmCKNXvjie4cQuYzyQJUG5E+XoYiNBmpEuwfcjuq11xlPWPj/WHefdsPgE/VU
+	fF0J5yXaNOBp2CFNWo85mO/511GraMETncUvw8j/0Vpt55fLphgmOnra7k+z/KSqiyPvyl
+	cRBxDjFc2lgXAhyLqX4+eiBfpNEJWxeWzLYDvt6zm27GZJsCnai+mWSU/r/vvwyzJ2T2AM
+	5Pf9sd8+YqGBDD0bRCE/xeh8tgIqQhdxzlQ047rUt35RKMOdBl2bEdyePhaH7GY/7XmKTS
+	vtNJFjgh7MxUH4JGBJkYKU1eCTNeohbdSE/QzEqKO3fn0pSzvYFD/UmTNj19Og==
 ARC-Authentication-Results: i=1;
 	ORIGINATING;
 	auth=pass smtp.auth=relay-from-drehscheibe.grey.stw.pengutronix.de smtp.mailfrom=m.felsch@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796717687; a=rsa-sha256;
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796717947; a=rsa-sha256;
 	cv=none;
-	b=dhvGvckffdR+N10jybIrmb9CHAuIrek0L0wox2tDYdFo/pIfrUtqrAoZ1JPwWgY+kMeZye
-	eWcVKD+q+8LNTqW0B1QHFwHk56r6mjP6M0dGHUs1tbeYSwNJY8LNZ/naH89ie8cqh4FpiU
-	/QJsNf4ivi4tKswasZjWx02MUBf78gil/i/xbKxeOmIJELmQ9sDFWy0ZMa0bBsEcoGIKmb
-	R3E7kUzYwZp178FXLEPwBSExq1v17H/+C+XYhjk/UTTbzHLzhOOyrmJ5k7dcbC5XEz13SO
-	4s3owKYiF+Iu4HOE8hyZWpcQl3BDSSLlunr+oydwlkcvgvjjQmzeZKajZcGtaw==
+	b=UjFtGSd+UHtbc8JCbAFXaF8TyfE/7JfV45e+gK7TzCs61D7T2Z116lSQw6wuLe5attZ0QD
+	ARsUI85f0ZTALOltGXE1sUfOpUSnajTFp0T0GlBhaDk0WO+4fKUjPB/N6hATFxlnSPFDPp
+	u9wG+n95YV59EPeup/4WaDoPvHXP675JxYdKy1qA2fgaYBsW3CKPTMjnKrSIuWyPCnIP3K
+	UE65g5EBjoQ9YI/PcInAyAkELGN6j7PRpRQEmhEI7GiOEMIoNOikHMqu4rsJjomMDDl/u2
+	IJNd9LV6+S2nJUwz95sl+xcr+x5up4fTRRK+wtoZeplD3IRqpaA3C46hJfnYjQ==
 Received: from dude06.red.stw.pengutronix.de ([2a0a:edc0:0:1101:1d::5c])
 	by drehscheibe.grey.stw.pengutronix.de with esmtp (Exim 4.96)
 	(envelope-from <m.felsch@pengutronix.de>)
-	id 1xaqLX-003O0J-2D
+	id 1xaqPj-003O0J-1B
 	for barebox@lists.infradead.org;
-	Tue, 08 Dec 2026 09:14:47 +0100
+	Tue, 08 Dec 2026 09:19:07 +0100
 From: Marco Felsch <m.felsch@pengutronix.de>
 To: barebox@lists.infradead.org
-Subject: [PATCH 1/2] kbuild: dtc: allow adding device tree overlay fragments via config
-Date: Tue,  8 Dec 2026 09:04:48 +0100
-Message-ID: <20261208081444.2240770-1-m.felsch@pengutronix.de>
+Subject: [PATCH 2/2] mci: set the default cdev name to mmcX
+Date: Tue,  8 Dec 2026 09:04:49 +0100
+Message-ID: <20261208081444.2240770-2-m.felsch@pengutronix.de>
 X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261208081444.2240770-1-m.felsch@pengutronix.de>
+References: <20261208081444.2240770-1-m.felsch@pengutronix.de>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261208_001451_168182_A247D3DB 
-X-CRM114-Status: GOOD (  13.31  )
+X-CRM114-CacheID: sfid-20261208_001909_606748_AA29ACCD 
+X-CRM114-Status: GOOD (  11.11  )
 X-Spam-Score: -2.8 (--)
 X-Spam-Report: Spam detection software, running on the system "bombadil.infradead.org",
  has NOT identified this incoming email as spam.  The original
@@ -123,9 +127,12 @@ X-Spam-Report: Spam detection software, running on the system "bombadil.infradea
  similar future email.  If you have any questions, see
  the administrator of that system for details.
  
- Content preview:  CONFIG_EXTERNAL_DTS_FRAGMENTS allows an external build system
-    to append dts fragments to the device trees compiled into barebox. Device
-    tree overlays (.dtso) built into barebox, like the QEMU virt fla [...] 
+ Content preview:  All current MCI drivers are OF based except for the new sdhci-pci
+    driver. Most OF-based systems have aliases for their mmc controllers, so
+   mci_of_parse_node() sets the name to mmcX. Because the PCI driver has neither
+    an OF alias nor an OF node, the default cdev name falls back to diskX. This
+    naming scheme dates back to the early barebox codebase and is far from optimal.
+    
  
  Content analysis details:   (-2.8 points, 5.0 required)
  
@@ -164,8 +171,8 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/barebox>,
 Sender: "barebox" <barebox-bounces@lists.infradead.org>
 X-Rspamd-Action: no action
 X-Rspamd-Server: mx1
-X-Stat-Signature: mnchzhz9zxifgx4tk4d944qua3gy7qa3
-X-Rspamd-Queue-Id: 14EC6201ACF
+X-Stat-Signature: 5bxqigwwdogzqin7rwugmpu86h8gpd43
+X-Rspamd-Queue-Id: 20D19205BD6
 X-Spamd-Result: default: False [-63.21 / 15.00];
 	RECEIVED_AUTHENTICATED_BY_MX1(-50.00)[];
 	KNOWN_LIST_ID(-5.00)[barebox.lists.infradead.org];
@@ -176,20 +183,20 @@ X-Spamd-Result: default: False [-63.21 / 15.00];
 	ARC_ALLOW(-1.00)[pengutronix.de:s=20260414:i=1];
 	RCVD_DKIM_ARC_DNSWL_MED(-0.50)[];
 	R_MISSING_CHARSET(0.50)[];
-	RCVD_IN_DNSWL_MED(-0.40)[2607:7c80:54:3::133:from,2a0a:edc0:0:c01:1d::a2:received];
+	RCVD_IN_DNSWL_MED(-0.40)[2a0a:edc0:0:c01:1d::a2:received,2607:7c80:54:3::133:from];
 	R_DKIM_ALLOW(-0.20)[lists.infradead.org:s=bombadil.20210309,pengutronix.de:s=20260414];
-	MAILLIST(-0.20)[mailman];
 	R_SPF_ALLOW(-0.20)[+mx:c];
-	RCVD_IN_DNSWL_LOW(-0.10)[185.203.200.13:received];
+	MAILLIST(-0.20)[mailman];
 	MIME_GOOD(-0.10)[text/plain];
+	RCVD_IN_DNSWL_LOW(-0.10)[185.203.200.13:received];
 	HAS_LIST_UNSUB(-0.01)[];
 	RECEIVED_HELO_LOCALHOST(0.00)[];
 	RCVD_COUNT_THREE(0.00)[4];
-	DMARC_NA(0.00)[pengutronix.de];
 	RCPT_COUNT_ONE(0.00)[1];
-	ARC_SIGNED(0.00)[pengutronix.de:s=20260414:i=2];
 	MIME_TRACE(0.00)[0:+];
+	DMARC_NA(0.00)[pengutronix.de];
 	RCVD_IN_DNSWL_NONE(0.00)[2a0a:edc0:0:1101:1d::5c:received];
+	ARC_SIGNED(0.00)[pengutronix.de:s=20260414:i=2];
 	RCVD_TLS_LAST(0.00)[];
 	FROM_HAS_DN(0.00)[];
 	FROM_NEQ_ENVFROM(0.00)[m.felsch@pengutronix.de,barebox-bounces@lists.infradead.org];
@@ -203,73 +210,38 @@ X-Spamd-Result: default: False [-63.21 / 15.00];
 	DKIM_TRACE(0.00)[lists.infradead.org:+,pengutronix.de:+];
 	NEURAL_HAM(-0.00)[-1.000]
 
-CONFIG_EXTERNAL_DTS_FRAGMENTS allows an external build system to append
-dts fragments to the device trees compiled into barebox. Device tree
-overlays (.dtso) built into barebox, like the QEMU virt flash/env/state
-overlay, don't get these fragments, so there is no way to adapt them
-from outside the barebox source tree.
+All current MCI drivers are OF based except for the new sdhci-pci
+driver. Most OF-based systems have aliases for their mmc controllers, so
+mci_of_parse_node() sets the name to mmcX.
 
-Add CONFIG_EXTERNAL_DTSO_FRAGMENTS, which does the same for overlays.
+Because the PCI driver has neither an OF alias nor an OF node, the
+default cdev name falls back to diskX. This naming scheme dates back to
+the early barebox codebase and is far from optimal.
 
-This allows buildsystems to adapt the barebox internal overlays for
-their needs, e.g. to put the state and env on a GPT disk. This is useful
-to align a virt platform with the real hw platform.
+Rename it to mmcX instead, as the hardware is known to be an MMC
+controller. This aligns with Linux, which registers PCI-based MMC
+host controllers as mmcblkX.
 
 Signed-off-by: Marco Felsch <m.felsch@pengutronix.de>
 ---
- common/Kconfig        | 18 ++++++++++++++++++
- scripts/Makefile.dtbs |  3 ++-
- 2 files changed, 20 insertions(+), 1 deletion(-)
+ drivers/mci/mci-core.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/common/Kconfig b/common/Kconfig
-index 9adecfd2e465..e2e7ff27d8b7 100644
---- a/common/Kconfig
-+++ b/common/Kconfig
-@@ -1473,6 +1473,24 @@ config EXTERNAL_DTS_FRAGMENTS
- 	  to add dts fragments from outside the Barebox source tree into the
- 	  Barebox build.
+diff --git a/drivers/mci/mci-core.c b/drivers/mci/mci-core.c
+index 2aebc4ff1e5a..c2789daf141e 100644
+--- a/drivers/mci/mci-core.c
++++ b/drivers/mci/mci-core.c
+@@ -3148,8 +3148,8 @@ static int mci_card_probe(struct mci *mci)
+ 	if (host->devname) {
+ 		mci->cdevname = strdup(host->devname);
+ 	} else {
+-		disknum = cdev_find_free_index("disk");
+-		mci->cdevname = basprintf("disk%d", disknum);
++		disknum = cdev_find_free_index("mmc");
++		mci->cdevname = basprintf("mmc%d", disknum);
+ 	}
  
-+config EXTERNAL_DTSO_FRAGMENTS
-+	string "external dtso file fragments"
-+	depends on OFTREE
-+	help
-+	  List of dts fragment files that will be appended to barebox's device
-+	  tree overlay (.dtso) sources when building the dtbo file(s). If
-+	  multiple files are listed, they will be appended in order. Relative
-+	  filenames will use the dtc include search path.
-+
-+	  Like EXTERNAL_DTS_FRAGMENTS, a preprocessor macro based on the name
-+	  of the overlay is defined (e.g. qemu_virt_flash_nonsecure_dts), so a
-+	  fragment can be limited to specific overlays.
-+
-+	  It is not intended that this is put into Barebox' defconfig files.
-+	  Instead, it's an external build system's job, like Yocto or
-+	  buildroot, to add fragments from outside the Barebox source tree into
-+	  the Barebox build.
-+
- config FILETYPE_STRINGS
- 	bool "Print file types as strings"
- 	default y
-diff --git a/scripts/Makefile.dtbs b/scripts/Makefile.dtbs
-index 3b0e5d70ba1c..0f39497f46d6 100644
---- a/scripts/Makefile.dtbs
-+++ b/scripts/Makefile.dtbs
-@@ -120,13 +120,14 @@ $(obj)/%.dtb: $(src)/%.dts FORCE
- $(obj)/fallback.dtb: $(obj)/%.dtb: $(srctree)/common/fallback.dts FORCE
- 	$(call if_changed_dep,dtc,$(dts-frags))
- 
-+dtso-frags = $(CONFIG_EXTERNAL_DTSO_FRAGMENTS)
- quiet_cmd_dtco = DTCO    $@
- cmd_dtco = $(cmd_dtc) $(if $(DTBO_BASE_$(target-stem)), ; \
- 	$(srctree)/scripts/check-dt-overlay $(FDTOVERLAY) $(FDTGET) \
- 		$(obj)/$(DTBO_BASE_$(target-stem)).dtb $@)
- 
- $(obj)/%.dtbo: $(src)/%.dtso $(DTC) FORCE
--	$(call if_changed_dep,dtco)
-+	$(call if_changed_dep,dtco,$(dtso-frags))
- 
- quiet_cmd_dt_paths = DTPATH  $@
- cmd_dt_paths = $(srctree)/scripts/gen-dt-paths $(FDTGET) $< > $@ || \
+ 	if (!sector_buf)
 -- 
 2.47.3
 
