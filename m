@@ -1,18 +1,18 @@
-Delivery-date: Wed, 09 Dec 2026 14:26:34 +0100
+Delivery-date: Wed, 09 Dec 2026 14:26:35 +0100
 Received: from mx1.white.stw.pengutronix.de ([2a0a:edc0:0:b01:1d::107])
 	by lore.white.stw.pengutronix.de with esmtps  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.96)
 	(envelope-from <barebox-bounces+lore=pengutronix.de@lists.infradead.org>)
-	id 1xbHgo-000B40-1O
+	id 1xbHgp-000B4C-0U
 	for lore@lore.pengutronix.de;
-	Wed, 09 Dec 2026 14:26:34 +0100
+	Wed, 09 Dec 2026 14:26:35 +0100
 Received: from bombadil.infradead.org (bombadil.infradead.org [IPv6:2607:7c80:54:3::133])
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPS id E12DF200F45
-	for <lore@pengutronix.de>; Wed, 09 Dec 2026 14:26:33 +0100 (CET)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPS id 9CE16200F45
+	for <lore@pengutronix.de>; Wed, 09 Dec 2026 14:26:34 +0100 (CET)
 Authentication-Results: mx1.white.stw.pengutronix.de;
-	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=qQzlZhIL;
-	dkim=fail ("headers rsa verify failed") header.d=infradead.org header.s=desiato.20200630 header.b=E++UnYKQ;
-	dkim=pass header.d=pengutronix.de header.s=20260414 header.b=fANTQgwS;
+	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=KAREILfW;
+	dkim=fail ("headers rsa verify failed") header.d=infradead.org header.s=desiato.20200630 header.b=fiMY4BTQ;
+	dkim=pass header.d=pengutronix.de header.s=20260414 header.b=hB8BNub9;
 	dmarc=none;
 	arc=pass ("pengutronix.de:s=20260414:i=1");
 	spf=pass (mx1.white.stw.pengutronix.de: domain of "barebox-bounces+lore=pengutronix.de@lists.infradead.org" designates 2607:7c80:54:3::133 as permitted sender) smtp.mailfrom="barebox-bounces+lore=pengutronix.de@lists.infradead.org"
@@ -24,127 +24,127 @@ ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:list-id:list-help:
 	 list-unsubscribe:list-subscribe:list-post:dkim-signature;
-	bh=C+G3VqJP+Mbk36bAm2cBeI0bb5zyPQ4BIbhS4qlmJbU=;
-	b=Vqw32lZiI5cByTw0j8qgIEpIpKHkXqJwISsn34D3bUfRhDj6dK4iGaah7GPYS9HFNbc1NE
-	STPfdNwtr9NCeV8IeoDAqniUATOF3Kuw2Ly86QsEhyOSjBvdCALh2f4zEsE3W6tWiLSqJM
-	b4wKJerBP2TMkKvZZN5Kl9EeneWXPhrmr5Qepw79FUZfXb523VrW+8Bem5XpuEsBYxzq29
-	03S0vlemR35MmjTtz7Rz7YDTjejlM+sYx8ZK0cYanJzPyJkSAk3IGvI5BZVx2jPh38uCEv
-	Fc4zlTd6gV8kwXjrVhslGmdCCXBwMQbMU8PfDINCI3m1yCXyW3lqECBv4hpO7w==
+	bh=71p2nRBvCZ2ctwApji6pCVgSYgqxQZgbA4YECNRG1e4=;
+	b=WtbWRl6ji/Fv5powOQ99WlI8xgPhql9+HDuL3gNOZluvUdwZJvasLY18dW2nu9L6axhKJ6
+	QcH93cT30MNX6elE9Q+Ir7OSizBABpQPQXWS3PmiquHDgKKAIu15KP1FJtOugFbBUi7Nwz
+	AkVPX/5mvwl0wLwPWBXjoqzChiMcZZLVjibaa9qG5auwWrtilXBDEyy83rY5V9PnZ/tPCP
+	LZY8P9B5OZD4VhhtfrqoA9MSEmJ7+pbxR5Vh7CnyRneKrWnCHVH0TQcJgKhLTaB24zYIPI
+	0x+BvhszmwhLtrDFuYSKyZt5uU8MPoZHi5E9Y7NCAWa6ZFIjkVG2BjFZ7A45dg==
 ARC-Authentication-Results: i=2;
 	mx1.white.stw.pengutronix.de;
-	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=qQzlZhIL;
-	dkim=fail ("headers rsa verify failed") header.d=infradead.org header.s=desiato.20200630 header.b=E++UnYKQ;
-	dkim=pass header.d=pengutronix.de header.s=20260414 header.b=fANTQgwS;
+	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=KAREILfW;
+	dkim=fail ("headers rsa verify failed") header.d=infradead.org header.s=desiato.20200630 header.b=fiMY4BTQ;
+	dkim=pass header.d=pengutronix.de header.s=20260414 header.b=hB8BNub9;
 	dmarc=none;
 	arc=pass ("pengutronix.de:s=20260414:i=1");
 	spf=pass (mx1.white.stw.pengutronix.de: domain of "barebox-bounces+lore=pengutronix.de@lists.infradead.org" designates 2607:7c80:54:3::133 as permitted sender) smtp.mailfrom="barebox-bounces+lore=pengutronix.de@lists.infradead.org"
 ARC-Seal: i=2; s=20260414; d=pengutronix.de; t=1796822794; a=rsa-sha256;
 	cv=pass;
-	b=I9Nqg3hfr7R6wiAkYDLHO4sivaPcASQyYCBBsZk/F4pkiBvFxs8jWFuWWjxLwigiZY4iJE
-	VsgT0exQy+XXzTQNBCjBjQTlWZRiA/9ayE/KK5k0s4+bS5WTXWrDkeIjwV8Y0XhVDOKpBg
-	yxbiS8deHPdjKXUrRmZXmgApb0+E445bKAxPLwYVGwGbA6DScTmF2KAUJGz8zayd7f5Tv6
-	VdmmhqK7ohdg0HdQBWJGFMnSVxc0NetRgq7hHGSYSfmhyQ9TRe60gn9wLF3rjONaYD+RcC
-	YEL10h+aGzMRyeG4dHdI6iX7Ciko6JHaL31bFzFu6Yw1MDllB4l3fLqStLXL0Q==
+	b=Dbra9YRIlPFe60XMHHhSrGIlOxncu895jJbI6sS27awkKDKmZTUQ3/6YGGW1BZ/kQ6K3/O
+	29cShrDptXdBMLZ3EOfi7kX6TElgSlA8DqQJW7tfKS5+ITTJRj4EkgAZ5Te+krrcW8OIkp
+	4DhWkgSZoEUCMeDZv+CXFSd+pt1q4lf0su+aBdv3CWElVLRdeNSsrz722SFxkFaVUxFyKh
+	AZNYaqUq5E/SEQ8m/sd+4W1mkRadybsUHG/D9hlf6DqaLviUzBJogLy6yXCiyMZSEK4vdt
+	VR7gPGwGOMLjcqM5iXQ0n5GGNCGQirDExzYZGCqK4Jj/c7E9D7cGT5x2qZOIBQ==
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=C+G3VqJP+Mbk36bAm2cBeI0bb5zyPQ4BIbhS4qlmJbU=; b=qQzlZhILmMN2Pk
-	btrMCbN8HRcZ8HCifjxTKYZWInYyX2eUkk8kN0uwMJLrirFWvETgiXcT0N+IA17Ta7HTZSECEVNZb
-	fZGxuU/Ke/BQZCVgfvIfeGqH89Zma4lmxym2JjkYonE2It2Jobxp3n5UZbsPcCl0xcmiG1C2iRaub
-	BYFtLALjsb2nmEhqLXPKLxQIk5m5vRH0Rm1ML2ZlsHy4niyBDbWLUxdluFKEXaGpjbq65sFFewWWF
-	oD3Jbx+U13F48qZKST18ZHnXFdoyKC3ympHNQOhwnX1ulXNnSzflS1I9L+g8q1nWYlrSM+kwBv/nf
-	FK9UnaYXCqlgKnLw+tlg==;
+	List-Owner; bh=71p2nRBvCZ2ctwApji6pCVgSYgqxQZgbA4YECNRG1e4=; b=KAREILfWWhhG2p
+	iKT4ixc2BHcmIHs1soYY1XlgGOMw5HNYVNTvIXbUxQ1ZCRxGA0hcK792U+1rDWbidFeyqFVFEUm1L
+	dHB/1T5c7hj77gijPn2Qejgj9za9n0MG1naAjAb3vrIWjLdWZznGg7TzzlIh1W1RjIFBe0Vo3wMcp
+	dipfDWIy8VaUoXaRKWf84rRJWx8UZomql9dUR/JKujuRu4cWXrKzgGfDqvO7Ze+YGjDqDiqEUztWB
+	TbQYtUsKS20Gvm4FzgcvR8DvmelVA9F5UvjEeaACrzbdHRn9pEod4xYlO56inxtPVHqi1OYJav+oZ
+	mSYHMMycDr0M+9FrVd9g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbHfj-0000000C6yS-0H8G;
-	Wed, 09 Dec 2026 13:25:27 +0000
+	id 1xbHfk-0000000C6yy-196w;
+	Wed, 09 Dec 2026 13:25:28 +0000
 Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbHfg-0000000C6xB-3Fxq
+	id 1xbHfh-0000000C6xX-3yJA
 	for barebox@bombadil.infradead.org;
-	Wed, 09 Dec 2026 13:25:24 +0000
+	Wed, 09 Dec 2026 13:25:25 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=infradead.org; s=desiato.20200630; h=Cc:To:In-Reply-To:References:
 	Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Sender:Reply-To:Content-ID:Content-Description;
-	bh=C+G3VqJP+Mbk36bAm2cBeI0bb5zyPQ4BIbhS4qlmJbU=; b=E++UnYKQAr+fS+6zob6e/zAlM2
-	H3IzlLbZAQ0BEvrh3qh8XXVcTztb6pjx3xA2/wVsZj94qQqvPNEunMP15lmJ2plqJrkhYjVz5o80Y
-	CqYB11FHu32deu5oikIvH3WO/WmIgIEHxJ7zPsb+8HaMqOMOruTafcpB7GtvT6lKcrB7IPPa4ioeY
-	FgMNZbcusz3+FllLhkQVVPp/AjhM3hk4zWQChSE9hgAnPt1Sht/y/u6M/S3TKPdHrSOci2sQy47Bp
-	+42mWZ/pMeOx55VHUG+udQ4lFqAS4hQx9feKpk7ImkWvYJuMSp+Pv04nzr+psbEfY+EEYBFXoZhzQ
-	n16SOSZw==;
+	bh=71p2nRBvCZ2ctwApji6pCVgSYgqxQZgbA4YECNRG1e4=; b=fiMY4BTQEvfZTRT+HIBmEPBKiD
+	jMI2Ni2cnjc3mSJuji90OsqX8DDB3phnZnxo2+5xKercABClIw+pdDSS/47HDYP16X7EtMJ2HDMbg
+	GEr/wMLjjR8dbf3SRxW3TBvAut5AlvCh93LSOiB06yuYx71w8eZPAuJdwbvLqCvuhi0yqRNFxZexk
+	TiOttagNloUZ3/ZjNzaUyreATwyCBKIqDLzNAf9TZmLDynN4qlsrYsvmbwgxnLQnS7M2UL7aonATq
+	nsJX90jkFdJXERu4nJ+7cDXDpF/XPT6WeGyopB4o210bhFLqjYcs0atvIundtz5duhV0KbmYnAKh+
+	0nbGHNrQ==;
 Received: from mx1.white.stw.pengutronix.de ([185.203.200.13])
 	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbHfd-00000000irZ-0MT9
+	id 1xbHfd-00000000ira-0wV6
 	for barebox@lists.infradead.org;
-	Wed, 09 Dec 2026 13:25:23 +0000
+	Wed, 09 Dec 2026 13:25:24 +0000
 Received: from ratatoskr.trumtrar.info (unknown [IPv6:2a00:1f:f805:b601:7635:1115:6b16:55f4])
 	(Authenticated sender: str@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id D6588205B83;
-	Wed, 09 Dec 2026 14:25:17 +0100 (CET)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 0D8DC205BBC;
+	Wed, 09 Dec 2026 14:25:18 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796822717;
+	s=20260414; t=1796822718;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=C+G3VqJP+Mbk36bAm2cBeI0bb5zyPQ4BIbhS4qlmJbU=;
-	b=fANTQgwSHuwidshQXtp0BEQLNbIX2IBL4DN3syiJa3xYfSoafKKNb9SHguV3m85LzdEB3L
-	R15m7USjZPBWViD2FkpaLxS/4UFf9u6xMkmwCgVO9eVID7z1BSWXQtbmLI18H3lCI14Ji1
-	6mPOJ6ivdCFMcwKR+UNayDck07sbQ4Z0mA6IpjAUW0L5dVRok9OO0yMZEwAevq8NJ6ZNIN
-	bauVFedHuqEfg83pA999s70BVJJG5cxt4kKh+pFqtq4r4E/JbuMMW9P3imAPUZRhGZ9D0O
-	SZ5R3oGGNjdArhJb8SFz0HcLFqT/eXJpnuwzlsCAWzPpXVO0KPT8ODvgjWqLUA==
+	bh=71p2nRBvCZ2ctwApji6pCVgSYgqxQZgbA4YECNRG1e4=;
+	b=hB8BNub9BMCDEyH3xNYxz+O/VxivwAWmphd8SIsKzrE8SF6HBvRwodcTeCyzDmBgYZz8Kb
+	unA5z/2T5c5AFrVAHBlIrGTkLKYcL/o5IQt4cpiyz8KwBqP1d+IKFvfDQ14hM4YxyGwlXW
+	71YHS300imfzCGq0r3m1V08BuE5Y49YWcAULeqHoDRKkTOJ8Rtbd8iBwbnSnkpEx9MJOSS
+	qesrdtnPJp79jWhRyRwot4zzVjppnUa/E5oklDpIlT2+S3XnYJZGaoTUNgJ0GutSe7BZqF
+	/2eLFyQTE+szd+E+YeF8ZTNEYyr8Y+K45igYzksPfnuGgHqWuPRYOJ0ovpdyPQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796822717;
+	s=20260414; t=1796822718;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=C+G3VqJP+Mbk36bAm2cBeI0bb5zyPQ4BIbhS4qlmJbU=;
-	b=W1v1iUvNMmc4KJ8SNaYMPAkDL23FNJoRCOOP385e+5jQA49e5AUTvBVlVZ00QP1dKkQDsh
-	RdMg2EjA+POuLEcLOiRPaePZm5l+ILEaqZBIddelDum7ZgEHRP6N5RkjHkMgI+7Mk6A1e8
-	/lS9WEmaSoUCQRcfN6wVm/6oC8GfVutmlDsfiOWIswwzgsKXtF7jhZe858D+XWpEZmruYT
-	/W3Qct4pT6s0cc+/nK4sDliuR05vpcuzaEihRZhNi+gtmjmaByXLYvTWDROgw3sxzhnZiA
-	hyjmxbrUBGtLNo0FeA68GY5LIhmFPEYCOww5nxwEdV963LayQY+2XRaKxbVEhA==
+	bh=71p2nRBvCZ2ctwApji6pCVgSYgqxQZgbA4YECNRG1e4=;
+	b=fwoenhDYn40LE+aIgebf0HOosuTANJ2NmNPhi/buguYwkpHsxgmJGvCnLS4bJjTmtyUvfV
+	5yIWLliffOolqkucLNJ69J4pu8h/1EjTs/M1Gztdjqdfcp+dd+oleBiAqO6W3yKSCKpYkA
+	1/Rjju8uAWAd3luDE584i7AtI+lP0TInAX/uQAB94XD5QDAtYJ3bteG6hPP+oOaZ2yLptt
+	JNLBA7/dCizq8rbx8qZzjq0qa8D257JUB8MyLj/PqjvctHzckoGWPaEUm45itMThPB31Ed
+	y5uhtGQM0bLO0kfyiagH+Wpo8qA66qYqK9cAkeDATDTbRO+04+Rmyc6ciEhwoQ==
 ARC-Authentication-Results: i=1;
 	ORIGINATING;
 	auth=pass smtp.auth=str@pengutronix.de smtp.mailfrom=s.trumtrar@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796822717; a=rsa-sha256;
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796822718; a=rsa-sha256;
 	cv=none;
-	b=LK63CyudBu/sosFJVKh5lCY5iBJuuCkzdXMbJqGn6CL+bWiBt0auCNPyu8FlwxSXm2dYT4
-	632hW5ff8TO1nchEyBeVQXbNXmPX9EcRvcFzKtzKRdSIE8ePVuHLfvTxHbaCK9dmaCGOsH
-	VhvMf7fQual1i7PCBwoHtlSjspqwH3B9N60JxASRDyVHV990Uazp8uqFYK0A04lDl11kkO
-	xZNaDFfx1PYmx85KGGyZX7v1ddzBShbEeZQB8XI6N7ntHDC9kQ+5dHuJof4IQ2oz4W8sLU
-	7ocITHwj78qy2M9K+IQgNhvffvCHQ7FbOI8aeuFTF1Ha+0KRe3eun6+7Jeqg3g==
+	b=KPA92Cyl9qjC+CZ7EuWmFnL/Ni75rMuvCSqMkWCv1ldWcihNKbHogOPZlzhXL94eNfWFo0
+	/n8CnrHdXzSXf8wns+6T3/QjhX8BdSZzp/iNhZwcMIoUB/OgNoZUb1XlG7QD2gqbI0380m
+	tbNmE9oGQfX0arveL+jOSdGSasYhL+oUu0PXSzhgO6DSD/STw8MPLzPF+UwienIAh75spR
+	ka+6o/XRfUiaSbUdIliwW8SRA76A4zjEc34x6yPxPL1cLVTqAub1VGQMVU5Bg+uYuz3txH
+	63CLNeFfkxqKt3MDOSoo8DL7E11B5YLuxHMltiz30lAjVVE5rAZPTDQRnjVYXA==
 From: Steffen Trumtrar <s.trumtrar@pengutronix.de>
-Date: Wed, 09 Dec 2026 14:25:13 +0100
-Subject: [PATCH v2 3/4] ARM: mmu: fix flush_cacheable_pages off-by-one
- touching guard page
+Date: Wed, 09 Dec 2026 14:25:14 +0100
+Subject: [PATCH v2 4/4] test: arm: add a QEMU virt target with memory up to
+ 4 GiB
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-v2026-11-0-topic-pbl-mmu-end-of-memory-v2-3-db0cbf7b8bf4@pengutronix.de>
+Message-Id: <20261209-v2026-11-0-topic-pbl-mmu-end-of-memory-v2-4-db0cbf7b8bf4@pengutronix.de>
 References: <20261209-v2026-11-0-topic-pbl-mmu-end-of-memory-v2-0-db0cbf7b8bf4@pengutronix.de>
 In-Reply-To: <20261209-v2026-11-0-topic-pbl-mmu-end-of-memory-v2-0-db0cbf7b8bf4@pengutronix.de>
 To: barebox@lists.infradead.org
 Cc: Stephano Cetola <stephano@cetola.net>, 
  Steffen Trumtrar <s.trumtrar@pengutronix.de>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3353;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1488;
  i=s.trumtrar@pengutronix.de; h=from:subject:message-id;
- bh=RtF09LwcXsUasTDCeRl/xjvVsfjdhdocbzdVSvuDOJw=;
- b=owGbwMvMwCUmtVehiCsuTInxtFoSQ7Zk2B6XrcU9S/buW/wj6Cyjc930HQk3jrw5fWDd//2t0
- WdXmtyV6ShlYRDjYpAVU2RRWVjBJ+rxwTNymggXzBxWJpAhDFycAjCR/w8Y/kqpf4nMW8gwqf7+
- vfe7P86x63lm1uprKzA77Vpa4nJO3kCGv+KOAh+78zQ5NkY4hVivOn0kb0PJQvc0t5cCWq681+R
- Y+AE=
+ bh=6E9GZZQUGRfKFiT1WufVOq3Z5DpG6cnq/cHp2a7029E=;
+ b=kA0DAAoWGr0gcgpeViIByyZiAGsZVr2imxVB+3hpm7TIUAo3BXN+E49c8D8lwt4k+r2Pqon/k
+ Yh1BAAWCgAdFiEEJKF4DhVI8ElZlhQKGr0gcgpeViIFAmsZVr0ACgkQGr0gcgpeViKg2gD6Arvp
+ BMnqJVIlicDvXmjId1pnR+3ng43D1xBQG6RoNc4BAPTEM7+hlqo2W1x+3+itW+hQA5fGJwTKJxv
+ qKxuWXT8L
 X-Developer-Key: i=s.trumtrar@pengutronix.de; a=openpgp;
  fpr=24A1780E1548F0495996140A1ABD20720A5E5622
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261209_132521_228249_80006756 
-X-CRM114-Status: GOOD (  15.83  )
+X-CRM114-CacheID: sfid-20261209_132521_305266_FC99618D 
+X-CRM114-Status: GOOD (  10.03  )
 X-Spam-Score: -0.9 (/)
 X-Spam-Report: Spam detection software, running on the system "desiato.infradead.org",
  has NOT identified this incoming email as spam.  The original
@@ -152,10 +152,9 @@ X-Spam-Report: Spam detection software, running on the system "desiato.infradead
  similar future email.  If you have any questions, see
  the administrator of that system for details.
  
- Content preview:  From: Stephano Cetola <stephano@cetola.net> flush_cacheable_pages()
-    accumulates contiguous cacheable page ranges and tracks flush_end as the
-   exclusive end of each range: the address of the first page BEYOND the last
-    cacheable block, which equal [...] 
+ Content preview:  With 3 GiB from 0x40000000, the memory of the virt machine
+    ends at 4 GiB, like the 1 GiB at 0xc0000000 of the STM32MP1. End addresses
+    computed in 32 bit wrap to 0 there; without the previous patches f [...] 
  
  Content analysis details:   (-0.9 points, 5.0 required)
  
@@ -185,7 +184,7 @@ List-Help: <mailto:barebox-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/barebox>,
  <mailto:barebox-request@lists.infradead.org?subject=subscribe>
 Sender: "barebox" <barebox-bounces@lists.infradead.org>
-X-Rspamd-Queue-Id: E12DF200F45
+X-Rspamd-Queue-Id: 9CE16200F45
 X-Rspamd-Server: mx1
 X-Spamd-Result: default: False [-64.71 / 15.00];
 	RECEIVED_AUTHENTICATED_BY_MX1(-50.00)[];
@@ -195,16 +194,16 @@ X-Spamd-Result: default: False [-64.71 / 15.00];
 	DWL_DNSWL_MED(-2.00)[infradead.org:dkim];
 	ARC_ALLOW(-1.00)[pengutronix.de:s=20260414:i=1];
 	RCVD_DKIM_ARC_DNSWL_MED(-0.50)[];
-	RCVD_IN_DNSWL_MED(-0.40)[2001:8b0:10b:1:d65d:64ff:fe57:4e05:received,2607:7c80:54:3::133:from];
-	R_SPF_ALLOW(-0.20)[+mx:c];
+	RCVD_IN_DNSWL_MED(-0.40)[2607:7c80:54:3::133:from,2001:8b0:10b:1:d65d:64ff:fe57:4e05:received];
 	R_DKIM_ALLOW(-0.20)[lists.infradead.org:s=bombadil.20210309,pengutronix.de:s=20260414];
 	MAILLIST(-0.20)[mailman];
+	R_SPF_ALLOW(-0.20)[+mx:c];
 	MIME_GOOD(-0.10)[text/plain];
 	RCVD_IN_DNSWL_LOW(-0.10)[185.203.200.13:received];
 	HAS_LIST_UNSUB(-0.01)[];
-	RCVD_COUNT_THREE(0.00)[4];
 	RCVD_TLS_LAST(0.00)[];
 	RECEIVED_HELO_LOCALHOST(0.00)[];
+	RCVD_COUNT_THREE(0.00)[4];
 	TO_DN_SOME(0.00)[];
 	MIME_TRACE(0.00)[0:+];
 	DMARC_NA(0.00)[pengutronix.de];
@@ -225,85 +224,52 @@ X-Spamd-Result: default: False [-64.71 / 15.00];
 	ARC_SIGNED(0.00)[pengutronix.de:s=20260414:i=2];
 	FORGED_SENDER_MAILLIST(0.00)[]
 X-Rspamd-Action: no action
-X-Stat-Signature: cgjzkftgr7k9nxg4q7hcp7ri1u3rt5df
+X-Stat-Signature: t36of74rsw5c8smzomno1u9jqmhg8h7h
 
-From: Stephano Cetola <stephano@cetola.net>
+With 3 GiB from 0x40000000, the memory of the virt machine ends at
+4 GiB, like the 1 GiB at 0xc0000000 of the STM32MP1. End addresses
+computed in 32 bit wrap to 0 there; without the previous patches for
+the PBL and the MMU setup, barebox doesn't reach the prompt.
 
-flush_cacheable_pages() accumulates contiguous cacheable page ranges and
-tracks flush_end as the exclusive end of each range: the address of the
-first page BEYOND the last cacheable block, which equals the start
-address of the next block. The flush_end == addr extension test relies
-on this invariant holding everywhere flush_end is assigned.
+Run the multi_v7_defconfig tests with that memory as well.
 
-Two places break the invariant.
-
-First: when a non-cacheable page (e.g. the stack guard page) creates a
-gap in the middle of a flush region followed by more cacheable pages,
-dma_flush_range_end(flush_start, flush_end) is called just before
-starting a new range.
-
-Second: flush_end is clamped against region_end via
-min(flush_end + block_size, region_end), in both the range-extension
-branch and right after starting a new range. region_end is computed as
-PAGE_ALIGN(region_start + size) - 1, an inclusive last-address value.
-
-Fix both by keeping flush_end consistently exclusive: make region_end
-exclusive as well, which the 64 bit walk allows without wrapping at the
-end of a 32 bit address space, and subtract 1 to convert to the
-inclusive end dma_flush_range_end expects at both call sites.
-
-Observed on RK3588S (Radxa CM5) during boot-from NVMe bring-up.
-
-Fixes: 04bfef82e33e ("ARM: mmu64: fix benign off-by-one in flush_cacheable_pages")
-Signed-off-by: Stephano Cetola <stephano@cetola.net>
-Link: https://lore.kernel.org/barebox/20260822-send-mmu-flush-guard-v1-1-0a8c8f664b08@cetola.net/
-[str: rebased onto the 64 bit walk, made region_end exclusive]
 Assisted-by: Claude:claude-opus-5-5
 Signed-off-by: Steffen Trumtrar <s.trumtrar@pengutronix.de>
 ---
- arch/arm/cpu/flush_cacheable_pages.h | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ test/arm/virt-3g@multi_v7_defconfig.yaml | 25 +++++++++++++++++++++++++
+ 1 file changed, 25 insertions(+)
 
-diff --git a/arch/arm/cpu/flush_cacheable_pages.h b/arch/arm/cpu/flush_cacheable_pages.h
-index 6534bef316..4053241c12 100644
---- a/arch/arm/cpu/flush_cacheable_pages.h
-+++ b/arch/arm/cpu/flush_cacheable_pages.h
-@@ -25,7 +25,9 @@ static void flush_cacheable_pages(void *start, size_t size)
- {
- 	/*
- 	 * 64 bit, so that stepping beyond the last block of a 32 bit
--	 * address space doesn't wrap
-+	 * address space doesn't wrap. The ends are exclusive, the first
-+	 * address behind a range, which fits for a region at the end of
-+	 * a 32 bit address space as well.
- 	 */
- 	u64 flush_start = ~0ULL, flush_end = ~0ULL;
- 	u64 region_start, region_end;
-@@ -36,7 +38,7 @@ static void flush_cacheable_pages(void *start, size_t size)
- 		return;
- 
- 	region_start = PAGE_ALIGN_DOWN((ulong)start);
--	region_end = PAGE_ALIGN(region_start + size) - 1;
-+	region_end = PAGE_ALIGN(region_start + size);
- 
- 	ttb = get_ttb();
- 
-@@ -71,7 +73,7 @@ static void flush_cacheable_pages(void *start, size_t size)
- 		 * If we recorded any area before, let's flush it now
- 		 */
- 		if (flush_start != ~0ULL)
--			dma_flush_range_end(flush_start, flush_end);
-+			dma_flush_range_end(flush_start, flush_end - 1);
- 
- 		/* and start the new contiguous flush area with this page */
- 		flush_start = addr;
-@@ -80,5 +82,5 @@ static void flush_cacheable_pages(void *start, size_t size)
- 
- 	/* The previous loop won't flush the last cached range, so do it here */
- 	if (flush_start != ~0ULL)
--		dma_flush_range_end(flush_start, flush_end);
-+		dma_flush_range_end(flush_start, flush_end - 1);
- }
+diff --git a/test/arm/virt-3g@multi_v7_defconfig.yaml b/test/arm/virt-3g@multi_v7_defconfig.yaml
+new file mode 100644
+index 0000000000..439d806a82
+--- /dev/null
++++ b/test/arm/virt-3g@multi_v7_defconfig.yaml
+@@ -0,0 +1,25 @@
++# 3 GiB from 0x40000000: memory that ends at 4 GiB, where end addresses
++# computed in 32 bit wrap to 0
++targets:
++  main:
++    drivers:
++      QEMUDriver:
++        qemu_bin: qemu-system-arm
++        machine: virt
++        cpu: cortex-a7
++        memory: 3072M
++        bios: barebox-qemu-virt.img
++        display: qemu-default
++      BareboxDriver:
++        prompt: 'barebox@[^:]+:[^ ]+ '
++        bootstring: 'commandline:'
++      BareboxTestStrategy: {}
++    features:
++      - virtio-mmio
++      - network
++      - barebox-state
++      - testfs
++images:
++  barebox-qemu-virt.img: !template "$LG_BUILDDIR/images/barebox-qemu-virt.img"
++imports:
++  -  ../strategy.py
 
 -- 
 2.56.0
