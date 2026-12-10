@@ -1,151 +1,146 @@
-Delivery-date: Thu, 10 Dec 2026 12:27:15 +0100
+Delivery-date: Thu, 10 Dec 2026 12:27:16 +0100
 Received: from mx1.white.stw.pengutronix.de ([185.203.200.13])
 	by lore.white.stw.pengutronix.de with esmtps  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.96)
 	(envelope-from <barebox-bounces+lore=pengutronix.de@lists.infradead.org>)
-	id 1xbcIs-000UjM-31
+	id 1xbcIu-000Ujj-0C
 	for lore@lore.pengutronix.de;
-	Thu, 10 Dec 2026 12:27:15 +0100
+	Thu, 10 Dec 2026 12:27:16 +0100
 Received: from bombadil.infradead.org (bombadil.infradead.org [IPv6:2607:7c80:54:3::133])
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPS id 646E72004C1
-	for <lore@pengutronix.de>; Thu, 10 Dec 2026 12:27:14 +0100 (CET)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPS id 7F989205C64
+	for <lore@pengutronix.de>; Thu, 10 Dec 2026 12:27:15 +0100 (CET)
 Authentication-Results: mx1.white.stw.pengutronix.de;
-	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b="awJCva//";
-	dkim=pass header.d=pengutronix.de header.s=20260414 header.b=QvSTUr5O;
+	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=s9q2aAOL;
+	dkim=pass header.d=pengutronix.de header.s=20260414 header.b=UhZoD9Hl;
 	dmarc=none;
 	arc=pass ("pengutronix.de:s=20260414:i=1");
 	spf=pass (mx1.white.stw.pengutronix.de: domain of "barebox-bounces+lore=pengutronix.de@lists.infradead.org" designates 2607:7c80:54:3::133 as permitted sender) smtp.mailfrom="barebox-bounces+lore=pengutronix.de@lists.infradead.org"
 ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796902034;
+	s=20260414; t=1796902035;
 	h=from:from:sender:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:list-id:list-help:
 	 list-unsubscribe:list-subscribe:list-post:dkim-signature;
-	bh=Wwm5UsidoS6nrKySSyvgJ13FV7FKhg9KXQ83GpqkMP4=;
-	b=buP0+VqoP+ypimu+X3CSFBhwT26OWTYJgapbFZkxXey1r0hOyhBS+j+imhDUsMcuFMa5Jg
-	8sHB0EpIql0MzY6piIQFN4J15KPYxNP/jGgVV8kCbqbSsWdnHVEoW/lwmViZFMwhL3HXaJ
-	uavgxmba489hZg53yefCRFckOcqqnCHsVcivWqPncb2dm5bhboAgBehvwYHQzKecAkJ46I
-	8zBH017joHmjSfX8UqGLDGDIMaGStJfyARYEL7NaJ0AVeYzoHIZeEIVXNJtuLGVBlqdnPM
-	Ei0kiuGria+65ZiXfD0ScQ45Eb+7i68YkS7CMtNGRtM6qK/VH7TV8fK13uaDMw==
+	bh=PfI2+x6i3PHaY19GP6QU+XOgrVAexdZjifCJD9ZbnM8=;
+	b=cwaaaWGeVoDuMaDLyLt7GTJtsRx2WyC93kd/+vGN2hZNlZlmVpWRaojWOa2up3UtOA9ER1
+	vsuBtsp4y+Qp3p758mw1qPdnN4CikhBMg7MBJcoWXbiKxhQaVrZs00/e44kl8qRdETRkwk
+	qH4dratuvvRz+vdfyE6MbVeqKVv+KYHk1303Lu61ciTVCH9oYwc1/3SI+WK9HX5y1yreAU
+	bBVDw+djH3551SPtbQqk4/NjDcGxOVgxZ362Ntn/m+L7vJQ1glYsZdQgHWYe/A4b4oyJtg
+	iDD1Di2gmC2l283sB+0p8HAxjHdEtOK9DILQp3fYfStpyqux59tTYIFS/s+nqQ==
 ARC-Authentication-Results: i=2;
 	mx1.white.stw.pengutronix.de;
-	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b="awJCva//";
-	dkim=pass header.d=pengutronix.de header.s=20260414 header.b=QvSTUr5O;
+	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=s9q2aAOL;
+	dkim=pass header.d=pengutronix.de header.s=20260414 header.b=UhZoD9Hl;
 	dmarc=none;
 	arc=pass ("pengutronix.de:s=20260414:i=1");
 	spf=pass (mx1.white.stw.pengutronix.de: domain of "barebox-bounces+lore=pengutronix.de@lists.infradead.org" designates 2607:7c80:54:3::133 as permitted sender) smtp.mailfrom="barebox-bounces+lore=pengutronix.de@lists.infradead.org"
-ARC-Seal: i=2; s=20260414; d=pengutronix.de; t=1796902034; a=rsa-sha256;
+ARC-Seal: i=2; s=20260414; d=pengutronix.de; t=1796902035; a=rsa-sha256;
 	cv=pass;
-	b=HhI9HSxC+tvLW/RYrkIUpF05shVpHVgydMc6hz/99OyWCrVBHBS4JZEEZZsZgkYg09JLPE
-	oP56fuEz3ZM26/BBumN4OVZdIbhOyfXLsphGiPCXvg7cp0nOyl5MdLo09HiiUNe2j9FFAn
-	LAn8lHJIERTUn0GirT7QucsajpEJ3pm9P74XzXb/bB+W3Nl93L4KhS/TRW7C8W5gFRHCZh
-	53GSh2Idbp5gs0Z18Xot8WyiZG1NV8WO94tz+WHO7PyS+Ql+94tvQE4Y7vvEfmIPUf5zj5
-	4SVgVLa5IZ4cGbUvReC7CFwh4UWljScivKYLnrp8/VOpb35JbQN4VylkfSvqyg==
+	b=ek2gJnzmmoD61e17Bz46gND0jnp2C4R4+ELOl2iDbfMQE26KlyJXsFwn1fBc/aoz7tOOCW
+	iRe782LFGipFhlFvH4p1yxezYt+tLjL1Cn3SKEg1gXZL9fW0UR1Oz6TH9xDOmgIte0QQy3
+	L15FDl5sTrmUv8FqqHM31i3i29kcXUGV30M11Oo3/di/PTqhNL3vzL9rlqAyJqo31Cd5Jo
+	R13PQQBjl3lUhZZ5XF8n3y6pVAo7/+UhErM+/WvvcZFN4uHL5LQ26UiPenaSSm9tuSTMZj
+	y0ilILrTRmCJ04M0v8onTVGAF2veZCMmpFk9OQBUFLHX67m9bvUoFTb/MXnmqg==
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=Wwm5UsidoS6nrKySSyvgJ13FV7FKhg9KXQ83GpqkMP4=; b=awJCva//xeKkCK
-	2qXB1r3e9TmP6UwmoTh6LXKujxO/YplI7sbkKq6tRU/s2DWkCwXxjaXLqEf/QE11yuvyDDPTkyKM9
-	VzB8uBwlMI9Ua6i2qeuLiJsrQu7uijWcYo2Hmr+I7bRbts68qDD4nOTZcLHXfvlE8kF4Rvm7L3RE/
-	4ffrx1Q6pt9pOuALaXPcTHDkynicfhSm4+++GiHGOJ4IyyK7UL/M6+//UBPFbrSDyr9OaV/E3itlw
-	KVRhr5bodJLj+LX35WqdtC1Mfzu+WtfaDjXzu+G0QT4vv+fSOvEvgnRnHZIHDPpoxsd4ZwSVrKoVk
-	0n0d/M+n+yafApKnOS6w==;
+	List-Owner; bh=PfI2+x6i3PHaY19GP6QU+XOgrVAexdZjifCJD9ZbnM8=; b=s9q2aAOLLyL+Vo
+	GFcjBCW94rII/tlZL2RcQ7gFukD/q6u6vMN8omIYNiUAuBmB4mh5Sd1geMNzwKrZM0xy6Hw4pBAMy
+	BkjUddZRNnr9BDKw3TgfuXncrj1it6+ct/mEDO8ZYMPUwxmMkA0kW+DRBqGw2gVZvi5E1m4p8dDwb
+	OztCaXUWSLo6uD9B0EsQWzyKJr7sdbD18P2YPjJMKK0KgoQz9hlTCgxBS4vsb09dHf22rpLgfeReP
+	UrGHel871RtGQpnI5Cl2cau3a7qTiMXJlARO5tefzFP0xDFb11KAML3oA8eleJVKyXbDvhQuXjd4h
+	m9lZV5nDuWsk/NBE/9uA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbcHp-0000000EjZs-3AXQ;
-	Thu, 10 Dec 2026 11:26:09 +0000
-Received: from mx1.white.stw.pengutronix.de ([185.203.200.13])
+	id 1xbcHq-0000000EjaN-0WQG;
+	Thu, 10 Dec 2026 11:26:10 +0000
+Received: from mx1.white.stw.pengutronix.de ([2a0a:edc0:0:b01:1d::107])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbcHl-0000000EjTP-0fVx
+	id 1xbcHk-0000000EjT7-2dWZ
 	for barebox@lists.infradead.org;
 	Thu, 10 Dec 2026 11:26:07 +0000
 Received: from ratatoskr.trumtrar.info (unknown [IPv6:2a00:1f:f805:b601:7635:1115:6b16:55f4])
 	(Authenticated sender: str@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 19DFC205C72;
-	Thu, 10 Dec 2026 12:25:59 +0100 (CET)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id BAD59205C6E;
+	Thu, 10 Dec 2026 12:25:58 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796901959;
+	s=20260414; t=1796901958;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=Wwm5UsidoS6nrKySSyvgJ13FV7FKhg9KXQ83GpqkMP4=;
-	b=QvSTUr5OWNqE/7Noj3IHnqBpADXSkCpgINAEQJDW3TIZ1tdpiERF/pn/8RcRZ2bZkBoZIy
-	eFQmCm6PBhYGT6NCQccepTejpBMf6e4f40KCjhvSnaQKVH0whxEuv4GRcsJ5GuvYecYuba
-	q++IDvrUeDXUptl/415jTGBHwz628WQfdbt6KlpSX0IvWmsmXQWnWWp8tiQ1RK09wGe3Rd
-	5/TewbVvXlvt0wpYO/nam4M4hRcDJuWKk/N0kxyKkw/xQfB7DbyelanAhnuj+wtMv4rdGR
-	yENUNV2x17SXOGW8XD6AkCu7plCa4jiJpW0XU8yoKWuSKSbrNnF61zlNKS4EUQ==
+	bh=PfI2+x6i3PHaY19GP6QU+XOgrVAexdZjifCJD9ZbnM8=;
+	b=UhZoD9HlkCp/7QDW4jwj3l9yRvmw4oeejvbIEmH7tOHYOl2aIqQVbaflBCb+Mc6TlcUm1F
+	jwlL2n6DehGxaNwR94k7dZ0VgPSgvRifOBb5MziUMBleTXPDvXHVkgVfIIipjuNdd2FkOy
+	b6Jqg1nyb++aF+px69qBq1wwX3sWYF0+SVl1TUUlbN0A00SQ1hql2xAL0lUaerfavMQC7J
+	zq0yr9paVAeUsmFq8oRjGI16FjQBXhE+VeOa6CgKWihI1l7VmOSLeqHEqXyJB2FHb1Lru4
+	LVAK6L/+Ldoq+NzZnMG165Hju2TEPzTi9DvZzSMVg3vczKj3qw5wZ+63976y1g==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796901959;
+	s=20260414; t=1796901958;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=Wwm5UsidoS6nrKySSyvgJ13FV7FKhg9KXQ83GpqkMP4=;
-	b=Wh0q8AOIkFNUA2/L7rllpNapVcLbdFOa29tq/q9JI8Owvhaiy3VJN8MBE7GKUS44PGktBS
-	WFxB5MExhal74cxDHONFgS5qdFKodgYDKbWY5tyCx7DnVQEolZh+HWXq3ZJKRj5DLibY/n
-	l2XJlTFhm0FfEk7B6DkZkHZ8t93yWLZ83tXaYj3UoQtkhN/WsopT6Km7V8+Zhk7QPXpiyT
-	PPBefH+RO54zAghnsGs0To5cCWR7ukOyWcPAXHLYNgOTSGzOTp27lElBDP5dI35RTt2PCm
-	c5vBcxA5Pu8thXeM/6tOy9fCrEGCBfOzBLXetsZxs/1Bz/LXw6oJU6qPoInjSg==
+	bh=PfI2+x6i3PHaY19GP6QU+XOgrVAexdZjifCJD9ZbnM8=;
+	b=Vg9fY0Bd65Lgji+uZi2YdC128Vyx4QqI9L5dYGj124t56O6zae6wFgIiqkG88qqRL8i388
+	ahfun8fOKlNjUdHTpB0p1r3rfrg9w2KpZbGNNUzVSk6bS7RHaI6XzFTR6vlTRI7y9z8qx9
+	YrUBsR5zIGdw3mE+D7MIVgsLxYm/OFbp+y/eGdaDVf6Bs73uts/dTifcx4GTG3Tt8CpwQj
+	XmfrQk9PXSxZegYtOCOzc4fwSEF/vKmzjbXbN0WolKfoFQxVGet/A8C7fo+Kkw2pS/7/sC
+	XaKWPlE6zOI5/EdAvBuGcDudzEAAsTbuHaD1F9Oa1fJRMxc+XfW5UhZIOzT4TA==
 ARC-Authentication-Results: i=1;
 	ORIGINATING;
 	auth=pass smtp.auth=str@pengutronix.de smtp.mailfrom=s.trumtrar@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796901959; a=rsa-sha256;
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796901958; a=rsa-sha256;
 	cv=none;
-	b=HoHDlhh/sRrtkKsotjiC7fDg4UT9o465rMjhiPf2s1pnwWUBYz7ntBAEUJs73a0Wl319vE
-	1Q9C3s93fRedAxcDkf+LS5NICUW0Wyl31ar9G9Ex3jdw5bjAbUzEjpWklYlCjIFriVL5UF
-	omDXxmsSTNR9YMjCK7jS0NaymJYUeejVDSSwKXE4TCxwk0R1AeW8csLKNnBP+z4MHFlgVM
-	f+IYLt+wSN6ppJ/slxPuARD5zRtX71iCf2mm80em7ckKRNbQ+pT1g5sBzSUEtAfw9q+uy5
-	z6B0CuObX3Xge7yvWnqt2aTnidnfyPMMOXE0O9jZONqQb8LjQED8Ncmm3A1dUQ==
+	b=Pi2dtmlxINV2lNHNn22xiVbgSn7Ablj9s70ASSuZz/65pXrDj4wR7sUz/IMytXWSd9ml/y
+	5hqXnKAbpxEfV3/njAOOan9fGo/kDDM67RyVpzEdTqRjL82cp46CFmJblQGXZh1vu8OQKF
+	bWxtg2O2u6qOVo6vqs+mK7CZsLdiGZ97rYD60JtQuH7/RPJqE156Lyy6KEjtRweC+HgZtB
+	1ArMqbzLnl1LuTS1XaHJO7bmYEQPb6Be77RFX/tBzAyc5+4hP51opc0tJ0ghg+U054CC5Q
+	SzBo95yfXGdzHX00geUr7uqu7EipFMFiOa2QS9jC8WEMMJOB2n+NW3fGLUHs7w==
 From: Steffen Trumtrar <s.trumtrar@pengutronix.de>
-Date: Thu, 10 Dec 2026 12:25:28 +0100
-Subject: [PATCH 08/12] ARM: socfpga: cyclone5: no output while the UART is
- in reset
+Date: Thu, 10 Dec 2026 12:25:25 +0100
+Subject: [PATCH 05/12] clocksource: arm_smp_twd: allow use in the PBL
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-v2026-11-0-topic-socfpga-c5-pbl-xload-v1-8-51c5f0c114f3@pengutronix.de>
+Message-Id: <20261210-v2026-11-0-topic-socfpga-c5-pbl-xload-v1-5-51c5f0c114f3@pengutronix.de>
 References: <20261210-v2026-11-0-topic-socfpga-c5-pbl-xload-v1-0-51c5f0c114f3@pengutronix.de>
 In-Reply-To: <20261210-v2026-11-0-topic-socfpga-c5-pbl-xload-v1-0-51c5f0c114f3@pengutronix.de>
 To: barebox@lists.infradead.org
 Cc: Steffen Trumtrar <s.trumtrar@pengutronix.de>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1515;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3561;
  i=s.trumtrar@pengutronix.de; h=from:subject:message-id;
- bh=Fd6q6M8c9WFp9Bz2d/UyA1bw+JDt7Cy/RD5Ao+j3x4M=;
- b=owGbwMvMwCUmtVehiCsuTInxtFoSQ7ZUj6vwjAVVt6bEGSZeVL5U1r1RwJoleVKXfbmpL+sFJ
- 8PNlTodpSwMYlwMsmKKLCoLK/hEPT54Rk4T4YKZw8oEMoSBi1MAJtK/luG/T2NG0ft1rjffpWSl
- zPNccGfGlfDXSoeCVzt8yVrB0D5Ti5Fh/iaO1Qde58dlhv0omKJamGtV5vq2uuD8+9w8ayPp8Bm
- sAA==
+ bh=jqk+G3MzP8NMPjhbda9Rww6piCVoESGDbTdNJnJks1g=;
+ b=owGbwMvMwCUmtVehiCsuTInxtFoSQ7ZUj0vCv0N1PyNfHdX3S+uYI9lf9fT6s1sz4hT9dV3Ob
+ nSO2l7RUcrCIMbFICumyKKysIJP1OODZ+Q0ES6YOaxMIEMYuDgFYCIOjxkZdsy3fFnz0GdFO+tS
+ eRurI3OSsteXrTPav7Tt+dxth54/2w9UEXRV7taqaaqMYXb9jSuuVWyYxOUmsef1mRjljBNqr/v
+ YAA==
 X-Developer-Key: i=s.trumtrar@pengutronix.de; a=openpgp;
  fpr=24A1780E1548F0495996140A1ABD20720A5E5622
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_032605_371974_41385320 
-X-CRM114-Status: UNSURE (   5.82  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.8 (--)
+X-CRM114-CacheID: sfid-20261210_032604_840960_0440D045 
+X-CRM114-Status: GOOD (  14.73  )
+X-Spam-Score: -2.1 (--)
 X-Spam-Report: Spam detection software, running on the system "bombadil.infradead.org",
  has NOT identified this incoming email as spam.  The original
  message has been attached to this so you can view it or label
  similar future email.  If you have any questions, see
  the administrator of that system for details.
  
- Content preview:  socfpga_lowlevel_init() puts all peripherals into reset, UART0
-    included, before it reprograms the PLLs, and only releases them after the
-    pin muxing. Its two debug() messages in between can never be pr [...] 
+ Content preview:  A PBL that waits for hardware with is_timeout(), like the
+   SPI-NOR and Cadence QSPI PBL drivers do, needs a clocksource. Split the setup
+    out of the probe function into smp_twd_init(), which takes the b [...] 
  
- Content analysis details:   (-2.8 points, 5.0 required)
+ Content analysis details:   (-2.1 points, 5.0 required)
  
   pts rule name              description
  ---- ---------------------- --------------------------------------------------
- -0.7 RCVD_IN_DNSWL_LOW      RBL: Sender listed at https://www.dnswl.org/, low
-                             trust
-                             [185.203.200.13 listed in list.dnswl.org]
  -0.0 SPF_PASS               SPF: sender matches SPF record
  -0.0 SPF_HELO_PASS          SPF: HELO matches SPF record
  -0.1 DKIM_VALID             Message has at least one valid DKIM or DK signature
@@ -169,78 +164,156 @@ List-Help: <mailto:barebox-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/barebox>,
  <mailto:barebox-request@lists.infradead.org?subject=subscribe>
 Sender: "barebox" <barebox-bounces@lists.infradead.org>
-X-Rspamd-Queue-Id: 646E72004C1
+X-Rspamd-Queue-Id: 7F989205C64
 X-Rspamd-Server: mx1
-X-Spamd-Result: default: False [-64.51 / 15.00];
+X-Spamd-Result: default: False [-64.41 / 15.00];
 	RECEIVED_AUTHENTICATED_BY_MX1(-50.00)[];
 	KNOWN_LIST_ID(-5.00)[barebox.lists.infradead.org];
-	BAYES_HAM(-3.00)[99.99%];
+	BAYES_HAM(-3.00)[100.00%];
 	ARC_ALLOW_TRUSTED(-2.00)[pengutronix.de:s=20260414:i=1];
 	DWL_DNSWL_MED(-2.00)[infradead.org:dkim];
 	ARC_ALLOW(-1.00)[pengutronix.de:s=20260414:i=1];
 	RCVD_DKIM_ARC_DNSWL_MED(-0.50)[];
-	RCVD_IN_DNSWL_MED(-0.20)[2607:7c80:54:3::133:from];
 	R_SPF_ALLOW(-0.20)[+mx:c];
-	MAILLIST(-0.20)[mailman];
+	RCVD_IN_DNSWL_MED(-0.20)[2607:7c80:54:3::133:from];
 	R_DKIM_ALLOW(-0.20)[lists.infradead.org:s=bombadil.20210309,pengutronix.de:s=20260414];
-	RCVD_IN_DNSWL_LOW(-0.10)[185.203.200.13:received];
+	MAILLIST(-0.20)[mailman];
 	MIME_GOOD(-0.10)[text/plain];
 	HAS_LIST_UNSUB(-0.01)[];
-	FROM_NEQ_ENVFROM(0.00)[s.trumtrar@pengutronix.de,barebox-bounces@lists.infradead.org];
-	RCPT_COUNT_TWO(0.00)[2];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	DMARC_NA(0.00)[pengutronix.de];
-	MIME_TRACE(0.00)[0:+];
-	FROM_HAS_DN(0.00)[];
 	TO_DN_SOME(0.00)[];
 	RCVD_COUNT_THREE(0.00)[3];
+	RCPT_COUNT_TWO(0.00)[2];
+	MIME_TRACE(0.00)[0:+];
 	RECEIVED_HELO_LOCALHOST(0.00)[];
-	RCVD_TLS_LAST(0.00)[];
+	DMARC_NA(0.00)[pengutronix.de];
 	ASN(0.00)[asn:7247, ipnet:2607:7c80:54::/48, country:US];
+	TAGGED_FROM(0.00)[lore=pengutronix.de];
 	NEURAL_HAM(-0.00)[-1.000];
+	FROM_NEQ_ENVFROM(0.00)[s.trumtrar@pengutronix.de,barebox-bounces@lists.infradead.org];
+	FROM_HAS_DN(0.00)[];
+	RCVD_TLS_LAST(0.00)[];
 	MID_RHS_MATCH_FROM(0.00)[];
 	ARC_SIGNED(0.00)[pengutronix.de:s=20260414:i=2];
-	TAGGED_FROM(0.00)[lore=pengutronix.de];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
 	DKIM_TRACE(0.00)[lists.infradead.org:+,pengutronix.de:+];
 	FORGED_SENDER_MAILLIST(0.00)[]
 X-Rspamd-Action: no action
-X-Stat-Signature: 5iwwohih44ezeewuwc3frttiro9wokgn
+X-Stat-Signature: w4kdbm3nppt69miegehsmizkr1jcauna
 
-socfpga_lowlevel_init() puts all peripherals into reset, UART0
-included, before it reprograms the PLLs, and only releases them after
-the pin muxing. Its two debug() messages in between can never be
-printed.
-
-With CONFIG_PBL_CONSOLE, they are no longer compiled out with a
-compile log level of 7. Before pbl_set_putc(), the PBL console falls
-back to putc_ll(), and with DEBUG_LL, this waits for THRE of a UART in
-reset, which reads as 0: the preloader hangs before any output.
-
-Drop the two messages.
+A PBL that waits for hardware with is_timeout(), like the SPI-NOR and
+Cadence QSPI PBL drivers do, needs a clocksource. Split the setup out
+of the probe function into smp_twd_init(), which takes the base address
+and the clock rate directly, and build the driver for the PBL as well,
+as timer-ti-dm does for AM335x.
 
 Assisted-by: Claude:claude-opus-5-5
 Signed-off-by: Steffen Trumtrar <s.trumtrar@pengutronix.de>
 ---
- arch/arm/mach-socfpga/cyclone5-init.c | 3 ---
- 1 file changed, 3 deletions(-)
+ drivers/clocksource/Makefile      |  2 +-
+ drivers/clocksource/arm_smp_twd.c | 54 ++++++++++++++++++++++-----------------
+ include/clock.h                   |  1 +
+ 3 files changed, 32 insertions(+), 25 deletions(-)
 
-diff --git a/arch/arm/mach-socfpga/cyclone5-init.c b/arch/arm/mach-socfpga/cyclone5-init.c
-index c515110c6e..a3d64bde3e 100644
---- a/arch/arm/mach-socfpga/cyclone5-init.c
-+++ b/arch/arm/mach-socfpga/cyclone5-init.c
-@@ -30,12 +30,9 @@ void socfpga_lowlevel_init(struct socfpga_cm_config *cm_config,
+diff --git a/drivers/clocksource/Makefile b/drivers/clocksource/Makefile
+index ec12e7babb..f5bddeabda 100644
+--- a/drivers/clocksource/Makefile
++++ b/drivers/clocksource/Makefile
+@@ -1,6 +1,6 @@
+ # SPDX-License-Identifier: GPL-2.0-only
+ obj-$(CONFIG_AMBA_SP804) += amba-sp804.o
+-obj-$(CONFIG_ARM_SMP_TWD) += arm_smp_twd.o
++obj-pbl-$(CONFIG_ARM_SMP_TWD) += arm_smp_twd.o
+ obj-$(CONFIG_CLOCKSOURCE_BCM283X) += bcm2835.o
+ obj-$(CONFIG_CLOCKSOURCE_CLPS711X) += clps711x.o
+ obj-$(CONFIG_CLOCKSOURCE_DIGIC)   += digic.o
+diff --git a/drivers/clocksource/arm_smp_twd.c b/drivers/clocksource/arm_smp_twd.c
+index e677acf136..86fc25feb0 100644
+--- a/drivers/clocksource/arm_smp_twd.c
++++ b/drivers/clocksource/arm_smp_twd.c
+@@ -40,34 +40,14 @@ static struct clocksource smp_twd_clksrc = {
  
- 	writel(~0, CYCLONE5_RSTMGR_ADDRESS + RESET_MGR_BRG_MOD_RESET_OFS);
+ #define SMP_TWD_MAX_FREQ (25 *1000 * 1000)
  
--	debug("Reconfigure Clock Manager\n");
+-static int smp_twd_probe(struct device *dev)
++/* also for the PBL, which has no clock or device to probe with */
++int smp_twd_init(void __iomem *base, u32 tick_rate)
+ {
+-	struct resource *iores;
+-	u32 tick_rate;
+-	u32 val;
+-	int ret;
+ 	u32 presc = 0;
++	u32 val;
+ 
+-	twd_clk = clk_get(dev, NULL);
+-	if (IS_ERR(twd_clk)) {
+-		ret = PTR_ERR(twd_clk);
+-		dev_err(dev, "clock not found: %d\n", ret);
+-		return ret;
+-	}
 -
- 	/* reconfigure the PLLs */
- 	socfpga_cm_basic_init(cm_config);
+-	ret = clk_enable(twd_clk);
+-	if (ret < 0) {
+-		dev_err(dev, "clock failed to enable: %d\n", ret);
+-		clk_put(twd_clk);
+-		return ret;
+-	}
+-
+-	iores = dev_request_mem_resource(dev, 0);
+-	if (IS_ERR(iores))
+-		return PTR_ERR(iores);
+-	twd_base = IOMEM(iores->start);
++	twd_base = base;
  
--	debug("Configure IOCSR\n");
- 	/* configure the IOCSR through scan chain */
- 	scan_mgr_io_scan_chain_prg(IO_SCAN_CHAIN_0, CONFIG_HPS_IOCSR_SCANCHAIN0_LENGTH, io_config->iocsr_emac_mixed2);
- 	scan_mgr_io_scan_chain_prg(IO_SCAN_CHAIN_1, CONFIG_HPS_IOCSR_SCANCHAIN1_LENGTH, io_config->iocsr_mixed1_flash);
+-	tick_rate = clk_get_rate(twd_clk);
+ 	if (tick_rate > SMP_TWD_MAX_FREQ) {
+ 		presc = tick_rate / SMP_TWD_MAX_FREQ;
+ 		if (presc)
+@@ -91,6 +71,32 @@ static int smp_twd_probe(struct device *dev)
+ 	return init_clock(&smp_twd_clksrc);
+ }
+ 
++static int smp_twd_probe(struct device *dev)
++{
++	struct resource *iores;
++	int ret;
++
++	twd_clk = clk_get(dev, NULL);
++	if (IS_ERR(twd_clk)) {
++		ret = PTR_ERR(twd_clk);
++		dev_err(dev, "clock not found: %d\n", ret);
++		return ret;
++	}
++
++	ret = clk_enable(twd_clk);
++	if (ret < 0) {
++		dev_err(dev, "clock failed to enable: %d\n", ret);
++		clk_put(twd_clk);
++		return ret;
++	}
++
++	iores = dev_request_mem_resource(dev, 0);
++	if (IS_ERR(iores))
++		return PTR_ERR(iores);
++
++	return smp_twd_init(IOMEM(iores->start), clk_get_rate(twd_clk));
++}
++
+ static __maybe_unused struct of_device_id smp_twd_compatible[] = {
+ 	{
+ 		.compatible = "arm,cortex-a9-twd-timer",
+diff --git a/include/clock.h b/include/clock.h
+index 88de5deb47..622a44c978 100644
+--- a/include/clock.h
++++ b/include/clock.h
+@@ -52,6 +52,7 @@ static inline int is_timeout_interruptible(uint64_t start_ns,
+ }
+ 
+ void arm_architected_timer_udelay(unsigned long us);
++int smp_twd_init(void __iomem *base, u32 tick_rate);
+ 
+ extern struct clocksource *current_clock;
+ 
 
 -- 
 2.56.0
