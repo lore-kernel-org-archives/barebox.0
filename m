@@ -1,135 +1,132 @@
-Delivery-date: Thu, 10 Dec 2026 18:13:03 +0100
+Delivery-date: Thu, 10 Dec 2026 18:13:32 +0100
 Received: from mx1.white.stw.pengutronix.de ([2a0a:edc0:0:b01:1d::107])
 	by lore.white.stw.pengutronix.de with esmtps  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.96)
 	(envelope-from <barebox-bounces+lore=pengutronix.de@lists.infradead.org>)
-	id 1xbhhX-000alK-1X
+	id 1xbhi0-000am3-07
 	for lore@lore.pengutronix.de;
-	Thu, 10 Dec 2026 18:13:03 +0100
+	Thu, 10 Dec 2026 18:13:32 +0100
 Received: from bombadil.infradead.org (bombadil.infradead.org [IPv6:2607:7c80:54:3::133])
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPS id E86B9202860
-	for <lore@pengutronix.de>; Thu, 10 Dec 2026 18:12:58 +0100 (CET)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPS id 6CA672021CD
+	for <lore@pengutronix.de>; Thu, 10 Dec 2026 18:13:27 +0100 (CET)
 Authentication-Results: mx1.white.stw.pengutronix.de;
-	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=E3BpPcaH;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=qs9X3cc4;
+	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=NnMFPq8B;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b="h1b/+Ct3";
 	dmarc=pass (policy=none) header.from=gmail.com;
 	spf=pass (mx1.white.stw.pengutronix.de: domain of "barebox-bounces+lore=pengutronix.de@lists.infradead.org" designates 2607:7c80:54:3::133 as permitted sender) smtp.mailfrom="barebox-bounces+lore=pengutronix.de@lists.infradead.org"
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796922779;
+	s=20260414; t=1796922807;
 	h=from:from:sender:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:list-id:list-help:
+	 content-transfer-encoding:content-transfer-encoding:list-id:list-help:
 	 list-unsubscribe:list-subscribe:list-post:dkim-signature;
-	bh=66xRtVk4qV2zISpPrdE9GTpOOdh855SFFrDWkTZjsic=;
-	b=a+cK7O+M6RQDkVlRBL9igk24kxm64l4jzjfeu57oyQUBeT0xkbXVlfVv7oZOHvCd7zt+gb
-	14rW51Yx9NtS04vk8xws5ZleDANSAIvqHJsZ2I/DakxDL55N0waUtTbrsGb4CZxgVpvg8w
-	mqGvlVJHNYey9DDMQd3y4iDV+Q7XXFWky46bjbqy66ERjW7DiHdgToui9Co9XgzmpECGtE
-	uL6RT1i3AIv5RX3xcwR/cIgBbhdvy8M930Yob32BBnz1ecGuaP8ZDiuaC3dyIjWc451DVn
-	f8nbvWmfUjuwchAGGu/APlen8sgE3ZTekviuub7Rb3nmwXtPNYGiIxKKb4nudw==
+	bh=AmPvK3PiKcRAZmkA++cqzAxjUpp8MJEbBzn12KZ1nis=;
+	b=ZqbaekjWOdQv8VxndXQ4FmBl9gA0qGtH47bAdqvzP6E95rEkHZhdMJyCBGr6/ic52xwdMs
+	1PhphJP2376Y9wXCfH7R/v7YS9lFzj/Nqwr3EpSmdvKaQpVd9ljNzGif4b+SVYKAt3T3As
+	+PzAvM6GAqwXpplPqfjhgYkVf5d8N8K6zLDWbZZ7Uf5OsfH0IopmliF9CVZLf7mZZJ9Yvr
+	YnVNc7ePVPKeh0acs7XN6RFx4hmSHNEWkGO8ps8j6onOf34yCyJhkcL/USONzGjPTu+Vec
+	76Ds0r6jA1lmLBDB2uHBHW0HKW2NLzJ2QGALwmyuAe/c6J4dotW5UoBUtr2doA==
 ARC-Authentication-Results: i=1;
 	mx1.white.stw.pengutronix.de;
-	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=E3BpPcaH;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=qs9X3cc4;
+	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=NnMFPq8B;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b="h1b/+Ct3";
 	dmarc=pass (policy=none) header.from=gmail.com;
 	spf=pass (mx1.white.stw.pengutronix.de: domain of "barebox-bounces+lore=pengutronix.de@lists.infradead.org" designates 2607:7c80:54:3::133 as permitted sender) smtp.mailfrom="barebox-bounces+lore=pengutronix.de@lists.infradead.org"
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796922779; a=rsa-sha256;
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796922807; a=rsa-sha256;
 	cv=none;
-	b=JVrQNrkZ55InC7LJuOtHS345hXSu3ltOBkaBPlvBeLKZoHTQEdKNC4+NJV2rGtfN0Sm1SW
-	Nd24vXmCou43WefhaaSOrnXAASmV9ogjc+tAuAmsRD61VZFS9AhWp4aAqn/xQMn+cIfypR
-	+7/Y7UHdkhXHn2ieCSF17Zt5USQv/eAzyNmHyg7+TICVS3kNJuPCV0wXTaP7gsv9SCBW+t
-	ZJE/NRaXURVPEvTHJ0mAcEAoWD7ZzG65lLG2UTihN/VhT5U5GbEJpI60osfJEur+shk//M
-	+hkIfhHVDIIa8o2RcDb51CGUJsanSB8ud3MiHS0F1N45o88V95n+QE7RWXF41w==
+	b=fjP1liBllAOl+/n5xTEaM8Dw9zxDfR5+7ENB3zMF8FVmnSG2a5dhbdc/IcsHYB4fTeynkI
+	wqF8OSBh4yZxDuRRhzSCEt67unLaasRJUh2hATXFg3V1ATtbW4czs4Z+daXM2CYgrF4BiA
+	Wff4WQ87ZHvW5GmTRovECV28bPOlBVbZXhBkbEzIMtvnz2aW224h2QLG8Pydkvyz+qA5xm
+	nCixw9I0bLzlf6q2uWSAfS/4D+BrTRbj9leKv1iDBlOfSC6PxFU9K03V3UBedCLCEAYvKj
+	Nu7XeCMyQ8GPL/xz4RL43+ipBJ2W2SRywPhEwbEGoFxca4SVpEjFuQTC1E7Qnw==
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=66xRtVk4qV2zISpPrdE9GTpOOdh855SFFrDWkTZjsic=; b=E3BpPcaHE5eH3+
-	Fqbri21/TijiqiMjGDII3Hf6oBTNbE1GefzczIph8vjuW23pf4SzFOIN+QaRBwCeIVO1SBGQTpg1p
-	cdy68o0qi0eQIfbcdfWer+rsOpkzDz0sdgkBhSVsnd8JEnznk5lZLldL0yj3CBONwRFiFX6vxAEUo
-	5PSBBMnS3jpswSolpBn1HLnX5Ow+v+/vDB59+p0/TIG9jdxbNmbblb69U3lovJk0EhbNWbURUrceq
-	mCnhq2uYTd6acy6W/V34OrJwhG/0mI2YcQYKYv7n7EU/oKRHuYmWWj/oaqeZe2ffeJccQD/eQzt32
-	zSRf0AnymQNNW6LC8eVg==;
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=AmPvK3PiKcRAZmkA++cqzAxjUpp8MJEbBzn12KZ1nis=; b=NnMFPq8BY4CX901aD/5VFjlH4g
+	ItrkwadNdgaTTzOGnrtqB/kFTyxWP1OnuWkj+4B9nFSIu1R5jtYQItBoQ8AO/jeqcvRVMfy0EV0Nh
+	u1Pqf3wuOLXlxxfdwoDOV38ezTdmvYIn8chXZt6pTaPMV6dTae6h32sqac83iOCYnB0WmxMuBEK1f
+	gY6uU/OZLo+IrzQg8yO0jZ+3UD45X/hhTSbvvZNcUUCGLlTEbMlFX6gxrtA1T6HjHRp5ha/x80miY
+	yJw3geXt1oUnZ0sAxj0NYorn6HWfB/mQtVjg8FVbo+gVl37XMlkLAdKvjM4iXNdJ0ECMflHAl7O62
+	+QBqcHiw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbhgq-0000000G6AT-2eZB;
-	Thu, 10 Dec 2026 17:12:20 +0000
-Received: from mail-lj1-x233.google.com ([2a00:1450:4864:20::233])
+	id 1xbhgg-0000000G60Y-3dQU;
+	Thu, 10 Dec 2026 17:12:10 +0000
+Received: from mail-lf1-x131.google.com ([2a00:1450:4864:20::131])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbhgo-0000000G65q-1IRF
+	id 1xbhge-0000000G5yy-0vkq
 	for barebox@lists.infradead.org;
-	Thu, 10 Dec 2026 17:12:19 +0000
-Received: by mail-lj1-x233.google.com with SMTP id 38308e7fff4ca-3b008db1662so307811fa.1
-        for <barebox@lists.infradead.org>; Thu, 10 Dec 2026 09:12:17 -0800 (PST)
+	Thu, 10 Dec 2026 17:12:09 +0000
+Received: by mail-lf1-x131.google.com with SMTP id 2adb3069b0e04-5c3a13bd8d7so2065693e87.0
+        for <barebox@lists.infradead.org>; Thu, 10 Dec 2026 09:12:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796922736; x=1797527536; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=66xRtVk4qV2zISpPrdE9GTpOOdh855SFFrDWkTZjsic=;
-        b=qs9X3cc42rPyGMguWd/JRxrkq0dphCKJJSE3R0JuSUJr9mBf1bav74W29sSQYfYQ7L
-         qODj9aOLMXnHMwa48o+E4ntON5Ln9tPO+mFs5nMDldNZMLjewJLlT13qmrvsqpyJpOfw
-         TAEz/jdXFbt+ZHbewTPxIkAPtJXr5B46trgNbyVmtr6vpViAaeb5IeXLb9i+VfJeS4tf
-         sbOmaY2ZNd88nJYOYy65KnvPuzrwm4/sJPbPH8NPQ/Dib7suskwLcYqNOxMiOWeiluF2
-         JayPJbhIs73yUvWa98tTgOokhD9X3yk76RA31KpaYaEuIsvQj4pikwzYwGeefm2iAqaf
-         COig==
+        d=gmail.com; s=20260707; t=1796922725; x=1797527525; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=AmPvK3PiKcRAZmkA++cqzAxjUpp8MJEbBzn12KZ1nis=;
+        b=h1b/+Ct3Mp9TQH7dF74yoBzR19bEe4SyxeeWgIv3sBjshd8fVEAvbaWlUHHiQlAXU8
+         bvl+QwKr+F7AF8rlaqruo99b6Tbs9EF6dHiFB4l8aFN/lVnc5ZnqEb74I/FOtf7/MdN1
+         QQ7r0cvVql4GXgrb4phq5/U3rwtp1ji47SRohVOsTVYdacYuW96iHzAD6/dE54gGkQdr
+         wniKs19tHQyt2tBH49h6E6XdjElE/ZKWUX36zlOqec3Xqyh8Pu6yiODd5q5RgkWfnPAx
+         dyhOYhISNlUjbFY3nT2zLqlwskmXTljghZNS2p4obkOw/9+WhnzpfQzqkdO/6Og+MOjH
+         bWPg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796922736; x=1797527536;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=66xRtVk4qV2zISpPrdE9GTpOOdh855SFFrDWkTZjsic=;
-        b=tn88ziEs8Rawrm1gRJFs6JQjaMJoEWxXeWzn9SLQdCDzi5KvwD5qOKUEaz4mgQGFn/
-         BMAlngciO9d/3RRsTojcT565cO0Wh7ZnWviA0oNUFTArMcOPl81okuQCEwSEcazaY/i6
-         +SRoEv9c9fLwjXldHqNVB8wSUrskKForHzEx0IpAulmyIYjkJaeikgLUAdCusdUL/Zaz
-         jGeooH5xfJqrusteqKcZYhuWnS2qbt2ax9yyTguVzbtON66krHSNwjBQRwLCH0vfsGLf
-         OU/b0ZChxasNltAdfw+9Dce6Rz7ixq5NPvx96qy7WBQ6vG3f0WpO8tcc/jcrVqgIJ5NO
-         yq2Q==
-X-Gm-Message-State: AB4q+uHh9aujOxgssAHti+CnH8sL+G4eV4iQdQ3cK/U23eJq5ehZlWRd
-	f58TSV0f7Vi/vby1aR6zuK2oDqK+xVmdEdeWpttS23EWLnE55waxnSc9VZl1bHYN
-X-Gm-Gg: AZFdTZfDHpXg6sQ1MIKYthyqSv4xixleYBo5pGj6yrtwIG3a7M0c73g4oE34BiYLg3R
-	1GnzYBCHSOV2Jvah1ZMVfuFpTDw3Z1W3wCBpvWIc0gCoY/V8oBg11fUhECwY2v4XIQZC+SZ+mpO
-	frBU5Fa/ZJbufvN+KZQCp6mSUUlJ/tIAlUI4UcafFWc6H4JQ2Z2Y5TwGwyU0QYpLN3d+d5pDG0H
-	NzYDgnT27MsnRPh9Os2O68FykMcW69BkqOc3cEikNBKPNxVkV0KUrrL8Gc6G4/C3v83f7SrfbMl
-	AchTo4pihehfrvMfGPjhyXiRspwUDHVzYCwx0IbnlCybLs9SymSK1dasWPD9dz5OLTDnNS7D2wl
-	4xI91leA5+mBMmN3wQ/TPZsGGuaTsucHDNeoL1cDs+0FMxfruWJevJn5hJWm3Z2l9rzQZkHM+M1
-	DFR6dY3XbhxEwZ3lx2Im3xeJIpN85YqT5r1zFxV7Jm/GHuc647hBXucq3KSrAkdOjnsx0294DDv
-	VVXAeoYZptn4tAts+fFcyw4HdVWRlplpPqV50iTLQJy3ggl+GZsSKHsnixpJLwZyLYY51Q2q7lS
-	tgG73o9fm5z1GqOnvwLhe/8XKu373K9TcVA=
-X-Received: by 2002:a2e:a98e:0:b0:3ae:2975:a195 with SMTP id 38308e7fff4ca-3b0875754cemr7818071fa.23.1796922735978;
-        Thu, 10 Dec 2026 09:12:15 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796922726; x=1797527526;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=AmPvK3PiKcRAZmkA++cqzAxjUpp8MJEbBzn12KZ1nis=;
+        b=C7sNxfVmDM41e38owQC0pMLkaY2YuDPoYIQMOA9vHxEm7HeCeyTRIex8Ji0WlFJAZP
+         J+yN4e8bxcyr3pyVlvhO8g6VIJ1v31nFak5b91HSwcJW6YYFt6CVZJC99VW20jFH5zTl
+         ZMrpVyFy8TRj1wrXOeKB89yNAIsbx2IaXLJaRUB4GecIevpKkW7njOM0RXKpsMN2nsGe
+         McjcMWAOU6qJbgqLwQvbS8/yYFP8utRvAdjBdlzua9b611L0Lc7zbXo4mNgYuM5Dmijm
+         2CP858CTNuD8O9mz1pLyU4JbhY3XR/Tk5sHJz252k6QwzILoHWr4mI++sw5uZbTXJoKo
+         oPhw==
+X-Gm-Message-State: AB4q+uHm8gTwY25vAqTC4GKthNL/lzZIsMiqPoGy5A0V48fN0ARKI3l2
+	Jl5v1V/E1KbDDfRa844jPJLMYig4YLWVgI6TnIbxDEgui8ueda3zYPjbKNeH8U46
+X-Gm-Gg: AZFdTZe9wPWyi8Z9zrIh9czbr4GxauMzLPyfTNmI4bzwD+iUEkUErDVLD4ZDDzQ89x3
+	WPaqYbhVfOWOPGxIaBEbvdHIq6EGL1D0A8rIEFGAfV0L1cFAcDyIvLuDHlm9I6FnYdmQvhfSbpP
+	oZmr++XJnCVTU0muJemMm2T9XlzNttABhv6vDeJf5Bx93m1l+7pDK7n8oY36gViuJMig+r5IxNl
+	fDdrjU9a9NwL9IjfBc4eX1rdMeZkT3tGcTlujB/TRNNvMvbAffWyNyOCRJQLKIpQj/zGK93bI1h
+	fn1p0Fr3Lm3R9/eZTKT4NP23NZ1HDygRTRrpv7gGAbhp5s0lSxulbREfRRXWCa8AsIypxXrnVXu
+	WTIckVbLedufKzpFGhI/RRPU7Ar0an37rA9VFyofwXmWluFIUzsovBCGHc2fWbxhCEwsiWt5Ls3
+	e4ireIDojSVYJNt/EG4VQDbLV+q8gVrJSBHpjJ6oUc3lse12bj5/XAAQs055V6YIOXbHA1eipPK
+	p/cia2JO1HItB2zZ/oUKE27v8SKk4qa+5QBlmEHxRAE9wP29n1FXvgmNT08THoUnwG4y5L5nOT0
+	BNQokNoPWqx9WtEJyQVwpqBA47uYdPrI+g==
+X-Received: by 2002:a05:6512:1112:b0:5c3:3776:a345 with SMTP id 2adb3069b0e04-5c3b4cb9b28mr1984254e87.61.1796922725244;
+        Thu, 10 Dec 2026 09:12:05 -0800 (PST)
 Received: from gentoo ([95.161.223.236])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b2931dcd84sm234571fa.35.2026.12.10.09.12.15
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b2931dcd84sm234571fa.35.2026.12.10.09.12.04
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 09:12:15 -0800 (PST)
+        Thu, 10 Dec 2026 09:12:04 -0800 (PST)
 From: Alexander Shiyan <eagle.alexander923@gmail.com>
 To: barebox@lists.infradead.org
 Cc: Alexander Shiyan <eagle.alexander923@gmail.com>
-Subject: [PATCH 10/10] ARM: clps711x: fix the SDRAM size in the lowlevel comment
-Date: Thu, 10 Dec 2026 20:11:57 +0300
-Message-ID: <20261210171157.1073216-11-eagle.alexander923@gmail.com>
+Subject: [PATCH 00/10] ARM: fold CLPS711X into a multi-arch build
+Date: Thu, 10 Dec 2026 20:11:47 +0300
+Message-ID: <20261210171157.1073216-1-eagle.alexander923@gmail.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261210171157.1073216-1-eagle.alexander923@gmail.com>
-References: <20261210171157.1073216-1-eagle.alexander923@gmail.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_091218_361059_13409E02 
-X-CRM114-Status: GOOD (  11.07  )
-X-Spam-Score: -0.8 (/)
+X-CRM114-CacheID: sfid-20261210_091208_287276_0D0A180F 
+X-CRM114-Status: GOOD (  14.59  )
+X-Spam-Score: -1.9 (-)
 X-Spam-Report: Spam detection software, running on the system "bombadil.infradead.org",
  has NOT identified this incoming email as spam.  The original
  message has been attached to this so you can view it or label
  similar future email.  If you have any questions, see
  the administrator of that system for details.
  
- Content preview:  The comment claims the SDRAM is 64MB, but the Size field of
-    the SDRAM configuration register holds the capacity in MBit, and SDCONF_SIZE_256
-    selects 256 MBit, i.e. 32MiB. This matches the memory node [...] 
+ Content preview:  CLPS711X is currently confined to its own defconfig and its
+    own choice entry in arch/arm/Kconfig, so the Cirrus Logic boards cannot be
+    part of a multi-arch build even though they only need CPU_32v4T. [...] 
  
- Content analysis details:   (-0.8 points, 5.0 required)
+ Content analysis details:   (-1.9 points, 5.0 required)
  
   pts rule name              description
  ---- ---------------------- --------------------------------------------------
@@ -145,12 +142,11 @@ X-Spam-Report: Spam detection software, running on the system "bombadil.infradea
                              [score: 0.0000]
  -0.0 RCVD_IN_DNSWL_NONE     RBL: Sender listed at https://www.dnswl.org/, no
                              trust
-                             [2a00:1450:4864:20:0:0:0:233 listed in]
+                             [2a00:1450:4864:20:0:0:0:131 listed in]
                              [list.dnswl.org]
   0.2 FREEMAIL_ENVFROM_END_DIGIT Envelope-from freemail username ends in
                              digit
                              [eagle.alexander923(at)gmail.com]
-  1.0 FORGED_GMAIL_RCVD      'From' gmail.com does not match 'Received' headers
   0.0 FREEMAIL_FROM          Sender email is commonly abused enduser mail provider
                              [eagle.alexander923(at)gmail.com]
  -0.0 DMARC_PASS             DMARC pass policy
@@ -166,7 +162,7 @@ List-Help: <mailto:barebox-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/barebox>,
  <mailto:barebox-request@lists.infradead.org?subject=subscribe>
 Sender: "barebox" <barebox-bounces@lists.infradead.org>
-X-Rspamd-Queue-Id: E86B9202860
+X-Rspamd-Queue-Id: 6CA672021CD
 X-Rspamd-Server: mx1
 X-Spamd-Result: default: False [-11.41 / 15.00];
 	KNOWN_LIST_ID(-5.00)[barebox.lists.infradead.org];
@@ -182,7 +178,7 @@ X-Spamd-Result: default: False [-11.41 / 15.00];
 	MIME_GOOD(-0.10)[text/plain];
 	HAS_LIST_UNSUB(-0.01)[];
 	RCVD_COUNT_THREE(0.00)[4];
-	DWL_DNSWL_NONE(0.00)[gmail.com:dkim];
+	ARC_SIGNED(0.00)[pengutronix.de:s=20260414:i=1];
 	RCVD_TLS_LAST(0.00)[];
 	RCPT_COUNT_TWO(0.00)[2];
 	TO_DN_SOME(0.00)[];
@@ -192,7 +188,7 @@ X-Spamd-Result: default: False [-11.41 / 15.00];
 	ARC_NA(0.00)[];
 	MIME_TRACE(0.00)[0:+];
 	DKIM_TRACE(0.00)[lists.infradead.org:+,gmail.com:+];
-	RCVD_IN_DNSWL_NONE(0.00)[2a00:1450:4864:20::233:received];
+	RCVD_IN_DNSWL_NONE(0.00)[2a00:1450:4864:20::131:received];
 	RECEIVED_SPAMHAUS_PBL(0.00)[95.161.223.236:received];
 	MID_RHS_MATCH_FROM(0.00)[];
 	PREVIOUSLY_DELIVERED(0.00)[barebox@lists.infradead.org];
@@ -203,35 +199,82 @@ X-Spamd-Result: default: False [-11.41 / 15.00];
 	RCVD_VIA_SMTP_AUTH(0.00)[];
 	FORGED_RECIPIENTS_MAILLIST(0.00)[];
 	TAGGED_RCPT(0.00)[];
-	ARC_SIGNED(0.00)[pengutronix.de:s=20260414:i=1];
+	DWL_DNSWL_NONE(0.00)[gmail.com:dkim];
 	ASN(0.00)[asn:7247, ipnet:2607:7c80:54::/48, country:US];
 	FORGED_SENDER_MAILLIST(0.00)[]
 X-Rspamd-Action: no action
-X-Stat-Signature: 44s1c7fptgy7n9yoyfpuk89kth3r8cgf
+X-Stat-Signature: e3aqke6889csz18szca117a5kt88xd9r
 
-The comment claims the SDRAM is 64MB, but the Size field of the SDRAM
-configuration register holds the capacity in MBit, and SDCONF_SIZE_256
-selects 256 MBit, i.e. 32MiB. This matches the memory node of the
-CLEP7212 device tree, which describes 32MiB at 0xc0000000.
+CLPS711X is currently confined to its own defconfig and its own choice
+entry in arch/arm/Kconfig, so the Cirrus Logic boards cannot be part of a
+multi-arch build even though they only need CPU_32v4T. The Synertronixx
+scb9328 board sits in the opposite corner: it is an ARMv4T board, but it
+is built by multi_v5_v6_defconfig, which is where it ended up when
+imx_defconfig was folded into that config.
+
+The series moves CLPS711X out of the choice, turns clps711x_defconfig
+into a proper ARMv4T multi-image config together with the scb9328, and
+drops the scb9328 from the ARMv5/ARMv6 config. While at it, the bus
+driver is converted to core_platform_driver(), the CLEP7212 NOR flash is
+mapped through the generic virtual-reg property instead of the board
+local remapping code, the dead edb9xxx board pages are removed, the
+CLEP7212 default environment is trimmed down to what is actually board
+specific, the CLEP7212 gets a board page of its own, its stale
+mtdparts-nor init script is dropped in favour of the device tree
+partitions, and a wrong SDRAM size in the lowlevel comment is corrected.
+
+All ten patches are independent enough to be picked up separately.
 
 Signed-off-by: Alexander Shiyan <eagle.alexander923@gmail.com>
 ---
- arch/arm/mach-clps711x/lowlevel.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/arch/arm/mach-clps711x/lowlevel.c b/arch/arm/mach-clps711x/lowlevel.c
-index 2ede50538a..0bde7c5f7c 100644
---- a/arch/arm/mach-clps711x/lowlevel.c
-+++ b/arch/arm/mach-clps711x/lowlevel.c
-@@ -61,7 +61,7 @@ void clps711x_start(void *fdt)
- 	/* CLKEN select, SDRAM width=32 */
- 	writel(SYSCON2_CLKENSL, SYSCON2);
- 
--	/* Setup SDRAM params (64MB, 16Bit*2, CAS=3) */
-+	/* Setup SDRAM params (256MBit, 16Bit*2, CAS=3) */
- 	writel(SDCONF_CASLAT_3 | SDCONF_SIZE_256 | SDCONF_WIDTH_16 |
- 	       SDCONF_CLKCTL | SDCONF_ACTIVE, SDCONF);
- 
+Alexander Shiyan (10):
+  ARM: clps711x: register the bus driver with core_platform_driver()
+  ARM: clps711x: map the CLEP7212 NOR flash with virtual-reg
+  ARM: Kconfig: allow CLPS711X together with ARCH_MULTIARCH
+  ARM: configs: turn clps711x_defconfig into multi_v4_defconfig
+  ARM: configs: drop the scb9328 board from multi_v5_v6_defconfig
+  Documentation: remove the edb9xxx board pages
+  ARM: clep7212: drop the mtdparts-nor init script
+  ARM: clep7212: drop the board specific timeout and debug bootarg
+  Documentation: add board page for the Cirrus Logic CLEP7212
+  ARM: clps711x: fix the SDRAM size in the lowlevel comment
+
+ Documentation/boards/cirrus-logic.rst         |  8 --
+ Documentation/boards/clep7212.rst             | 54 +++++++++++++
+ .../boards/edb9xxx/cirrus_logic_edb9301.rst   | 10 ---
+ .../boards/edb9xxx/cirrus_logic_edb9302.rst   | 10 ---
+ .../boards/edb9xxx/cirrus_logic_edb9302a.rst  | 10 ---
+ .../boards/edb9xxx/cirrus_logic_edb9307.rst   | 13 ---
+ .../boards/edb9xxx/cirrus_logic_edb9307a.rst  | 13 ---
+ .../boards/edb9xxx/cirrus_logic_edb9312.rst   | 13 ---
+ .../boards/edb9xxx/cirrus_logic_edb9315.rst   | 13 ---
+ .../boards/edb9xxx/cirrus_logic_edb9315a.rst  | 12 ---
+ arch/arm/Kconfig                              | 29 ++++---
+ .../defaultenv-clep7212/init/mtdparts-nor     |  6 --
+ .../defaultenv-clep7212/nv/autoboot_timeout   |  1 -
+ .../nv/linux.bootargs.debug                   |  1 -
+ ...{clps711x_defconfig => multi_v4_defconfig} |  9 ++-
+ arch/arm/configs/multi_v5_v6_defconfig        |  1 -
+ arch/arm/dts/ep7212-clep7212.dts              |  1 +
+ arch/arm/mach-clps711x/common.c               | 80 +------------------
+ arch/arm/mach-clps711x/lowlevel.c             |  2 +-
+ 19 files changed, 81 insertions(+), 205 deletions(-)
+ delete mode 100644 Documentation/boards/cirrus-logic.rst
+ create mode 100644 Documentation/boards/clep7212.rst
+ delete mode 100644 Documentation/boards/edb9xxx/cirrus_logic_edb9301.rst
+ delete mode 100644 Documentation/boards/edb9xxx/cirrus_logic_edb9302.rst
+ delete mode 100644 Documentation/boards/edb9xxx/cirrus_logic_edb9302a.rst
+ delete mode 100644 Documentation/boards/edb9xxx/cirrus_logic_edb9307.rst
+ delete mode 100644 Documentation/boards/edb9xxx/cirrus_logic_edb9307a.rst
+ delete mode 100644 Documentation/boards/edb9xxx/cirrus_logic_edb9312.rst
+ delete mode 100644 Documentation/boards/edb9xxx/cirrus_logic_edb9315.rst
+ delete mode 100644 Documentation/boards/edb9xxx/cirrus_logic_edb9315a.rst
+ delete mode 100644 arch/arm/boards/clep7212/defaultenv-clep7212/init/mtdparts-nor
+ delete mode 100644 arch/arm/boards/clep7212/defaultenv-clep7212/nv/autoboot_timeout
+ delete mode 100644 arch/arm/boards/clep7212/defaultenv-clep7212/nv/linux.bootargs.debug
+ rename arch/arm/configs/{clps711x_defconfig => multi_v4_defconfig} (88%)
+
 -- 
 2.56.1
 
