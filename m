@@ -1,123 +1,119 @@
-Delivery-date: Fri, 11 Dec 2026 17:37:42 +0100
+Delivery-date: Fri, 11 Dec 2026 17:41:01 +0100
 Received: from mx1.white.stw.pengutronix.de ([185.203.200.13])
 	by lore.white.stw.pengutronix.de with esmtps  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.96)
 	(envelope-from <barebox-bounces+lore=pengutronix.de@lists.infradead.org>)
-	id 1xc3cs-000vXn-0p
+	id 1xc3g5-000vaS-0q
 	for lore@lore.pengutronix.de;
-	Fri, 11 Dec 2026 17:37:42 +0100
+	Fri, 11 Dec 2026 17:41:01 +0100
 Received: from bombadil.infradead.org (bombadil.infradead.org [IPv6:2607:7c80:54:3::133])
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPS id 020392022C4
-	for <lore@pengutronix.de>; Fri, 11 Dec 2026 17:37:38 +0100 (CET)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPS id 0985C20295A
+	for <lore@pengutronix.de>; Fri, 11 Dec 2026 17:40:57 +0100 (CET)
 Authentication-Results: mx1.white.stw.pengutronix.de;
-	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=vCBm5isV;
-	dkim=pass header.d=pengutronix.de header.s=20260414 header.b="b+dJQp/o";
+	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=KIS+ene4;
+	dkim=pass header.d=pengutronix.de header.s=20260414 header.b=M7PEtkby;
 	dmarc=none;
 	arc=pass ("pengutronix.de:s=20260414:i=1");
 	spf=pass (mx1.white.stw.pengutronix.de: domain of "barebox-bounces+lore=pengutronix.de@lists.infradead.org" designates 2607:7c80:54:3::133 as permitted sender) smtp.mailfrom="barebox-bounces+lore=pengutronix.de@lists.infradead.org"
 ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797007058;
+	s=20260414; t=1797007257;
 	h=from:from:sender:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:list-id:list-help:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:list-id:list-help:
 	 list-unsubscribe:list-subscribe:list-post:dkim-signature;
-	bh=EPW8S1Na7YlmYJvY+f7KWztOvOcRb4qEKZdTPcNuIdI=;
-	b=V7khi2T9aggda8u4aqpBbaBgIYwGv89dBYcwAoDrPk/r6HIt8bhpeQWmW5s5q+pfFz0Ssq
-	vzV+8vdbmnI+2I6/Xx7JvKubZMh99AgQmmt+PnmqgPBWbFWPc2ukq9AMlcwwH7t4ZriUsS
-	kxNMjxrf+YkLUB4DNz5LECmz3a9MeSGyFUUA/7rFWc69Y2jyw59utfAPC36rqZ4M7/wegH
-	qJT8SEks48PubCEH/Sce0Hp+OR6opBKMdx7ZIkNUQfIDLT1cPAocveTVR0q4hlJkVJp8Io
-	+s7FDOtZ37qTGgPQmJb1zYf2+a3k4lh0u/0BdLVUk+P5QRrUKuWDtx7Hj4GnOQ==
+	bh=tE4g3OdgEXSw4UBwmU9gIGLvDV+UB9gLbeaU8ID77nA=;
+	b=Y+nv9D8gfNCFIGBoqj3Z45br4T9jzZjUCXJ9NkmVTsoVAdsxDBWoDhZF/jDGvRWi1ixy18
+	+EvFuj5bVdP1XmexMWHAWbS2ZGAw4WLOS+z3EgrOFojihMQKiRb43bzVSNIMnp9U7NEWSl
+	Dpv8V6uLYTtOysaUa44gia/HUf/EBK5vdrlb9uN8fpyMfu/0lVnmkUp1FsxTWLa7k+PrfP
+	Jp5UL9u2DoaN0cRtck1ySMrI4hCpoWvcuc5VtstdoHp4SJdCtRj3pU5ccps547QXD/bb/0
+	SgWTaDWVBFfCKMd+cUHu3Wj3pZZm2BVZMybkRSDcwmB/9V7kjOUqBEAnFAc0GA==
 ARC-Authentication-Results: i=2;
 	mx1.white.stw.pengutronix.de;
-	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=vCBm5isV;
-	dkim=pass header.d=pengutronix.de header.s=20260414 header.b="b+dJQp/o";
+	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=KIS+ene4;
+	dkim=pass header.d=pengutronix.de header.s=20260414 header.b=M7PEtkby;
 	dmarc=none;
 	arc=pass ("pengutronix.de:s=20260414:i=1");
 	spf=pass (mx1.white.stw.pengutronix.de: domain of "barebox-bounces+lore=pengutronix.de@lists.infradead.org" designates 2607:7c80:54:3::133 as permitted sender) smtp.mailfrom="barebox-bounces+lore=pengutronix.de@lists.infradead.org"
-ARC-Seal: i=2; s=20260414; d=pengutronix.de; t=1797007058; a=rsa-sha256;
+ARC-Seal: i=2; s=20260414; d=pengutronix.de; t=1797007257; a=rsa-sha256;
 	cv=pass;
-	b=LZpkucfm02gN8wWLaN/2BXR1IjoqCP4gEkmnXQ2OU4VwG73GdRX45csTf0Xbkj+uuHvEY0
-	erbz0EHm49h5ZyaiedgB5RBAdvtUwziLue2b/a94K8mnknG4wcaYcETgJqYBWKu7tKvqSt
-	wQddgAp5nOUkRDm5oBnxjFeJYp/vTgz7p4ekN1G0Ql22g4Co/Czg9iJABZ8K3bpN3AA01n
-	WIpTJGoiOE3YR/Mt45E9jGbo0XkxtpxPU2JC1sm92FK8CzqDGXe6lQXM+tzcWUyE6gjt9h
-	A0TA4mhfboCxSPNNAU+t19bXPj01Ashc/JNRwt/aoZMDtdjg7BP+V8TDrRPMSw==
+	b=GS5xqJVU1Nmc4dnaJaaj/SEnrJC1i4qw4ZoJd04uGPiIILHwscEvlVUZZ03LJnmJYAUVNR
+	FppLXJ9EQd+SmmElo5FG0mU2jwAd9vDEP/GEsSAunN04FatLN7ecDb5dMs9qIBEDn7VUBd
+	Ie/BkpIFnIcOQHYgMkq7OFhd7Ln58w9lunu06X3e0is0yVLYF8EEnuNjYc+8Z8e5uhL8yY
+	5uBQSbDiMtwLnDeNTv5eVEBfwXV211qof6nWaH5aaAPxcIb5poL4W07lvSBbHgcSJ/F3oA
+	Olsek/N5hBG6/kO/8DRSBFOVeRQY5hU00ZdlSMx0/stjHHX1fAgOkyhD+gIJBw==
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Cc:Content-ID:Content-Description:Resent-Date:Resent-From
-	:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=EPW8S1Na7YlmYJvY+f7KWztOvOcRb4qEKZdTPcNuIdI=; b=vCBm5isVaINL22
-	OFaBlMmsDimW/zCB3fryTn2aXdiEDOHpkrw5CmaXaFt9Asv0G9D80hdpUmXC2QIGbNu5LnZNgN7o3
-	9BcCC+Zdh+SATJM2Jmiil1YQw+c9IINWZs45u0WJgL9lPDahlS9NtFZGo/e9pxMD/glHywnPcJFMZ
-	gJsQHhWL5QAhPRknzeq71TYJdjQapwjfMIPp9z4Je3KXvZq/BtSk8KZFrweICAi2goTEvPfXP+2K/
-	ORVcOEUuSm11Gtt9ii7CiUHqO2EDYxb8yo0CItCLDyEMBnzQWHhvjr2xWb07Vmo6Bi2uohFzMJXFZ
-	arBv+G62MwCL86cN2vtA==;
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=tE4g3OdgEXSw4UBwmU9gIGLvDV+UB9gLbeaU8ID77nA=; b=KIS+ene4eVBgz28PUDYDU5ddCP
+	Ku3uj1YUFGww12ktE2VyuV8BqpQxk6dzvyfNWSzZo5lisT8JHwWY8XX/82Rpp9pJCb070t4Noc7p4
+	NkQk7Ne9WXq6A5vhxs3WZNKJmAKyKsIs/i8qXtYO0Ikg4B3CXHTAiQOxrIHapfPoO8gvi6ZPJ+0bm
+	sNKoE+na8D0C/Fe86NUc/Vg/VOdvnGQ1H3woo/v23HPolFTEeF2luS5hQRVEh7HWSZHv3zUR+pSIv
+	duQfQYp+u8tugz7dq3uklJ6CpxVid/RhGQuH5ELVuRMawiwWk9spkr6RBMpD00fwMcUo7HRPivZEV
+	oA+e/LwA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc3ak-00000001LwO-3ARu;
-	Fri, 11 Dec 2026 16:35:30 +0000
+	id 1xc3ex-00000001Mav-32d1;
+	Fri, 11 Dec 2026 16:39:51 +0000
 Received: from mx1.white.stw.pengutronix.de ([2a0a:edc0:0:b01:1d::107])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc3ah-00000001LvT-0vSX
+	id 1xc3eu-00000001MZa-109R
 	for barebox@lists.infradead.org;
-	Fri, 11 Dec 2026 16:35:29 +0000
-Received: from [0.0.0.0] (ptz.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::77])
-	(Authenticated sender: afa@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id A81DF2021C7;
-	Fri, 11 Dec 2026 17:35:20 +0100 (CET)
+	Fri, 11 Dec 2026 16:39:49 +0000
+Received: from dude05.red.stw.pengutronix.de (dude05.red.stw.pengutronix.de [IPv6:2a0a:edc0:0:1101:1d::54])
+	(Authenticated sender: relay-from-dude05.red.stw.pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 786E82021C7;
+	Fri, 11 Dec 2026 17:39:42 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797006920;
+	s=20260414; t=1797007182;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=EPW8S1Na7YlmYJvY+f7KWztOvOcRb4qEKZdTPcNuIdI=;
-	b=b+dJQp/of4hH1Dn9b/CB9kmRjpi1Q8OqtMfhKyXaM+FMScCunCDTSk0jST2EDB+BZ4v0qy
-	UoQu7bO5Bf6OAf6cqVO/r8iQQXz+r5lr/UP8aJ0U8M099ZBo9LROYIjlg+tESC2Mx0eVZ4
-	f8IFjxV3bUmu3CX+lDYGuS2IjUDSLZyDaI93G4l8SNiNGueNJx4YLmfNW+xd7ExMu7iO3a
-	UchbLIxKdpg84zU/aRuWtbT0LuXsrv/3ib794IPBx88S2hJURrqWLdj45fhC7MI+qy8O6/
-	cF+3X9w2ch7nSAf/MIfZx2LPSrhH0eNNUhd43hZm2Aw5hwib4tCUDUeZvNuEjw==
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=tE4g3OdgEXSw4UBwmU9gIGLvDV+UB9gLbeaU8ID77nA=;
+	b=M7PEtkbyq9ey6CUDFZp6WTZyfYLckTi4wPjETP1U2wHFP/BWcj9tcZHUUuRbE4bAkBlW3G
+	+Jv/eUq4C9DIAU0iGYFmxZEJcYOJ7vRbVJRUfiHq0nyYoKbGHk+ur1/9qKYlZFy/ZnbOFm
+	sUujEKihMymHOuztIE6CHh8YJK/GKkbCZvhdigi8/+B9uHwnimiNyf0BviDP79tXzBVFnf
+	1hnGz17/AddV67OWCZ7KLatNidD7WyFuYxIsY/NkhSUKE19mP2faXLjfD3kGftSje19KCs
+	ZezRNumv4aS7xvCv7EApMzFScuFsjed6nUCBARNNVk0HEAsLVEKPythy9eNlBQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797006920;
+	s=20260414; t=1797007182;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=EPW8S1Na7YlmYJvY+f7KWztOvOcRb4qEKZdTPcNuIdI=;
-	b=f+NtPW8fiDlzzC0Hfaiw/M3R6sOJEWNFXXdOW5hb2A4dafDfPSQ6VZ8NfzpEOGWOmyRrTt
-	KNL62qnv4/hRpcjxSTDI33n+C9t1LrG8U1Qvk2JaKY+Vjxxm8TJM5smi+RTdcxERY54moS
-	SuwIYUHXX8hfOA3wEYrnpXFPWhunElIjru0VcDwdlCfnjtDNa8YP5aiOTmEOy96yPels2i
-	ZMgsMcx/MSjIvyW1cHpMZa3aZ/+UzUKgFwCQA3DIDYIxtZnJKcFPehuFKvkWmrZ4Xkn2aa
-	zN15VQQK1IAugY0+YvOrTYAFKYzNJ7Fm118zH+Hv/gMKXwgaLkO+lpO8oN1zUg==
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=tE4g3OdgEXSw4UBwmU9gIGLvDV+UB9gLbeaU8ID77nA=;
+	b=RePodhY+w96t5lFe/6Th4hjciOzX5Xl/Lno/JcZgO0lOi3bDrPgf85AMeo+j20fCtGGd4U
+	eFgBTYGznPgLw3k42jB96tHk+1E1xx93KSAqap0cSfRQqjGxuy4hUnWUBIZdsSdqVWZHAc
+	4kCf382KZMMy2zd4bVx40+OyU90p6u4Kh48t5cad/hP3913AfXfc6zYJrGzq54OVOXXpIp
+	B0sgEzi8pBzRkVlt04j+qsQWO8lMWrlA567dcF/3HTm9IHTJt0xmYrJFHQDkORHHfGNHWh
+	IkilDx5JfuKOxazgrllpbOWtFcMTQJq3PsFqPKo8/ZRw2ZHHTCg18YMORC64Zg==
 ARC-Authentication-Results: i=1;
 	ORIGINATING;
-	auth=pass smtp.auth=afa@pengutronix.de smtp.mailfrom=a.fatoum@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797006920; a=rsa-sha256;
+	auth=pass smtp.auth=relay-from-dude05.red.stw.pengutronix.de smtp.mailfrom=a.fatoum@pengutronix.de
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797007182; a=rsa-sha256;
 	cv=none;
-	b=daR228xXQ6K34HGgm5UKMDHV7xGayJafTovHHti/SOVqLD17zA+5pXdgzG1w805boxFP7D
-	dzbl2oTVNsSQmMm3W3z2TnsTWQRnZDf0qKC6cFblIQa/lJZbemmONM3bLbOINOQ7KTxwSk
-	oBx+XSXY0O1hhGzKqATo9FdmtAJhLPsgf5473Jn6gBrxnn+JQ3E/ua6KSpAN/2fyB2F6f3
-	pLxJjG8BDdYcyyfaAs1UYTefJzRz9HBpXRiVfaNbqj2JqslQWJDh1FktaMruWmzHlrdDFT
-	Dol74EzxpwabYEBBwV9/uHtyJRcpCug6eIVPPusJMPVVfH4qMHghytmC+NFbSQ==
-Message-ID: <23fad1ab-a62a-471f-81c0-6619dd8c72ad@pengutronix.de>
-Date: Fri, 11 Dec 2026 17:35:20 +0100
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: barebox: 2026.11 on ls1026A baesed board failing
-To: Renaud Barbier <Renaud.Barbier@ametek.com>,
- Barebox List <barebox@lists.infradead.org>
-References: <MN2PR07MB64165327AE77229B58AB49A9EC552@MN2PR07MB6416.namprd07.prod.outlook.com>
-Content-Language: en-US, de-DE, de-BE
+	b=GXtU+SEQgZRi3PMa/8He+Ir0/7rV3+O/nnWXw4ECLZR0O7PQ1B/ln3znJef0WiyXoac5aU
+	rUgw5SOefdmDmz6uKJdcXrWho+FGqYY7GcoUi7q7fQ1qoPj9dVStv2ptqX+D0y2+sR8vAV
+	12HG93f3A8X7z/PekZjvg4gZmID95OpaCibB7vK3RDOo6Embw+gkQ0UgMziiiyHtvgkjmT
+	MPhK6QoKtWU4KBD5H2rJ3vMXnwUwu+y9G8CIXuMJPKwJ6GFAiIMoo24RDmsfYSIVOlI8NM
+	eeK5Vp8R8gMGj/L2Ffq5uHkDCPJy4Ht/Rt8T50/8a+0T4Agh9oWK2QtGgXTqog==
+Received: from dude05.red.stw.pengutronix.de (localhost [IPv6:::1])
+	by dude05.red.stw.pengutronix.de (Postfix) with ESMTP id 599FA7402BD;
+	Fri, 11 Dec 2026 17:39:42 +0100 (CET)
 From: Ahmad Fatoum <a.fatoum@pengutronix.de>
-In-Reply-To: <MN2PR07MB64165327AE77229B58AB49A9EC552@MN2PR07MB6416.namprd07.prod.outlook.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+To: barebox@lists.infradead.org
+Cc: Ahmad Fatoum <a.fatoum@pengutronix.de>
+Subject: [PATCH] mci: sdhci: fix wrong value for SDHCI_INT_CARD_REMOVE
+Date: Fri, 11 Dec 2026 17:39:41 +0100
+Message-ID: <20261211163941.2838065-1-a.fatoum@pengutronix.de>
+X-Mailer: git-send-email 2.47.3
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261211_083527_408268_64EF2773 
-X-CRM114-Status: GOOD (  12.08  )
+X-CRM114-CacheID: sfid-20261211_083948_426382_D770F6C4 
+X-CRM114-Status: GOOD (  10.60  )
 X-Spam-Score: -2.1 (--)
 X-Spam-Report: Spam detection software, running on the system "bombadil.infradead.org",
  has NOT identified this incoming email as spam.  The original
@@ -125,9 +121,10 @@ X-Spam-Report: Spam detection software, running on the system "bombadil.infradea
  similar future email.  If you have any questions, see
  the administrator of that system for details.
  
- Content preview:  Hello Renaud, On 12/9/26 1:36 PM, Renaud Barbier wrote: >
-   Hello, > I rebased a BSP from 2026.03 to 2026.11. The board uses a NXP LS1026A
-    Is this a typo or is it indeed a LS1026A? 
+ Content preview:  The macro was added along with some others to provide SDHCI
+    drivers ported from Linux the same constants they are already accustomed
+   to. This introduced a bug: SDHCI_INT_CARD_REMOVE (Linux BIT(7)) was wrongly
+    mapped to SDHCI_INT_CARD_INT (BIT(8)). 
  
  Content analysis details:   (-2.1 points, 5.0 required)
  
@@ -156,87 +153,80 @@ List-Help: <mailto:barebox-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/barebox>,
  <mailto:barebox-request@lists.infradead.org?subject=subscribe>
 Sender: "barebox" <barebox-bounces@lists.infradead.org>
-X-Rspamd-Queue-Id: 020392022C4
+X-Rspamd-Queue-Id: 0985C20295A
 X-Rspamd-Server: mx1
-X-Spamd-Result: default: False [-64.61 / 15.00];
+X-Spamd-Result: default: False [-63.11 / 15.00];
 	RECEIVED_AUTHENTICATED_BY_MX1(-50.00)[];
 	KNOWN_LIST_ID(-5.00)[barebox.lists.infradead.org];
 	BAYES_HAM(-3.00)[99.99%];
-	DWL_DNSWL_MED(-2.00)[infradead.org:dkim];
 	ARC_ALLOW_TRUSTED(-2.00)[pengutronix.de:s=20260414:i=1];
+	DWL_DNSWL_MED(-2.00)[infradead.org:dkim];
+	MID_CONTAINS_FROM(1.00)[];
 	ARC_ALLOW(-1.00)[pengutronix.de:s=20260414:i=1];
 	RCVD_DKIM_ARC_DNSWL_MED(-0.50)[];
-	RCVD_IN_DNSWL_MED(-0.40)[2a0a:edc0:0:900:1d::77:received,2607:7c80:54:3::133:from];
-	R_DKIM_ALLOW(-0.20)[lists.infradead.org:s=bombadil.20210309,pengutronix.de:s=20260414];
-	MAILLIST(-0.20)[mailman];
+	R_MISSING_CHARSET(0.50)[];
+	RCVD_IN_DNSWL_MED(-0.40)[2a0a:edc0:0:1101:1d::54:received,2607:7c80:54:3::133:from];
 	R_SPF_ALLOW(-0.20)[+mx:c];
+	MAILLIST(-0.20)[mailman];
+	R_DKIM_ALLOW(-0.20)[lists.infradead.org:s=bombadil.20210309,pengutronix.de:s=20260414];
 	MIME_GOOD(-0.10)[text/plain];
 	HAS_LIST_UNSUB(-0.01)[];
 	RCPT_COUNT_TWO(0.00)[2];
-	RCVD_COUNT_THREE(0.00)[3];
-	FORGED_RECIPIENTS(0.00)[m:Renaud.Barbier@ametek.com,m:barebox@lists.infradead.org,s:lore@pengutronix.de];
-	DMARC_NA(0.00)[pengutronix.de];
-	FORGED_SENDER(0.00)[a.fatoum@pengutronix.de,barebox-bounces@lists.infradead.org];
-	RECEIVED_HELO_LOCALHOST(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	FORWARDED(0.00)[barebox@lists.infradead.org];
-	RCVD_TLS_LAST(0.00)[];
-	FORGED_RECIPIENTS_MAILLIST(0.00)[];
-	TAGGED_FROM(0.00)[lore=pengutronix.de];
-	FORGED_SENDER_FORWARDING(0.00)[];
-	NEURAL_HAM(-0.00)[-1.000];
-	FROM_NEQ_ENVFROM(0.00)[a.fatoum@pengutronix.de,barebox-bounces@lists.infradead.org];
-	FROM_HAS_DN(0.00)[];
-	TO_DN_ALL(0.00)[];
-	MID_RHS_MATCH_FROM(0.00)[];
-	ASN(0.00)[asn:7247, ipnet:2607:7c80:54::/48, country:US];
-	DKIM_TRACE(0.00)[lists.infradead.org:+,pengutronix.de:+];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
 	ARC_SIGNED(0.00)[pengutronix.de:s=20260414:i=2];
-	FORGED_RECIPIENTS_FORWARDING(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	TO_DN_SOME(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	DMARC_NA(0.00)[pengutronix.de];
+	RCVD_COUNT_THREE(0.00)[4];
+	NEURAL_HAM(-0.00)[-1.000];
+	RCVD_TLS_LAST(0.00)[];
+	ASN(0.00)[asn:7247, ipnet:2607:7c80:54::/48, country:US];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	RECEIVED_HELO_LOCALHOST(0.00)[];
+	DKIM_TRACE(0.00)[lists.infradead.org:+,pengutronix.de:+];
+	TAGGED_FROM(0.00)[lore=pengutronix.de];
+	FROM_NEQ_ENVFROM(0.00)[a.fatoum@pengutronix.de,barebox-bounces@lists.infradead.org];
 	FORGED_SENDER_MAILLIST(0.00)[]
 X-Rspamd-Action: no action
-X-Stat-Signature: 8royhqrc5o1b7a5hq6g4nce3dthw9z3h
+X-Stat-Signature: 1mssg7of8eh5tm863kcdxhxks9mb994o
 
-Hello Renaud,
+The macro was added along with some others to provide SDHCI drivers ported
+from Linux the same constants they are already accustomed to.
 
-On 12/9/26 1:36 PM, Renaud Barbier wrote:
-> Hello,
-> I rebased a BSP from 2026.03  to 2026.11. The board uses a NXP LS1026A
+This introduced a bug: SDHCI_INT_CARD_REMOVE (Linux BIT(7)) was wrongly
+mapped to SDHCI_INT_CARD_INT (BIT(8)).
 
-Is this a typo or is it indeed a LS1026A?
+No one is using this macro yet, but avoid future issues by
+fixing it to use the same value as in Linux.
 
-> The board did not reboot and I got the message: !hash mismatch, refusing to decompress
+Fixes: 29ac18bbced2 ("mci: sdhci: define same SDHCI_INT_* constants as Linux")
+Signed-off-by: Ahmad Fatoum <a.fatoum@pengutronix.de>
+---
+ drivers/mci/sdhci.h | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Can you share the whole log? I think you should see the hashes that were
-compared. Try also with CONFIG_DEBUG_PBL enabled.
-
-> 
-> What could lead to have a hash mismatch? Image build?
-
-If not DMA/memory issues, the image may have been truncated. If it's
-TF-A that fails to verify, compare against sha256sum
-firmware/ls1046a-bl31.bin.
-
-Another thing that's new is CONFIG_DIGEST_SHA256_ARM64_CE in PBL.
-
-Cheers,
-Ahmad
-
-> 
-> Thanks.
-> Renaud Barbier
-> 
-> 
-> 
-> 
-> 
-
+diff --git a/drivers/mci/sdhci.h b/drivers/mci/sdhci.h
+index a3b8e65b55ee..90561c8c46c7 100644
+--- a/drivers/mci/sdhci.h
++++ b/drivers/mci/sdhci.h
+@@ -128,6 +128,7 @@
+ #define  SDHCI_INT_FX_EVENT			BIT(13)
+ #define  SDHCI_INT_RETUNE			BIT(12)
+ #define  SDHCI_INT_CARD_INT			BIT(8)
++#define  SDHCI_INT_CARD_REMOVE			BIT(7)
+ #define  SDHCI_INT_CARD_INSERT			BIT(6)
+ #define  SDHCI_INT_DATA_AVAIL			BIT(5)
+ #define  SDHCI_INT_SPACE_AVAIL			BIT(4)
+@@ -140,7 +141,6 @@
+ #define  SDHCI_INT_RESPONSE			SDHCI_INT_CMD_COMPLETE
+ #define  SDHCI_INT_DATA_END			SDHCI_INT_XFER_COMPLETE
+ #define  SDHCI_INT_DMA_END			SDHCI_INT_DMA
+-#define  SDHCI_INT_CARD_REMOVE			SDHCI_INT_CARD_INT
+ 
+ #define  SDHCI_INT_CMD_MASK	(SDHCI_INT_RESPONSE | SDHCI_INT_TIMEOUT | \
+ 		SDHCI_INT_CRC | SDHCI_INT_END_BIT | SDHCI_INT_INDEX | \
 -- 
-Pengutronix e.K.                  |                             |
-Steuerwalder Str. 21              | http://www.pengutronix.de/  |
-31137 Hildesheim, Germany         | Phone: +49-5121-206917-0    |
-Amtsgericht Hildesheim, HRA 2686  | Fax:   +49-5121-206917-5555 |
+2.47.3
 
 
 
