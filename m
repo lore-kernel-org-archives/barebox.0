@@ -1,151 +1,137 @@
-Delivery-date: Mon, 14 Dec 2026 14:16:59 +0100
-Received: from mx1.white.stw.pengutronix.de ([2a0a:edc0:0:b01:1d::107])
+Delivery-date: Mon, 14 Dec 2026 15:15:34 +0100
+Received: from mx1.white.stw.pengutronix.de ([185.203.200.13])
 	by lore.white.stw.pengutronix.de with esmtps  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.96)
 	(envelope-from <barebox-bounces+lore=pengutronix.de@lists.infradead.org>)
-	id 1xd5vH-001tp0-1A
+	id 1xd6py-001udF-1D
 	for lore@lore.pengutronix.de;
-	Mon, 14 Dec 2026 14:16:59 +0100
+	Mon, 14 Dec 2026 15:15:34 +0100
 Received: from bombadil.infradead.org (bombadil.infradead.org [IPv6:2607:7c80:54:3::133])
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPS id CAF6120216D
-	for <lore@pengutronix.de>; Mon, 14 Dec 2026 14:16:58 +0100 (CET)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPS id D48F020065B
+	for <lore@pengutronix.de>; Mon, 14 Dec 2026 15:15:33 +0100 (CET)
 Authentication-Results: mx1.white.stw.pengutronix.de;
-	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=iDAAL9dK;
-	dkim=pass header.d=pengutronix.de header.s=20260414 header.b=A6ZhPt5I;
-	dmarc=none;
-	arc=pass ("pengutronix.de:s=20260414:i=1");
+	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=2aEA7ylD;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b="P8R/lSHS";
+	dmarc=pass (policy=none) header.from=gmail.com;
 	spf=pass (mx1.white.stw.pengutronix.de: domain of "barebox-bounces+lore=pengutronix.de@lists.infradead.org" designates 2607:7c80:54:3::133 as permitted sender) smtp.mailfrom="barebox-bounces+lore=pengutronix.de@lists.infradead.org"
-ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797254219;
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1797257734;
 	h=from:from:sender:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:list-id:list-help:
 	 list-unsubscribe:list-subscribe:list-post:dkim-signature;
-	bh=xYzKpGD3WWxN1ppwBewgIYN1SxquHTJlyMmVNEka2qo=;
-	b=DsJmA3EXsJb2wHMeQGRkISwANrFry3YApWaeHkCdy6UjTjBma2PXO06ArKW3fPSN+K3JgB
-	deQeEfTmIXVkFh9PdAe9Dg1TDun/GgPi1NFDZp5yFJOvSbqNrAz94sAqeNi0+yeoR0qB6z
-	+EruADZXiscMuweZ0HLENmikH9UVLM8uE9ATgZagALFWbVOZ4/ZKKBcHtG4Dme4TuKKI/r
-	lVFywhPVrTyqcHAGeH+U5EamS2Jbp5jG9gksIH059dmBr4d8H5g7t8s3NxaNHF434Idawz
-	+6WCvd2/x5W/De7AwIAyMWwNZomp1yLkLZ3SQO9vZck4KS7jP2bDAXcgVtCb0w==
-ARC-Authentication-Results: i=2;
+	bh=FQ3Y1Y5Yo0a3ChK/9im+GoJNS1EBJT+y1z+lBKiDMk4=;
+	b=bkSle811rMGMnObPprkvsnFmLAl/WEhFDOCD0ZVi0VLKPunIZNrVrEL1P1h0iqb1oZYfx4
+	q+1kJQlL/EX050GRr10YjCF+HDmZjNcxPjxsHDvftytFvql6dbPvkT5VDmX6trRY6tjxUQ
+	/fOmcq2DPfbaeKOnJWTP5o8R2NcfP5rKFnw9SKMvjmZdlO7CIMIu/h8RCshR3cW4/bRxex
+	qNG73hYVy4Y1xUcV1Ckkhboxi60hdq+YUd87CSenF4o9YtGlqXCpuSdfqzWMCA6wx4zRdB
+	t5ZHWzm3ooa2eyTpqCCJ2OK5uPGpnhPvkv9w7cvLnMqtPPHRuPtSqo7T/lBjLw==
+ARC-Authentication-Results: i=1;
 	mx1.white.stw.pengutronix.de;
-	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=iDAAL9dK;
-	dkim=pass header.d=pengutronix.de header.s=20260414 header.b=A6ZhPt5I;
-	dmarc=none;
-	arc=pass ("pengutronix.de:s=20260414:i=1");
+	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=2aEA7ylD;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b="P8R/lSHS";
+	dmarc=pass (policy=none) header.from=gmail.com;
 	spf=pass (mx1.white.stw.pengutronix.de: domain of "barebox-bounces+lore=pengutronix.de@lists.infradead.org" designates 2607:7c80:54:3::133 as permitted sender) smtp.mailfrom="barebox-bounces+lore=pengutronix.de@lists.infradead.org"
-ARC-Seal: i=2; s=20260414; d=pengutronix.de; t=1797254219; a=rsa-sha256;
-	cv=pass;
-	b=RmtTc1wwuDt7j3glanRgF3vEsNssVYSyuoT+cXDsljJ2l9k30L4KqwZ3SSftgWBvlRtvEz
-	7ONFK0Rh9DT3HcZkeZeIXBaQRsRxzcKMQkf6Gr+4VHx6RJfLx9jvvtgt7QBxbZm5tqsvf/
-	ulzIC0q8LSJkrAMbsbWi08TtQOmp7coVqPaqZ97RWevZw1JDQxunqj/4WButmiwmXn+I+6
-	AvCHg8Od7udW4kCsF+uPMmhypfDPA4sQA3JFt7Yw71QUsHautb4pUBmfleemXiJ9wt0WGO
-	u7k5BEJ3Ckfyxi036qswRn/T/3FSIjtIb6yKYSRgpe2aLBlKe2+cBkXm1wjj0Q==
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797257734; a=rsa-sha256;
+	cv=none;
+	b=QHbNdjX9Be6TiBwqC3rbr1H/oFn5VHLVbX26RDhB+sU0H0AGjHhzoPQ9nw72qN1bvcaTzv
+	YfiUDy2woTDSoTg/klLklzU/SQWZvjq0oF3ZlZgSxc9XGwXR8syk0ch9yXpca/PP06jBwz
+	9GAA+f83lPK7QiSgt7vnxCOII0rfEdn0uZgqCv+qii105iAJFtABYU9/XEShMF/o/SyD2V
+	yR2MrmwQcEpv//5FXO/b0nErhATVOUYhQkXm7xChXH6eYBF/qLk9fdF4rUhQyYInN8PL9n
+	ShZxuYGwpJNnWC4+XCj7X5JMutehBLbnRC96tAeToydQ3kKosaOZH/54tBjchg==
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:Message-Id:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:From:
-	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
-	:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=xYzKpGD3WWxN1ppwBewgIYN1SxquHTJlyMmVNEka2qo=; b=iDAAL9dKnniXD6LV6ZVo1/OuU0
-	n4JESpBuPFP7aYoOxqz3c58+vAW0ASke0muuxp+XvsiyNGzOK7Tl817c577dBS54+QYJa69Qjg2gd
-	u71kznZfKg2wyCp2fi/4KHQbd8+NHw0WlMO4Gpfv9z2bTUT0yGsFe+kCAJdHfd0yUs78Y7fWPo+zk
-	TR1lpuYWMrhLFP0Mpf5PtFLoLF2UX+bk5l7ytiysVZ+Gt9Zs9+EYW2sBT8kQur7Dk+a80pqA3Yxh9
-	nR9dK/clZR9+jvCgRVGp9ZovaqMJzeu3V2UjoXMEGEr8q7WvBHMdJjZdEkxMgl2JvLOCkPnsX/Xdf
-	G6OmdozA==;
+	bh=FQ3Y1Y5Yo0a3ChK/9im+GoJNS1EBJT+y1z+lBKiDMk4=; b=2aEA7ylDlfEUn3AlNLgDxeAk5L
+	I1FGFX4aZsOZ24k+Gg+lNPsVuzDSKvZe4Sv3P6zbhx/X88W9qwjEjnQPzYvaGbc3i7Wg8prToX6+8
+	/0jYkS/9arcLV1JqmaF1K6n724On5i9Qrjs2WNYVQVgxKmaW7RegpfLoaJXabajNZuUXjoAwgLfYP
+	UNHZB5UC01mUseOn2sKetOcyXMaxWWxqOI0V7lBQmCczbWnpkjh5YFRmOytcLpygQuYYgKL5n4T1V
+	2Rsn/1MZ92eRU4pBYzMGR+rrTXpTmgxPnV8ZoHBw54emmU5PO4M+l35J7jK0r3xJZpVR/fptIJkP/
+	ATB5R1aw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd5uC-00000007drP-2FcH;
-	Mon, 14 Dec 2026 13:15:52 +0000
-Received: from mx1.white.stw.pengutronix.de ([2a0a:edc0:0:b01:1d::107])
+	id 1xd6op-00000007n6M-2Or2;
+	Mon, 14 Dec 2026 14:14:23 +0000
+Received: from mail-wm1-x32f.google.com ([2a00:1450:4864:20::32f])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd5u9-00000007dqF-1x9h
+	id 1xd6om-00000007n5W-0vEe
 	for barebox@lists.infradead.org;
-	Mon, 14 Dec 2026 13:15:51 +0000
-Received: from ratatoskr.trumtrar.info (unknown [IPv6:2a00:1f:f805:b601:7635:1115:6b16:55f4])
-	(Authenticated sender: str@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 9521A201ACE;
-	Mon, 14 Dec 2026 14:15:45 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797254145;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=xYzKpGD3WWxN1ppwBewgIYN1SxquHTJlyMmVNEka2qo=;
-	b=A6ZhPt5ITzpk3dXtAY+jslwb4T76kt7QaqXgMUjDTolA/QOlVU9YKSa03ckHJKwQZALt0I
-	YE6l/krvRtxqMJKiyKXCn7rh0tid4OsD+0WD4xywv6Fu2DTr88AUBzIMBRegyI7kOgNuL2
-	2L4nrxvRLijGwttoqqJvJmJgKoR97uvhZkjEjSxyEZls5iwfSLR8jagYM36shyrW/Mo1jr
-	AJGNGNahTs4QLb+R7LdL2uw84AIBZsfF5Rm7Awe4KWVvjvDKBOFSL42CKnGola4v08mhso
-	K9iQjZrYJL5Yruhx8k4qZMibtNL1rP8j5WQPUCY3LQt0hOsYc6L0L41paYmdcw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797254145;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=xYzKpGD3WWxN1ppwBewgIYN1SxquHTJlyMmVNEka2qo=;
-	b=bT9+RBgA5WBzWpAw8RRyqlNqP4jaoQiPpeBWrjyOZ6hGJqMSFyoC5rAxnc/3UvwJKGk8EG
-	6t3HvzN7XWDwSzt0Wr7iD2HJVRS0LfNWqSlNVcXTNjRI42qw4ltUKlPQJOjq74YV5PRBep
-	FLNQicqJcuqbrXRA98nSsMi1AkI7SuXzw/RML9oQQTLJVeq5O4bXjdZM+zumbgx4ce+0O+
-	d7sHT6GBYX+Q9VFuWy+oUwvYfB8xR/CIfT9ujVdDdTeKAjR46Aew3vjBLRnBfpckquw0h+
-	aQwWgYa+cd9b5eqLnnvdwGmwKnWhCl8ZiwIb+qkpPcsaUfMVCDqOaePhEG0FvQ==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=str@pengutronix.de smtp.mailfrom=s.trumtrar@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797254145; a=rsa-sha256;
-	cv=none;
-	b=BVRawwptyOlSp3NjhH7bKC6bERMjY61eZufxRLi+92txk/SDquY9+LBPcFLHdtLO+D2ZkE
-	5Rl5f6mflyvQcLqweLgZhR2BhksTfEKiKFCgt5+zGTscRGWZD1M2BbjRE2RyQBUGBdkF7C
-	7WTAGTYowTjZShh0cPUOocPcngl2uehSgXyWYKr2rh4miuFomYaZhox7R4+S2SpmYksPuQ
-	j8+mMXzpzPuteGQzN/kdLGHgvjZgyT4Z3i0OGNTJ3mf/9qIiEKG8apJct7oOc/YVyeLnNe
-	Y65lves7jbqA+EXXqZ7T5fpQDnpks/5w9wekVwqtK6yEAo4wQl63FpIk/Ad+Pg==
-From: Steffen Trumtrar <s.trumtrar@pengutronix.de>
-Date: Mon, 14 Dec 2026 14:15:41 +0100
-Subject: [PATCH] x86: efi: define _end for kallsyms
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-v2026-11-0-topic-x86-kallsyms-v1-1-bafd1c4cd27a@pengutronix.de>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ6CQAxA0auQrm1CJ2QkXsW4gE7BKgKZAoEQ7
- u6gu/82fweTqGJwy3aIsqjp0CfQJQN+Vn0rqCEZXO48OSpwOQuJMMdpGJVxLT2+q66z7WNY+kD
- EgcXxFdJjjNLo+vvfH3/bXL+Ep3MKx/EFtXWuKoEAAAA=
-X-Change-ID: 20261214-v2026-11-0-topic-x86-kallsyms-86d11cdce2c7
+	Mon, 14 Dec 2026 14:14:21 +0000
+Received: by mail-wm1-x32f.google.com with SMTP id 5b1f17b1804b1-4bc1c346855so41560055e9.1
+        for <barebox@lists.infradead.org>; Mon, 14 Dec 2026 06:14:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797257658; x=1797862458; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=FQ3Y1Y5Yo0a3ChK/9im+GoJNS1EBJT+y1z+lBKiDMk4=;
+        b=P8R/lSHSTjA7cCxWnEq+HG7G2dJy/rOU9K4D0+WWtpL3clzu8drvzPj0p5baLjEY2s
+         WO9MkWc8mqnzvgtulvvKNexeV6BCMmtlL/eNxJH2GdKAzR3dblgMcZ/+mRQWl2D3MKFz
+         VP3fw/B+hrjQMMYY8WGC6HrvQeWPig0CAcPCrf6t+r4cnPX80oSxh+DhJuAVBJ1m3sEg
+         1m1NkzfRXovGiRGzh05Eked/Aux50jgj5rAoMHUwSiN7ouqSLVZ60ODBV6EZqw79VA10
+         emoXVi/CVbrPc2SL5LNWjfECXvSlxma33veD9LxNlPaGy23o9GfstFITZ7Vs5v8cvkeC
+         GRDw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797257658; x=1797862458;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=FQ3Y1Y5Yo0a3ChK/9im+GoJNS1EBJT+y1z+lBKiDMk4=;
+        b=qIHrca8Ik6Rh7OWa0caJDzNFyCA7VWdO2s9rZrb0/RWS5QN6BKOiEDAFWZT2dVdNVs
+         jN2b94MRNZtB7jM1qeE/VMoqwD8zLOBJGcWYX/Rhcbrlp5Oy22fVs79h60NfXLzrBQVv
+         wMFR73Uv3TdmHyyueNmrGQUdWyOrhXcS+WmEuTKrQR14QZbeiLMQ41ReHMYLV33pzhRe
+         KAn8w3jKiIuecO/AcHVeA1hs+3grlBXhfRq2HcM07hkOVOlJ6/fMxh3OCAZ8281+2goj
+         9M8FztHdKdBf2eG6U5K40n7SJf7Lcv8qx0+rNnYzLJ8bu1TWO/vrI8fPQY2eZRWLOaLm
+         0ZZQ==
+X-Gm-Message-State: APuU4Z8uzsY0JxO2rJLs/dozBeszgftI+Af2fNAoUVFM1QzfhpjC+79y
+	fU6D/efdPsWYdB8VjNIMZqCLN0XWHxZLIjkaALtFCyBoajuQQZY8LaNI1Ob7qEIiOkc=
+X-Gm-Gg: AZFdTZcFc3YCFkuWFexUG5GlxbRCuvAHNVOZvDaBrREbDn/to9jJMFw+X0vkXBrH1tU
+	NQRx7/+LmUQO9DeuU2JNIx5+BTLZKj6+TaaH7LMXWy/Tfs9BRdx0YAGSWttcur4TNRYfW879xtp
+	v8z4rEAstUtXTkbMJSxTDKDb6a/KROGICUHMXii0M/yjJ07+RJ1s9tufiTVTAkw0ovrtKidtpTA
+	hm2UvYV3rwYfkqoOUhgSCyxwstwop+lqkC1SDykMaMUbJESDSSmznUB2mQ3vmkK0uWMgN1cxIk8
+	6rXxl3iDn0+uLO4JjPu10hFNBVK149LwqH9QrfRtnQCSQC9oOXqUopbI2X/hRvooOA2IF3RmQkX
+	vttOXbt7j2t/8b2B0OPC5lk9E/sJMYtarv8I8GngiQqFdfwuZ6GGTNKT4wO9IttKaYuHgohejcG
+	biqV+YVvSJHkahmcHCtNaaKKtRnLqt48BH1mh1hDM79UigcQSpQOPnaRqWvLKIstHSDD0wkllPl
+	lZMqBEe0F8VtE/MQYdm0i1UvmBJeOpqJeSQePwdb1aKF14jiObtfr0nV1sr4qF2UsHSNjTVRyR7
+	UshAGLI6JZtOlmOsPbdrG3dDpX2B8jQTpJSL+/kHTtTRTWSPRos0pY7Q1pLV89687mC3Pg==
+X-Received: by 2002:a05:600c:620a:b0:4bb:7757:fe6d with SMTP id 5b1f17b1804b1-4bc36878633mr109168645e9.11.1797257658142;
+        Mon, 14 Dec 2026 06:14:18 -0800 (PST)
+Received: from gentoo ([95.161.223.236])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd897903dasm1364975e9.6.2026.12.14.06.14.15
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 06:14:17 -0800 (PST)
+From: Alexander Shiyan <eagle.alexander923@gmail.com>
 To: barebox@lists.infradead.org
-Cc: Steffen Trumtrar <s.trumtrar@pengutronix.de>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1650;
- i=s.trumtrar@pengutronix.de; h=from:subject:message-id;
- bh=6CVcLfAJ2wVNWa6lC+t8l6+jR6klUeb8FcieHjJRR5c=;
- b=owGbwMvMwCUmtVehiCsuTInxtFoSQ7b8G8ZHfkvflL2Yusn8jYXdtr0uL2adn+Fz8Zn7OsZzP
- wy47/FM6ChlYRDjYpAVU2RRWVjBJ+rxwTNymggXzBxWJpAhDFycAjARjjaGPxzr/6wVSl10aMUp
- lg+MvXlha64ucVsSNC3reEuMauNFrlqG/2kMeYX3zgmyCN+VqlG8n6r9e7fH7x+rl/uLMfeXmFr
- s5gUA
-X-Developer-Key: i=s.trumtrar@pengutronix.de; a=openpgp;
- fpr=24A1780E1548F0495996140A1ABD20720A5E5622
+Cc: Alexander Shiyan <eagle.alexander923@gmail.com>
+Subject: [PATCH 1/2] phy: sort the Kconfig and Makefile entries
+Date: Mon, 14 Dec 2026 17:14:06 +0300
+Message-ID: <20261214141407.395514-1-eagle.alexander923@gmail.com>
+X-Mailer: git-send-email 2.56.1
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261214_051549_668938_5D2E665B 
-X-CRM114-Status: UNSURE (   7.33  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261214_061420_272041_1A7F94D4 
+X-CRM114-Status: GOOD (  13.06  )
+X-Spam-Score: -1.9 (-)
 X-Spam-Report: Spam detection software, running on the system "bombadil.infradead.org",
  has NOT identified this incoming email as spam.  The original
  message has been attached to this so you can view it or label
  similar future email.  If you have any questions, see
  the administrator of that system for details.
  
- Content preview:  With CONFIG_KALLSYMS, the x86 EFI build fails to link: kallsyms.c:(.text+0xf8):
-    undefined reference to `_end' is_kernel_text() in common/kallsyms.c checks
-    addresses against _stext and _end, but only _stext is defined by the linker
-    scripts of the x86 EFI payload; the ARM and RISC-V ones define _end at the
-    end [...] 
+ Content preview:  The symbol order in drivers/phy/Kconfig does not match the
+    one used everywhere else: GENERIC_PHY_MIPI_DPHY and USB_NOP_XCEIV come before
+    PHY_STM32_USBPHYC, and two source lines sit in the middle of th [...] 
  
- Content analysis details:   (-2.1 points, 5.0 required)
+ Content analysis details:   (-1.9 points, 5.0 required)
  
   pts rule name              description
  ---- ---------------------- --------------------------------------------------
  -0.0 SPF_PASS               SPF: sender matches SPF record
- -0.0 SPF_HELO_PASS          SPF: HELO matches SPF record
+  0.0 SPF_HELO_NONE          SPF: HELO does not publish an SPF Record
  -0.1 DKIM_VALID             Message has at least one valid DKIM or DK signature
   0.1 DKIM_SIGNED            Message has a DKIM or DK signature, not necessarily valid
  -0.1 DKIM_VALID_EF          Message has a valid DKIM or DK signature from
@@ -154,7 +140,16 @@ X-Spam-Report: Spam detection software, running on the system "bombadil.infradea
                              domain
  -1.9 BAYES_00               BODY: Bayes spam probability is 0 to 1%
                              [score: 0.0000]
-  0.0 DMARC_MISSING          Missing DMARC policy
+  0.0 FREEMAIL_FROM          Sender email is commonly abused enduser mail provider
+                             [eagle.alexander923(at)gmail.com]
+  0.2 FREEMAIL_ENVFROM_END_DIGIT Envelope-from freemail username ends in
+                             digit
+                             [eagle.alexander923(at)gmail.com]
+ -0.0 RCVD_IN_DNSWL_NONE     RBL: Sender listed at https://www.dnswl.org/, no
+                             trust
+                             [2a00:1450:4864:20:0:0:0:32f listed in]
+                             [list.dnswl.org]
+ -0.0 DMARC_PASS             DMARC pass policy
 X-BeenThere: barebox@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -167,93 +162,138 @@ List-Help: <mailto:barebox-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/barebox>,
  <mailto:barebox-request@lists.infradead.org?subject=subscribe>
 Sender: "barebox" <barebox-bounces@lists.infradead.org>
-X-Rspamd-Queue-Id: CAF6120216D
+X-Rspamd-Queue-Id: D48F020065B
 X-Rspamd-Server: mx1
-X-Spamd-Result: default: False [-64.41 / 15.00];
-	RECEIVED_AUTHENTICATED_BY_MX1(-50.00)[];
+X-Spamd-Result: default: False [-11.41 / 15.00];
 	KNOWN_LIST_ID(-5.00)[barebox.lists.infradead.org];
 	BAYES_HAM(-3.00)[100.00%];
-	ARC_ALLOW_TRUSTED(-2.00)[pengutronix.de:s=20260414:i=1];
 	DWL_DNSWL_MED(-2.00)[infradead.org:dkim];
-	ARC_ALLOW(-1.00)[pengutronix.de:s=20260414:i=1];
+	DMARC_POLICY_ALLOW(-0.50)[gmail.com,none];
 	RCVD_DKIM_ARC_DNSWL_MED(-0.50)[];
+	R_MISSING_CHARSET(0.50)[];
 	R_SPF_ALLOW(-0.20)[+mx:c];
 	RCVD_IN_DNSWL_MED(-0.20)[2607:7c80:54:3::133:from];
-	R_DKIM_ALLOW(-0.20)[lists.infradead.org:s=bombadil.20210309,pengutronix.de:s=20260414];
 	MAILLIST(-0.20)[mailman];
+	R_DKIM_ALLOW(-0.20)[lists.infradead.org:s=bombadil.20210309,gmail.com:s=20260707];
 	MIME_GOOD(-0.10)[text/plain];
 	HAS_LIST_UNSUB(-0.01)[];
-	TO_DN_SOME(0.00)[];
-	RCVD_COUNT_THREE(0.00)[3];
-	RCPT_COUNT_TWO(0.00)[2];
-	MIME_TRACE(0.00)[0:+];
-	RECEIVED_HELO_LOCALHOST(0.00)[];
-	DMARC_NA(0.00)[pengutronix.de];
-	ASN(0.00)[asn:7247, ipnet:2607:7c80:54::/48, country:US];
-	TAGGED_FROM(0.00)[lore=pengutronix.de];
-	NEURAL_HAM(-0.00)[-1.000];
-	FROM_NEQ_ENVFROM(0.00)[s.trumtrar@pengutronix.de,barebox-bounces@lists.infradead.org];
-	FROM_HAS_DN(0.00)[];
+	RCVD_COUNT_THREE(0.00)[4];
+	DWL_DNSWL_NONE(0.00)[gmail.com:dkim];
 	RCVD_TLS_LAST(0.00)[];
+	RCPT_COUNT_TWO(0.00)[2];
+	TO_DN_SOME(0.00)[];
+	RECEIVED_HELO_LOCALHOST(0.00)[];
+	FREEMAIL_FROM(0.00)[gmail.com];
+	TAGGED_FROM(0.00)[lore=pengutronix.de];
+	ARC_NA(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	DKIM_TRACE(0.00)[lists.infradead.org:+,gmail.com:+];
+	RCVD_IN_DNSWL_NONE(0.00)[2a00:1450:4864:20::32f:received];
+	RECEIVED_SPAMHAUS_PBL(0.00)[95.161.223.236:received];
 	MID_RHS_MATCH_FROM(0.00)[];
-	ARC_SIGNED(0.00)[pengutronix.de:s=20260414:i=2];
+	PREVIOUSLY_DELIVERED(0.00)[barebox@lists.infradead.org];
+	FROM_HAS_DN(0.00)[];
+	FROM_NEQ_ENVFROM(0.00)[eaglealexander923@gmail.com,barebox-bounces@lists.infradead.org];
+	FREEMAIL_CC(0.00)[gmail.com];
+	NEURAL_HAM(-0.00)[-1.000];
 	RCVD_VIA_SMTP_AUTH(0.00)[];
-	DKIM_TRACE(0.00)[lists.infradead.org:+,pengutronix.de:+];
+	FORGED_RECIPIENTS_MAILLIST(0.00)[];
+	TAGGED_RCPT(0.00)[];
+	ARC_SIGNED(0.00)[pengutronix.de:s=20260414:i=1];
+	ASN(0.00)[asn:7247, ipnet:2607:7c80:54::/48, country:US];
 	FORGED_SENDER_MAILLIST(0.00)[]
 X-Rspamd-Action: no action
-X-Stat-Signature: 79ufqhw1r9oferx9fygpcq6685cfc4wk
+X-Stat-Signature: ntnb781n9z7rxr47opg1jyufhf53p5mk
 
-With CONFIG_KALLSYMS, the x86 EFI build fails to link:
+The symbol order in drivers/phy/Kconfig does not match the one used
+everywhere else: GENERIC_PHY_MIPI_DPHY and USB_NOP_XCEIV come before
+PHY_STM32_USBPHYC, and two source lines sit in the middle of the file.
 
-  kallsyms.c:(.text+0xf8): undefined reference to `_end'
+Sort the symbols alphabetically and move the sources to the end, which is
+how the other subsystem Kconfig files are organised. Do the same for the
+Makefile, ordering by object name as the generic PHY support in Linux
+does, and align the rockchip entries while there.
 
-is_kernel_text() in common/kallsyms.c checks addresses against _stext
-and _end, but only _stext is defined by the linker scripts of the x86
-EFI payload; the ARM and RISC-V ones define _end at the end of the
-image.
+No functional change: rockchip_v8_defconfig produces a byte-identical
+.config and image before and after, and imx_v7, imx_v8 and stm32mp still
+build.
 
-Define _end behind the last section of the image, .dynstr, in both
-the x86_64 and the ia32 linker script.
-
-Assisted-by: Claude:claude-opus-5-5
-Signed-off-by: Steffen Trumtrar <s.trumtrar@pengutronix.de>
+Signed-off-by: Alexander Shiyan <eagle.alexander923@gmail.com>
 ---
- arch/x86/mach-efi/elf_ia32_efi.lds.S   | 1 +
- arch/x86/mach-efi/elf_x86_64_efi.lds.S | 1 +
- 2 files changed, 2 insertions(+)
+ drivers/phy/Kconfig           | 20 ++++++++++----------
+ drivers/phy/Makefile          |  4 ++--
+ drivers/phy/rockchip/Makefile | 10 +++++-----
+ 3 files changed, 17 insertions(+), 17 deletions(-)
 
-diff --git a/arch/x86/mach-efi/elf_ia32_efi.lds.S b/arch/x86/mach-efi/elf_ia32_efi.lds.S
-index 0a3b6ef947..5d34957b36 100644
---- a/arch/x86/mach-efi/elf_ia32_efi.lds.S
-+++ b/arch/x86/mach-efi/elf_ia32_efi.lds.S
-@@ -79,6 +79,7 @@ SECTIONS
- 	.dynsym : { *(.dynsym) }
- 	. = ALIGN(4096);
- 	.dynstr : { *(.dynstr) }
-+	_end = .;
- 	. = ALIGN(4096);
- 	/DISCARD/ :
- 	{
-diff --git a/arch/x86/mach-efi/elf_x86_64_efi.lds.S b/arch/x86/mach-efi/elf_x86_64_efi.lds.S
-index ed2ddd5248..b7252cd297 100644
---- a/arch/x86/mach-efi/elf_x86_64_efi.lds.S
-+++ b/arch/x86/mach-efi/elf_x86_64_efi.lds.S
-@@ -74,6 +74,7 @@ SECTIONS
- 	.dynsym : { *(.dynsym) }
- 	. = ALIGN(4096);
- 	.dynstr : { *(.dynstr) }
-+	_end = .;
- 	. = ALIGN(4096);
- 	.ignored.reloc : {
- 		*(.rela.reloc)
-
----
-base-commit: fada7766edf96c47eabf554373b055d77b2188ed
-change-id: 20261214-v2026-11-0-topic-x86-kallsyms-86d11cdce2c7
-
-Best regards,
---  
-Steffen Trumtrar <s.trumtrar@pengutronix.de>
+diff --git a/drivers/phy/Kconfig b/drivers/phy/Kconfig
+index 6b33648088..cc46a9bfa9 100644
+--- a/drivers/phy/Kconfig
++++ b/drivers/phy/Kconfig
+@@ -24,16 +24,6 @@ config GENERIC_PHY_MIPI_DPHY
+ 	  Provides a number of helpers a core functions for MIPI D-PHY
+ 	  drivers to us.
+ 
+-config USB_NOP_XCEIV
+-	bool "Generic USB nop phy"
+-	help
+-	  This driver is to be used by all the usb transceiver which are either
+-	  built-in with usb ip or which are autonomous and doesn't require any
+-	  phy programming such as ISP1x04 etc.
+-
+-source "drivers/phy/freescale/Kconfig"
+-source "drivers/phy/rockchip/Kconfig"
+-
+ config PHY_STM32_USBPHYC
+ 	tristate "STM32 USB HS PHY Controller"
+ 	depends on ARCH_STM32MP || COMPILE_TEST
+@@ -48,4 +38,14 @@ config PHY_STM32_USBPHYC
+ 	  between an HS USB OTG controller and an HS USB Host controller,
+ 	  selected by a USB switch.
+ 
++config USB_NOP_XCEIV
++	bool "Generic USB nop phy"
++	help
++	  This driver is to be used by all the usb transceiver which are either
++	  built-in with usb ip or which are autonomous and doesn't require any
++	  phy programming such as ISP1x04 etc.
++
++source "drivers/phy/freescale/Kconfig"
++source "drivers/phy/rockchip/Kconfig"
++
+ endif
+diff --git a/drivers/phy/Makefile b/drivers/phy/Makefile
+index 0f903c28f4..1748cbda9b 100644
+--- a/drivers/phy/Makefile
++++ b/drivers/phy/Makefile
+@@ -4,8 +4,8 @@
+ #
+ 
+ obj-$(CONFIG_GENERIC_PHY)		+= phy-core.o
++obj-$(CONFIG_GENERIC_PHY_MIPI_DPHY)	+= phy-core-mipi-dphy.o
++obj-$(CONFIG_PHY_STM32_USBPHYC)		+= phy-stm32-usbphyc.o
+ obj-$(CONFIG_USB_NOP_XCEIV)		+= usb-nop-xceiv.o
+ obj-y					+= freescale/
+-obj-$(CONFIG_PHY_STM32_USBPHYC) 	+= phy-stm32-usbphyc.o
+ obj-y					+= rockchip/
+-obj-$(CONFIG_GENERIC_PHY_MIPI_DPHY)	+= phy-core-mipi-dphy.o
+diff --git a/drivers/phy/rockchip/Makefile b/drivers/phy/rockchip/Makefile
+index 4a2173fd69..4514d12ff5 100644
+--- a/drivers/phy/rockchip/Makefile
++++ b/drivers/phy/rockchip/Makefile
+@@ -1,6 +1,6 @@
+ # SPDX-License-Identifier: GPL-2.0-only
+-obj-$(CONFIG_PHY_ROCKCHIP_INNO_DSIDPHY)	+= phy-rockchip-inno-dsidphy.o
+-obj-$(CONFIG_PHY_ROCKCHIP_INNO_USB2) += phy-rockchip-inno-usb2.o
+-obj-$(CONFIG_PHY_ROCKCHIP_NANENG_COMBO_PHY) += phy-rockchip-naneng-combphy.o
+-obj-$(CONFIG_PHY_ROCKCHIP_SNPS_PCIE3) += phy-rockchip-snps-pcie3.o
+-obj-$(CONFIG_PHY_ROCKCHIP_USBDP) += phy-rockchip-usbdp.o
++obj-$(CONFIG_PHY_ROCKCHIP_INNO_DSIDPHY)		+= phy-rockchip-inno-dsidphy.o
++obj-$(CONFIG_PHY_ROCKCHIP_INNO_USB2)		+= phy-rockchip-inno-usb2.o
++obj-$(CONFIG_PHY_ROCKCHIP_NANENG_COMBO_PHY)	+= phy-rockchip-naneng-combphy.o
++obj-$(CONFIG_PHY_ROCKCHIP_SNPS_PCIE3)		+= phy-rockchip-snps-pcie3.o
++obj-$(CONFIG_PHY_ROCKCHIP_USBDP)		+= phy-rockchip-usbdp.o
+-- 
+2.56.1
 
 
 
