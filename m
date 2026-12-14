@@ -1,123 +1,123 @@
-Delivery-date: Mon, 14 Dec 2026 15:34:16 +0100
-Received: from mx1.white.stw.pengutronix.de ([185.203.200.13])
+Delivery-date: Mon, 14 Dec 2026 15:56:23 +0100
+Received: from mx1.white.stw.pengutronix.de ([2a0a:edc0:0:b01:1d::107])
 	by lore.white.stw.pengutronix.de with esmtps  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.96)
 	(envelope-from <barebox-bounces+lore=pengutronix.de@lists.infradead.org>)
-	id 1xd784-001uqJ-21
+	id 1xd7TT-001v6p-2o
 	for lore@lore.pengutronix.de;
-	Mon, 14 Dec 2026 15:34:16 +0100
+	Mon, 14 Dec 2026 15:56:23 +0100
 Received: from bombadil.infradead.org (bombadil.infradead.org [IPv6:2607:7c80:54:3::133])
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPS id DF2EC2021DB
-	for <lore@pengutronix.de>; Mon, 14 Dec 2026 15:34:15 +0100 (CET)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPS id 3DE17200A6A
+	for <lore@pengutronix.de>; Mon, 14 Dec 2026 15:56:19 +0100 (CET)
 Authentication-Results: mx1.white.stw.pengutronix.de;
-	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b="L7xprdq/";
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=DS4tV1mR;
+	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=kmf1nvlR;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=czqSF2gP;
 	dmarc=pass (policy=none) header.from=gmail.com;
 	spf=pass (mx1.white.stw.pengutronix.de: domain of "barebox-bounces+lore=pengutronix.de@lists.infradead.org" designates 2607:7c80:54:3::133 as permitted sender) smtp.mailfrom="barebox-bounces+lore=pengutronix.de@lists.infradead.org"
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797258856;
+	s=20260414; t=1797260179;
 	h=from:from:sender:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:list-id:list-help:
 	 list-unsubscribe:list-subscribe:list-post:dkim-signature;
-	bh=aTgHbpm+mzU6oHeAUSsteqBoMJ1JWdSmCfTSOzCitW8=;
-	b=QQMLtAPFxdTXfaBiYn0h741svV17CYDnKWMabWiHMH5X5Bmp0mLlDiCPEzuj4Rn0vtPjhu
-	S0npgFXME2fkTdzwi02ooXqbDZU3rRFsdHEnCNOVjvUuzyN607qO6rLvbEwP215sgg7KDf
-	LaNvsu2nbjVB8+EbX+0Dqk5006thCeVrv+BskRdOg561CbCSuF+sGLs/yFsNBa2oJvdI9f
-	FR80RUve1ft2ZTR38Y+NpITNJ1Ayz3fYIJ+TWLG/3KThwYJCLWR/i6I77X3nCULmk64wUT
-	b+mJZXid9SaafOLzD0qTNq4muOhgtO3wGJTDHuYtMom3zwPPxJwO73GkU6LnWQ==
+	bh=dvwIQBNm/O94wMdbHrhxUX0HzQjab52SFZyu9+fj7qo=;
+	b=SiZ0X6kwHYyIR6hfUTBv+J8FFh4LZ0KBj3BBtyJW4Ahrzvqbd9l/9NtBtpL1Mhh+Tm6vOt
+	g4MI1UdS9u/Mm1Hx4bFWuoF1OlqtukKYBVlPObjgAMgzBP65RlrMweYNXRrgXxwi+TiGSu
+	D6CdSqpYwIhjJ1CwB6VdTeOs1yR9wMgP2fEVHJMh93pCD54Ii+vIEd/tDGucocVs7rTyhD
+	5gUfxRthHyf0dDHWZVuNlxmH3Ar5bEoUj7PufcIlinA69d0njeTHbfgAxmjuFPICW4Y/Dn
+	br+jjhLoDYNqx+GG8pCJRi6MrkGAzKr4+v/5WMlfT/rbWS+r8u7GwP1oOrjRYw==
 ARC-Authentication-Results: i=1;
 	mx1.white.stw.pengutronix.de;
-	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b="L7xprdq/";
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=DS4tV1mR;
+	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=kmf1nvlR;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=czqSF2gP;
 	dmarc=pass (policy=none) header.from=gmail.com;
 	spf=pass (mx1.white.stw.pengutronix.de: domain of "barebox-bounces+lore=pengutronix.de@lists.infradead.org" designates 2607:7c80:54:3::133 as permitted sender) smtp.mailfrom="barebox-bounces+lore=pengutronix.de@lists.infradead.org"
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797258856; a=rsa-sha256;
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797260179; a=rsa-sha256;
 	cv=none;
-	b=I0CTk6c4XMmXfU2LBJSfWfMGh5KY0P/uK8YbY+F5WKkPnrVXFUdYtPicZEkPyMzVw4h66Z
-	q+8pFIG+ghFE0Yh7U+GK8FrCsHTd+wv41xbO+jtsYHikXX6adHDs2UqOcQJpQnKVSr88Cp
-	9YyGVO5s+8wUiUifoDeXeIAzL87h6HCNBe5oXw9CL4+gUpeaqUUWkTwZ5/XWcnFT8FhP0u
-	EdlOYOCjx24kFBkH5ovqyCurqFb6kcXX7+/Nx/DwPwoQ2dKmR54KBYq+08ccMyqUjAAoMJ
-	RX8EXguTTMbycvjkBYmAil1TapVMFK2wnsFvibMefDDzZc2aODLbQW8UCP1tZQ==
+	b=EVfA2d+ON5rNMiRu+WtlZ2wGYGTghXncE8Uf0wc2eKOkl/1vMaKz/rb/b+kq5wZQp+7Z8r
+	zXCoZUevFNl80iZEC02XOsQKDuy44SCa5o2nYxSCFBUubYJu+S45aTfVo0/u33te6PM5iY
+	s2o2tR/ksyFviMLrNlnUth/s3d6FHh1+q5r+FBPEwi979epx35A7OvdEzAVTP56Rewm3ag
+	XjCCSCk2FBQB4RWJ35vV3k3hnI7cgdBuUrmolXPUvkEpChZ0SmfIO1C/pnvgvz1fYj5Hlt
+	gRR4tR/o0VaDh3TZy3VVZOnhYKZoAc9G/jRHhf/UwNjG0CfYBLdeNqIJ8kGYag==
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=aTgHbpm+mzU6oHeAUSsteqBoMJ1JWdSmCfTSOzCitW8=; b=L7xprdq/8VVEVC
-	2bHz2wvLRFnxggsNzz4+pC+mi5vFMXLr2t5XgvF7Dkrezq2Ni1Uv3lbd6zOkHXs4u2z61LNcCQyJ5
-	lkkD8M1EOvDywuCvMZE32ucTm2dfCJVaaIBirjugFtQV65j3pY/zxxgAFUz+mtNpUeogrRxE4wbac
-	0ACM5YDsqVhkEfm4A62BvnETQrpCThPSBH/7GI6mMgNvX/nUPmrbfLPqNWBfccHAXb7vHtTs9eMol
-	+JGFsQnIGWC2c0maloHuoY0tj/Ap9BXqVenrXARzwAg9z4nuxQUtOr1gdgBRBwAv/BCbCSBj+WRd5
-	2JP+JLzPvqHHwsz5P1sQ==;
+	List-Owner; bh=dvwIQBNm/O94wMdbHrhxUX0HzQjab52SFZyu9+fj7qo=; b=kmf1nvlR3heIur
+	TQY1h/fva8hoEdO3I3e2lwnnwmI4IvttNMuZIiZKGh6D+gzLG/8HP5/WESF/OIHaQ1BQSzDVNyw3G
+	7pgSL24+0mVqFTL3iTkSEE8/gH5R2TEC43dbz4YM5RYXYbBmri9TdBCwd63dlLuR0S1YdYpdQekRY
+	and3itYlkDODG5VJz2w80Z2jhHDqpqWN3WbkAzc7LBqC1Q6/9moiCARyKCh+JTu7m4g5tqmAuLufa
+	XW0p04shTqkNANtBuC0r+BSzli1TGgGVJ2c9H+RXYVquWKJu+QLjxLEyOgiTQ2o5ktT2QSKGJaQoZ
+	wXI90zyXNaoUoPw03LaQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd6qa-00000007nS6-2N3t;
-	Mon, 14 Dec 2026 14:16:12 +0000
-Received: from mail-wr1-x42c.google.com ([2a00:1450:4864:20::42c])
+	id 1xd6qe-00000007nX6-3RFY;
+	Mon, 14 Dec 2026 14:16:16 +0000
+Received: from mail-wm1-x331.google.com ([2a00:1450:4864:20::331])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd6qY-00000007nNy-0XT7
+	id 1xd6qb-00000007nRf-1Glv
 	for barebox@lists.infradead.org;
-	Mon, 14 Dec 2026 14:16:11 +0000
-Received: by mail-wr1-x42c.google.com with SMTP id ffacd0b85a97d-4a9be758734so1806498f8f.1
-        for <barebox@lists.infradead.org>; Mon, 14 Dec 2026 06:16:09 -0800 (PST)
+	Mon, 14 Dec 2026 14:16:14 +0000
+Received: by mail-wm1-x331.google.com with SMTP id 5b1f17b1804b1-49d05d51553so24941345e9.2
+        for <barebox@lists.infradead.org>; Mon, 14 Dec 2026 06:16:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797257768; x=1797862568; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1797257771; x=1797862571; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=aTgHbpm+mzU6oHeAUSsteqBoMJ1JWdSmCfTSOzCitW8=;
-        b=DS4tV1mRYo/yquwsSWXoaKReHRyQ2AH3pH0dpgMrAnsgeYvzyBISD5VrncDjQctF6M
-         x+RL/LSo9ELNBEhiDP5iHz5e/jIrS8OtLIlRVBmVJukzGKIsJgggFDmy7G/mbyoyTOzy
-         MwG8fuZ44Ly7LxkWJRokKrb+MTxTlVhPWKw3dlHqrmpHU1Ags1eTRqitK3hyAtlwPFlL
-         pzp7LksnJ9ao9KW0mzDG/hRdsUiQl7Z/Bc7UzCXUW0F5cf9kJ8FdSdGvKRF6Vk+d8fsj
-         yygnzsaFr+12jsU2d+RXQPm9Z9+nF5Cr2wCaYDa+n6xllvOU3qyZrQ5A8a1SIfwKkx1V
-         umqw==
+        bh=dvwIQBNm/O94wMdbHrhxUX0HzQjab52SFZyu9+fj7qo=;
+        b=czqSF2gPgWec9euIa2DIlTQE64PKQPK2wb6M/ZfWIIZAiWwxTfwkgwM7z2YepKy+kK
+         GxHq8osHaxt1g9f6Y7Cf3SzVCIc/dROgV48A3A8wES5EnTJ7+/HRcEHGlSneozLUZEJI
+         rs7U1ZSIjI+5uw0lwkPyYqwc5bgdqZIzw7dhdg+3tchp+TUoqJQjf5Li3BHMgwNgJ7e9
+         M7GzKzwqpkmyZcPfp9QTKGQVw7jmAjsbRBptAqRCEHj6Fp+wAWRBfGryxuVceJ3W31tq
+         bfmNSslAyYzqqsjhh9Liu/rNHEdG6ujx4vp5SRGaA3kjMdtdUhw0A7IoaV9MHgQUMrxg
+         jdOg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797257768; x=1797862568;
+        d=1e100.net; s=20260707; t=1797257771; x=1797862571;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=aTgHbpm+mzU6oHeAUSsteqBoMJ1JWdSmCfTSOzCitW8=;
-        b=l9gCo1rvpXh1f3eiVaaQSiR6fwPvk7jb+2Wjp3okXDXXyyYshTcOT3rmHgipYK7r8Q
-         MtI6fFk9Tr1bZFPLkPXFunbptV7f2uUvT0GFueEBGqv7m07a3etfCkVmTFwyVcvQMnqg
-         AcU9A71emV+kKETCGKlPwJoL+O/uYsUKHr+B9iK+tGyf3+Vesf0NnDg6Zqq5uxZxvDc/
-         0+kgUIDmJdPhMz0N6KxkoRIclQaL5t86z4ImYM1cQUt8QjR0gwf9VIQ2sI/dwrsSGGFJ
-         +ywkVuRgTTYLZi1Mk2rFPG6ylAyVQDex2m7h57PsO+veJKw8dV+4bTov71A9ao+QzWoj
-         gc9g==
-X-Gm-Message-State: APuU4Z891W5Cft/ej3qiTNaDJFruhsT3XSvAsZb8TKxdj+5cLxvR/I9s
-	lYnQMIu3Yy1/Z/5ZTiSfipiJMZkW2D/jDrC+pAP+R7m/YGgpMJbnxpP0HrKOD4nv3l4=
-X-Gm-Gg: AZFdTZdqxuK5hze1+hVCtXNeMq5uSaLkg7LlXzIpy5LukYAjBcSMXoHgU+zWVV4NLrG
-	QF3JjuVwUQtWk32dXIuoGJqVtQCt65VEKga7VtGxNAseY4IEyFjnckwnExuyl//uZwiMqZ26cCG
-	tC50U8aPMuEjFAEmPmVG1X2xsgIqWgSW2UWCsS/SrkqZkB4H3BL1n4bk9lyA/UQ75VBtFqYIJ3w
-	whKKyZgROJULiv+Fhd6JwB2dGqj4H8Ty565VopiJhw0qPvBlN0w2uxIWleFQS5hIAMnQzutnp0r
-	7H/snD4wdNwPMJ6forRUHsWVaQWuV/sTq89UsoRNhTCVk6WUkPL1vOyhvED0aYEGnD6+cPsCtTP
-	PX1EtknX9IytH+LcyDHd5J8jGC75BnjAMWIDiXcgOu3gFnzGSdMOwvmBA+NyuuVOaD1JEXL366T
-	79oJ/tX6EL1Ywm/Jtiu/zcraAXWTW3nZMflUBdsffAyt4oGu2Wztx1lZHLSW9hM4s2puFaEeOgi
-	j5GqSAnn2NucXgm7DU6TIJLUgO8x6dlXon3yOp202BQzHjbMOcBy55hxYUACZHRtRbZCgwk96Ld
-	ajXOuZVFv7yNFZMB01uIoPTxZ7bmyyx6YewGH9zWDgHayvV2v9Jh2VyNlEJUYmJGYF/TFQ==
-X-Received: by 2002:a05:600c:4708:b0:4bb:be79:27 with SMTP id 5b1f17b1804b1-4bc34d6e7a9mr132445995e9.29.1797257768073;
-        Mon, 14 Dec 2026 06:16:08 -0800 (PST)
+        bh=dvwIQBNm/O94wMdbHrhxUX0HzQjab52SFZyu9+fj7qo=;
+        b=Z7OWEbqZH934soYomc2rtoNvroy+4MyoG9EK3dwj78a5z89MnUIbMRaYuTLGfFDFE3
+         vGg5KtWv5eSVfeIN61rrZO4N2+3LPfMCnsOxgdHEG6/MhjJ9DXGObC79PZ6Qh6ArkbvU
+         4fl/kgRn8tumU31XFzp/Foe2bJJTezhpkSlJCUS+zAbrIqslYi9GqxAQ0awt5QfdxADm
+         mma9uBk/IqbWi6VDudT6Vn2pU79S/wS/5w1fio93cjbW6Rysd0K75a9hFEj/2I1Tj6FK
+         bSFDURBTnS7nFnToCajlsoucBLIpl5DUiPmf3uiBTRuYDt52sFUlPeQOa0nOaVewL7P+
+         Kfug==
+X-Gm-Message-State: APuU4Z+YIMV1gNkdxdwqtygmGMenPM14R3MerHRrUnm4ijMK0QPlS+7G
+	gIro0lHSyxXPwdA+/EmbGJBMezF4sFJXbTIr1m0cHJeNqpcpc70X7Ie0tACmlmdE2ys=
+X-Gm-Gg: AZFdTZfKp+Ct3aOM9h5q8iZ+N61uk0e8HIDynhWdtlPeuXsmHOu5ELzMowBaUtnFbYq
+	vKzVyPHJ2fAu9gPCfIXTVRgWh0PJ1AoEIHARqzyh2L6EQHsv1vLRqHLiYQXMDi7KXICB0lGuce7
+	aiuqkS4DZZGnQPyTTAdCX/APOelaVvr/46IJ/nmGjSz+WJX1Yzi73QQZsLaGB7FE4EtMU7QV3FQ
+	VFgwNWQIXAgeLkn4Hm362rDLY53DjsHwz7aqYaKjNp5eFkJ0TRIRuh6G6IQofz3qNhTkazTcVvx
+	MhxUecJSOHhbB81ZelkBLojTR84/FKX4bQg7bhr5QRcfJzVwcbb/UjUzG02x/HKSH2VocDQ+vPO
+	E6xbU83KvO6CfjJRtpLKq8WrDYolsZ78TfwO6c8DhwlkNCWacyC6yjhXmGfKPa0mOx2yNMWy1IL
+	GZhmFnNnmBmoRAdFnaZ10jO2NJEOa/ijQBo0EZ1By5PgihD6/VA3ou8bQoMAvMjjVPIM9R7tGif
+	FMzxnXS2kOKc+wjluC4utqVInAtMP2wBzm5PIJ1Xef4/RcBB2f/HHQHYJPrjRAtDoCQTf3HWTah
+	qImaIIzjm3m4+D41/f+zD2ZtwgLX4ikpaZU3OuZ1f6MWDGjmKM9ra/rklK9GdZP/PGB04Q==
+X-Received: by 2002:a05:600c:c094:b0:4bc:3a74:5cd3 with SMTP id 5b1f17b1804b1-4bc3a745f6bmr70643295e9.5.1797257771423;
+        Mon, 14 Dec 2026 06:16:11 -0800 (PST)
 Received: from gentoo ([95.161.223.236])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd89790d6esm1527025e9.8.2026.12.14.06.16.06
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd89790d6esm1527025e9.8.2026.12.14.06.16.10
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 06:16:07 -0800 (PST)
+        Mon, 14 Dec 2026 06:16:10 -0800 (PST)
 From: Alexander Shiyan <eagle.alexander923@gmail.com>
 To: barebox@lists.infradead.org
 Cc: Alexander Shiyan <eagle.alexander923@gmail.com>
-Subject: [PATCH 4/8] nvmem: consumer: make the disabled stub of nvmem_cell_read() return void *
-Date: Mon, 14 Dec 2026 17:15:54 +0300
-Message-ID: <20261214141558.395767-5-eagle.alexander923@gmail.com>
+Subject: [PATCH 7/8] soc: fix the error handling in soc_device_register() and its caller
+Date: Mon, 14 Dec 2026 17:15:57 +0300
+Message-ID: <20261214141558.395767-8-eagle.alexander923@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261214141558.395767-1-eagle.alexander923@gmail.com>
 References: <20261214141558.395767-1-eagle.alexander923@gmail.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261214_061610_189485_54AA92B2 
-X-CRM114-Status: GOOD (  11.07  )
+X-CRM114-CacheID: sfid-20261214_061613_358270_CDC9443F 
+X-CRM114-Status: GOOD (  13.30  )
 X-Spam-Score: -1.9 (-)
 X-Spam-Report: Spam detection software, running on the system "bombadil.infradead.org",
  has NOT identified this incoming email as spam.  The original
@@ -125,9 +125,9 @@ X-Spam-Report: Spam detection software, running on the system "bombadil.infradea
  similar future email.  If you have any questions, see
  the administrator of that system for details.
  
- Content preview:  The real nvmem_cell_read() returns a void pointer to a buffer
-    of raw bytes, and consumers store it into u8 pointers. The stub used when
-    CONFIG_NVMEM is disabled declared the return type as char *, so [...] 
+ Content preview:  soc_device_register() returns NULL when the soc bus has not
+    been registered yet, while the only in-tree caller checks with IS_ERR() only.
+    A NULL return would be silently accepted, and the pointer was [...] 
  
  Content analysis details:   (-1.9 points, 5.0 required)
  
@@ -150,7 +150,7 @@ X-Spam-Report: Spam detection software, running on the system "bombadil.infradea
                              [eagle.alexander923(at)gmail.com]
  -0.0 RCVD_IN_DNSWL_NONE     RBL: Sender listed at https://www.dnswl.org/, no
                              trust
-                             [2a00:1450:4864:20:0:0:0:42c listed in]
+                             [2a00:1450:4864:20:0:0:0:331 listed in]
                              [list.dnswl.org]
  -0.0 DMARC_PASS             DMARC pass policy
 X-BeenThere: barebox@lists.infradead.org
@@ -165,75 +165,96 @@ List-Help: <mailto:barebox-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/barebox>,
  <mailto:barebox-request@lists.infradead.org?subject=subscribe>
 Sender: "barebox" <barebox-bounces@lists.infradead.org>
-X-Rspamd-Queue-Id: DF2EC2021DB
+X-Rspamd-Queue-Id: 3DE17200A6A
 X-Rspamd-Server: mx1
 X-Spamd-Result: default: False [-11.41 / 15.00];
 	KNOWN_LIST_ID(-5.00)[barebox.lists.infradead.org];
 	BAYES_HAM(-3.00)[99.99%];
 	DWL_DNSWL_MED(-2.00)[infradead.org:dkim];
 	R_MISSING_CHARSET(0.50)[];
-	DMARC_POLICY_ALLOW(-0.50)[gmail.com,none];
 	RCVD_DKIM_ARC_DNSWL_MED(-0.50)[];
+	DMARC_POLICY_ALLOW(-0.50)[gmail.com,none];
 	R_DKIM_ALLOW(-0.20)[lists.infradead.org:s=bombadil.20210309,gmail.com:s=20260707];
-	R_SPF_ALLOW(-0.20)[+mx];
+	R_SPF_ALLOW(-0.20)[+mx:c];
 	MAILLIST(-0.20)[mailman];
 	RCVD_IN_DNSWL_MED(-0.20)[2607:7c80:54:3::133:from];
 	MIME_GOOD(-0.10)[text/plain];
 	HAS_LIST_UNSUB(-0.01)[];
-	TO_DN_SOME(0.00)[];
-	FREEMAIL_FROM(0.00)[gmail.com];
-	RCVD_TLS_LAST(0.00)[];
-	TAGGED_FROM(0.00)[lore=pengutronix.de];
-	RCVD_COUNT_THREE(0.00)[4];
-	MIME_TRACE(0.00)[0:+];
-	RCPT_COUNT_TWO(0.00)[2];
 	RECEIVED_HELO_LOCALHOST(0.00)[];
-	DWL_DNSWL_NONE(0.00)[gmail.com:dkim];
-	RCVD_IN_DNSWL_NONE(0.00)[2a00:1450:4864:20::42c:received];
-	DKIM_TRACE(0.00)[lists.infradead.org:+,gmail.com:+];
-	FORGED_RECIPIENTS_MAILLIST(0.00)[];
-	PREVIOUSLY_DELIVERED(0.00)[barebox@lists.infradead.org];
-	RECEIVED_SPAMHAUS_PBL(0.00)[95.161.223.236:received];
-	FORGED_SENDER_MAILLIST(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	FROM_NEQ_ENVFROM(0.00)[eaglealexander923@gmail.com,barebox-bounces@lists.infradead.org];
-	FREEMAIL_CC(0.00)[gmail.com];
-	NEURAL_HAM(-0.00)[-1.000];
-	TAGGED_RCPT(0.00)[];
 	ARC_SIGNED(0.00)[pengutronix.de:s=20260414:i=1];
-	MID_RHS_MATCH_FROM(0.00)[];
-	ASN(0.00)[asn:7247, ipnet:2607:7c80:54::/48, country:US];
+	RCPT_COUNT_TWO(0.00)[2];
+	ARC_NA(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	TO_DN_SOME(0.00)[];
+	RCVD_IN_DNSWL_NONE(0.00)[2a00:1450:4864:20::331:received];
+	RCVD_COUNT_THREE(0.00)[4];
+	FROM_HAS_DN(0.00)[];
+	FREEMAIL_FROM(0.00)[gmail.com];
+	RECEIVED_SPAMHAUS_PBL(0.00)[95.161.223.236:received];
+	TAGGED_FROM(0.00)[lore=pengutronix.de];
+	PREVIOUSLY_DELIVERED(0.00)[barebox@lists.infradead.org];
+	TAGGED_RCPT(0.00)[];
 	RCVD_VIA_SMTP_AUTH(0.00)[];
-	ARC_NA(0.00)[]
+	MID_RHS_MATCH_FROM(0.00)[];
+	NEURAL_HAM(-0.00)[-1.000];
+	RCVD_TLS_LAST(0.00)[];
+	ASN(0.00)[asn:7247, ipnet:2607:7c80:54::/48, country:US];
+	FORGED_RECIPIENTS_MAILLIST(0.00)[];
+	FROM_NEQ_ENVFROM(0.00)[eaglealexander923@gmail.com,barebox-bounces@lists.infradead.org];
+	DWL_DNSWL_NONE(0.00)[gmail.com:dkim];
+	FREEMAIL_CC(0.00)[gmail.com];
+	DKIM_TRACE(0.00)[lists.infradead.org:+,gmail.com:+];
+	FORGED_SENDER_MAILLIST(0.00)[]
 X-Rspamd-Action: no action
-X-Stat-Signature: ps97o9wp7q5bbdrhreo47pxupn5mfc1g
+X-Stat-Signature: cuhqg1ahkaqxs3cukdnp6sqxuwwbbqfo
 
-The real nvmem_cell_read() returns a void pointer to a buffer of raw
-bytes, and consumers store it into u8 pointers. The stub used when
-CONFIG_NVMEM is disabled declared the return type as char *, so the very
-same code compiles cleanly with nvmem enabled and triggers a pointer sign
-warning without it.
+soc_device_register() returns NULL when the soc bus has not been
+registered yet, while the only in-tree caller checks with IS_ERR()
+only. A NULL return would be silently accepted, and the pointer was
+never handed out to anyone. Return -EPROBE_DEFER instead, which is what
+the caller is expected to propagate anyway.
 
-Return void * from the stub as well, so that the two variants of the
-function have the same type.
+In soc_bus_register() the result of soc_device_register() was cast with
+PTR_ERR() unconditionally. PTR_ERR() is a plain cast to long in barebox,
+so a successful registration returned the pointer value as a positive
+error code to the initcall machinery. Check the result with IS_ERR()
+first and only then convert it.
 
 Signed-off-by: Alexander Shiyan <eagle.alexander923@gmail.com>
 ---
- include/linux/nvmem-consumer.h | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/base/soc.c | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
-diff --git a/include/linux/nvmem-consumer.h b/include/linux/nvmem-consumer.h
-index efce9bb0e5..d9277bfc92 100644
---- a/include/linux/nvmem-consumer.h
-+++ b/include/linux/nvmem-consumer.h
-@@ -64,7 +64,7 @@ static inline void nvmem_cell_put(struct nvmem_cell *cell)
- {
- }
+diff --git a/drivers/base/soc.c b/drivers/base/soc.c
+index f3fe6528f8..b4a38b7b28 100644
+--- a/drivers/base/soc.c
++++ b/drivers/base/soc.c
+@@ -66,7 +66,7 @@ struct soc_device *soc_device_register(struct soc_device_attribute *soc_dev_attr
+ 		if (early_soc_dev_attr)
+ 			return ERR_PTR(-EBUSY);
+ 		early_soc_dev_attr = soc_dev_attr;
+-		return NULL;
++		return ERR_PTR(-EPROBE_DEFER);
+ 	}
  
--static inline char *nvmem_cell_read(struct nvmem_cell *cell, size_t *len)
-+static inline void *nvmem_cell_read(struct nvmem_cell *cell, size_t *len)
- {
- 	return ERR_PTR(-EOPNOTSUPP);
+ 	soc_dev = kzalloc(sizeof(*soc_dev), GFP_KERNEL);
+@@ -121,8 +121,15 @@ static int __init soc_bus_register(void)
+ 		return ret;
+ 	soc_bus_registered = true;
+ 
+-	if (early_soc_dev_attr)
+-		return PTR_ERR(soc_device_register(early_soc_dev_attr));
++	if (early_soc_dev_attr) {
++		struct soc_device_attribute *attr = early_soc_dev_attr;
++		struct soc_device *soc_dev;
++
++		early_soc_dev_attr = NULL;
++		soc_dev = soc_device_register(attr);
++		if (IS_ERR(soc_dev))
++			return PTR_ERR(soc_dev);
++	}
+ 
+ 	return 0;
  }
 -- 
 2.56.1
