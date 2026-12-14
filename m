@@ -1,125 +1,125 @@
-Delivery-date: Mon, 14 Dec 2026 08:13:07 +0100
+Delivery-date: Mon, 14 Dec 2026 08:17:44 +0100
 Received: from mx1.white.stw.pengutronix.de ([185.203.200.13])
 	by lore.white.stw.pengutronix.de with esmtps  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.96)
 	(envelope-from <barebox-bounces+lore=pengutronix.de@lists.infradead.org>)
-	id 1xd0F9-001oZX-2O
+	id 1xd0Jc-001ocK-2n
 	for lore@lore.pengutronix.de;
-	Mon, 14 Dec 2026 08:13:07 +0100
+	Mon, 14 Dec 2026 08:17:44 +0100
 Received: from bombadil.infradead.org (bombadil.infradead.org [IPv6:2607:7c80:54:3::133])
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPS id 8D39D200F8D
-	for <lore@pengutronix.de>; Mon, 14 Dec 2026 08:13:07 +0100 (CET)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPS id 55A0E200A6A
+	for <lore@pengutronix.de>; Mon, 14 Dec 2026 08:17:44 +0100 (CET)
 Authentication-Results: mx1.white.stw.pengutronix.de;
-	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=JpGrQZ8U;
-	dkim=pass header.d=pengutronix.de header.s=20260414 header.b="X/QM4sDf";
+	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=yODR90bU;
+	dkim=pass header.d=pengutronix.de header.s=20260414 header.b=Dr430uuP;
 	dmarc=none;
 	arc=pass ("pengutronix.de:s=20260414:i=1");
 	spf=pass (mx1.white.stw.pengutronix.de: domain of "barebox-bounces+lore=pengutronix.de@lists.infradead.org" designates 2607:7c80:54:3::133 as permitted sender) smtp.mailfrom="barebox-bounces+lore=pengutronix.de@lists.infradead.org"
 ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797232387;
+	s=20260414; t=1797232664;
 	h=from:from:sender:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:list-id:list-help:
 	 list-unsubscribe:list-subscribe:list-post:dkim-signature;
-	bh=8rUEXpL+asP533puWPQeeSu59H4OdiNt5ZorQ7drvaE=;
-	b=CZ37TV6RpcgxpfTzYPHbvk6COGWLVOUkQhmIyU5fIuFgWQUbAsQ3zu4Y2FXgPPVCN7PGYQ
-	OvyoBQvqErIC1X+xyRyOSTo2bzDS4DCiOKZ5Lyqi53jthb6kxZRBGfo0QaThV3nZn7/l/c
-	ZWmV7lUTOiZTTgmjwGb8VzUTWKiZZRVNsCGm+f89jyfDg7bubYwfLJLajsY4DL50zUcKwh
-	zQ5fV5nd1GABidyTDzMUO2qn2DnJ0OfWhdnM9CiyJxhs1VXAdgUTbqQncHhlVlwZmL+Ro+
-	Sn1v4Z7bFUrTmwKYK01//wEtn/vpYSscsKSCmVwpDDplNXvuGuzmgMLVp3IEyg==
+	bh=/Igilf/i0XU+GKqUHWWvsyJ70x5sE3p2nE9S1qTnX44=;
+	b=NQMGrD7EUAhJ8nyjcIbXTAhFtn7vEg5z4/yq6GPO6RpXD78g469fgt1HNFHA8Ml34pOdS5
+	r/RpQvxZA+DJEjLOEeqvT/94SMwxG1XPIO9IXet/rU0Dw8Rkv5MmZWxtib39w9S7hSMWLf
+	Sk059tvfZFKiux3WahXFCMZ9uLxhcD8eVOZBISoQynzvqJboYWp1AZ3lE8PrlMC0fAgvBC
+	voTWRg/5lkjoGsviqWIVEHEL1IrLALxahSYTQ+wCnXouhfFULwCMRwSBRuhWC+sBLxubxn
+	TjG1FV/FnFopoes+t7ogv51iy4ZstgnbcwizArGLTa5jKOcbOUl9dccIDD13Zw==
 ARC-Authentication-Results: i=2;
 	mx1.white.stw.pengutronix.de;
-	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=JpGrQZ8U;
-	dkim=pass header.d=pengutronix.de header.s=20260414 header.b="X/QM4sDf";
+	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=yODR90bU;
+	dkim=pass header.d=pengutronix.de header.s=20260414 header.b=Dr430uuP;
 	dmarc=none;
 	arc=pass ("pengutronix.de:s=20260414:i=1");
 	spf=pass (mx1.white.stw.pengutronix.de: domain of "barebox-bounces+lore=pengutronix.de@lists.infradead.org" designates 2607:7c80:54:3::133 as permitted sender) smtp.mailfrom="barebox-bounces+lore=pengutronix.de@lists.infradead.org"
-ARC-Seal: i=2; s=20260414; d=pengutronix.de; t=1797232387; a=rsa-sha256;
+ARC-Seal: i=2; s=20260414; d=pengutronix.de; t=1797232664; a=rsa-sha256;
 	cv=pass;
-	b=WuS/BXSZLIqiVuLbXe5ipaQykHii+GV9UCkfae3AGM3MiX791OlrQT2iRp3etsZVba/uwG
-	o9OAe4oRQhh6pC/LbjBCuKrUa0AJOborJoVDo+F7s+if8d2AYI+VJRqX26ezZmVqMW2j1V
-	nJgl67d5Q99AbKggf3LYc0p6gFMxafstb5SxKDniV0MBf3Zrvd4kylB4ps+HqRfVa/1ySr
-	hSrAFQ5Qiy16sv7hs7hZPK6ZDZv37RhOaOdN0S9I5jHk9J3DMoHo2sZuZrLWTLKd2O2lWb
-	7rJigrf7Odsg33r8i9ZpMGU9VFr49wAnUKnU1TaiG2aKveQEX2eVru99XUtlgw==
+	b=OSnvk8e6ltmV8h9Yv+j6WnlsSQQyqfki5dL3gM/slTkjxr3ENA1kw29EM6OcXk+6BDHE5V
+	H+/+5SovyvV9bVXUuIDPgS1uZX6VlDSZqefJRRLw3oLuG6P2u1s1FDtfUPzZ5hlK4gi3lJ
+	Ka8O1c+xR1E62ndEoxIQ4DB5QXIgraQKFhJn2dq4dRgx4seRdaWKeGE0BkorJ735PiLokG
+	DWUiwv4WWiKfAcPj+0+WBl30NJIKhAWY4xRunTLMztxMyFLyQzqt2Eg8RmWUu2wGxv38p/
+	ODwwoDi4TnNPDtKgQK9K4b2PPVwp96ARwQBaMnL52ia1V8KAO2Q3M27quAqRBw==
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:Date:Message-Id:Subject:References:In-Reply-To:To:
 	From:Reply-To:Cc:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=8rUEXpL+asP533puWPQeeSu59H4OdiNt5ZorQ7drvaE=; b=JpGrQZ8U+X10ur
-	+WGrM4FMNy9b5Lm+Xvy0h+ybF1KP9ncSvb3pHkzbQY4HdwiIPkgVGg2f2rwF/rysqHnsVY4XoaVwk
-	yqrrQ34ee0EwKERixbdpUFm3kS1VXnh5v2m7sMJP2z7T3g4KLjkdOWag1TPgyHsJ8qkoihYMe8wo0
-	t3b3FyGpzN5jAo+vpW9em7KvqUfzpMU40HCDyMWkzPmgkv6sqEzsmhpZRWC/+h9rZXtdbudM8wvby
-	jCVpTXdXGeVU+e6gLgBaqGEmKOJfq3dPL040w2r9aORlOOerCfx5zfqI2GFUgeBS6k3For9ibBM5V
-	8IV04zsd7pecOX6yRxWA==;
+	List-Owner; bh=/Igilf/i0XU+GKqUHWWvsyJ70x5sE3p2nE9S1qTnX44=; b=yODR90bUcXbbgs
+	5Om7bVBpl44ptcUDeW/pAJQp9b0ghmVpgmgaPMnMfHnywqS1Yj8cN/ao5TKd1xsLGDpdpfakqXR8i
+	A2BSuDH9p/bot4EOg6QfSxJP0bzMY7mRaxfWDMoe1D1p1FDXDiUYL+V/eYQL8M9ZNcHMsIsOy4k2Z
+	UtA8Md9egplNqcBZMoPbdzZMmpO3XvpCIQrOwZnSL0qYnj9GWYpiSF0IvxCCVNL2gCgKhzlh6ycj+
+	do06qE4WQ3gCfDh8SGUqDQNaFtV3Ir/iiXumSd/g6HZvtI9sPCfHYd9HUf4gYJQEZsRZFaReVNzFF
+	v4SRaB1Y5IOD+rpPyW5g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd0EG-00000006P5d-455q;
-	Mon, 14 Dec 2026 07:12:12 +0000
+	id 1xd0Ie-00000006PO3-3Wj8;
+	Mon, 14 Dec 2026 07:16:44 +0000
 Received: from mx1.white.stw.pengutronix.de ([185.203.200.13])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd0EA-00000006P56-3F0v
+	id 1xd0Ib-00000006PNf-2TcA
 	for barebox@lists.infradead.org;
-	Mon, 14 Dec 2026 07:12:11 +0000
-Received: from dude02.red.stw.pengutronix.de (dude02.red.stw.4.pengutronix.de [10.17.1.16])
+	Mon, 14 Dec 2026 07:16:43 +0000
+Received: from dude02.red.stw.pengutronix.de (dude02.red.stw.pengutronix.de [IPv6:2a0a:edc0:0:1101:1d::28])
 	(Authenticated sender: relay-from-dude02.red.stw.pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 25A742002AF;
-	Mon, 14 Dec 2026 08:12:05 +0100 (CET)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 990C020013F;
+	Mon, 14 Dec 2026 08:16:39 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797232325;
+	s=20260414; t=1797232599;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=8rUEXpL+asP533puWPQeeSu59H4OdiNt5ZorQ7drvaE=;
-	b=X/QM4sDfaMbtngeLmE8W5gq+LYPxo2Pnkd9RHDvlD5zYo/JRyFgcTNCiPa9bAMyWDe89tU
-	NoYWUdC58N+37ZEKAvCd89PxDfRQPP9ay/b/gZUDbAygPig9ogfUbuKRBtHo2LeIY2A4nw
-	J5wqSWcyBQuDr0eu0UBYnzTYDoKuUr+EKheZMdNRgWGgBNsPzPP3vcUR7D7jkjqeFb3WlN
-	MVB0IzZGRGgk42m5z5e/aHk2+1BiRynU7TAThOfEMYRKsQZk+uJAiLf8WK++BfvOf2+0tr
-	uaJxHjtcedw2wfffLABxtmDDeYPnLc00ilrqS4fD8+O1sQrPr3tkJHo2L8v0xA==
+	bh=/Igilf/i0XU+GKqUHWWvsyJ70x5sE3p2nE9S1qTnX44=;
+	b=Dr430uuPZk0yR6JsgTBHHbtAlojj0GUXqo+x0Vt7N04Z8XbaXkvOlzz+7haTbHw+hu6+gF
+	tY++Wck9mzr3e6coulTR37jgCSYmahsty8rR/8EhFeouhZ8zbUPlUOwYbb+d8V6SQWBl+s
+	Cy9MOYyu+01ddMnTvlL4Ca3E+2IKXhTp7ZeVWnz18MJbERFtKgnedAqELPyXKZx0Ho3NKs
+	hyQCFlPdZwRVx+2V/iSdReMYNylDBklh+uk5N5P2kYoDjhE05Jo5HCqiUFw/G9fa2n+7YN
+	J211k0e/gqljbgr41/qHRli2kyBEErV7VpNAQbc/wa3kgfCogjba7NT8a9otzw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797232325;
+	s=20260414; t=1797232599;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=8rUEXpL+asP533puWPQeeSu59H4OdiNt5ZorQ7drvaE=;
-	b=ERmhCi+3fFgOHMGPonG2P3l9XqqUcFrnJ/exOolwWmPzN1WdEUcuTlJANJJyKGBoNbMBfU
-	Yx0AmhhlXm+nq43W9itVNWmKCHK/Hw6943qKtmxKGUMI0IrQ2qp3JL64GqYnwfhDNHDk79
-	mGbVCvUNzEE3LHpYcpRs5i9bkTqVmUVJLESwKtrvyhpbIdLt/Aqd3QrjJThfMg5phcey75
-	PBSiFEs+CID5LrA/moOfQwtUbLnAYnxIAOE9JWf8HkPedyKBvx3dkXXczkglslSMcxH4a/
-	MGrm7OEt/Ea45k/EpfINVXcOTBm2maMRMS6nRYuIB+q7CVpgSMWeN72noBTHVg==
+	bh=/Igilf/i0XU+GKqUHWWvsyJ70x5sE3p2nE9S1qTnX44=;
+	b=gMo9KWjs7wh7Jze0eWv/XpNYcusbSMN3fyDKsyAZvwDKnutdlOzwRH0qSHKTKggoaSuuDO
+	vbSIMvO2blrBaUFrIXyUFDfrOVsITGRceBoAwb1yVo7fLwTMcWxywWwdRZlTs5mvAMIacI
+	nanxdFeQqhgexjbiRe4+iTrS/ZiVZ9fYzSP1lKLfrFR9GQAWLvcEpajJFZNiTaZGdT/tjB
+	NN6alk+1S+AfcvveQUInD+DYo2cbJv5B+p8E1aBZe+v40s2cmsjOtr4j7YQluMYxXA+voe
+	kkioG+IhHb2ktgBLv++Bzg8Ej3jOLtlchtL92CwqlK8kh1GfQgvaE/NTvNtReA==
 ARC-Authentication-Results: i=1;
 	ORIGINATING;
 	auth=pass smtp.auth=relay-from-dude02.red.stw.pengutronix.de smtp.mailfrom=s.hauer@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797232325; a=rsa-sha256;
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797232599; a=rsa-sha256;
 	cv=none;
-	b=DyMYPwsPmS0Co2iDdIdeTsXdZdtyqExNsX7pgd4/PUJrvGWVEIogSi/gacfp6E47F5k6il
-	4/scBtaKQNwe1142eUEOgDpVNfiYwqZeNGzrgwa/wA875vYd0yjDUSLpK6kKTuiHSebQz8
-	EWw37AZf5L0NfPwvrC07dUHFuMUUC5E37lMhDvTuIWEePe6TPmelR/l+/IMYXEBBhMBAut
-	l6GO7iIrvqT1V6cCMbrp/AmQKroyRDwVmPz1Hpcap6eJYIDLyHmC6oF+uXqpfARy+0/1nN
-	uqC8pfgtp6d1e8iQ7Jxgcrn6ihAdTMVQ8nXCplPAE1/iM37DJgBXWWCcpenyWA==
+	b=ZVAgdfUTmq6yuBBamrxceOkU3oeGor2zLizAnSDNTNfGWSsV2oq0wKjdbwrgxAxjJhDOX+
+	l52tIL0tQJn/MUCWU1HM+yzajkkezqcb5bFHZJ5tZ0uT57KPAEFHn1OSKe5CHwP7MNVWn+
+	pkfykKPOlgFTElC4zUQvweXqlOM7couhV7tPWooBU0nChSWxoMrZW1Hx/BETC4vGaGGQDC
+	QeU3Hd+SP7cJ5kxyP9W2W9Ise4SaguZpVWKCtXl/rG3JB6SEfIwIMMgnlZ9fC0eN+tEhpj
+	AE3k83n1cCUuxv+Z2+3ieXOWC5NEYmSq0mnEONCiBP99YtOyf8UddPpGV+ejsw==
 Received: from dude02.red.stw.pengutronix.de (localhost [IPv6:::1])
-	by dude02.red.stw.pengutronix.de (Postfix) with ESMTP id 0EE0DFF89B;
-	Mon, 14 Dec 2026 08:12:05 +0100 (CET)
+	by dude02.red.stw.pengutronix.de (Postfix) with ESMTP id 8739EFF89B;
+	Mon, 14 Dec 2026 08:16:39 +0100 (CET)
 From: Sascha Hauer <s.hauer@pengutronix.de>
 To: barebox@lists.infradead.org, 
  Alexander Shiyan <eagle.alexander923@gmail.com>
-In-Reply-To: <20261209161034.3266392-1-eagle.alexander923@gmail.com>
-References: <20261209161034.3266392-1-eagle.alexander923@gmail.com>
-Subject: Re: [PATCH v2] env: emit the default environment into .rodata
-Message-Id: <179723232503.707007.16816264076112140806.b4-ty@pengutronix.de>
-Date: Mon, 14 Dec 2026 08:12:05 +0100
+In-Reply-To: <20261210171157.1073216-1-eagle.alexander923@gmail.com>
+References: <20261210171157.1073216-1-eagle.alexander923@gmail.com>
+Subject: Re: [PATCH 00/10] ARM: fold CLPS711X into a multi-arch build
+Message-Id: <179723259953.707319.14107882993701796340.b4-ty@pengutronix.de>
+Date: Mon, 14 Dec 2026 08:16:39 +0100
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.14.3
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261213_231206_974914_CB858925 
-X-CRM114-Status: UNSURE (   7.18  )
+X-CRM114-CacheID: sfid-20261213_231641_786609_9F40EEC1 
+X-CRM114-Status: UNSURE (   8.46  )
 X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.8 (--)
 X-Spam-Report: Spam detection software, running on the system "bombadil.infradead.org",
@@ -128,9 +128,9 @@ X-Spam-Report: Spam detection software, running on the system "bombadil.infradea
  similar future email.  If you have any questions, see
  the administrator of that system for details.
  
- Content preview:  On Wed, 09 Dec 2026 19:10:34 +0300, Alexander Shiyan wrote:
-    > The default environment blobs are emitted by scripts/Makefile.env into
-   > sections named .bbenv.rodata.<name>. Only arch/openrisc lists th [...] 
+ Content preview:  On Thu, 10 Dec 2026 20:11:47 +0300, Alexander Shiyan wrote:
+    > CLPS711X is currently confined to its own defconfig and its own choice
+   > entry in arch/arm/Kconfig, so the Cirrus Logic boards cannot be [...] 
  
  Content analysis details:   (-2.8 points, 5.0 required)
  
@@ -162,17 +162,17 @@ List-Help: <mailto:barebox-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/barebox>,
  <mailto:barebox-request@lists.infradead.org?subject=subscribe>
 Sender: "barebox" <barebox-bounces@lists.infradead.org>
-X-Rspamd-Queue-Id: 8D39D200F8D
+X-Rspamd-Queue-Id: 55A0E200A6A
 X-Rspamd-Server: mx1
-X-Spamd-Result: default: False [-64.50 / 15.00];
+X-Spamd-Result: default: False [-64.71 / 15.00];
 	RECEIVED_AUTHENTICATED_BY_MX1(-50.00)[];
 	KNOWN_LIST_ID(-5.00)[barebox.lists.infradead.org];
-	BAYES_HAM(-2.99)[99.96%];
+	BAYES_HAM(-3.00)[99.99%];
 	ARC_ALLOW_TRUSTED(-2.00)[pengutronix.de:s=20260414:i=1];
 	DWL_DNSWL_MED(-2.00)[infradead.org:dkim];
 	ARC_ALLOW(-1.00)[pengutronix.de:s=20260414:i=1];
 	RCVD_DKIM_ARC_DNSWL_MED(-0.50)[];
-	RCVD_IN_DNSWL_MED(-0.20)[2607:7c80:54:3::133:from];
+	RCVD_IN_DNSWL_MED(-0.40)[2607:7c80:54:3::133:from,2a0a:edc0:0:1101:1d::28:received];
 	R_SPF_ALLOW(-0.20)[+mx:c];
 	MAILLIST(-0.20)[mailman];
 	R_DKIM_ALLOW(-0.20)[lists.infradead.org:s=bombadil.20210309,pengutronix.de:s=20260414];
@@ -200,26 +200,41 @@ X-Spamd-Result: default: False [-64.50 / 15.00];
 	TAGGED_FROM(0.00)[lore=pengutronix.de];
 	FORGED_SENDER_MAILLIST(0.00)[]
 X-Rspamd-Action: no action
-X-Stat-Signature: hrbjdnjg68951zmno1c9f6ry6gmaywk8
+X-Stat-Signature: jusdqasr3eebymyamckgmrf7sxxyd6ey
 
 
-On Wed, 09 Dec 2026 19:10:34 +0300, Alexander Shiyan wrote:
-> The default environment blobs are emitted by scripts/Makefile.env into
-> sections named .bbenv.rodata.<name>.  Only arch/openrisc lists that
-> pattern explicitly in its linker script, every other architecture relies
-> on the bare .rodata* wildcard, which does not match it, so the blobs are
-> placed as orphan sections and their position is up to the linker.
-> 
-> On x86 EFI this is fatal: the orphan sections end up after _end, so the
-> default environment sits in memory the allocator hands out, and on a
-> 64-bit EFI build it was placed at 0xc2540 while __bss_stop was at 0x9e700.
+On Thu, 10 Dec 2026 20:11:47 +0300, Alexander Shiyan wrote:
+> CLPS711X is currently confined to its own defconfig and its own choice
+> entry in arch/arm/Kconfig, so the Cirrus Logic boards cannot be part of a
+> multi-arch build even though they only need CPU_32v4T. The Synertronixx
+> scb9328 board sits in the opposite corner: it is an ARMv4T board, but it
+> is built by multi_v5_v6_defconfig, which is where it ended up when
+> imx_defconfig was folded into that config.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/1] env: emit the default environment into .rodata
-      https://git.pengutronix.de/cgit/barebox/commit/?id=fff8f892d8c0 (link may not be stable)
+[01/10] ARM: clps711x: register the bus driver with core_platform_driver()
+        https://git.pengutronix.de/cgit/barebox/commit/?id=c334c7b02def (link may not be stable)
+[02/10] ARM: clps711x: map the CLEP7212 NOR flash with virtual-reg
+        https://git.pengutronix.de/cgit/barebox/commit/?id=8745c7d3a91b (link may not be stable)
+[03/10] ARM: Kconfig: allow CLPS711X together with ARCH_MULTIARCH
+        https://git.pengutronix.de/cgit/barebox/commit/?id=848ec63bbb93 (link may not be stable)
+[04/10] ARM: configs: turn clps711x_defconfig into multi_v4_defconfig
+        https://git.pengutronix.de/cgit/barebox/commit/?id=5719f3fcf15a (link may not be stable)
+[05/10] ARM: configs: drop the scb9328 board from multi_v5_v6_defconfig
+        https://git.pengutronix.de/cgit/barebox/commit/?id=0ebd7bbd9a4b (link may not be stable)
+[06/10] Documentation: remove the edb9xxx board pages
+        https://git.pengutronix.de/cgit/barebox/commit/?id=cd38bb252428 (link may not be stable)
+[07/10] ARM: clep7212: drop the mtdparts-nor init script
+        https://git.pengutronix.de/cgit/barebox/commit/?id=2dc1047b8833 (link may not be stable)
+[08/10] ARM: clep7212: drop the board specific timeout and debug bootarg
+        https://git.pengutronix.de/cgit/barebox/commit/?id=3cb8dceff28d (link may not be stable)
+[09/10] Documentation: add board page for the Cirrus Logic CLEP7212
+        https://git.pengutronix.de/cgit/barebox/commit/?id=67c2f916b157 (link may not be stable)
+[10/10] ARM: clps711x: fix the SDRAM size in the lowlevel comment
+        https://git.pengutronix.de/cgit/barebox/commit/?id=e3cc2d3162a3 (link may not be stable)
 
 Best regards,
 -- 
