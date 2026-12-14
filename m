@@ -1,141 +1,145 @@
-Delivery-date: Mon, 14 Dec 2026 11:35:29 +0100
-Received: from mx1.white.stw.pengutronix.de ([185.203.200.13])
+Delivery-date: Mon, 14 Dec 2026 11:37:16 +0100
+Received: from mx1.white.stw.pengutronix.de ([2a0a:edc0:0:b01:1d::107])
 	by lore.white.stw.pengutronix.de with esmtps  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.96)
 	(envelope-from <barebox-bounces+lore=pengutronix.de@lists.infradead.org>)
-	id 1xd3Oz-001rNJ-32
+	id 1xd3Qh-001rOx-38
 	for lore@lore.pengutronix.de;
-	Mon, 14 Dec 2026 11:35:29 +0100
+	Mon, 14 Dec 2026 11:37:15 +0100
 Received: from bombadil.infradead.org (bombadil.infradead.org [IPv6:2607:7c80:54:3::133])
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPS id 5CDB5200591
-	for <lore@pengutronix.de>; Mon, 14 Dec 2026 11:35:29 +0100 (CET)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPS id C5DC2201ACE
+	for <lore@pengutronix.de>; Mon, 14 Dec 2026 11:37:15 +0100 (CET)
 Authentication-Results: mx1.white.stw.pengutronix.de;
-	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=w1cABINk;
-	dkim=pass header.d=pengutronix.de header.s=20260414 header.b=VDsPtkaP;
+	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=PQ6ZCXzH;
+	dkim=pass header.d=pengutronix.de header.s=20260414 header.b="RR+YO/tr";
 	dmarc=none;
 	arc=pass ("pengutronix.de:s=20260414:i=1");
 	spf=pass (mx1.white.stw.pengutronix.de: domain of "barebox-bounces+lore=pengutronix.de@lists.infradead.org" designates 2607:7c80:54:3::133 as permitted sender) smtp.mailfrom="barebox-bounces+lore=pengutronix.de@lists.infradead.org"
 ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797244529;
+	s=20260414; t=1797244635;
 	h=from:from:sender:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:list-id:list-help:
 	 list-unsubscribe:list-subscribe:list-post:dkim-signature;
-	bh=M5/fapg8Tfkq1nxs/11nW5moCeSM1dyCU8mlw/CNYCg=;
-	b=ZltprS+YSaiJGsuCZODLCB49FTT3PfWh8rSlN8JkFrIU6Yw8+VpxviWXbs+pzfvwFa34Sd
-	zNLTpHlgq0KZ5Ui4AYMr8uEF/uVse60vomTzmseDgJtpc5mJuOfnh3BD9acYowgVU5f86L
-	EYnlusFLksN2hfcuL/mu2KC/TPNC7QTVZB2NBYZccSS1t7e/zO6BFVkWCx75wCB/Br3GDN
-	fsoWb+NIhG9NQoIwfTMVI0dTT15ysc9nOyDxh7BaRZAZt+YSA2KU+S9lq82Pvwja+dhTpA
-	EnpZ8yI7505zY5lDsWPVLm0Yx75qELQcf4OiGAxKAf4YaPlP0OI7lVNwWocVVw==
+	bh=Zso7bbP6reTyH8q8vwTFDIkL8vmnQyNEFKCkU2fSFNI=;
+	b=CwwRMkUP8R6gE8OwwCkxGd828j1z0NUBbbDsaowikAWinTpBk2faDiIedsYUVX+0arXRR9
+	PJhar4sMktq3QwIAdSmCNSQjnpzc2jPYVCu3uMVaybB1Of+HcWIVfWEwNWm+FvFrY9E4By
+	aPXrJF0id3fthwsMlX73uyyy2A8JLVOUpfqaqGLBVvpq1ZVycwPLNpuFmnBicLFMpnuB5o
+	oC6+nm9EENrPHcP6t4LGc5waR2XRrb/STEUhDWJCBty4v4FCdT/3oiiHp7pbe/aB0d8X3W
+	l2MHHAaJ/27YQFhi5z2aRlQ0wfQeHzfdvpgt1pF440+1HtJy9SgHYEmRM1ehVw==
 ARC-Authentication-Results: i=2;
 	mx1.white.stw.pengutronix.de;
-	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=w1cABINk;
-	dkim=pass header.d=pengutronix.de header.s=20260414 header.b=VDsPtkaP;
+	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=PQ6ZCXzH;
+	dkim=pass header.d=pengutronix.de header.s=20260414 header.b="RR+YO/tr";
 	dmarc=none;
 	arc=pass ("pengutronix.de:s=20260414:i=1");
 	spf=pass (mx1.white.stw.pengutronix.de: domain of "barebox-bounces+lore=pengutronix.de@lists.infradead.org" designates 2607:7c80:54:3::133 as permitted sender) smtp.mailfrom="barebox-bounces+lore=pengutronix.de@lists.infradead.org"
-ARC-Seal: i=2; s=20260414; d=pengutronix.de; t=1797244529; a=rsa-sha256;
+ARC-Seal: i=2; s=20260414; d=pengutronix.de; t=1797244635; a=rsa-sha256;
 	cv=pass;
-	b=OOhoIjcX0H/o9I+0+YacZlWhDMcZvHsMSd1tD8jgIrlJhD8d2qGW37C8xPriHA74Sd/qFN
-	TUvXSGY5p/cR/HoJ6wis7UMYImkHQL/JLnsF7/XSTZBxIZTZ3CroBzClsbnQ+AI66HzD1a
-	8EPZQ3x8codAd+tRlc2Vy/tszRtXE1aWlBit6Ok3HV2Ei++dqYiOGxh/uky5TJv65LchU4
-	ETlNKPq9WbCOtmNOskU/J9Qnn+7ww7DTOjXNCtyWcnBQAe6dnxWyW2c0JpluNDDR87/UBe
-	nPL5zciOCllLeb8EoTbiOn2qfspVlnn0LsKPs2bJx6LSy8BqFRvGEBWREgWoPg==
+	b=OV/srk6ZSNi1E07R1FF4P4ZZdcagPDJjkS4GbcfNBznekS6bi7u6J7jwPa1l8Gn998patU
+	dVPeSwC80Gbxeguj6dP5obLmSO7Db7Fl5pGX5qPj7nw5n5+EASTF7tdVJui1p2YBLf+pYD
+	g23sXRG8NrVyvhpQ1b9yfvYJwqd7bMed2JmKgPze9KGWKN7wDS9j4q2HzSf5wYUdqhr2W3
+	1Z4FRPQ1nX/OK3ieb7Es30xwXBzHkCS92LNYUxg78PddcMlr5wph+LaPtPsVIpucmVg1C/
+	4XXGeZvqdH41+O2FbHYcgRdKYSV1A9YY/AslUna0tz7XB7eSxEEhR+Ca8HP2pg==
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:Date:Message-Id:Subject:References:In-Reply-To:To:
 	From:Reply-To:Cc:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=M5/fapg8Tfkq1nxs/11nW5moCeSM1dyCU8mlw/CNYCg=; b=w1cABINkjI0ss4
-	gDfqrV/Q0/c0em3p7avD5BmnWXso/7qReFa7zhZGSjrfv4ePb6jW9LlvXESX0XI2QqNPu0Vcgp2ET
-	YoXCjappKYHcieR+Bve2uyN6MlWcXnU15nE5GXf+DwF2VJ20vVLMluHfgXB0w8yQlZY0k9dPfnQwq
-	h+hdtsbrHxnc3eIpovacDE33mPIDTYZcKfV/m85iIn52ZUwECIyzsEdtPWBWRF1hcDpaLCaNNjKte
-	LlZfsDN3/wCTKGIOVAE2WqCrh4+JKxlymzcKMLNPfZZ1b1A1NN3CapqyN6njTJFCx1ayi6sAYjbVk
-	no7FTY2LmC+mQz2t3b2Q==;
+	List-Owner; bh=Zso7bbP6reTyH8q8vwTFDIkL8vmnQyNEFKCkU2fSFNI=; b=PQ6ZCXzHypn9N+
+	rv1XIVTVqr/AFCtREbJdUtHVbDV5mjhD1Qi7nEWjcD8xhkM3VHsXVBgv1P6EmElz905ReP4KqPmtP
+	ABzsoAo0Tw3s576+zQugfyUH2buv+q+ai1gfuizdMKo5Q+TV4GAP8xuqGXsYhy0k7bhy6NpYhNYhX
+	K84rsRsWpYezwxogGd2tvMEG46yjxnRPb+wBLjF86ZfJKg3AOUIKpEWtxdiFwNLMcWAcVUe+Xb/PP
+	UN8E0+yoI/bjExJ9uBaEAn61K+Yr0WHHcuw34Hh36c7qGED2byh/Bp0NkKRs5Ah/m5FylC9hIJirT
+	1oKhBHUegR1fnri4tJUA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd3Nx-000000077EQ-2nsD;
-	Mon, 14 Dec 2026 10:34:25 +0000
-Received: from mx1.white.stw.pengutronix.de ([2a0a:edc0:0:b01:1d::107])
+	id 1xd3Pn-000000077Xb-0khF;
+	Mon, 14 Dec 2026 10:36:19 +0000
+Received: from mx1.white.stw.pengutronix.de ([185.203.200.13])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd3Nu-000000077DE-18nm
+	id 1xd3Pj-000000077XF-2Atw
 	for barebox@lists.infradead.org;
-	Mon, 14 Dec 2026 10:34:24 +0000
+	Mon, 14 Dec 2026 10:36:17 +0000
 Received: from dude02.red.stw.pengutronix.de (dude02.red.stw.pengutronix.de [IPv6:2a0a:edc0:0:1101:1d::28])
 	(Authenticated sender: relay-from-dude02.red.stw.pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 374CD2004C1;
-	Mon, 14 Dec 2026 11:34:20 +0100 (CET)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 9007A2004C1;
+	Mon, 14 Dec 2026 11:36:13 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797244460;
+	s=20260414; t=1797244573;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=M5/fapg8Tfkq1nxs/11nW5moCeSM1dyCU8mlw/CNYCg=;
-	b=VDsPtkaPRZrhRfkJfY+2Up4aM7HZWHfFKpdymIdjcrWpGNw6i2UktCVSN4bR2GLXZnMXOZ
-	A4DGNJwQbLhM9ojHmdLNueg91jnKccrXdd2ISiOMaWbQNe2DHISbT2WD4bYz4sBqe5R+YZ
-	LHJadUzOGrEoIG6zYeTvQisQJRU3EYMswVG3gpooHHUMPJ3Z6bGcghxrvQ2hWqOmSlo3Es
-	1QhJ4IIJ9Ny2M1pZKnW8k8Idm7a9MQ+YgGfN9x8asu8XuEvmOV1q3BsGghSBu9eRNRLgb4
-	AiRbNsyi0tqb2aWBs0Tbhy5DxHjRcHppnXai6tn5gUfXPD0g8uYlZFopD0c82w==
+	bh=Zso7bbP6reTyH8q8vwTFDIkL8vmnQyNEFKCkU2fSFNI=;
+	b=RR+YO/trMG119D7zDR6R3u/Iv1QaTZFJ9IATG0XAivp7HDnbdKsUH2RouKXZ6wnfgk+9v/
+	ipeSJAGaH9ogQEh0pOyPpeb5+yxajSCSohnDDy6x9lCAKnjyoo24MnHudY01CM0Vd/cTDn
+	eH9HOyeBNP8wdWTyIc3Wl1UHGMa/6zozOzGECaf2S5K3a+ft1W8E0xtM9hK4wO4si5tBjF
+	9F8orvrDuYog628oMWonB8VA0zXA+A6sYODIUDYFhjavkZsw1Jum/LH2V824wClsQfyZL7
+	1fdCDTN9HHAWzJOYQ64IeBboyvR5pT2kbMpZMm6r6NOFq0Q/YglRgpd90Xpwrw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797244460;
+	s=20260414; t=1797244573;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=M5/fapg8Tfkq1nxs/11nW5moCeSM1dyCU8mlw/CNYCg=;
-	b=IuRyLXbVeosU0t9vMUOWVY4J5rajdUYqYqGGRPa6We9w8pjifNN2J8ntJKpnywKBy3ZpJo
-	3n0LFrqThMfk3LNVcb61JbQD4Dkw4npBMnXp/uJGX22B6u6m6+ZM+p+atNqr7p4SalPcO7
-	0ydlqYBmM0GTuMWpj5PQRl2bWHZ7Ht6HbQM40qqJ/aBuIGx6aWkO/g3rkWrMEbWCNMkBSL
-	0mkYys3JGx232upC3u2DO3eOvB0lSNPX3KCECuyxDcm10C0fOkAl95KqUsku5V2KNgybA7
-	gMjx/sR1VbVAUOGj4oFu50iB5ppKTMUCl/aNXW98GfhDO8iPXFA6KcZZbESoVA==
+	bh=Zso7bbP6reTyH8q8vwTFDIkL8vmnQyNEFKCkU2fSFNI=;
+	b=HSQSTlx5ZQ2Dvtp/q2tXfjzwqNVnmzAIVKcREjXKR2EvAj0Xol2ve/9A4MXVC5kh0s+6DT
+	cbqCt9M4VJahrGV1aedt8OQZHGjS+TFrsx4uEqko6RZ7im8tr8fEmJlX5canaaDxGbbFGe
+	71tr0e+Ato7lgSqqQafhpTHdy0nHqYqgx/lIcqre0D4d9SkGZjRDPX1UaY1wcyguvLAokn
+	bdLAbSgB8qkFAbA2Gy2KeWqddwRB2RrxKuUjTPfP9QiUjggpjtTgSsE1yRrgoc0xd5xj6Z
+	jFBsqqqcb4LftvElMan7cYyIoRUOWAAiNcWrmVy/nvDhT8iIGkcdoqYyFxd72w==
 ARC-Authentication-Results: i=1;
 	ORIGINATING;
 	auth=pass smtp.auth=relay-from-dude02.red.stw.pengutronix.de smtp.mailfrom=s.hauer@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797244460; a=rsa-sha256;
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797244573; a=rsa-sha256;
 	cv=none;
-	b=Wrc5IF3wG1r3wLZzQVTZyPYVi4lpHqCgu1ekelJCy5F062YXsQdHUHviGeSqTRMwwL6dxj
-	xv8kHEfYCGepm//Xdb4bcydZqo1T7l8lJoMBDnhViaDwBdAIc9ayTIpAv6kx3bWHHGDysn
-	07CFhje0fNn2d3dgPT1PZqrDrs43X/kavt4dAVa6tf1V/8ipFe1Cc9786wKKzATixZmlyM
-	IhQ2DaUWkO/Q+j9xoRvUfQzGCiDcKIEWxKhq47vYaUvvgzuNDZfM0l7qL/IgbWWG037Fae
-	xlhN65TR5asVjc0u7/B2LUzRSSsHY3kTbU3C/WVRZ1F/t6ux2T+ymJoh7Fy5Cw==
+	b=MSCOzAkfw1CspjB5nG0bjr0WbHcB0Ho/CLSzOzVPovPVK90rwS98VMIy625TaLbMW62Uqv
+	Kp/oHzko7F7TZI8R/pK1o3MAOP7F9a1rF+y2ZanIii3ICWpE0Gk78ACXAxE93DDu+YZhOj
+	JnryhTOgCOeTK1lN1FdjzjULZGTmapaWBTtCIUAg7HmgWFCakCKoYlyFrw2nmOwTOJY+XV
+	jzgkFRrSg62j3LSowGAxmCAKJOi104DtLu93FNP8fCGPn7E8mbw8tWQFISTgWw3PzjNjbm
+	q7vT3aKn8vgZuKVWVovhtTHxqNxrl4dj70omqkNztY0nAkZswTj5fzMVtQJR2w==
 Received: from dude02.red.stw.pengutronix.de (localhost [IPv6:::1])
-	by dude02.red.stw.pengutronix.de (Postfix) with ESMTP id 23D61FF873;
-	Mon, 14 Dec 2026 11:34:20 +0100 (CET)
+	by dude02.red.stw.pengutronix.de (Postfix) with ESMTP id 74769FF873;
+	Mon, 14 Dec 2026 11:36:13 +0100 (CET)
 From: Sascha Hauer <s.hauer@pengutronix.de>
 To: barebox@lists.infradead.org, 
  Alexander Shiyan <eagle.alexander923@gmail.com>
-In-Reply-To: <20261207120205.1383217-1-eagle.alexander923@gmail.com>
-References: <20261207120205.1383217-1-eagle.alexander923@gmail.com>
-Subject: Re: [PATCH 00/30] build and link fixes found with randconfig
-Message-Id: <179724446013.745565.14059963920822019725.b4-ty@pengutronix.de>
-Date: Mon, 14 Dec 2026 11:34:20 +0100
+In-Reply-To: <20261207094640.1467760-1-eagle.alexander923@gmail.com>
+References: <20261207094640.1467760-1-eagle.alexander923@gmail.com>
+Subject: Re: [PATCH 1/2] lib: arith: return -1 for a failed evaluation
+Message-Id: <179724457345.745830.17082550577664695003.b4-ty@pengutronix.de>
+Date: Mon, 14 Dec 2026 11:36:13 +0100
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.14.3
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261214_023422_473809_2584F266 
-X-CRM114-Status: GOOD (  10.27  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261214_023615_744378_509E70AB 
+X-CRM114-Status: UNSURE (   5.46  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.8 (--)
 X-Spam-Report: Spam detection software, running on the system "bombadil.infradead.org",
  has NOT identified this incoming email as spam.  The original
  message has been attached to this so you can view it or label
  similar future email.  If you have any questions, see
  the administrator of that system for details.
  
- Content preview:  On Mon, 07 Dec 2026 15:01:35 +0300, Alexander Shiyan wrote:
-    > A batch of build and link fixes found by running randconfig builds for
-   > several architectures and by building the existing defconfigs wi [...] 
+ Content preview:  On Mon, 07 Dec 2026 12:46:39 +0300, Alexander Shiyan wrote:
+    > evaluate_string() keeps its result in a local variable that is assigned
+    at > the common ret label: > > err: > errmsg = "arithmetic syntax [...] 
  
- Content analysis details:   (-2.1 points, 5.0 required)
+ Content analysis details:   (-2.8 points, 5.0 required)
  
   pts rule name              description
  ---- ---------------------- --------------------------------------------------
  -0.0 SPF_PASS               SPF: sender matches SPF record
+ -0.7 RCVD_IN_DNSWL_LOW      RBL: Sender listed at https://www.dnswl.org/, low
+                             trust
+                             [185.203.200.13 listed in list.dnswl.org]
  -0.0 SPF_HELO_PASS          SPF: HELO matches SPF record
  -0.1 DKIM_VALID             Message has at least one valid DKIM or DK signature
   0.1 DKIM_SIGNED            Message has a DKIM or DK signature, not necessarily valid
@@ -158,9 +162,9 @@ List-Help: <mailto:barebox-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/barebox>,
  <mailto:barebox-request@lists.infradead.org?subject=subscribe>
 Sender: "barebox" <barebox-bounces@lists.infradead.org>
-X-Rspamd-Queue-Id: 5CDB5200591
+X-Rspamd-Queue-Id: C5DC2201ACE
 X-Rspamd-Server: mx1
-X-Spamd-Result: default: False [-64.61 / 15.00];
+X-Spamd-Result: default: False [-64.71 / 15.00];
 	RECEIVED_AUTHENTICATED_BY_MX1(-50.00)[];
 	KNOWN_LIST_ID(-5.00)[barebox.lists.infradead.org];
 	BAYES_HAM(-3.00)[99.99%];
@@ -168,109 +172,56 @@ X-Spamd-Result: default: False [-64.61 / 15.00];
 	DWL_DNSWL_MED(-2.00)[infradead.org:dkim];
 	ARC_ALLOW(-1.00)[pengutronix.de:s=20260414:i=1];
 	RCVD_DKIM_ARC_DNSWL_MED(-0.50)[];
-	RCVD_IN_DNSWL_MED(-0.40)[2607:7c80:54:3::133:from,2a0a:edc0:0:1101:1d::28:received];
-	R_DKIM_ALLOW(-0.20)[lists.infradead.org:s=bombadil.20210309,pengutronix.de:s=20260414];
+	RCVD_IN_DNSWL_MED(-0.40)[2a0a:edc0:0:1101:1d::28:received,2607:7c80:54:3::133:from];
 	R_SPF_ALLOW(-0.20)[+mx:c];
 	MAILLIST(-0.20)[mailman];
+	R_DKIM_ALLOW(-0.20)[lists.infradead.org:s=bombadil.20210309,pengutronix.de:s=20260414];
+	RCVD_IN_DNSWL_LOW(-0.10)[185.203.200.13:received];
 	MIME_GOOD(-0.10)[text/plain];
 	HAS_LIST_UNSUB(-0.01)[];
-	TO_DN_SOME(0.00)[];
-	RCPT_COUNT_TWO(0.00)[2];
-	RCVD_COUNT_THREE(0.00)[4];
 	RECEIVED_HELO_LOCALHOST(0.00)[];
-	FREEMAIL_TO(0.00)[lists.infradead.org,gmail.com];
-	MIME_TRACE(0.00)[0:+];
-	DMARC_NA(0.00)[pengutronix.de];
-	RCVD_TLS_LAST(0.00)[];
-	FORGED_RECIPIENTS_MAILLIST(0.00)[];
-	DKIM_TRACE(0.00)[lists.infradead.org:+,pengutronix.de:+];
-	NEURAL_HAM(-0.00)[-1.000];
 	FROM_NEQ_ENVFROM(0.00)[s.hauer@pengutronix.de,barebox-bounces@lists.infradead.org];
+	RCPT_COUNT_TWO(0.00)[2];
+	FREEMAIL_TO(0.00)[lists.infradead.org,gmail.com];
 	FROM_HAS_DN(0.00)[];
-	TAGGED_FROM(0.00)[lore=pengutronix.de];
+	DMARC_NA(0.00)[pengutronix.de];
+	TO_DN_SOME(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	RCVD_COUNT_THREE(0.00)[4];
 	MID_RHS_MATCH_FROM(0.00)[];
+	RCVD_TLS_LAST(0.00)[];
+	ASN(0.00)[asn:7247, ipnet:2607:7c80:54::/48, country:US];
+	NEURAL_HAM(-0.00)[-1.000];
 	RCVD_VIA_SMTP_AUTH(0.00)[];
 	TAGGED_RCPT(0.00)[];
 	ARC_SIGNED(0.00)[pengutronix.de:s=20260414:i=2];
-	ASN(0.00)[asn:7247, ipnet:2607:7c80:54::/48, country:US];
+	DKIM_TRACE(0.00)[lists.infradead.org:+,pengutronix.de:+];
+	FORGED_RECIPIENTS_MAILLIST(0.00)[];
+	TAGGED_FROM(0.00)[lore=pengutronix.de];
 	FORGED_SENDER_MAILLIST(0.00)[]
 X-Rspamd-Action: no action
-X-Stat-Signature: 3fbynn5iwkh4rcuc9r439eqpqqig6o7u
+X-Stat-Signature: g8jkdesp4z4z9wp9joedw4c9qc66oqy5
 
 
-On Mon, 07 Dec 2026 15:01:35 +0300, Alexander Shiyan wrote:
-> A batch of build and link fixes found by running randconfig builds for
-> several architectures and by building the existing defconfigs with clang.
-> Most of them are configurations that the defconfigs do not cover; the
-> rest are warnings that CONFIG_WERROR turns into build breaks.
+On Mon, 07 Dec 2026 12:46:39 +0300, Alexander Shiyan wrote:
+> evaluate_string() keeps its result in a local variable that is assigned at
+> the common ret label:
 > 
-> Everything here is a separate logical fix, so the series is meant to be
-> picked up as a whole or split per subsystem, whatever is easier.
+> err:
+>     errmsg = "arithmetic syntax error";
+> err_with_custom_msg:
+>     result = -1;
+> ret:
+>     result = numstack->val;
 > 
 > [...]
 
 Applied, thanks!
 
-[01/30] arm: socfpga: pass an __iomem pointer to readl()/writel()
-        https://git.pengutronix.de/cgit/barebox/commit/?id=658427e4ab50 (link may not be stable)
-[02/30] x86: <asm/io.h>: mark the MMIO accessors as macros for asm-generic/io.h
-        https://git.pengutronix.de/cgit/barebox/commit/?id=c80e0e3beb46 (link may not be stable)
-[03/30] mci: atmel_mci: use a 32-bit mask for ATMCI_IDR
-        https://git.pengutronix.de/cgit/barebox/commit/?id=49b5e8408d0f (link may not be stable)
-[04/30] net: ksz9477: allow building with only one of SPI/I2C
-        https://git.pengutronix.de/cgit/barebox/commit/?id=f3614c47550b (link may not be stable)
-[05/30] fuzz: fix build with CONFIG_CONSOLE_NONE
-        https://git.pengutronix.de/cgit/barebox/commit/?id=861f4a92c09f (link may not be stable)
-[06/30] arch: x86: provide dma_alloc_writecombine()
-        https://git.pengutronix.de/cgit/barebox/commit/?id=6b49b59ca4b5 (link may not be stable)
-[07/30] commands: bfetch: fix build without CONFIG_BLOCK
-        https://git.pengutronix.de/cgit/barebox/commit/?id=c29dff2c6f98 (link may not be stable)
-[08/30] crypto: imx-scc: test the symbol that guards the blob generator
-        https://git.pengutronix.de/cgit/barebox/commit/?id=d98480552888 (link may not be stable)
-[09/30] gpio: fix reference to renamed HAVE_LIBFTDI symbol
-        https://git.pengutronix.de/cgit/barebox/commit/?id=620740a055c1 (link may not be stable)
-[10/30] rtc: test the symbol that guards rtc_nvmem_register()
-        https://git.pengutronix.de/cgit/barebox/commit/?id=b183adf3f53e (link may not be stable)
-[11/30] of: provide reserve map stubs for !CONFIG_OFTREE
-        https://git.pengutronix.de/cgit/barebox/commit/?id=2e0b141e04ba (link may not be stable)
-[12/30] scripts/dtc: fix discarded const qualifiers in fdt_overlay.c
-        https://git.pengutronix.de/cgit/barebox/commit/?id=4ed2e8380b4b (link may not be stable)
-[13/30] kconfig: fix discarded const qualifiers in confdata.c
-        https://git.pengutronix.de/cgit/barebox/commit/?id=3d0885bfbc16 (link may not be stable)
-[14/30] net: arc_emac: drop the pointer to integer conversion warnings
-        https://git.pengutronix.de/cgit/barebox/commit/?id=47dffb272617 (link may not be stable)
-[15/30] ARM: i.MX: use the symbolic coprocessor name in the lowlevel asm
-        https://git.pengutronix.de/cgit/barebox/commit/?id=dc302c290cf0 (link may not be stable)
-[16/30] ARM: pass the endianness flags to the linker via KBUILD_LDFLAGS
-        https://git.pengutronix.de/cgit/barebox/commit/?id=e4bfd3f562d7 (link may not be stable)
-[17/30] ARM: probe the assembler flags with as-option
-        https://git.pengutronix.de/cgit/barebox/commit/?id=b58a01bff321 (link may not be stable)
-[18/30] lib: add abort()
-        https://git.pengutronix.de/cgit/barebox/commit/?id=9978ea10c600 (link may not be stable)
-[19/30] arm: use 64-bit operands for the arm64 system register accesses
-        https://git.pengutronix.de/cgit/barebox/commit/?id=42cc4c93dfcd (link may not be stable)
-[20/30] arm: fix two arm64 warnings that break CONFIG_WERROR builds
-        https://git.pengutronix.de/cgit/barebox/commit/?id=628a82109208 (link may not be stable)
-[21/30] rockchip: size the scratch area for the device tree passed to TF-A
-        https://git.pengutronix.de/cgit/barebox/commit/?id=e56ac29f6600 (link may not be stable)
-[22/30] ARM: imx93: remove unused ddrphy_trained_csr arrays
-        https://git.pengutronix.de/cgit/barebox/commit/?id=41eded04cc7f (link may not be stable)
-[23/30] arm64: fix adr expression for the start of the image
-        https://git.pengutronix.de/cgit/barebox/commit/?id=2ff424a3a0d8 (link may not be stable)
-[24/30] dm: lvm: avoid a label at the end of a compound statement
-        https://git.pengutronix.de/cgit/barebox/commit/?id=4336d1b29678 (link may not be stable)
-[25/30] arm: widen the DAIF operand to 64 bits
-        https://git.pengutronix.de/cgit/barebox/commit/?id=2e70eea24a15 (link may not be stable)
-[26/30] dm: lvm: include xfuncs.h for xmemdup()
-        https://git.pengutronix.de/cgit/barebox/commit/?id=15c68427b74f (link may not be stable)
-[27/30] ddr: fsl: drop the redundant interleaving check
-        https://git.pengutronix.de/cgit/barebox/commit/?id=daa72a636421 (link may not be stable)
-[28/30] usb: provide a stub for of_usb_get_maximum_speed()
-        https://git.pengutronix.de/cgit/barebox/commit/?id=1954fb13a2d9 (link may not be stable)
-[29/30] usb: gadget: provide a stub for usbgadget_autostart()
-        https://git.pengutronix.de/cgit/barebox/commit/?id=89c5d98b7e25 (link may not be stable)
-[30/30] ARM: omit the frame pointer in Thumb-2 builds
-        https://git.pengutronix.de/cgit/barebox/commit/?id=fb238b23f288 (link may not be stable)
+[1/2] lib: arith: return -1 for a failed evaluation
+      https://git.pengutronix.de/cgit/barebox/commit/?id=c51940c87501 (link may not be stable)
+[2/2] lib: arith: free variable names left on the value stack
+      https://git.pengutronix.de/cgit/barebox/commit/?id=7af6cb5dab4e (link may not be stable)
 
 Best regards,
 -- 
