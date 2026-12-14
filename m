@@ -1,120 +1,123 @@
-Delivery-date: Mon, 14 Dec 2026 15:17:02 +0100
-Received: from mx1.white.stw.pengutronix.de ([2a0a:edc0:0:b01:1d::107])
+Delivery-date: Mon, 14 Dec 2026 15:17:10 +0100
+Received: from mx1.white.stw.pengutronix.de ([185.203.200.13])
 	by lore.white.stw.pengutronix.de with esmtps  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.96)
 	(envelope-from <barebox-bounces+lore=pengutronix.de@lists.infradead.org>)
-	id 1xd6rO-001ueY-0o
+	id 1xd6rW-001uex-29
 	for lore@lore.pengutronix.de;
-	Mon, 14 Dec 2026 15:17:02 +0100
+	Mon, 14 Dec 2026 15:17:10 +0100
 Received: from bombadil.infradead.org (bombadil.infradead.org [IPv6:2607:7c80:54:3::133])
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPS id BA2F82021DB
-	for <lore@pengutronix.de>; Mon, 14 Dec 2026 15:17:01 +0100 (CET)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPS id 2819020216D
+	for <lore@pengutronix.de>; Mon, 14 Dec 2026 15:17:10 +0100 (CET)
 Authentication-Results: mx1.white.stw.pengutronix.de;
-	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=pcbkVcrO;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=AaQoLP7Z;
+	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b="QYWHmhO/";
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=j5SIrvRH;
 	dmarc=pass (policy=none) header.from=gmail.com;
 	spf=pass (mx1.white.stw.pengutronix.de: domain of "barebox-bounces+lore=pengutronix.de@lists.infradead.org" designates 2607:7c80:54:3::133 as permitted sender) smtp.mailfrom="barebox-bounces+lore=pengutronix.de@lists.infradead.org"
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797257822;
+	s=20260414; t=1797257830;
 	h=from:from:sender:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:list-id:list-help:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:list-id:list-help:
 	 list-unsubscribe:list-subscribe:list-post:dkim-signature;
-	bh=fNMlWq4+40qVBqromhVDWMFNvV00IqO/qw7+CesCppw=;
-	b=e/B294lH6IuxzlzBpNS+DwasxVndL4E+KxNw4wmxEgb7sprXkt8ZYzFYTaBIV/yEh84Oxe
-	LEH21nSmsmGV0Nnp0j22Hmmf5RYt7E5O8SkMBj5TIilfAwqrM87Y56EHn4rjegtesxqVI/
-	IPCQ4xG8hhGB6ukjJB04jdDqC0jSVQPn78eFzo2QmTj2lKVnnExd/8VpZ0O1t8zo0mna6R
-	7EBEnGlkJUEUCNe1t6HvcO/JMD3VgLZhRujwl0pM2CG/TRYnWjH628IrPx9XMxa4fbMvoB
-	qNJnHEXPKk1Gb+I2JE+jXMW/zPTmMbfP4p1k6jg4U92WB/l12fYYqepGuSbQww==
+	bh=Aje1mldoQ5wLTPRxBz32TTOy33Db9+b1r2nbsybEChI=;
+	b=YYupS9d7+2Xbaxu+Wj7BUjB4QQH4sRmtrNoUqATQvvVMDNe7r/XZmq191SzuUb9Gr2yYWI
+	W6EIuqlVRdhZy0iyTWwPvqqa4IHID7H+f/YNkLACTU9cBuK8LNPnBAD0IjefJ5d7IEo3hz
+	bsXb3hONqCv9DkPNUKlqFZKUIOS1b46a0QedqPJQnJ6iyOeMljvYEyUuO+GlCHcoYXlOMm
+	7kjWeyih7rrMnCednOh7AfPHk/Hzyv+jqyjqQ9vQ/d2T/ZjU0I970ae/6pZv//I4oyZRO+
+	FpsZViVaDA8SUbd73ny3odxEreVv8Ia5gFFg8C0kehzuG2ziKtdWLdyShv1k8A==
 ARC-Authentication-Results: i=1;
 	mx1.white.stw.pengutronix.de;
-	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=pcbkVcrO;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=AaQoLP7Z;
+	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b="QYWHmhO/";
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=j5SIrvRH;
 	dmarc=pass (policy=none) header.from=gmail.com;
 	spf=pass (mx1.white.stw.pengutronix.de: domain of "barebox-bounces+lore=pengutronix.de@lists.infradead.org" designates 2607:7c80:54:3::133 as permitted sender) smtp.mailfrom="barebox-bounces+lore=pengutronix.de@lists.infradead.org"
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797257822; a=rsa-sha256;
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797257830; a=rsa-sha256;
 	cv=none;
-	b=EZxXI9IcU32EjnEVLaky4i8on0uKmBtLYjt6if8ifV/JK5vamoJFjOiUr6YU7zD0ADXDBt
-	EU4A9tKVoDMlSTlAyGar8YmhfgxO5Vkz43IMEzKLVFmL0iVQ7jIvGqATJleiV8DiiJ9RF3
-	036rzkA8ONZxNS8MSFi5j24vV9kaDO2TxfWtzLodXE4RG+dS/9Bcn40vt22etIXtCrrP1B
-	mMubK3Klxxy2/uABqz7d0w/V8KkScHbM6uSYF3Hlmm1gIb81XN1uiZj/NahlBkUlzhGHbG
-	QFSFXIWzZFxhnv/MEUN+kFIfb7hp5DfYkj/+dQ+klj0LjHf97X2delcG8aGTnA==
+	b=Xc9+LQq/bcNkMrVIhQyXWYQQyuGLBd3t9FPHm4u4O+iMxUpvgRBgdzLSPjGO2NA+xwMzvN
+	wSW1Jxrb0V7pbCgO1FnO6L58Jfb35vWobi4xe/VxeeGebTYRvg/d69zB5RZILDKzmL9/fq
+	2/TH4zeyeUBNNWVK76VwNLcQEBk4Nn2bhGLnh01mOmulUC9vOM7fth3Edb8a9Qlhk7eWDZ
+	QKrEvpICf8SYzNOWD3+vii9T/cn7A3S0kAFg8i8OCON0eEjGTD6Nwu68UmdzL+PRNOrmp/
+	oYN/+MSkis81PHqOLMLM3vsbrIOsiKc3VMkHqNR6viZjvJi4DKQa5x4vGItvYQ==
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=fNMlWq4+40qVBqromhVDWMFNvV00IqO/qw7+CesCppw=; b=pcbkVcrO0MDF3dvb1Y9wBVbb4n
-	zoo2/BPfWkJatm9sQLWmWpQkbytLwg4Jh89+HAzKG1czFuwPQx86CdtEsIeH7KBbX+WLfDdf7AET9
-	6i5qvvjBF/0hYz+QOLng2UhwBnvXRGlMtgvg05zJuvS3yDzPrkD6JMl5JDuTkyzFQBBrftoG5JnAA
-	eOjY5m8nnu+eX+Z+79iGS6cvRnpfpLzwax67p01Ps3veC1Sn0Fnal0xwHI2HCY6+dok62ctqQj2ud
-	HwY5pbkjXO3a2PABDTjgfV+DiLTt+sX99rCezgP4c8dC/arDqHvK+pmtxDkWSggjx+GJMcoH+5RrF
-	6rRNNTQg==;
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=Aje1mldoQ5wLTPRxBz32TTOy33Db9+b1r2nbsybEChI=; b=QYWHmhO/skGVsI
+	oeZ22sIt77vncW08CyrkCHX/VTCtsdWC1sMgyT/3T5h6jo0W03pmi57D0ZJ3CiqnqktGgAgUUHY/d
+	lFLdX6VZhDb5Cg0Yc/0QXvf2RtJQ7DmmITWRym/lIJ7HNsHsaso94o4OgfzNItSVLEtTtzAaCDDBY
+	4dcdzdpWzxPbjpfEOqyYjB+LhGtA+bEeLFlvg9db0O2ezTtR2r1Jv8zrncLFkf7r5xZQORnthq5wz
+	HpARYSgU5f7reOFElSQY3qmAap8DU1MSU8nGXTRNnJjtOBxDJ3OaLgVvKpMDauspWyOSYcW6o1qEY
+	hK9Rw5z4WAjQec6PX2yw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd6qV-00000007nMO-02Iz;
-	Mon, 14 Dec 2026 14:16:07 +0000
-Received: from mail-wm1-x32e.google.com ([2a00:1450:4864:20::32e])
+	id 1xd6qd-00000007nVx-37CV;
+	Mon, 14 Dec 2026 14:16:15 +0000
+Received: from mail-wm1-x336.google.com ([2a00:1450:4864:20::336])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd6qT-00000007nLb-0vY7
+	id 1xd6qa-00000007nQ7-1GhZ
 	for barebox@lists.infradead.org;
-	Mon, 14 Dec 2026 14:16:06 +0000
-Received: by mail-wm1-x32e.google.com with SMTP id 5b1f17b1804b1-4a1fbd52ab6so27085515e9.0
-        for <barebox@lists.infradead.org>; Mon, 14 Dec 2026 06:16:04 -0800 (PST)
+	Mon, 14 Dec 2026 14:16:13 +0000
+Received: by mail-wm1-x336.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a14so35161605e9.1
+        for <barebox@lists.infradead.org>; Mon, 14 Dec 2026 06:16:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797257763; x=1797862563; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=fNMlWq4+40qVBqromhVDWMFNvV00IqO/qw7+CesCppw=;
-        b=AaQoLP7ZWhYFfN5KBslpnDcyd8zdQTArtSI8VZRrfckqxMGfVRucEZAHMxzye1710j
-         D/fiZ+Rn3Ug9qPlMaY7zR/y4YFprZqZ2/3baaEo6e8KJSMyV6q1Roud3MjNFmJqUfc6E
-         Lo1zj/feH5L6dju4jRLk1Ht/wIU9Hexz4QiEg9RMriURy7GxXbojQirP2mppbqOaZDht
-         nzqtWQIxUZR/LzzRDXm64kiBHf9EErs9iazCIFl3yaCHDxxfne7UciYTgHX9ZVRNICyV
-         nFJW2nZO144e8a3OwsnZKczq/iO6QB+JTqzACmc1bt5RzqfPO5gRw/HW0qvnFDyvKMg3
-         Q2ig==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797257763; x=1797862563;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1797257770; x=1797862570; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=fNMlWq4+40qVBqromhVDWMFNvV00IqO/qw7+CesCppw=;
-        b=bTuTc6SdiTqcnvXx98hXASmhrrVC73fB5c5qNv/kpmbrzkxEiXKPQDhh0EVvlRrww/
-         koaPLhPJ1fkjmc4Pyo4fJpa3TamkREZQpuW+u2Ys8/Pxs8idsbB+/uDwp3oC+RBBkRin
-         aptOzsPEz9ugvNf64exRs+VNvh1cvEY8j+mTFD6vI8SHnl2HHBF02mDkHZ+rOJguNImZ
-         cbSMWVbVlqx/pdnCIEKsGe73P5ABPM/KLWpkixOGxA2BIb0eA2MovsBwsoUZ0NOB8D9h
-         +bGic8jQ3+nDDuzaK04v76Az92bxb1YdDQuip6gxtwxFPuGfuGonvQe7drrNtWYKi9vx
-         MIjQ==
-X-Gm-Message-State: APuU4Z8jOKw9WR1585vtGy7k4sKmq8KSC1xcyA0Cwfp2cZruqIrUXJ3+
-	vGFmIyFmli9/ZnAOy/RuO7qebpKt7cMTuZqKvyy25YvtnGlySm59Qhcwhn7o2hA+aaM=
-X-Gm-Gg: AZFdTZeanv35BlbGoDde6HHL8zy6iy/zbR4vaBoXU1QSWsia1z4/iKW+4TTIQmB7V+R
-	Wl1b56SMLZAsihoHR87Re628Iq6o3zZQtutBzeXk+orR49+B0ixMXGGa6xug9rS9c6NiSZoJp4J
-	bWbNYE+kkngu5D8RimUPCGQ+zeJW2BvOO3K4y9YP/3tIj2BmfR4Tp4kuWiQwmfbFzOUUThU6vXJ
-	oOrhB9xcAUWBRI9m0S8BjruVLF5ED+lNHCuvRFLvczTpQ+1lNSugKnUmijUbkN0v1ABosMjlD8S
-	zIDDARD3IRyRW+Lc5B53GM++xPAjdROEGUSvdqwkhqtkO/1xaBG3Unw2I4TPeUOSlWyNUXi2t05
-	Xv7v/a/WQqrGb9Tjp92clyKOrBWO7cDDCgU6O8P7J75cZkCrSV0VojvtB9XrXUzn1yJEGWGhbuz
-	eWdZdsITn6qOb3LMMMk/Xvnlw2aSERVxoLBcegSNtqeZ4oL175++YsqyddALHdnGHgLJOKeeBaX
-	AaHzRhvpoWuJQgJpljJLcN28iBcHbtxkVjViJ0t2gCk9QfH/y0RRysaV6FW9DjScz5J7uHzJoqq
-	hvfb+kEINflEPJlD6wmyXtyykktEIYy0JccKiDRcPraV0aEzVrGFHw724wvs3M61eSJhmw==
-X-Received: by 2002:a05:600c:4e08:b0:4bc:2d18:a4a with SMTP id 5b1f17b1804b1-4bc368921aamr112515485e9.18.1797257763498;
-        Mon, 14 Dec 2026 06:16:03 -0800 (PST)
+        bh=Aje1mldoQ5wLTPRxBz32TTOy33Db9+b1r2nbsybEChI=;
+        b=j5SIrvRHMY1uuLGQR6fNsxlKD22C98C2UAUQfys48pzbI9VlVQ40LVRStIeTWxQ/Rz
+         zDVuFcI61Ipd7U1ZIIgl8vJTowMC1hAJ92V4607Wu7hNVvoLgYCF+n68fAA2uK09RcVI
+         hz1VjgfXdprHl/vPNxBpLjUNZOXGSP5YEqIPgl0USTHCLLqVCl4SrM5lvyXLEY5XtlnE
+         EpwgD47PTw5+B+TUhYKl+c1/LilwtDBv2y1nSIyZQ9p+FIHwWqk5Jvi1IRWC+9DzuuN1
+         58rv6K4OsEz5jtdgB6Bmp/eREIOwfde+kuSDvHsbUytwKRkRUcdEZSnj6ziAFlGuUvVN
+         KR6w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797257770; x=1797862570;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Aje1mldoQ5wLTPRxBz32TTOy33Db9+b1r2nbsybEChI=;
+        b=Me6Lm3iu6ZsDBgd2jFJFwVvz+wJSWUEdB0cNnW1b4Px4KORrv1tQY7eWTGdBkIq5JY
+         5r3PycBQ752EAK9zQEQ59bcdM2iDIi6LBk56YPbxpQrlPEbiqrKOuyvpNCWZCYdve1Mf
+         bfDAF6vGGmVz0ER+eN2HH+8eM1GpIgCUI0s47aIAjgq0bKYaCgSeM7fwMBcU+v8mxe8P
+         le50gMGctyswe2RQy49AFSp8quF0G5QAoWjp7Z+MRUqRUgBrSdh0nuuHhp0KCPYNBXXx
+         N0JTgTssKbGuXCEct0JRO1xNiqKuP5WIkyS5oihLuP7s/QFWIwafvdLj6i9QLNmZn7WS
+         mpEQ==
+X-Gm-Message-State: APuU4Z+c2oa9TeCGNOggtVs5piAflKRABVkbi0weYfAe6D/Pn2+RMwCH
+	/3JQ5WpsV//+KYmSGwosfrrYN1vtOf43In2F3qpjZEomUQtdBm+XjOx0kzwioEuUvpU=
+X-Gm-Gg: AZFdTZcNLrSf9Obxf1hjzlhQ/uRfMQdfAFYtyvH1cnmioK671Lnl7lUnV6QgUbq8Xx9
+	BpdzJa9KeTIrfSbJFunZAcmzQ7Dn2oiBhumIdDb408D+eART/ZrAiV2L3gZkrw8E7X70m4bPp32
+	2xjAV6O8x24hgi6vsWzjNVnTSJ3BUsmQFV3/TbGvcn1b35fDmCz7YW4WuRtkLHbfS2zLhgmh4/B
+	VxyhNwLsT6cIhhysv+xPWTQh7kX673BV62q2XbvhdBHdXMixO6KD968mU97QFlHnzB2fuBnCepD
+	pT3g+8V2k9XiIJaQOfkQG/RIhqKKFzFjP/ekyoPKWnzvLZNcgKCqoiGaWrO3vKL+xpXL9NFwu1d
+	2b2sVH7nZaqETbTMUgbzgvRCv2NH+JCI11WT2f8J6F5RoZXUCG+b1srh6h4JHD+P9dCapYz5UVn
+	f/pE7KhBp/L6BVLVxLI6qO+tWb+HfOwr6O8CsQHhqg6yy/in0ovPyb2/O+fPFVVj0LAXs5d3n1c
+	GG82KV8V3y61hODHybz+NmDNTEy0eFZvwBIPLgWnQbdF0jSYUaBraZo/EPk3I6e1tKveqlHwxu5
+	uoUpYkhEhCgl7S0ke2qbXx3r0QJlIl8nFSOlwpuXta0jSIPYerZx5kyIJtSz8W5ZBIhksrQ=
+X-Received: by 2002:a05:600c:a07:b0:4b6:267a:dd6e with SMTP id 5b1f17b1804b1-4bc368bb958mr121037355e9.28.1797257770320;
+        Mon, 14 Dec 2026 06:16:10 -0800 (PST)
 Received: from gentoo ([95.161.223.236])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd89790d6esm1527025e9.8.2026.12.14.06.16.02
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd89790d6esm1527025e9.8.2026.12.14.06.16.09
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 06:16:02 -0800 (PST)
+        Mon, 14 Dec 2026 06:16:09 -0800 (PST)
 From: Alexander Shiyan <eagle.alexander923@gmail.com>
 To: barebox@lists.infradead.org
 Cc: Alexander Shiyan <eagle.alexander923@gmail.com>
-Subject: [PATCH 0/8] misc fixes for nvmem, images, base and soc
-Date: Mon, 14 Dec 2026 17:15:50 +0300
-Message-ID: <20261214141558.395767-1-eagle.alexander923@gmail.com>
+Subject: [PATCH 6/8] base: fix help text indentation in Kconfig
+Date: Mon, 14 Dec 2026 17:15:56 +0300
+Message-ID: <20261214141558.395767-7-eagle.alexander923@gmail.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261214141558.395767-1-eagle.alexander923@gmail.com>
+References: <20261214141558.395767-1-eagle.alexander923@gmail.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261214_061605_278884_A026DE39 
-X-CRM114-Status: GOOD (  10.93  )
+X-CRM114-CacheID: sfid-20261214_061612_364980_4C4A3F37 
+X-CRM114-Status: GOOD (  13.21  )
 X-Spam-Score: -1.9 (-)
 X-Spam-Report: Spam detection software, running on the system "bombadil.infradead.org",
  has NOT identified this incoming email as spam.  The original
@@ -122,19 +125,14 @@ X-Spam-Report: Spam detection software, running on the system "bombadil.infradea
  similar future email.  If you have any questions, see
  the administrator of that system for details.
  
- Content preview:  Eight independent fixes collected from randconfig builds and
-    review: 1. of: overlay: check for FIT support before using bootm state of_overlay_global_fixup_fit()
-    calls bootm_get_verify_mode() before the IS_ENABLED(CONFIG_FITIMAGE) check,
-    so the call is emitted even wit [...] 
+ Content preview:  The help text of DEEP_PROBE_DEFAULT is indented with ten spaces
+    instead of a tab followed by two spaces, which is the convention used by
+   the other Kconfig files in the tree. Convert the indentation to match. 
  
  Content analysis details:   (-1.9 points, 5.0 required)
  
   pts rule name              description
  ---- ---------------------- --------------------------------------------------
- -0.0 RCVD_IN_DNSWL_NONE     RBL: Sender listed at https://www.dnswl.org/, no
-                             trust
-                             [2a00:1450:4864:20:0:0:0:32e listed in]
-                             [list.dnswl.org]
  -0.0 SPF_PASS               SPF: sender matches SPF record
   0.0 SPF_HELO_NONE          SPF: HELO does not publish an SPF Record
  -0.1 DKIM_VALID             Message has at least one valid DKIM or DK signature
@@ -150,6 +148,10 @@ X-Spam-Report: Spam detection software, running on the system "bombadil.infradea
   0.2 FREEMAIL_ENVFROM_END_DIGIT Envelope-from freemail username ends in
                              digit
                              [eagle.alexander923(at)gmail.com]
+ -0.0 RCVD_IN_DNSWL_NONE     RBL: Sender listed at https://www.dnswl.org/, no
+                             trust
+                             [2a00:1450:4864:20:0:0:0:336 listed in]
+                             [list.dnswl.org]
  -0.0 DMARC_PASS             DMARC pass policy
 X-BeenThere: barebox@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -163,11 +165,11 @@ List-Help: <mailto:barebox-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/barebox>,
  <mailto:barebox-request@lists.infradead.org?subject=subscribe>
 Sender: "barebox" <barebox-bounces@lists.infradead.org>
-X-Rspamd-Queue-Id: BA2F82021DB
+X-Rspamd-Queue-Id: 2819020216D
 X-Rspamd-Server: mx1
 X-Spamd-Result: default: False [-11.41 / 15.00];
 	KNOWN_LIST_ID(-5.00)[barebox.lists.infradead.org];
-	BAYES_HAM(-3.00)[99.99%];
+	BAYES_HAM(-3.00)[100.00%];
 	DWL_DNSWL_MED(-2.00)[infradead.org:dkim];
 	DMARC_POLICY_ALLOW(-0.50)[gmail.com,none];
 	RCVD_DKIM_ARC_DNSWL_MED(-0.50)[];
@@ -184,9 +186,9 @@ X-Spamd-Result: default: False [-11.41 / 15.00];
 	RECEIVED_HELO_LOCALHOST(0.00)[];
 	MIME_TRACE(0.00)[0:+];
 	TO_DN_SOME(0.00)[];
-	RCVD_IN_DNSWL_NONE(0.00)[2a00:1450:4864:20::32e:received];
+	RCVD_IN_DNSWL_NONE(0.00)[2a00:1450:4864:20::336:received];
 	ARC_NA(0.00)[];
-	ARC_SIGNED(0.00)[pengutronix.de:s=20260414:i=1];
+	DWL_DNSWL_NONE(0.00)[gmail.com:dkim];
 	FREEMAIL_FROM(0.00)[gmail.com];
 	RCVD_TLS_LAST(0.00)[];
 	FROM_HAS_DN(0.00)[];
@@ -197,73 +199,73 @@ X-Spamd-Result: default: False [-11.41 / 15.00];
 	RECEIVED_SPAMHAUS_PBL(0.00)[95.161.223.236:received];
 	TAGGED_FROM(0.00)[lore=pengutronix.de];
 	RCVD_VIA_SMTP_AUTH(0.00)[];
-	DWL_DNSWL_NONE(0.00)[gmail.com:dkim];
+	ARC_SIGNED(0.00)[pengutronix.de:s=20260414:i=1];
 	FROM_NEQ_ENVFROM(0.00)[eaglealexander923@gmail.com,barebox-bounces@lists.infradead.org];
 	ASN(0.00)[asn:7247, ipnet:2607:7c80:54::/48, country:US];
 	FORGED_SENDER_MAILLIST(0.00)[];
 	FORGED_RECIPIENTS_MAILLIST(0.00)[];
 	DKIM_TRACE(0.00)[lists.infradead.org:+,gmail.com:+]
 X-Rspamd-Action: no action
-X-Stat-Signature: qqjy4hjzepoejsssn6ziy7fcmp9g7967
+X-Stat-Signature: c41oa8hd7osz78hnegc74p7xnqcui33p
 
-Eight independent fixes collected from randconfig builds and review:
+The help text of DEEP_PROBE_DEFAULT is indented with ten spaces
+instead of a tab followed by two spaces, which is the convention
+used by the other Kconfig files in the tree.
 
-1. of: overlay: check for FIT support before using bootm state
-   of_overlay_global_fixup_fit() calls bootm_get_verify_mode() before the
-   IS_ENABLED(CONFIG_FITIMAGE) check, so the call is emitted even with
-   neither FITIMAGE nor BOOTM. Move it below the check.
+Convert the indentation to match.
 
-2. nvme: make the queue depth constant
-   io_queue_depth is only ever read, make it const. In Linux it is a
-   module parameter, barebox has no such knob.
+Signed-off-by: Alexander Shiyan <eagle.alexander923@gmail.com>
+---
+ drivers/base/Kconfig | 32 ++++++++++++++++----------------
+ 1 file changed, 16 insertions(+), 16 deletions(-)
 
-3. bootargs: guard rootwait helper on ROOTWAIT_BOOTARG
-   linux_bootargs_append_rootwait() formats linux_rootwait_secs from
-   common/bootm.c but is compiled whenever FLEXIBLE_BOOTARGS is set.
-   Flexible bootargs without bootm fail to link; gate it on
-   CONFIG_ROOTWAIT_BOOTARG and provide a no-op stub otherwise.
+diff --git a/drivers/base/Kconfig b/drivers/base/Kconfig
+index 5766e2afda..d13ed303ab 100644
+--- a/drivers/base/Kconfig
++++ b/drivers/base/Kconfig
+@@ -3,24 +3,24 @@
+ config DEEP_PROBE_DEFAULT
+ 	bool "Probe devices recursively on-demand"
+ 	help
+-          The barebox 'deep probe' or 'probe on demand' mechanism gets
+-          rid of the EPROBE_DEFER error code from probes by reordering
+-          the device population and the driver registration.
+-          All drivers are registered first and afterwards devices are
+-          populated. When a device probing requires a resource that's
+-          not yet available, the device providing that resource is probed
+-          recursively, hence the probe callstack gets deeper until all
+-          resources are available.
++	  The barebox 'deep probe' or 'probe on demand' mechanism gets
++	  rid of the EPROBE_DEFER error code from probes by reordering
++	  the device population and the driver registration.
++	  All drivers are registered first and afterwards devices are
++	  populated. When a device probing requires a resource that's
++	  not yet available, the device providing that resource is probed
++	  recursively, hence the probe callstack gets deeper until all
++	  resources are available.
+ 
+-          This changes the order in which drivers are initialized, which
+-          can unearth bugs in drivers. Board code that makes use of
+-          different initcall levels to interleave with driver probes
+-          will behave differently.
++	  This changes the order in which drivers are initialized, which
++	  can unearth bugs in drivers. Board code that makes use of
++	  different initcall levels to interleave with driver probes
++	  will behave differently.
+ 
+-          If unsure and you want to fix implicit assumptions that may
+-          break your startup, say 'y'.
+-          If unsure and you want deep probe to only be enabled
+-          explicitly per top-level machine compatible, say 'n'.
++	  If unsure and you want to fix implicit assumptions that may
++	  break your startup, say 'y'.
++	  If unsure and you want deep probe to only be enabled
++	  explicitly per top-level machine compatible, say 'n'.
+ 
+ config PM_GENERIC_DOMAINS
+ 	bool
+-- 
+2.56.1
 
-4. nvmem: consumer: fix the disabled stub of nvmem_cell_read()
-   The stub returns char * while the real function returns void *.
-
-5. images: fix FIT image clean-up and drop dead targets line
-   The clean-up list did not match what the FIT rule creates, and a
-   targets line referred to a variable that does not exist.
-
-6. base: fix help text indentation in Kconfig
-   The DEEP_PROBE_DEFAULT help text mixes spaces with tabs.
-
-7. soc: fix the error handling in soc_device_register() and its caller
-   soc_device_register() returns NULL before the bus is registered and
-   the caller converts the result with PTR_ERR() without checking
-   IS_ERR() first, so a successful registration returns a positive error.
-
-8. soc: document why the soc_device is freed in soc_device_unregister()
-   The kfree() looks like a double free next to Linux, but put_device()
-   is a no-op and nothing else frees the allocation. Document that.
-
-Tested with multi_v7_defconfig, imx_v8_defconfig, efi_defconfig and
-sandbox_defconfig.
-
-Alexander Shiyan (8):
-  of: overlay: check for FIT support before using bootm state
-  nvme: make the queue depth constant
-  bootargs: guard rootwait helper on ROOTWAIT_BOOTARG
-  nvmem: consumer: make the disabled stub of nvmem_cell_read() return
-    void *
-  images: fix FIT image clean-up and drop dead targets line
-  base: fix help text indentation in Kconfig
-  soc: fix the error handling in soc_device_register() and its caller
-  soc: document why the soc_device is freed in soc_device_unregister()
-
- common/bootargs.c              |  2 ++
- drivers/base/Kconfig           | 32 ++++++++++++++++----------------
- drivers/base/soc.c             | 22 ++++++++++++++++++----
- drivers/nvme/host/pci.c        |  2 +-
- drivers/of/overlay.c           |  4 +++-
- images/Makefile                |  3 +--
- include/bootargs.h             |  5 ++++-
- include/linux/nvmem-consumer.h |  2 +-
- 8 files changed, 46 insertions(+), 26 deletions(-)
 
 
