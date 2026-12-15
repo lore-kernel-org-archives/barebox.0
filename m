@@ -1,124 +1,124 @@
-Delivery-date: Tue, 15 Dec 2026 15:44:59 +0100
+Delivery-date: Tue, 15 Dec 2026 15:46:10 +0100
 Received: from mx1.white.stw.pengutronix.de ([2a0a:edc0:0:b01:1d::107])
 	by lore.white.stw.pengutronix.de with esmtps  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.96)
 	(envelope-from <barebox-bounces+lore=pengutronix.de@lists.infradead.org>)
-	id 1xdTlz-002FLA-29
+	id 1xdTn8-002FMB-15
 	for lore@lore.pengutronix.de;
-	Tue, 15 Dec 2026 15:44:59 +0100
+	Tue, 15 Dec 2026 15:46:10 +0100
 Received: from bombadil.infradead.org (bombadil.infradead.org [IPv6:2607:7c80:54:3::133])
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPS id DE2B62021DB
-	for <lore@pengutronix.de>; Tue, 15 Dec 2026 15:44:58 +0100 (CET)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPS id 950702021DB
+	for <lore@pengutronix.de>; Tue, 15 Dec 2026 15:46:09 +0100 (CET)
 Authentication-Results: mx1.white.stw.pengutronix.de;
-	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b="ma/oDGyC";
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=g8oXUlTI;
+	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=ePS1I0p+;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=rmfgiAsL;
 	dmarc=pass (policy=none) header.from=gmail.com;
 	spf=pass (mx1.white.stw.pengutronix.de: domain of "barebox-bounces+lore=pengutronix.de@lists.infradead.org" designates 2607:7c80:54:3::133 as permitted sender) smtp.mailfrom="barebox-bounces+lore=pengutronix.de@lists.infradead.org"
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797345899;
+	s=20260414; t=1797345969;
 	h=from:from:sender:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:list-id:list-help:
 	 list-unsubscribe:list-subscribe:list-post:dkim-signature;
-	bh=MDUYlSmRjwBjmpmsTmBkgX/ftb36E7IzwJKSCGE1K1k=;
-	b=HE58Qq4ufPMRELAB7FlvXTyivsUixo6VdUzbV+TnArbZ0LyfaqOMOoXUmPkNmSapLmHuua
-	zkcouJbdbf6+i7ToNOcHEyaJ4e6+GkfIqPeA1If1eHSvc2f8IFwcLvIufVePzqAulHAbAK
-	/hYnniLJ2Bs7q/Z3bOKEK80tIzUxv2ha8pgeM+Ldj2EvFZS4szpCxOBz3bxfTTnNylnsMq
-	CFIxVCsPg03idQNI7YmzpibfUsB0KrANHOfXDCtHFCilMP4v6HO/Wn5PRW5nS1rI2M0peu
-	p7OEtYYsjHQVoCueitbMwV8YduMohlt/ezHa6fYCXSMAfKUjLz4ysdrHe1iz1A==
+	bh=A/nQXKAy4Plw/mIp3XKlJaOnK7x/M3XBK+n+MnoDxcM=;
+	b=UWIhrgbxDArZx4QQCP7M21oE2GDltZnh06YinFI6CSHICImFbv4HupY3VUfMC5OJo/8e9P
+	+VtethHEi5ob4O6HY23wS8hKqJWsj1VWRhU109tp40MJuOXvSgquaMcrCALjlaL9VBOBjN
+	tJd6V4fMW/cEc7b1UAx5NxYmw6r6IKH1Jdc/Oyb8+452nt1AiEKJqFEqYREW/Twrv5iss7
+	7nAEgkfihrMRAIMLl6QEbGctTkPKDPBxnjRPz0RxBRF8LCaO5kIR/JVaInmjkOLGKrfCBE
+	7RbVbMg7wokq7qmKjGWma4AinJ+JyHr3czO7qcFOoaXON9+tEW/MPIXTCMJAGQ==
 ARC-Authentication-Results: i=1;
 	mx1.white.stw.pengutronix.de;
-	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b="ma/oDGyC";
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=g8oXUlTI;
+	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=ePS1I0p+;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=rmfgiAsL;
 	dmarc=pass (policy=none) header.from=gmail.com;
 	spf=pass (mx1.white.stw.pengutronix.de: domain of "barebox-bounces+lore=pengutronix.de@lists.infradead.org" designates 2607:7c80:54:3::133 as permitted sender) smtp.mailfrom="barebox-bounces+lore=pengutronix.de@lists.infradead.org"
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797345899; a=rsa-sha256;
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797345969; a=rsa-sha256;
 	cv=none;
-	b=P4/F5tPMzelTpM5kfPN713zxQaGIhtdTfAWjdiQXxt9xe74hrrT8K8EjXMm1S/HkGccsMp
-	s+Layd1vZVi0FCxWHHdXl3xXmN7+w1G67ZPKCjkkMTQeW8wZPbS4ifhXDmdYC7DDkVrcE/
-	35jVK9t8Ue7YjtJc2jLZSfCnPTXbw9P+dOMXlQmqbLYZ7lcUflbq0AOM+bFRgR7xLlFhzC
-	zJJ8Rh/8/jem0e3KgDcRjzEvc5xqzQtdOvFKn2OQqxhIbDGI2WD9JMEGmj/Th+gUhItf51
-	ErAjtPbgEgEr328/SFXbV7kQ/WYyO0sEL4nebf98lEAe7ZZrPzCihJRiH6kH2g==
+	b=Go1QYziw5iaHUeRaC7Zia8FxsNWISR7mJxKUZ9yEBDlNK8QTGdQIc9PTiIEfH0jQUaTYGr
+	UFZjKSvzt8i8dJn21e7LXtOReA8/BHzbw0xheS/336WVae47CTlHJ2BcBe53xl2xNOuc/7
+	rffBCNVUkohsf22HESOlsHiYfTPGiVNxk8I2D5nWjimJV7y130AxSUrIwfWwFHtH2awJz3
+	1Lj2xgq4oFcakggKGiH9DrArUvMsWDaCTzQsLBrFgoKIHo6w8O6Vca9PpHXtD6xpdOppgZ
+	89C6qGEoYi2L8n/BjS50yOWdKaTqf3FnnDQpnfpXaJ4ORUa2PT626xuQsz5TMQ==
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=MDUYlSmRjwBjmpmsTmBkgX/ftb36E7IzwJKSCGE1K1k=; b=ma/oDGyCdER/mw
-	mo/LZn8a0UoCTGcGXjcavPXorZ1/89LxpBblMrSqzRExoDFDmE5ZtCfcDK/haa12xeGU0cNubHDQf
-	FP1MEPIGdR2sBVhuQqD0I/7jur4iMNLPumqFfF3K17GtEU0qMP8t6Stnk2pEXWy2NK381eoUd6QGK
-	kseLcuiWrlvtkfulgP7biaeqOHaqgPFmQYTpt1SjpAmIP299brPtxXSyVAJMkiWAVBIuEJ1agjbu/
-	kcWOXJW33AZs69VzXYFwMBRchC7XJA46WZzCgfTbyDxsNozO14IXnBB2FGCs9oOhphRMnUE0MkJ7s
-	X+gxLPtte/6KIxCZBqTQ==;
+	List-Owner; bh=A/nQXKAy4Plw/mIp3XKlJaOnK7x/M3XBK+n+MnoDxcM=; b=ePS1I0p+3jblaS
+	/8XgIiY8k1Y2Xa93CvwDC4qIiny3JcCw6UBLX9b2eTHwDx2jvY+2Og7xZPmPghTAbwXaoHuFCjIN6
+	4cb0HllFamNbYoUICKcWb+n14snGcEPZu6DBAsDBXCNOah6+XLYkoMAuE3feAef8d16aEQDKAXpX+
+	lxGrZBFdFThx/4FVU+Vxx1eRvjvV/344LylZiNPpnmWFrQbth9kJBy89ixzJfzzF4A3L+k9hosFim
+	3XpkxEKDyGa9yuj8OoqPPgpYEqSlMen9aBdpgqXt9boJ8En8fUfJCX+UX2JpnK7gFY5MqO6RBJ5t2
+	gp3bYBMIdMGf0sNu1+bA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdTFI-0000000An8u-1mGa;
+	id 1xdTFI-0000000An8T-0Vyp;
 	Tue, 15 Dec 2026 14:11:12 +0000
-Received: from mail-lj1-x22c.google.com ([2a00:1450:4864:20::22c])
+Received: from mail-lf1-x131.google.com ([2a00:1450:4864:20::131])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdTF5-0000000AmvL-0fJU
+	id 1xdTF4-0000000Amtq-0h2L
 	for barebox@lists.infradead.org;
-	Tue, 15 Dec 2026 14:11:03 +0000
-Received: by mail-lj1-x22c.google.com with SMTP id 38308e7fff4ca-3b5b4497e3bso7077481fa.1
-        for <barebox@lists.infradead.org>; Tue, 15 Dec 2026 06:10:58 -0800 (PST)
+	Tue, 15 Dec 2026 14:10:59 +0000
+Received: by mail-lf1-x131.google.com with SMTP id 2adb3069b0e04-5c3a2d841cdso605285e87.2
+        for <barebox@lists.infradead.org>; Tue, 15 Dec 2026 06:10:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797343857; x=1797948657; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1797343856; x=1797948656; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=MDUYlSmRjwBjmpmsTmBkgX/ftb36E7IzwJKSCGE1K1k=;
-        b=g8oXUlTIXfyzwEwZCz5h/2ij0uEcTCun7qMpaXFweBhZAZ6rYOz9vVtrnd9o3zeIyw
-         K3pKtUKnagW1zulA/cePE6hLrG316BVf23I2cSNBpD7ruTqaiOTOoSChfaf8xyBaL7aT
-         kW6UCD+JtVmtKzThBgBK9Mx83oY2mhZu1m12pOeMDcWHyupvq/KtZMoxmD9WTkqZvm6u
-         7TamNv3BBgZDBWQLXi1e+sdJTltJzN1Lz8tzKXF6MMjpBin/10teW3Pk5FzHZndre6ZQ
-         N7YxZFAPT0X3zcg8eZrTXnN9jrOzvilsXjy+cUD4EczmCN77cVyWpCNTtRRRBjjvAImu
-         PNKQ==
+        bh=A/nQXKAy4Plw/mIp3XKlJaOnK7x/M3XBK+n+MnoDxcM=;
+        b=rmfgiAsLhDFfXujyAADLrJBcSCXhLFpMbGrI+PR9fKLRnw6yYiL3dxOSkdrJuPt2Tu
+         Kv4OONapLfgM3q41aPk2NugVtxQTf/5nj6QmTp6gST3+P/buFue36aF5nwaPKBjd2BJn
+         eqVMF7meYkcRVDdSl35leCbqpix1W7CZ0YTdoCia1uhuVycMVkBFWCB8FSmeg4DbUrqy
+         na/KynMZheQF6My/QbcPI8GNMNEUAQDEtgvM920c0C1fnSwenuPhknw1Uf3XNPCthjVV
+         hs0glQnHoCARtbhRed+VNgKNhU1J1BZcR6tS7sIO/uPvOSIROvU5ft2y45A4kGHiK8fK
+         o2uw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797343857; x=1797948657;
+        d=1e100.net; s=20260707; t=1797343856; x=1797948656;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=MDUYlSmRjwBjmpmsTmBkgX/ftb36E7IzwJKSCGE1K1k=;
-        b=JimZDmkmMW2BRZq90ttD8+RqXQH0YsZsVapJ6YcZyWgYrGph7uXW1A8pm02Ou+CBmp
-         k0lJEC9UQuwRiqMzvquRpx3ooWmzKA/S9ao4CTdCVXoxp/kaW+aj9HOnlKoRzGn2wW17
-         bzofNLy6bsKPfBesX2Iu5zOWOhd2UlRFnNf/RJ/RFUUcaeFV1wobUyuGRQS9lih5EA+Q
-         qG4fUi27qvHJdCKWXzmqe12TpGklUJ/Au44r4QrVKB94lJ/nqrWfiiQpmRVI/280/Wg/
-         CrqB71USXuDtTVXAO3P/frsa4FngqzeSXhyl5WuaflHVLlLcGG3XkS1+pdfoE9VeTZOw
-         ilPQ==
-X-Gm-Message-State: AB4q+uGmDvn9Pmi/Z919Lo7iGkNLKZkgu5TZeKQUw13gqH/M/ovJ8QXV
-	LVYnVoNn4Tljpc6FDzA5cIH1VAgKndz4HkU+MhHICHfroHIT39uatcYmnCAO2ovP
-X-Gm-Gg: AZFdTZdvEZ7U+ZwlxjDEELPxHDsOUgcQbOntyuKbgYRP7s6cyqkoVuFgUeZYUxf8DoY
-	e5YHs0uj4tU8zsghZBZ8UeNDp5ax16/oFIi2VDbEVBUuyvJe5b5Xw+7uilZH+KMpwqXjBSwhcZV
-	a6C3lAwceLVrho85oLCU+Mjm9DTgzSoKkcYeoPFvjLgl7GMQQNLxrDXO5LzPQD9uNUFPM5FVB1S
-	0ZD7UnrFqRISrKlapkqLKtPpyIb967SDRB2xvJjJks/T7/cqTKnNL+EY8y7u8bdF7eTJs96TNqp
-	ATQ0myurewvxpxJBpH21hieBFpUr8vjS2cwiZdWKv+uBeclkeWNDYof0HHQCjFZx2Ud+cPMjz1Z
-	qd+Pze/Kd2tChqNN4knn2uL3u1DvF8628lD0d3mYZU4VQubusnQYuRlw2DkoX4iaHCeWq/1gCSa
-	9AT+Qbs43OgUkMCNRsQZrT9IS4Wj44P47/6acnJptvLM2md03zGgfza4JcSA5ZdwEf9kJ9Eyt0a
-	eayrEnYhEZchuKxibhRBYngdLFDiNZj8sNmp50AFrr7a+Gk8whNPVmCrNvzNcRFqW7aNnzb7kaI
-	GtgmmCpx/PxfcCHVemsDSsVesrNjseWjTTnIRGfjT2LYN1Wr9MLHeNu+SP2NJDpGEjvXGEZXI0H
-	t6zeG1SqtJnLvGEB8
-X-Received: by 2002:a05:651c:1b05:b0:3ac:e24f:aa11 with SMTP id 38308e7fff4ca-3b4c1ab9cf2mr29017341fa.7.1797343856738;
-        Tue, 15 Dec 2026 06:10:56 -0800 (PST)
+        bh=A/nQXKAy4Plw/mIp3XKlJaOnK7x/M3XBK+n+MnoDxcM=;
+        b=Pp1KAxB28kWyKyetG6bxfkoZbCTfz0V5IKDWvBKR1aLjG2Q6N2mjrKcnYclSlayrXu
+         T4HNE1OynrYA/eQTpHNwItb5Wi7KlRNfN7BPslavmpnqihv3T7WZ0Yf0KJnGBnNptLii
+         1q9gqqEp+6SLCtIBZy1wO4E/P5ar+8YU1aP1KYAKtEjtaxYwkCPPpwabPK4PsTOF8DHc
+         rT3L7bl3LGnz4I0RFCKomST7Y6EB3+Tw3kex/vY/PsPsB3JtppCnQGJnMvpnuZgcooO3
+         NXkOg+GN6RYXrvyV6o2q2KxXzGdPxgJYvkwP5j0e7MtlAzAiWeVOWm1Ag3KQv0VUVReX
+         smwQ==
+X-Gm-Message-State: AB4q+uGw1P+juGsp3082e0Xt0g5IzLZ8XT/LAS2uCi0d5ijhXee1LSqW
+	GgpXE7QIN7F4zqIjlthqoxPBQzHXQVMf3L1IwOBhVUplNqWSxo2TDoY00o0hHL6C
+X-Gm-Gg: AZFdTZfcMVkn4KphVsFa9E+zzTkvsS0m4HR/tM9p67bxvCt6ANv8K1JTxWUjkClmLZ5
+	YBDohmd6QqALJBNc9DacCNjOI2LBKrXnuX1QZa4dHwh8iV7ywy1m6BIMpQ525eZ7Ksh6HVCIX4B
+	lDwtX6eP01Yqcl+piCU8mMO/Ut052samvJ3P10di+0n4GQMJ3cEgVfXXEH1UGG6b5tU7j4r5yVl
+	4StwjD+LMm0p/OUDKTlWKI1yyzL6Cbvq0i1Y3W/cvv5sqF6V/CG8AuIqR6JYCTA4oz33Ge+rhqJ
+	PZAr06LKAP3U7gJ2sUA3qL3rK5Kct2sxSeWnkYHxZjRkNhW2q/WdEVwQjZMA0oLYqkV4Xy46dRv
+	vL8V1Ne28fLGxO/CxPyXnvWnRvyNArVps7yw3qCFdACFXLhEcDwUu+J7LWOLIhtcywT7Irn1uc0
+	o5sRj1wGzeGc+1aqeusZatGJwwC4U7aC6c5xUw1YTH1KEBQkZWXLtIlxQMG3oo5dGMsa7z3dzFH
+	BwqYIuSyyjDbJYh3S+pVzDuUd83FwbTm9f28lBiGSQ9XJzgD0UhmNhGY2iZOuRy4/wZT00s/CdG
+	lmVaF57nM/aFleRnKhUyGrdilJ+KeM7WaKLkjmow2z1g25Ua1rkb/+Sp8o3Q3SjFLG1YVceEhdU
+	gkcrJQ4o720Yj7KYmPs0GXb2To/ASOv7HveitKg==
+X-Received: by 2002:a05:6512:683:b0:5c3:9c93:6286 with SMTP id 2adb3069b0e04-5c53f097092mr913878e87.51.1797343855748;
+        Tue, 15 Dec 2026 06:10:55 -0800 (PST)
 Received: from gentoo ([95.161.223.236])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b8d9d7db71sm4601801fa.9.2026.12.15.06.10.55
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b8d9d7db71sm4601801fa.9.2026.12.15.06.10.54
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 06:10:56 -0800 (PST)
+        Tue, 15 Dec 2026 06:10:55 -0800 (PST)
 From: Alexander Shiyan <eagle.alexander923@gmail.com>
 To: barebox@lists.infradead.org
 Cc: Alexander Shiyan <eagle.alexander923@gmail.com>
-Subject: [PATCH 14/17] ARM: rockchip: drop the now unused rk3399-regs.h
-Date: Tue, 15 Dec 2026 17:10:33 +0300
-Message-ID: <20261215141036.2225194-15-eagle.alexander923@gmail.com>
+Subject: [PATCH 13/17] ARM: rockchip: dmc: remove the leftover RK3399 support
+Date: Tue, 15 Dec 2026 17:10:32 +0300
+Message-ID: <20261215141036.2225194-14-eagle.alexander923@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261215141036.2225194-1-eagle.alexander923@gmail.com>
 References: <20261215141036.2225194-1-eagle.alexander923@gmail.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261215_061059_281606_648E3FA3 
-X-CRM114-Status: GOOD (  10.31  )
+X-CRM114-CacheID: sfid-20261215_061058_299409_257E9103 
+X-CRM114-Status: GOOD (  15.20  )
 X-Spam-Score: -1.9 (-)
 X-Spam-Report: Spam detection software, running on the system "bombadil.infradead.org",
  has NOT identified this incoming email as spam.  The original
@@ -126,12 +126,11 @@ X-Spam-Report: Spam detection software, running on the system "bombadil.infradea
  similar future email.  If you have any questions, see
  the administrator of that system for details.
  
- Content preview:  The header only provided the RK3399 UART, PMUGRF, IRAM and
-    STIMER base addresses. The last consumer was the DMC driver, which no longer
-    refers to RK3399, so the file can go. Signed-off-by: Alexander Shiyan ---
-    include/mach/rockchip/debug_ll.h | 1 - include/mach/rockchip/rk3399-regs.h
-    | 17 2 files changed, 18 deletions(-) delete mode 100644 include/mach [...]
-    
+ Content preview:  RK3399 support was removed in 045dc2101a ("ARM: rockchip:
+   Remove support for RK3399"), but the DMC driver kept its match data, its ram_sizes()
+    helper and the RK3399 PMUGRF register offsets. The remaining users of RK3399_INT_REG_START
+    are the RK3562/RK3568/RK3588 entries, which share 0xf0000000, so give the
+    constant a neutral name instead of dropping it. 
  
  Content analysis details:   (-1.9 points, 5.0 required)
  
@@ -147,7 +146,7 @@ X-Spam-Report: Spam detection software, running on the system "bombadil.infradea
                              domain
  -0.0 RCVD_IN_DNSWL_NONE     RBL: Sender listed at https://www.dnswl.org/, no
                              trust
-                             [2a00:1450:4864:20:0:0:0:22c listed in]
+                             [2a00:1450:4864:20:0:0:0:131 listed in]
                              [list.dnswl.org]
  -1.9 BAYES_00               BODY: Bayes spam probability is 0 to 1%
                              [score: 0.0000]
@@ -169,94 +168,188 @@ List-Help: <mailto:barebox-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/barebox>,
  <mailto:barebox-request@lists.infradead.org?subject=subscribe>
 Sender: "barebox" <barebox-bounces@lists.infradead.org>
-X-Rspamd-Queue-Id: DE2B62021DB
+X-Rspamd-Queue-Id: 950702021DB
 X-Rspamd-Server: mx1
 X-Spamd-Result: default: False [-11.41 / 15.00];
 	KNOWN_LIST_ID(-5.00)[barebox.lists.infradead.org];
-	BAYES_HAM(-3.00)[99.99%];
+	BAYES_HAM(-3.00)[100.00%];
 	DWL_DNSWL_MED(-2.00)[infradead.org:dkim];
 	DMARC_POLICY_ALLOW(-0.50)[gmail.com,none];
 	RCVD_DKIM_ARC_DNSWL_MED(-0.50)[];
 	R_MISSING_CHARSET(0.50)[];
-	R_SPF_ALLOW(-0.20)[+mx:c];
-	R_DKIM_ALLOW(-0.20)[lists.infradead.org:s=bombadil.20210309,gmail.com:s=20260707];
-	MAILLIST(-0.20)[mailman];
 	RCVD_IN_DNSWL_MED(-0.20)[2607:7c80:54:3::133:from];
+	R_SPF_ALLOW(-0.20)[+mx:c];
+	MAILLIST(-0.20)[mailman];
+	R_DKIM_ALLOW(-0.20)[lists.infradead.org:s=bombadil.20210309,gmail.com:s=20260707];
 	MIME_GOOD(-0.10)[text/plain];
 	HAS_LIST_UNSUB(-0.01)[];
-	RECEIVED_HELO_LOCALHOST(0.00)[];
+	PREVIOUSLY_DELIVERED(0.00)[barebox@lists.infradead.org];
 	RCVD_COUNT_THREE(0.00)[4];
 	RCPT_COUNT_TWO(0.00)[2];
-	ARC_NA(0.00)[];
-	PREVIOUSLY_DELIVERED(0.00)[barebox@lists.infradead.org];
-	TO_DN_SOME(0.00)[];
-	ARC_SIGNED(0.00)[pengutronix.de:s=20260414:i=1];
+	RECEIVED_HELO_LOCALHOST(0.00)[];
 	MIME_TRACE(0.00)[0:+];
-	DWL_DNSWL_NONE(0.00)[gmail.com:dkim];
+	TO_DN_SOME(0.00)[];
+	RCVD_IN_DNSWL_NONE(0.00)[2a00:1450:4864:20::131:received];
+	ARC_NA(0.00)[];
+	ARC_SIGNED(0.00)[pengutronix.de:s=20260414:i=1];
 	FREEMAIL_FROM(0.00)[gmail.com];
 	RCVD_TLS_LAST(0.00)[];
 	FROM_HAS_DN(0.00)[];
 	FREEMAIL_CC(0.00)[gmail.com];
 	MID_RHS_MATCH_FROM(0.00)[];
+	TAGGED_RCPT(0.00)[];
 	NEURAL_HAM(-0.00)[-1.000];
-	FORGED_SENDER_MAILLIST(0.00)[];
 	RECEIVED_SPAMHAUS_PBL(0.00)[95.161.223.236:received];
 	TAGGED_FROM(0.00)[lore=pengutronix.de];
-	TAGGED_RCPT(0.00)[];
-	ASN(0.00)[asn:7247, ipnet:2607:7c80:54::/48, country:US];
-	FROM_NEQ_ENVFROM(0.00)[eaglealexander923@gmail.com,barebox-bounces@lists.infradead.org];
 	RCVD_VIA_SMTP_AUTH(0.00)[];
-	RCVD_IN_DNSWL_NONE(0.00)[2a00:1450:4864:20::22c:received];
+	DWL_DNSWL_NONE(0.00)[gmail.com:dkim];
+	FROM_NEQ_ENVFROM(0.00)[eaglealexander923@gmail.com,barebox-bounces@lists.infradead.org];
+	ASN(0.00)[asn:7247, ipnet:2607:7c80:54::/48, country:US];
+	FORGED_SENDER_MAILLIST(0.00)[];
 	FORGED_RECIPIENTS_MAILLIST(0.00)[];
 	DKIM_TRACE(0.00)[lists.infradead.org:+,gmail.com:+]
 X-Rspamd-Action: no action
-X-Stat-Signature: j7dky31ob9a1o3siiw9uacgwr798c8mo
+X-Stat-Signature: zmoz5dxaieok54xjfpnwc8kypj6hswxg
 
-The header only provided the RK3399 UART, PMUGRF, IRAM and STIMER base
-addresses. The last consumer was the DMC driver, which no longer refers
-to RK3399, so the file can go.
+RK3399 support was removed in 045dc2101a ("ARM: rockchip: Remove
+support for RK3399"), but the DMC driver kept its match data, its
+ram_sizes() helper and the RK3399 PMUGRF register offsets.
+
+The remaining users of RK3399_INT_REG_START are the RK3562/RK3568/RK3588
+entries, which share 0xf0000000, so give the constant a neutral name
+instead of dropping it.
+
+No functional change.
 
 Signed-off-by: Alexander Shiyan <eagle.alexander923@gmail.com>
 ---
- include/mach/rockchip/debug_ll.h    |  1 -
- include/mach/rockchip/rk3399-regs.h | 17 -----------------
- 2 files changed, 18 deletions(-)
- delete mode 100644 include/mach/rockchip/rk3399-regs.h
+ arch/arm/mach-rockchip/dmc.c | 39 ++++--------------------------------
+ include/mach/rockchip/atf.h  |  3 ---
+ include/mach/rockchip/dmc.h  |  1 -
+ 3 files changed, 4 insertions(+), 39 deletions(-)
 
-diff --git a/include/mach/rockchip/debug_ll.h b/include/mach/rockchip/debug_ll.h
-index afd119db56..5efdf9b2c1 100644
---- a/include/mach/rockchip/debug_ll.h
-+++ b/include/mach/rockchip/debug_ll.h
-@@ -11,7 +11,6 @@
+diff --git a/arch/arm/mach-rockchip/dmc.c b/arch/arm/mach-rockchip/dmc.c
+index 0b977b4593..3c630b4955 100644
+--- a/arch/arm/mach-rockchip/dmc.c
++++ b/arch/arm/mach-rockchip/dmc.c
+@@ -15,14 +15,10 @@
+ #include <mfd/syscon.h>
+ #include <mach/rockchip/dmc.h>
+ #include <mach/rockchip/atf.h>
+-#include <mach/rockchip/rk3399-regs.h>
+ #include <mach/rockchip/rk3562-regs.h>
  #include <mach/rockchip/rk3568-regs.h>
  #include <mach/rockchip/rk3576-regs.h>
- #include <mach/rockchip/rk3588-regs.h>
--#include <mach/rockchip/rk3399-regs.h>
  
- #ifdef CONFIG_DEBUG_ROCKCHIP_UART
+-#define RK3399_PMUGRF_OS_REG2		0x308
+-#define RK3399_PMUGRF_OS_REG3		0x30C
+-
+ #define RK3562_PMUGRF_OS_REG2           0x208
+ #define RK3562_PMUGRF_OS_REG3           0x20c
  
-diff --git a/include/mach/rockchip/rk3399-regs.h b/include/mach/rockchip/rk3399-regs.h
-deleted file mode 100644
-index 6db082da9b..0000000000
---- a/include/mach/rockchip/rk3399-regs.h
-+++ /dev/null
-@@ -1,17 +0,0 @@
--/* SPDX-License-Identifier: GPL-2.0 */
+@@ -32,11 +28,11 @@
+ #define RK3576_PMUGRF_OS_REG2           0x208
+ #define RK3576_PMUGRF_OS_REG3           0x20c
+ 
+-#define RK3399_INT_REG_START		0xf0000000
+-#define RK3562_INT_REG_START		RK3399_INT_REG_START
+-#define RK3568_INT_REG_START		RK3399_INT_REG_START
++#define ROCKCHIP_INT_REG_START		0xf0000000
++#define RK3562_INT_REG_START		ROCKCHIP_INT_REG_START
++#define RK3568_INT_REG_START		ROCKCHIP_INT_REG_START
+ #define RK3576_INT_REG_START		0x10000000
+-#define RK3588_INT_REG_START		RK3399_INT_REG_START
++#define RK3588_INT_REG_START		ROCKCHIP_INT_REG_START
+ 
+ /* RK3588 has two known memory gaps when using 16+ GiB DRAM */
+ #define DRAM_GAP1_START         0x3fc000000
+@@ -189,22 +185,6 @@ static size_t rockchip_ram(phys_addr_t membase, resource_size_t memsize,
+ 	return i;
+ }
+ 
+-size_t rk3399_ram_sizes(phys_addr_t *base, resource_size_t *size, size_t n)
+-{
+-	void __iomem *pmugrf = IOMEM(RK3399_PMUGRF_BASE);
+-	u32 sys_reg2, sys_reg3;
+-	resource_size_t memsize;
 -
--#ifndef __MACH_RK3399_REGS_H
--#define __MACH_RK3399_REGS_H
+-	sys_reg2 = readl(pmugrf + RK3399_PMUGRF_OS_REG2);
+-	sys_reg3 = readl(pmugrf + RK3399_PMUGRF_OS_REG3);
 -
--/* UART */
--#define RK3399_UART0_BASE	0xff180000
--#define RK3399_UART1_BASE	0xff190000
--#define RK3399_UART2_BASE	0xff1a0000
--#define RK3399_UART3_BASE	0xff1b0000
--#define RK3399_UART4_BASE	0xff370000
+-	memsize = rockchip_sdram_size(sys_reg2, sys_reg3);
 -
--#define RK3399_PMUGRF_BASE	0xff320000
--#define RK3399_IRAM_BASE	0xff8c0000
--#define RK3399_STIMER_BASE	0xff8680a0
+-	pr_debug("%s() = %llu\n", __func__, (u64)size);
 -
--#endif
+-	return rockchip_ram(RK3399_DRAM_START, memsize, RK3399_INT_REG_START, base, size, n);
+-}
+-
+ size_t rk3562_ram_sizes(phys_addr_t *base, resource_size_t *size, size_t n)
+ {
+ 	void __iomem *pmugrf = IOMEM(RK3562_PMUGRF_BASE);
+@@ -331,13 +311,6 @@ static int rockchip_dmc_probe(struct device *dev)
+ 	return 0;
+ }
+ 
+-static const struct rockchip_dmc_drvdata rk3399_drvdata = {
+-	.os_reg2 = RK3399_PMUGRF_OS_REG2,
+-	.os_reg3 = RK3399_PMUGRF_OS_REG3,
+-	.internal_registers_start = RK3399_INT_REG_START,
+-	.membase = RK3399_DRAM_START,
+-};
+-
+ static const struct rockchip_dmc_drvdata rk3562_drvdata = {
+ 	.os_reg2 = RK3562_PMUGRF_OS_REG2,
+ 	.os_reg3 = RK3562_PMUGRF_OS_REG3,
+@@ -369,10 +342,6 @@ static const struct rockchip_dmc_drvdata rk3588_drvdata = {
+ };
+ 
+ static struct of_device_id rockchip_dmc_dt_ids[] = {
+-	{
+-		.compatible = "rockchip,rk3399-dmc",
+-		.data = &rk3399_drvdata,
+-	},
+ 	{
+ 		.compatible = "rockchip,rk3562-dmc",
+ 		.data = &rk3562_drvdata,
+diff --git a/include/mach/rockchip/atf.h b/include/mach/rockchip/atf.h
+index c2daaa662c..126a5a9bd0 100644
+--- a/include/mach/rockchip/atf.h
++++ b/include/mach/rockchip/atf.h
+@@ -6,7 +6,6 @@
+ /* The first 10MiB of DRAM are used by the TF-A */
+ #define ROCKCHIP_DRAM_TFA_CARVE_OUT	0xa00000
+ 
+-#define RK3399_DRAM_START		0x0
+ #define RK3562_DRAM_START		0x0
+ #define RK3568_DRAM_START		0x0
+ #define RK3576_DRAM_START		0x40000000
+@@ -21,7 +20,6 @@
+  *
+  * The values are taken from rkbin/RKTRUST/RK3*.ini: [BL32_OPTION] ADDR
+  */
+-#define RK3399_OPTEE_LOAD_ADDRESS	0x8400000
+ #define RK3562_OPTEE_LOAD_ADDRESS	0x8400000
+ #define RK3568_OPTEE_LOAD_ADDRESS	0x8400000
+ #define RK3576_OPTEE_LOAD_ADDRESS	0x8400000
+@@ -38,7 +36,6 @@
+  * board lowlevel code should relocate barebox here. This is where
+  * OP-TEE jumps to after initialization.
+  */
+-#define RK3399_BAREBOX_LOAD_ADDRESS	(RK3399_DRAM_START + ROCKCHIP_DRAM_TFA_CARVE_OUT + 1024*1024)
+ #define RK3562_BAREBOX_LOAD_ADDRESS	(RK3562_DRAM_START + ROCKCHIP_DRAM_TFA_CARVE_OUT + 1024*1024)
+ #define RK3568_BAREBOX_LOAD_ADDRESS	(RK3568_DRAM_START + ROCKCHIP_DRAM_TFA_CARVE_OUT + 1024*1024)
+ #define RK3576_BAREBOX_LOAD_ADDRESS	(RK3576_DRAM_START + ROCKCHIP_DRAM_TFA_CARVE_OUT + 1024*1024)
+diff --git a/include/mach/rockchip/dmc.h b/include/mach/rockchip/dmc.h
+index d1dde1cc65..46c9627fda 100644
+--- a/include/mach/rockchip/dmc.h
++++ b/include/mach/rockchip/dmc.h
+@@ -85,7 +85,6 @@ enum {
+ 
+ #define ROCKCHIP_MAX_DRAM_RESOURCES	4
+ 
+-size_t rk3399_ram_sizes(phys_addr_t *base, resource_size_t *size, size_t n);
+ size_t rk3562_ram_sizes(phys_addr_t *base, resource_size_t *size, size_t n);
+ size_t rk3568_ram_sizes(phys_addr_t *base, resource_size_t *size, size_t n);
+ size_t rk3576_ram_sizes(phys_addr_t *base, resource_size_t *size, size_t n);
 
 
