@@ -1,121 +1,124 @@
-Delivery-date: Tue, 15 Dec 2026 15:13:52 +0100
+Delivery-date: Tue, 15 Dec 2026 15:13:57 +0100
 Received: from mx1.white.stw.pengutronix.de ([2a0a:edc0:0:b01:1d::107])
 	by lore.white.stw.pengutronix.de with esmtps  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.96)
 	(envelope-from <barebox-bounces+lore=pengutronix.de@lists.infradead.org>)
-	id 1xdTHs-002EyI-0d
+	id 1xdTHx-002Eyx-2E
 	for lore@lore.pengutronix.de;
-	Tue, 15 Dec 2026 15:13:52 +0100
+	Tue, 15 Dec 2026 15:13:57 +0100
 Received: from bombadil.infradead.org (bombadil.infradead.org [IPv6:2607:7c80:54:3::133])
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPS id A7EC12021DB
-	for <lore@pengutronix.de>; Tue, 15 Dec 2026 15:13:51 +0100 (CET)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPS id 36AC8205C79
+	for <lore@pengutronix.de>; Tue, 15 Dec 2026 15:13:57 +0100 (CET)
 Authentication-Results: mx1.white.stw.pengutronix.de;
-	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=ki1N6Gxa;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=HCuzw7ff;
+	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=4G1JsLjh;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b="Sg/rpOLA";
 	dmarc=pass (policy=none) header.from=gmail.com;
 	spf=pass (mx1.white.stw.pengutronix.de: domain of "barebox-bounces+lore=pengutronix.de@lists.infradead.org" designates 2607:7c80:54:3::133 as permitted sender) smtp.mailfrom="barebox-bounces+lore=pengutronix.de@lists.infradead.org"
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797344032;
+	s=20260414; t=1797344037;
 	h=from:from:sender:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:list-id:list-help:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:list-id:list-help:
 	 list-unsubscribe:list-subscribe:list-post:dkim-signature;
-	bh=Xtzc1otC+X7STgf/PnKEurUf7wot/8trAADlb8jPEVI=;
-	b=gpjCqFCWFkHOYVPg/4G3CGzff1V41jS641BUriKxEZBpWFlw+jNMBseALzbwsChsADI/Ju
-	TfxkjAP55CVF6bjILlld4xuOYUMh9+FAvQjWwK1Ts7RxijhIsO0H42m0PWMYn7/QnT83xy
-	JeVz3RqASsQVTASneCFqsEuT2Dok7o1WpCDS6px/BN+xLsb9taYSfW4hIEmpfA/sL0m5xA
-	ekN9Z70zFNi4rZt8sK2VaX7Q6CKz64UyGJWu02fhIjjWjyL1OmOE+jQvIItAnsra8gBBPX
-	mPf27EXl7UzCfVtpEG2lSs7pJC1D1dtmAkqASvXwWwNa6xopEjXPf47QqK0Mlw==
+	bh=BOdKiBoopTZH59P8YBdICSLMJylqYLXLTPZivFTd4Js=;
+	b=NJRmw+ESSblmIWsH638NTKP/OMoeIyGqwsJHs7ACSv5PpQivpRMy6ayKbErAaOagI7M03R
+	3BGkczybrU2g/m3dnYrKPNpCde9yiRg2NiBeUIYEVWurPj73e/VFdn2+fEiVc+EU8EXryR
+	OECKmQ9zeAOSldYDvC58kbre6/V9VUwYJWb5HAaSAJLcPJA7Y+Ggihl6o1K0PK6lwyKrX9
+	QaneP1ua+gHmzT78RZUy8pUSSznaJAOwA5ypoop+nPAttSOtuULXmeEz9G6JHH+kPfyuf9
+	I3kbeT1UwN3luVWR7W8WMJtPkM6JGBShB66EJqS7vy8mdS4KeS8heRoRNGGc/A==
 ARC-Authentication-Results: i=1;
 	mx1.white.stw.pengutronix.de;
-	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=ki1N6Gxa;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=HCuzw7ff;
+	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=4G1JsLjh;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b="Sg/rpOLA";
 	dmarc=pass (policy=none) header.from=gmail.com;
 	spf=pass (mx1.white.stw.pengutronix.de: domain of "barebox-bounces+lore=pengutronix.de@lists.infradead.org" designates 2607:7c80:54:3::133 as permitted sender) smtp.mailfrom="barebox-bounces+lore=pengutronix.de@lists.infradead.org"
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797344032; a=rsa-sha256;
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797344037; a=rsa-sha256;
 	cv=none;
-	b=SH1vbmaSGV5jLcy159XCH1ZS1RFDr4KyTIDrtb6OnrH66Gn1US+gH3Zd9zT/H7iGgiQzUd
-	d5+DuwDvIKk0uIxpUmgrly8VvseYlzQv+AYhqxfPwRvkYn5g3Q+fLeRe1yZ92ct8ZmoazT
-	rxPNn3jij73vM0kSXIK0X2kEINYEqb46Tmxh08Ea9SilBgfRXzPh7dQdLhRD7hKxm762DE
-	iKH6a9JltI7+CPD5VAMmHK6A3u0o9W80xoPQeP5ZabnfH7y33sKbaH6cro6m3rRZPepjNS
-	6gyC54/yqrLVrK3nwk55Cpu20w4m9z/+Z/iw1dQLP7MOC+9fcwblt8u/As2Qnw==
+	b=JNmUxGWcv/IzkJOLvcPFSPT7CqLwnw5IKC5+rF5/fWcYQ7fkC3l01NFmDyMS1GV2rqZxMm
+	rNX0I2PPBxNm8pfJwvWI9f++O5uUM69GQsLLz8xQnzqQH+IOyK42vj08ILqrj0EFZUkZEq
+	pi83WZKXl5eixr+WF1sPNOOx7c/JwawQ/seWuzmINodJWaGw2XyhNzXomPjVkiKjHZ045U
+	ciaKXVNwi3tjCs8WrHjyWphpQHKziKA3E6W4fr0H3+27KywZ2emSw87GmLvadM2nqyUu4H
+	cHzv7AZ8PEXtGRA74+U9jjls94wHJ40BgKE8sp41WkNGkLypdKdhjRinRqZlTQ==
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=Xtzc1otC+X7STgf/PnKEurUf7wot/8trAADlb8jPEVI=; b=ki1N6GxaMdNKVHM407Y+DFQelH
-	+2HYnFaDL120Kf8ngXTYIqef7E8BbRLwDOVt2HsIDBlK6fPZo0jxWw8vTk01+7xphcs0gu28OlWw5
-	I7r8sCRdBffUT4/RspJ/XKeeY2e6mUNJTPqDJPllG9XrVbn76J11nQQDJ9fECZakz2APE8v7bMtD/
-	1w5BHjnDBZGvZOBfF6oK0wX/eGAhir6RRkhPPEZ4tsOiv6FQnTfjTeptlwI+YVGJq0JbovJ7D0MJI
-	3wdtCxA1m5FVym1dn3iMJurgKM9OFPhHvs+dQaxjDDQfgt5Ly7q1OYEVkUgcl1hSMgHKwrsA5SZq7
-	rfwCVPeA==;
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=BOdKiBoopTZH59P8YBdICSLMJylqYLXLTPZivFTd4Js=; b=4G1JsLjhAUQdc3
+	/70M53nyBPaOxJsbCa6cGpkkToxyaD9ZnXuZCTEoCeg5c3WzRkWwe5eqnJ0EeZcw8fFHqa6vGlstG
+	3ZFUC/kwQbUqsm0wJbxKgTwWuIcH+A5lQ/lMUwvM8Rloq9+uk8nUFIP2yx/1+UIf9LJH4WY19myc/
+	lA49dMD/fFfdr0qXzkuhFLK8yAQbG1gN8G4KZVYIaKNaFFIk2egYZLSruXYV1S2L1+g3YER4Ds6vL
+	4l1b0HSiGPjX0NeWoOkHDqmzv+XYMMx1io4PbGqvX/Vty7xrV55tplvHhN4kwF/+Axa7lFeUewUHG
+	26L3K7d8Qd2Mchdcfbbw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdTEt-0000000Ami4-1d7X;
-	Tue, 15 Dec 2026 14:10:47 +0000
+	id 1xdTEz-0000000AmpP-2HKj;
+	Tue, 15 Dec 2026 14:10:53 +0000
 Received: from mail-lj1-x22a.google.com ([2a00:1450:4864:20::22a])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdTEq-0000000Amh4-24sh
+	id 1xdTEu-0000000Amia-3rqe
 	for barebox@lists.infradead.org;
-	Tue, 15 Dec 2026 14:10:46 +0000
-Received: by mail-lj1-x22a.google.com with SMTP id 38308e7fff4ca-3b22635df33so8408951fa.1
-        for <barebox@lists.infradead.org>; Tue, 15 Dec 2026 06:10:43 -0800 (PST)
+	Tue, 15 Dec 2026 14:10:51 +0000
+Received: by mail-lj1-x22a.google.com with SMTP id 38308e7fff4ca-3ae7d1ce1bfso8113091fa.1
+        for <barebox@lists.infradead.org>; Tue, 15 Dec 2026 06:10:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797343842; x=1797948642; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Xtzc1otC+X7STgf/PnKEurUf7wot/8trAADlb8jPEVI=;
-        b=HCuzw7ffVwjxCzYy1z9v9ZE2dK2voqfqIMwbCh0aUs6Lqh+5jebnvzvC/uW0LkMa4+
-         RmIM3rLOb2A+bvQVLxvZXp+bswo5rklCBktWV/oqnKMXO91ZuPx3kGvo5HtI8aw9yfcw
-         3b+9cDs/XGc7NZqz18e6B/vr0kBokSlNQZb2gmJxpNDtiNXO03FFECO5WoFtjGTiR1jh
-         x7rJABJu7NAYRq11q2El7RNaB7toNg35zic8u/x8EETodE2j57FO1TnwIYUO13ctvFmb
-         K6jDJceTUNrwtx24mhJndbO7PMijbviKnKc2lxoPCfP9h+Wxb0YMevyd1OtzLAYc8o8U
-         l0CQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797343842; x=1797948642;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1797343847; x=1797948647; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Xtzc1otC+X7STgf/PnKEurUf7wot/8trAADlb8jPEVI=;
-        b=0IrtnOYpMw/igVHJG7BX3zoMhUwIVd5FqwKcEBfBMtDhjHlBxDXOubqi8Lynbblom4
-         heS85f3wBxoL2NHty2IRfeMCaPXuP6Mn8pYxe8tR8AwQlSq4E64PMaEW6QrtgzJXGQ4K
-         1e7iTfv/cjDl2dkeRXbs3u7DW/mRGqZehio/m3rIJaU6C14SRPJNrD78LuYmJoRqNohM
-         6NbmIh/iSXX/hwZGBTndapXG4Hl11DjEio96PcurSDbtOPHMnpYP+tvBEpopcZpQy2hG
-         yg0jnoTH2+VtOo5EI2ioBRDS5ZglF6LB18wdzYfew7BuyC4qUo5Uf2iRLWCUM4MsZqRt
-         8STA==
-X-Gm-Message-State: AB4q+uFFBDdoU1YZUQvjm+SxBKwn80inT+jQetSqpTUFfU/LMZiAksxO
-	2PzUax+8y66xfbAfB3Sy2VP9peslH22aVioP9Ib6zySaCcUtydIRFkKeZoNZEsQ7
-X-Gm-Gg: AZFdTZcNFVK7MLCZLUzQXDAweZ2k4E3/vsBo875+NheJGMb4CSPsuac9Uxnlqd7Lj73
-	RxbKg4eR5yZ8+g2c3WxdqJ2XLlWgJr1jhPQWF8JPQrazjc8IlmgiQCg82PYsZGRd+gqn/9/3o/J
-	/jmbYEdBgzC1Ufrvk3djkOBRssJocQqY/n0yuXOeTL9vXEC5c7nx5uPKE+wEtkLp6qG9X2XNYHd
-	jaginrS9SHbmsynzyjCcmVrCQs+6lEvt0rF2SoeKrjfHwjoU+aFkfCvXkyZbEp0PzsKWXby4BJe
-	lcf1zIqTden4xpct9tgWDsN/SB6SWBm+oR+dS7+/AWmYzwVPXBS1ZA6u8SfwBogAZffBgxhG986
-	bsXLNDbfj7UK0n9yr2NwWLoXI6kJwfqMCRUB4bC4xS5baT1o71HO7DaQZYfWNgtexXNlEZbH+1C
-	JkIalFKMbLjea346pBeZ3jupYcuEjeLxSqXXahffMCjn6MV9FVBpQam40WtZxErfeTuMGNgSP+0
-	6s6WHk9jTbUED6Ta1qct1rHFFSyu+r/r30wz46FGSFyKidOj760LPLssykeRT6LffFhFwQOBKpi
-	01utJswOR1BmPJxm346yDUonUgfPn0xKqHMupCWrEqW0ISH8sGxhG6m5OxHRtZMnt+aPDekw3gt
-	IQW585FSsm+tEZ7I=
-X-Received: by 2002:a05:651c:a162:b0:3b0:1ef3:74b2 with SMTP id 38308e7fff4ca-3b87523ab64mr9362791fa.15.1797343841717;
-        Tue, 15 Dec 2026 06:10:41 -0800 (PST)
+        bh=BOdKiBoopTZH59P8YBdICSLMJylqYLXLTPZivFTd4Js=;
+        b=Sg/rpOLAIogE9W0p18NU1uDSKbeNqxzczLQ26PAHgUdymrg89+FEeio8K10bIfYKUs
+         Ioiw4sZdTMHZUfLU8h77hPM8BvLMMT/braa/SCGNyUloL/pHUsHw5SrPQwIWoZzUK6U3
+         CMpFkwR7zLKFB/a8K6b2LzJ/kBQ2LuUr+H43YupcGmjoU1WzSucRCWV6eLCeWZN7yaXi
+         h3UW4atoYjqtn8DwXdAd9oY0IwtlC/y1ZWsEyxSXP37i7yXNcPe8oldOor52eJV8ZHQD
+         rT5pvTII2d8N11jCrxd87kbUr9npa4xribKgBFSlEpuSagFkeLqfmngEKHnsLiRDtKvp
+         GedQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797343847; x=1797948647;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=BOdKiBoopTZH59P8YBdICSLMJylqYLXLTPZivFTd4Js=;
+        b=EKD+HaH9wNAuUZEh81IwxAB7zY1XGZNA2qPljKQYggnS9Zn+WqMt/v8eb17ziu7EaJ
+         fNgrFXpCZDtbBljh83VfDFKzD8x4rPW50+VsDkAYyDP96+3/3SMyK1zt5PQFVJ3vtYfE
+         qSVIAUxxMui/JIgJn6XOpnbTSUt16TyQZfw0o4SRT1iK6ZvQn0nvBJdY0uJV+NlVf62m
+         gJPLZ+8hdxmSv3H6em0vl1mHPIRan8/+bvn5EDobEH56DI79PjcIJ742+pAyQir33NOB
+         3pFDE+9T/iJCUM0kmq/bMUXo+tQ00UOIEeCQ5XlDWVreR0TMEduNdJsKZ5O+LplDmQr3
+         FvCQ==
+X-Gm-Message-State: AB4q+uGeQ28Ja3+BEVt5IVspFw1knzXN2U89hrPQDidmVC4ckhuZNHrx
+	gmpW6OJb73uvRgSshdmAJm00AVLjWDHtNF/MVo1pNoEhPy9pYo7U0Uq70yaR2WFm
+X-Gm-Gg: AZFdTZfQ8n9VRPjJ/DJfae5iUlvwlPe9AcRuVBVA2X8gk3lI43MjoI/UDFUY1VNBaCR
+	s9ysM64KcVeA7n23ZVHpg+L4SPOyJQyvjOlyZGETiPVB69p28i21u5iu3wcZtVhGj58WfBhVwQl
+	gsTTYOZyTbd2+L9Go416oQeH84sOAI722JLyi79fjRuwUkjk9CftYZZftm2RyLKGtSfp0o45S/E
+	OdHGPrMG1taAIT/w/LPFu0J6OJrYDvFTKwrCKT5IESR59agS51BtXOYCPkp62uuqG2mmc4gNeHp
+	1JL46UvgFeo/Drgm56x7MGiC0gki4j4jAzCmTMEybkZgcVzN21Ghf48lu+ZfXmuG3DusAhqxGsT
+	jYTHey2gQJVbIM1CM6ZkTHKqswDQz21O2CTfl6JSf0cOm95YL/bqeb1C1fwNGnPgf6Dtl+muZZN
+	aiHCgSRtXJoWCigiNuK4W/Ch5CbSRsSxpYcWm5i3rH8da6Ks9HQYJtQrLycLo4/Qrh76hpB+Q+d
+	2uRwPq8cNTOtCz9G1nP9mlXLqT6ZYGw1o68s0+r+1Zky/YVyNdsU87+DGRrkCds+Gz/n/oki0eM
+	ac8lyF9h32JHEGesaTyIKGXZRUy5Zy/Csy6mbZiv/dsAiPiPgJvWn2uCZUoyd52oU/V/AO63AF9
+	TFTRmPawme8VCGWo=
+X-Received: by 2002:a05:651c:1a0b:b0:3b0:2733:a9c4 with SMTP id 38308e7fff4ca-3b4c2f1f522mr32061811fa.27.1797343846987;
+        Tue, 15 Dec 2026 06:10:46 -0800 (PST)
 Received: from gentoo ([95.161.223.236])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b8d9d7db71sm4601801fa.9.2026.12.15.06.10.40
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b8d9d7db71sm4601801fa.9.2026.12.15.06.10.46
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 06:10:41 -0800 (PST)
+        Tue, 15 Dec 2026 06:10:46 -0800 (PST)
 From: Alexander Shiyan <eagle.alexander923@gmail.com>
 To: barebox@lists.infradead.org
 Cc: Alexander Shiyan <eagle.alexander923@gmail.com>
-Subject: [PATCH 00/17] remove leftovers of removed architectures and SoCs
-Date: Tue, 15 Dec 2026 17:10:19 +0300
-Message-ID: <20261215141036.2225194-1-eagle.alexander923@gmail.com>
+Subject: [PATCH 05/17] gpio: davinci: drop the reference to the removed ARCH_DAVINCI symbol
+Date: Tue, 15 Dec 2026 17:10:24 +0300
+Message-ID: <20261215141036.2225194-6-eagle.alexander923@gmail.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261215141036.2225194-1-eagle.alexander923@gmail.com>
+References: <20261215141036.2225194-1-eagle.alexander923@gmail.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261215_061044_794197_375A122B 
-X-CRM114-Status: GOOD (  12.90  )
+X-CRM114-CacheID: sfid-20261215_061048_980170_3AC3DBFB 
+X-CRM114-Status: GOOD (  11.65  )
 X-Spam-Score: -1.9 (-)
 X-Spam-Report: Spam detection software, running on the system "bombadil.infradead.org",
  has NOT identified this incoming email as spam.  The original
@@ -123,14 +126,20 @@ X-Spam-Report: Spam detection software, running on the system "bombadil.infradea
  similar future email.  If you have any questions, see
  the administrator of that system for details.
  
- Content preview:  Several architectures and SoCs were removed from barebox,
-   but parts of their support stayed behind: documentation pages, the last drivers,
-    stale machine types, headers nothing includes anymore, and Kc [...] 
+ Content preview:  ARCH_DAVINCI disappeared with 6f93d4c8a8 ("ARM: remove davinci"),
+    but GPIO_DAVINCI still tests for it, so the Davinci-only part of the dependency
+    can never be true. The driver itself is not dead: it matches ti,keystone-gpio
+    and that compatible is present in the device trees of the supported K3 boards,
+    e.g. k3-am62-main.dtsi, which is included by k3-am62.dtsi and [...] 
  
  Content analysis details:   (-1.9 points, 5.0 required)
  
   pts rule name              description
  ---- ---------------------- --------------------------------------------------
+ -0.0 RCVD_IN_DNSWL_NONE     RBL: Sender listed at https://www.dnswl.org/, no
+                             trust
+                             [2a00:1450:4864:20:0:0:0:22a listed in]
+                             [list.dnswl.org]
   0.0 SPF_HELO_NONE          SPF: HELO does not publish an SPF Record
  -0.0 SPF_PASS               SPF: sender matches SPF record
  -0.1 DKIM_VALID             Message has at least one valid DKIM or DK signature
@@ -146,10 +155,6 @@ X-Spam-Report: Spam detection software, running on the system "bombadil.infradea
                              [eagle.alexander923(at)gmail.com]
   0.0 FREEMAIL_FROM          Sender email is commonly abused enduser mail provider
                              [eagle.alexander923(at)gmail.com]
- -0.0 RCVD_IN_DNSWL_NONE     RBL: Sender listed at https://www.dnswl.org/, no
-                             trust
-                             [2a00:1450:4864:20:0:0:0:22a listed in]
-                             [list.dnswl.org]
  -0.0 DMARC_PASS             DMARC pass policy
 X-BeenThere: barebox@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -163,11 +168,11 @@ List-Help: <mailto:barebox-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/barebox>,
  <mailto:barebox-request@lists.infradead.org?subject=subscribe>
 Sender: "barebox" <barebox-bounces@lists.infradead.org>
-X-Rspamd-Queue-Id: A7EC12021DB
+X-Rspamd-Queue-Id: 36AC8205C79
 X-Rspamd-Server: mx1
 X-Spamd-Result: default: False [-11.41 / 15.00];
 	KNOWN_LIST_ID(-5.00)[barebox.lists.infradead.org];
-	BAYES_HAM(-3.00)[100.00%];
+	BAYES_HAM(-3.00)[99.99%];
 	DWL_DNSWL_MED(-2.00)[infradead.org:dkim];
 	DMARC_POLICY_ALLOW(-0.50)[gmail.com,none];
 	RCVD_DKIM_ARC_DNSWL_MED(-0.50)[];
@@ -204,101 +209,43 @@ X-Spamd-Result: default: False [-11.41 / 15.00];
 	ASN(0.00)[asn:7247, ipnet:2607:7c80:54::/48, country:US];
 	FORGED_SENDER_MAILLIST(0.00)[]
 X-Rspamd-Action: no action
-X-Stat-Signature: 5owcecihg54rq5t4m51co1d38j9kacq5
+X-Stat-Signature: 5wqmh8ag78wgyqpzosxzizs7x4zyindx
 
-Several architectures and SoCs were removed from barebox, but parts of
-their support stayed behind: documentation pages, the last drivers, stale
-machine types, headers nothing includes anymore, and Kconfig options that
-can no longer be reached because the symbol they depend on does not exist.
+ARCH_DAVINCI disappeared with 6f93d4c8a8 ("ARM: remove davinci"), but
+GPIO_DAVINCI still tests for it, so the Davinci-only part of the
+dependency can never be true.
 
-Everything here is unreachable code. Rather than deleting it piecemeal,
-this series removes the leftovers in one go, so that a later search for a
-removed SoC name does not turn up false hits.
+The driver itself is not dead: it matches ti,keystone-gpio and that
+compatible is present in the device trees of the supported K3 boards,
+e.g. k3-am62-main.dtsi, which is included by k3-am62.dtsi and therefore
+by k3-am625-sk.dts and k3-am625-beagleplay.d. Keystone is not a
+separate architecture in barebox, it is covered by ARCH_K3, so reduce
+the dependency to that symbol and keep the driver available.
 
-The RK3399 removal is the bulk of it, since that SoC is gone but its
-debug UART option, DMC support, register header, PLL table and pinctrl
-data were still present. Two helpers that only the RK3399 DMC code used
-go away with it, as does the AMBA device creation pair that nothing calls.
+Signed-off-by: Alexander Shiyan <eagle.alexander923@gmail.com>
+---
+ drivers/gpio/Kconfig | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Verified by building multi_v7_defconfig, multi_v5_v6_defconfig (the only
-config with PXA) and rockchip_v8_defconfig; every patch builds on its own
-and checkpatch is clean.
-
-Alexander Shiyan (17):
-  doc: remove documentation for removed boards and architectures
-  ARM: digic: remove the remaining DIGIC support
-  ARM: nomadik: remove the remaining Nomadik support
-  ARM: uemd: remove the UEMD clock source driver
-  gpio: davinci: drop the reference to the removed ARCH_DAVINCI symbol
-  usb: musb: drop conditions on removed architecture symbols
-  ARM: mach-types: drop machine types of removed boards
-  ARM: mach-types: drop machine types and helpers nobody uses
-  ARM: i.MX: delete unused mach/imx/iomux-mx50.h
-  ARM: OMAP: delete the unused mach/omap/intc.h
-  ARM: pxa: delete the unused mach/pxa/regs-intc.h and regs-ost.h
-  ARM: rockchip: drop the unreachable RK3399 debug UART option
-  ARM: rockchip: dmc: remove the leftover RK3399 support
-  ARM: rockchip: drop the now unused rk3399-regs.h
-  clk: rockchip: drop the unreachable RK3399 PLL support
-  pinctrl: rockchip: drop the unreachable RK3399 support
-  amba: drop the unused device creation helpers
-
- Documentation/boards/davinci.rst         |  53 --
- Documentation/boards/digic.rst           |  16 -
- Documentation/boards/kvx/kalray-k200.rst |  11 -
- Documentation/boards/uemd.rst            |  40 -
- arch/arm/boards/stm32mp13xx-dk/board.c   |   3 -
- arch/arm/dts/digic4.dtsi                 |  45 --
- arch/arm/include/asm/mach-types.h        | 464 -----------
- arch/arm/mach-rockchip/dmc.c             |  39 +-
- common/Kconfig.debug_ll                  |  11 +-
- drivers/clk/rockchip/clk-pll.c           | 278 +------
- drivers/clk/rockchip/clk.h               |  23 +-
- drivers/clocksource/Kconfig              |  12 -
- drivers/clocksource/Makefile             |   3 -
- drivers/clocksource/digic.c              |  84 --
- drivers/clocksource/nomadik.c            | 143 ----
- drivers/clocksource/uemd.c               | 119 ---
- drivers/gpio/Kconfig                     |  12 +-
- drivers/gpio/Makefile                    |   1 -
- drivers/gpio/gpio-digic.c                | 167 ----
- drivers/mtd/nand/raw/Kconfig             |   6 -
- drivers/mtd/nand/raw/Makefile            |   1 -
- drivers/mtd/nand/raw/nomadik_nand.c      | 238 ------
- drivers/net/at91_ether.c                 |  25 +-
- drivers/pinctrl/pinctrl-rockchip.c       | 144 +---
- drivers/pinctrl/pinctrl-rockchip.h       |   1 -
- drivers/serial/Kconfig                   |   4 -
- drivers/serial/Makefile                  |   1 -
- drivers/serial/serial_digic.c            | 127 ----
- drivers/usb/musb/musb_core.h             |   8 +-
- drivers/usb/musb/musb_host.c             |   2 -
- include/linux/amba/bus.h                 |  43 --
- include/mach/imx/iomux-mx50.h            | 929 -----------------------
- include/mach/omap/intc.h                 |  50 --
- include/mach/pxa/regs-intc.h             |  36 -
- include/mach/pxa/regs-ost.h              |  36 -
- include/mach/rockchip/atf.h              |   3 -
- include/mach/rockchip/debug_ll.h         |   6 -
- include/mach/rockchip/dmc.h              |   1 -
- include/mach/rockchip/rk3399-regs.h      |  17 -
- 39 files changed, 23 insertions(+), 3179 deletions(-)
- delete mode 100644 Documentation/boards/davinci.rst
- delete mode 100644 Documentation/boards/digic.rst
- delete mode 100644 Documentation/boards/kvx/kalray-k200.rst
- delete mode 100644 Documentation/boards/uemd.rst
- delete mode 100644 arch/arm/dts/digic4.dtsi
- delete mode 100644 drivers/clocksource/digic.c
- delete mode 100644 drivers/clocksource/nomadik.c
- delete mode 100644 drivers/clocksource/uemd.c
- delete mode 100644 drivers/gpio/gpio-digic.c
- delete mode 100644 drivers/mtd/nand/raw/nomadik_nand.c
- delete mode 100644 drivers/serial/serial_digic.c
- delete mode 100644 include/mach/imx/iomux-mx50.h
- delete mode 100644 include/mach/omap/intc.h
- delete mode 100644 include/mach/pxa/regs-intc.h
- delete mode 100644 include/mach/pxa/regs-ost.h
- delete mode 100644 include/mach/rockchip/rk3399-regs.h
-
+diff --git a/drivers/gpio/Kconfig b/drivers/gpio/Kconfig
+index 16662bc1e2..1f3e4f19f1 100644
+--- a/drivers/gpio/Kconfig
++++ b/drivers/gpio/Kconfig
+@@ -54,11 +54,11 @@ config GPIO_CLPS711X
+ 	  Say yes here to enable the GPIO driver for the CLPS711X CPUs
+ 
+ config GPIO_DAVINCI
+-	bool "TI Davinci/Keystone GPIO support"
+-	default y if ARCH_DAVINCI || ARCH_K3
+-	depends on (ARM && (ARCH_DAVINCI || ARCH_K3)) || COMPILE_TEST
++	bool "TI Keystone GPIO support"
++	default y if ARCH_K3
++	depends on (ARM && ARCH_K3) || COMPILE_TEST
+ 	help
+-	  Say yes here to enable GPIO support for TI Davinci/Keystone SoCs.
++	  Say yes here to enable GPIO support for TI Keystone SoCs.
+ 
+ config GPIO_GENERIC_PLATFORM
+ 	bool "Generic memory-mapped GPIO controller support"
 
 
