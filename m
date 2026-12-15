@@ -1,138 +1,136 @@
-Delivery-date: Tue, 15 Dec 2026 15:13:57 +0100
-Received: from mx1.white.stw.pengutronix.de ([185.203.200.13])
+Delivery-date: Tue, 15 Dec 2026 15:13:59 +0100
+Received: from mx1.white.stw.pengutronix.de ([2a0a:edc0:0:b01:1d::107])
 	by lore.white.stw.pengutronix.de with esmtps  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.96)
 	(envelope-from <barebox-bounces+lore=pengutronix.de@lists.infradead.org>)
-	id 1xdTHx-002Eyy-2M
+	id 1xdTHz-002Eze-04
 	for lore@lore.pengutronix.de;
-	Tue, 15 Dec 2026 15:13:57 +0100
+	Tue, 15 Dec 2026 15:13:59 +0100
 Received: from bombadil.infradead.org (bombadil.infradead.org [IPv6:2607:7c80:54:3::133])
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPS id 2E8C6201A7F
-	for <lore@pengutronix.de>; Tue, 15 Dec 2026 15:13:57 +0100 (CET)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPS id 81DE0205C73
+	for <lore@pengutronix.de>; Tue, 15 Dec 2026 15:13:58 +0100 (CET)
 Authentication-Results: mx1.white.stw.pengutronix.de;
-	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=He6tY5AK;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b="z+GOx+g/";
+	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b="Ywm/gYYM";
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=XlEcObiQ;
 	dmarc=pass (policy=none) header.from=gmail.com;
 	spf=pass (mx1.white.stw.pengutronix.de: domain of "barebox-bounces+lore=pengutronix.de@lists.infradead.org" designates 2607:7c80:54:3::133 as permitted sender) smtp.mailfrom="barebox-bounces+lore=pengutronix.de@lists.infradead.org"
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797344037;
+	s=20260414; t=1797344038;
 	h=from:from:sender:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:list-id:list-help:
 	 list-unsubscribe:list-subscribe:list-post:dkim-signature;
-	bh=AKahOykiU16s9VCUrGAv2c+8jZL0sSMJEkL4ljh7DoU=;
-	b=JHQ1CCcPxFJgEG1lywcJA2IqGdR6oQ1JCSyCNkNQmXsRE7F/KfN8DjtMn/DDP7lvqPSpFz
-	Fqd4l47QXwxPFo4rKUuiUUGF19a+qwLypjL9O3ylT5f6WJz4Eb0Kq0WlKo/ga+NJIY5ktm
-	w6fncB+FKOMQ3Ujekk9P3cI69R11LSeLkTQxn6RG1CXWzuisQromAair6BG4olBZlPyppW
-	J21b70Zqe0Vog5X9FwFgO6fKYwz4HgS8aS1u6HUryZSEY7vBsX0Y3nLzdEogkNzG0lLVSY
-	vlXzfP9it3mvFM9t0MoJDGtG2+ID1gLVLeHtdPUnAHZjdGZ2Gyf1jafOTHNxZw==
+	bh=Ic1iTmwa7Ueakz+jsU7eGaOtV5qaolUXWr7SLKtZ4G0=;
+	b=OxcglkaNxFxQFpcnkrQ0BPr7XWCjE5Tn3Gp5GORdssXHurlBY9qEOts22as3nqzAlTDEG+
+	qIfHcVQEuxCAbc2bw0YRkQ92sFi7uEGV7RWWOgwHbtvJ6xM5PpgFNspD95E/l945fptEKn
+	b/xshvgFeDvMK988H9bv68megxyQ0O3rb0W6LKNlMIxgYFJrUu4tI3FJO8ex2zagGXBpUy
+	iX5Tdc/nDzF1oKRQaVLdTAVmNJASUKA5aeSvLRjZZu3RpqOrpTxkHzsWJsjgqh0sMdi0iD
+	9ulbp6Zm+jDTyXMqdB8VBiO45PqsgkJlfqq5sgtohQizPSRRqOic8FMh3gOJTg==
 ARC-Authentication-Results: i=1;
 	mx1.white.stw.pengutronix.de;
-	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=He6tY5AK;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b="z+GOx+g/";
+	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b="Ywm/gYYM";
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=XlEcObiQ;
 	dmarc=pass (policy=none) header.from=gmail.com;
 	spf=pass (mx1.white.stw.pengutronix.de: domain of "barebox-bounces+lore=pengutronix.de@lists.infradead.org" designates 2607:7c80:54:3::133 as permitted sender) smtp.mailfrom="barebox-bounces+lore=pengutronix.de@lists.infradead.org"
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797344037; a=rsa-sha256;
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797344038; a=rsa-sha256;
 	cv=none;
-	b=XrKZIqLk+1GiAWNZgh9QJQMC942Y3CDfP+iiGY6vKgliSfwy+9gtWsTmxJuaGdRVmRUnFS
-	s3ijhlzhl8kzoMBRJNUz1AX9WPVS9vTPtorMuMqdG1p156Q1naxFz1WIujWdnMpFWrJ8B0
-	wn+xxpK8MBA8NCkRTIBGDs8TDVPiphH0iVaMBOTSRb/w5RZd4lqb6Rt3Iow3ag7O4lE8Je
-	5lt28IOaw1jrYEkJR6Rp59dW+Ym9h1tO9kJsu2mEspMVVUOAbnQV/VkNY2G1mwHe9/rve6
-	SnL25BeMGgi17wqaJt12C09J9fjC35K9ez/jRpPM2z35W+U87zB4BLYO2MuLeQ==
+	b=fLKKafOUVJbHBb1ZUfBtqKelzcmXVnXZmOZzzzdkGwltwDUrPWnVsK9+mqnpU9KHSdmVFV
+	+38q0hZaoL9M0tYzdZYK+Tn2oe8u2B/w/UOT/6BtqSF+2l1CKpVxarboom77W6qC989A5B
+	LQ5QLg0C6pB292wSzs/RM7KU3q5wLQeCtgaH964k2cEkO4ra5D+JmjhZ4ZY5lJklfALoLh
+	yrYt+IYPL0xh7kUsQhpDgsYCikQv4StDx1+jZKqdhRLvq4W/VhatxIygtObqznNkSL8RRN
+	6ZC2X65+N32TGa4//ue4zDqJUjfdCcznNOye4+A5CT2TYDV1DsAMiTpJFKyvGw==
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=AKahOykiU16s9VCUrGAv2c+8jZL0sSMJEkL4ljh7DoU=; b=He6tY5AK9ZIG5+
-	Gd6KLlTWQDxYYdM1ezUwQf1ZlVWdhHDPrkYPercqbFfFkYHhIxLjucCQO/ihTFNBleL8b+CAnzocy
-	ZrIsnZIU6blBLAQ23ZXbT0wWbb6UTKmIiOSJSTvenzVjUOEB5FSrY8/d0T74TG2C1koXtZiZScwZd
-	Fc1ujUIbjdobDp1O9vwpauGZ/EhbV2FxjbFNmJNnArWhcFu6de58S7ORh7QYcjilOrAiHLQaluPCH
-	n1b3+1BOVr2zvMEk7BUjNBnYS0+2C6McDDW4HoXElzBzmuhkvMY4diJ0u5hxatpxlyTvj8NZY6slO
-	FKwhMg3fs+YG5CNyZchw==;
+	List-Owner; bh=Ic1iTmwa7Ueakz+jsU7eGaOtV5qaolUXWr7SLKtZ4G0=; b=Ywm/gYYMID5HAm
+	CYJtofIc17LLlu/ezq00zlssoHitY07D0z+dOHuWc5DRSEqISpD6XMZpBM5RaD5b2lScs82RyOiBK
+	aBlahP/tHPpQGRinME0oyVC7aFzQEGoqUWJiLa++eFwQcvEJr5J3dV7Hs+HQA5gBkaos7Fq5OAkke
+	eQktKJvSrYEWu6FujvF7XTqNip6O8LnITxet6HMqMSZyMUSN4eedQ0nuuCN30v1/l4Oz538n1wn1j
+	1mT/Mg85JP448IHi/4rZmmy+gcfKv1ruifYgPSXZ5oXT0Ib7xM9GAkq+FXWUmogICLxaXbIkTkVOJ
+	ow2DW/1XkWuvOi19B+KA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdTEu-0000000Amio-2Dfz;
-	Tue, 15 Dec 2026 14:10:48 +0000
-Received: from mail-lj1-x233.google.com ([2a00:1450:4864:20::233])
+	id 1xdTEx-0000000AmmX-0xAA;
+	Tue, 15 Dec 2026 14:10:51 +0000
+Received: from mail-lj1-x230.google.com ([2a00:1450:4864:20::230])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdTEr-0000000AmhC-1ZtW
+	id 1xdTEt-0000000Amhg-234l
 	for barebox@lists.infradead.org;
-	Tue, 15 Dec 2026 14:10:47 +0000
-Received: by mail-lj1-x233.google.com with SMTP id 38308e7fff4ca-3ace304021eso7748941fa.2
-        for <barebox@lists.infradead.org>; Tue, 15 Dec 2026 06:10:44 -0800 (PST)
+	Tue, 15 Dec 2026 14:10:49 +0000
+Received: by mail-lj1-x230.google.com with SMTP id 38308e7fff4ca-3aff83e1c17so6696001fa.1
+        for <barebox@lists.infradead.org>; Tue, 15 Dec 2026 06:10:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797343843; x=1797948643; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1797343845; x=1797948645; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=AKahOykiU16s9VCUrGAv2c+8jZL0sSMJEkL4ljh7DoU=;
-        b=z+GOx+g/CGejlZ7Ck+dlN+z1I77hkkd+we7VeVABdNQRmWWs+BmhsNM+fIZitMu8SR
-         qU77r5z+bW3vdbsgqXTQtTvbEW5k/5Ul2tWVuJAOOxwB3f/7qpPPDpGMrUgLthcUal6c
-         3z+qU/XnZUIJwByfInYqe4ps1DH0nndUTdcE/MTXJDUi5dzbmnAiYsJ7JJLUkzDNc8fn
-         mA1cciKVB+oO/uaLlLCtSOLN1IvKkSCw1zPMQxrQvUsB6O1BTzzjAStH3EsS/Eg4SNxf
-         fqgV0OJJrqIxJMN/PGi7ywkU6tIbVdjRFgSzOXy0+liSCXze2ebZpD94ZIeMDlI/P2YO
-         SBvQ==
+        bh=Ic1iTmwa7Ueakz+jsU7eGaOtV5qaolUXWr7SLKtZ4G0=;
+        b=XlEcObiQXEnZodOWUZbQDAwNLXr7g6MRxtpecJWif5kk6P9RkkzqygvN497Z7mIuzD
+         6mvWUozL/XYfm4NEli8napifKYfInmpVcaZPwTC1XSQU6EKZDkqt+cX0FRRzGvuH1Bmh
+         ndThq4J3PYv1su5AFh+uzyhWEkB8wWN/6CVN++6eKQ+BlCbrO5dJFqSFb1oKiNwfvF6U
+         vIFX8+J23d7e337oNU7Ggx071mfUJOU3EWCXmttBsqbhs1hVG4zHmavgB0UW8v8dt8ex
+         71FMIPgjaCSbLY/9pDc0HrXu6Lr1bz6jzf2pxnkuZraFtQ0vm8EeJFxecKtR9Mlr0EV7
+         d8ow==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797343843; x=1797948643;
+        d=1e100.net; s=20260707; t=1797343845; x=1797948645;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=AKahOykiU16s9VCUrGAv2c+8jZL0sSMJEkL4ljh7DoU=;
-        b=pWHf9YXsOpMHHmChglujg9VGrVIgOiL7NO+S6I/KxO39tYPqv1xOq9dI4tgBTDMJj3
-         e6s/6kyadMyO+JYdEPV3Dgp5PhcduLZs6V1rJXlbxtoR2QpUHIhtK+ErGGfmmaGju9Mh
-         2DdOq8ZyM+B4sNjYqHjY7A4eqUfyCzW+zAgEy4QJcrL+/i1rnXv1nmavQnLq9ACd8aEg
-         DicCkc4fRkzavNUyF0PCSVVm1iAH6a3sybD1ALyGoJP9tl+KwF9qzcqFlEQ0UX95DfoS
-         Cm7iIfyqO+4JFJWlq+POUchWy24+GC04gNQmcmf3CA9G/RudSlIyXYth7B0+Xg2PyzhR
-         ZHIQ==
-X-Gm-Message-State: AB4q+uHZmQUFrC3301ADY47f15SEYvVyCWnfRplCMrzWL/UciCxqw+Ad
-	9hIFb1RnBr+MkYFGCnpKnnndxVWKZUiMtTyB9eeu1/pWID6O4VOz7L3izRxvkOmr
-X-Gm-Gg: AZFdTZfsrjNhtj918mA96D1dycedYDDiaCI6OWhaFH2mi/G67A74vSR5NYgTZZ8hWne
-	FKJ+ETN5F4TOkoXBmZI96Kg76C6wCv18j/WrT6oVMRYp/ejXrOkfAiv25UKEVdxgY4eCwbMHsR4
-	Zr7NatSqQDKexnfFazLwG5Xl0IaJ9pmEpQvOkGfjP/Da7zlWUj3R2XyatomZVUWJ+iJzyM1INOR
-	L1Rd1ULRitTVZLh/p+SMzVJiw0W4JvXsiBFWQaD8ZBAgRvYQ4z83EZInSSbD9d2DLwR7qWC0Bjh
-	n6vSzcsyT4qnyF+2aYeXUNVRvPJH38IivwLlitX57YlvXdLU5y6YHvHUTp+tFbLIntsmC3Ylfrs
-	j/QPLPq+X6sYr2B2rkL1gqfzCm7da2CNC0BNtfqi50gEPgGWsQ+kXgy6R71yBjViGm+FLrd1pXT
-	PF1r5H6qw3+FhDhpIqmGBFDWL8VnAZISe2tuVnqYALS8zaKgV549RZP/i9LF9Ar3Ush2T/dHTjC
-	p4VjHyNdZk6blJJipTzypE+VezPXyZMKg0eXfxScLw65g2cpuRMIB5dzGSTfvDKnIjQI2k/XBTl
-	TOwCsgGoa17puT5vvN+6gJ6nTyDwPJ7Az9T1d8vR04QodjC9ykNqXGHqhVdecusTLCdtp8nwgYk
-	NXmuDhohDlX8A+Eg=
-X-Received: by 2002:a05:651c:b28:b0:3ac:45df:83d0 with SMTP id 38308e7fff4ca-3b871ce8930mr9904861fa.2.1797343842700;
-        Tue, 15 Dec 2026 06:10:42 -0800 (PST)
+        bh=Ic1iTmwa7Ueakz+jsU7eGaOtV5qaolUXWr7SLKtZ4G0=;
+        b=zchfFYGBhtLKJePkkZen/q4fTS+ss9mTzVHvNmucTAhrG14hYGSWTh5wL1Jb+nmxGo
+         eqLAhUgw+0sMcH4s3oSKOg1A6hfnstUglMcyQ6N+CL2BhymLtQw2paiLEHo9Ku6GKKsj
+         pyNK57gjoGV7Hk1B6kuhpdIBJIURisaq28nQhnoYQhIgcVNJ8GzynHcTWU+9zxkV5ZKO
+         EV+Xw7bnc8CP6hSMxcV+Xb4qNq4eBdpnb3nfrGv0yWMyYmXJxoQ+xkBSV3XKf/KiPhsk
+         kopZtn597mV20JEY4BpKQnAOUV+Qc9sT/39h3WoZ6yx6hQgBucMnTz4aLHD21R68WATR
+         MDHQ==
+X-Gm-Message-State: AB4q+uF6ciIAzbw9uV9+CIEUP0tJ++9Jsqx+MliongBR3qZsc49N/IZh
+	HSMitRVq7f+xuuf/4dNzRN+CwtXOhXmGXg3E0/1qa9p3L9J64IcPhG5DLOTQ6mCb
+X-Gm-Gg: AZFdTZckltN4/ShK1g8HAnpMHlLfb9+pUVY9ZrvqL4K0AGT++8DS8GnsulLre0a0kCl
+	8CMl5GqAKu2p1I9N7b2yyV+cQ3XxKmBar/k7gRo1VZ0BSgQVObdk5NDIt59tqSNd8tyLtRwBQer
+	xvgj2GjfL83t9RhFqwoP2CAPIyd9o5g5qLd1Gjwrxnepy6S2CultMIYcJpCaRXKGAfZMEhfi9pA
+	PPPITMOjXPqph0oKfThnZw2ti+WSP83aFyl7BC59Q1OZAEBA0apVX4w+L2ULIz9a5BQuWlpe3zX
+	VKx2NKraavjHuqMtFgtLCKjeXXx9/xCCcYVVkERUpXWTOLKqEBrjEbQKj4LqnOodlxYb2POLG7m
+	l+e30yrHkP8zDW5jwQfe+XQ5C5H4EnEv+jSp4liUD7n/jNTqFZWmh6AhcSRQiGRoIMbK3XjrIpc
+	/gsoDNDZ/sQ/5lyKpHVuOIt1LxOPweKTLLtC0Lsp1H6CMudrUvPKeoZgf7urtaUX+ZlFFtk9nH/
+	YqkPbhTQgJSdVMha1EcyRwZkO64/wJdaANrzxzVBvuil3ylm+8soF/uA8j8tgJdVATdj0I7laBc
+	NpvM2SwE3ZbDeeG2HnRo1syamXS7n02g+ZILXmFLUE3fr/0LVM2idE5EJWCf5yZ78D4mWnwrSx2
+	r/d/ei1u47A1jX1s=
+X-Received: by 2002:a2e:a917:0:b0:3a6:636b:63c5 with SMTP id 38308e7fff4ca-3b4c265f563mr24245071fa.16.1797343844952;
+        Tue, 15 Dec 2026 06:10:44 -0800 (PST)
 Received: from gentoo ([95.161.223.236])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b8d9d7db71sm4601801fa.9.2026.12.15.06.10.41
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b8d9d7db71sm4601801fa.9.2026.12.15.06.10.43
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 06:10:42 -0800 (PST)
+        Tue, 15 Dec 2026 06:10:44 -0800 (PST)
 From: Alexander Shiyan <eagle.alexander923@gmail.com>
 To: barebox@lists.infradead.org
 Cc: Alexander Shiyan <eagle.alexander923@gmail.com>
-Subject: [PATCH 01/17] doc: remove documentation for removed boards and architectures
-Date: Tue, 15 Dec 2026 17:10:20 +0300
-Message-ID: <20261215141036.2225194-2-eagle.alexander923@gmail.com>
+Subject: [PATCH 03/17] ARM: nomadik: remove the remaining Nomadik support
+Date: Tue, 15 Dec 2026 17:10:22 +0300
+Message-ID: <20261215141036.2225194-4-eagle.alexander923@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261215141036.2225194-1-eagle.alexander923@gmail.com>
 References: <20261215141036.2225194-1-eagle.alexander923@gmail.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261215_061045_448519_BE80942D 
-X-CRM114-Status: GOOD (  12.30  )
-X-Spam-Score: -1.8 (-)
+X-CRM114-CacheID: sfid-20261215_061047_710472_3A5DA785 
+X-CRM114-Status: GOOD (  29.92  )
+X-Spam-Score: -0.8 (/)
 X-Spam-Report: Spam detection software, running on the system "bombadil.infradead.org",
  has NOT identified this incoming email as spam.  The original
  message has been attached to this so you can view it or label
  similar future email.  If you have any questions, see
  the administrator of that system for details.
  
- Content preview:  These board documentation pages describe boards that no longer
-    exist in the tree, because the corresponding board support has been removed:
-    - davinci.rst: virt2real board, ARCH_DAVINCI removed 6f93d4c8a8 - digic.rst:
-    Canon PowerShot A1100, ARCH_CANON_A1100 removed 95484f3b88 - uemd.rst: MB
-    77.07, ARCH_UEMD removed a2993bc65e - cirrus-log [...] 
+ Content preview:  The Nomadik architecture is gone since bd8f649185 ("ARM: remove
+    nomadik"), but the MTU clocksource and the NAND controller driver are still
+    present. Both are unbuildable: nomadik_nand.c includes mach/ [...] 
  
- Content analysis details:   (-1.8 points, 5.0 required)
+ Content analysis details:   (-0.8 points, 5.0 required)
  
   pts rule name              description
  ---- ---------------------- --------------------------------------------------
@@ -148,20 +146,14 @@ X-Spam-Report: Spam detection software, running on the system "bombadil.infradea
                              [score: 0.0000]
  -0.0 RCVD_IN_DNSWL_NONE     RBL: Sender listed at https://www.dnswl.org/, no
                              trust
-                             [2a00:1450:4864:20:0:0:0:233 listed in]
+                             [2a00:1450:4864:20:0:0:0:230 listed in]
                              [list.dnswl.org]
   0.2 FREEMAIL_ENVFROM_END_DIGIT Envelope-from freemail username ends in
                              digit
                              [eagle.alexander923(at)gmail.com]
+  1.0 FORGED_GMAIL_RCVD      'From' gmail.com does not match 'Received' headers
   0.0 FREEMAIL_FROM          Sender email is commonly abused enduser mail provider
                              [eagle.alexander923(at)gmail.com]
-  0.0 URIBL_BLOCKED          ADMINISTRATOR NOTICE: The query to URIBL was blocked.
-                             See
-                             http://wiki.apache.org/spamassassin/DnsBlocklists#dnsbl-block
-                              for more information.
-                             [URI: virt2real.com]
-                             [URI: kalrayinc.com]
-                             [URI: virt2real.ru]
  -0.0 DMARC_PASS             DMARC pass policy
 X-BeenThere: barebox@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -175,7 +167,7 @@ List-Help: <mailto:barebox-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/barebox>,
  <mailto:barebox-request@lists.infradead.org?subject=subscribe>
 Sender: "barebox" <barebox-bounces@lists.infradead.org>
-X-Rspamd-Queue-Id: 2E8C6201A7F
+X-Rspamd-Queue-Id: 81DE0205C73
 X-Rspamd-Server: mx1
 X-Spamd-Result: default: False [-11.41 / 15.00];
 	KNOWN_LIST_ID(-5.00)[barebox.lists.infradead.org];
@@ -184,208 +176,513 @@ X-Spamd-Result: default: False [-11.41 / 15.00];
 	DMARC_POLICY_ALLOW(-0.50)[gmail.com,none];
 	RCVD_DKIM_ARC_DNSWL_MED(-0.50)[];
 	R_MISSING_CHARSET(0.50)[];
-	R_SPF_ALLOW(-0.20)[+mx:c];
 	RCVD_IN_DNSWL_MED(-0.20)[2607:7c80:54:3::133:from];
+	R_SPF_ALLOW(-0.20)[+mx:c];
 	MAILLIST(-0.20)[mailman];
 	R_DKIM_ALLOW(-0.20)[lists.infradead.org:s=bombadil.20210309,gmail.com:s=20260707];
 	MIME_GOOD(-0.10)[text/plain];
 	HAS_LIST_UNSUB(-0.01)[];
-	RCVD_COUNT_THREE(0.00)[4];
-	DWL_DNSWL_NONE(0.00)[gmail.com:dkim];
-	RCVD_TLS_LAST(0.00)[];
-	RCPT_COUNT_TWO(0.00)[2];
-	TO_DN_SOME(0.00)[];
-	RECEIVED_HELO_LOCALHOST(0.00)[];
-	FREEMAIL_FROM(0.00)[gmail.com];
-	TAGGED_FROM(0.00)[lore=pengutronix.de];
-	ARC_NA(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	DKIM_TRACE(0.00)[lists.infradead.org:+,gmail.com:+];
-	RCVD_IN_DNSWL_NONE(0.00)[2a00:1450:4864:20::233:received];
-	RECEIVED_SPAMHAUS_PBL(0.00)[95.161.223.236:received];
-	MID_RHS_MATCH_FROM(0.00)[];
 	PREVIOUSLY_DELIVERED(0.00)[barebox@lists.infradead.org];
-	FROM_HAS_DN(0.00)[];
-	FROM_NEQ_ENVFROM(0.00)[eaglealexander923@gmail.com,barebox-bounces@lists.infradead.org];
-	FREEMAIL_CC(0.00)[gmail.com];
-	NEURAL_HAM(-0.00)[-1.000];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	FORGED_RECIPIENTS_MAILLIST(0.00)[];
-	TAGGED_RCPT(0.00)[];
+	RCVD_COUNT_THREE(0.00)[4];
+	RCPT_COUNT_TWO(0.00)[2];
+	RECEIVED_HELO_LOCALHOST(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	TO_DN_SOME(0.00)[];
+	RCVD_IN_DNSWL_NONE(0.00)[2a00:1450:4864:20::230:received];
+	ARC_NA(0.00)[];
 	ARC_SIGNED(0.00)[pengutronix.de:s=20260414:i=1];
+	FREEMAIL_FROM(0.00)[gmail.com];
+	RCVD_TLS_LAST(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	FREEMAIL_CC(0.00)[gmail.com];
+	MID_RHS_MATCH_FROM(0.00)[];
+	TAGGED_RCPT(0.00)[];
+	NEURAL_HAM(-0.00)[-1.000];
+	RECEIVED_SPAMHAUS_PBL(0.00)[95.161.223.236:received];
+	TAGGED_FROM(0.00)[lore=pengutronix.de];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	DWL_DNSWL_NONE(0.00)[gmail.com:dkim];
+	FROM_NEQ_ENVFROM(0.00)[eaglealexander923@gmail.com,barebox-bounces@lists.infradead.org];
 	ASN(0.00)[asn:7247, ipnet:2607:7c80:54::/48, country:US];
-	FORGED_SENDER_MAILLIST(0.00)[]
+	FORGED_SENDER_MAILLIST(0.00)[];
+	FORGED_RECIPIENTS_MAILLIST(0.00)[];
+	DKIM_TRACE(0.00)[lists.infradead.org:+,gmail.com:+]
 X-Rspamd-Action: no action
-X-Stat-Signature: wccu4hjkqtenj6g4cc41hhbnszi376wd
+X-Stat-Signature: tbho78cgmzc77ps8a7o5q3hkq3wju5bb
 
-These board documentation pages describe boards that no longer exist in the
-tree, because the corresponding board support has been removed:
+The Nomadik architecture is gone since bd8f649185 ("ARM: remove
+nomadik"), but the MTU clocksource and the NAND controller driver are
+still present. Both are unbuildable: nomadik_nand.c includes
+mach/nomadik/nand.h and mach/nomadik/fsmc.h, which were deleted with the
+architecture, and the NAND Kconfig entry depends on the no longer
+existing ARCH_NOMADIK symbol.
 
-  - davinci.rst: virt2real board, ARCH_DAVINCI removed 6f93d4c8a8
-  - digic.rst: Canon PowerShot A1100, ARCH_CANON_A1100 removed 95484f3b88
-  - uemd.rst: MB 77.07, ARCH_UEMD removed a2993bc65e
-  - cirrus-logic.rst and edb9xxx/: ARCH_EP93XX removed 0900665e01
-  - kvx/kalray-k200.rst: ARCH_KVX removed 4df5e968b5
+There is no in-tree user for the MTU timer either, it has no device tree
+compatible at all and is only reachable through the ARM || COMPILE_TEST
+dependency.
 
-The pages are picked up automatically by the "boards/*" glob in
-Documentation/boards.rst, so they currently advertise boards that cannot be
-built anymore. Drop them along with their empty subdirectories.
+Remove both drivers together with their Kconfig and Makefile entries.
 
 Signed-off-by: Alexander Shiyan <eagle.alexander923@gmail.com>
 ---
- Documentation/boards/davinci.rst         | 53 ------------------------
- Documentation/boards/digic.rst           | 16 -------
- Documentation/boards/kvx/kalray-k200.rst | 11 -----
- Documentation/boards/uemd.rst            | 40 ------------------
- 4 files changed, 120 deletions(-)
- delete mode 100644 Documentation/boards/davinci.rst
- delete mode 100644 Documentation/boards/digic.rst
- delete mode 100644 Documentation/boards/kvx/kalray-k200.rst
- delete mode 100644 Documentation/boards/uemd.rst
+ drivers/clocksource/Kconfig         |   4 -
+ drivers/clocksource/Makefile        |   1 -
+ drivers/clocksource/nomadik.c       | 143 -----------------
+ drivers/mtd/nand/raw/Kconfig        |   6 -
+ drivers/mtd/nand/raw/Makefile       |   1 -
+ drivers/mtd/nand/raw/nomadik_nand.c | 238 ----------------------------
+ 6 files changed, 393 deletions(-)
+ delete mode 100644 drivers/clocksource/nomadik.c
+ delete mode 100644 drivers/mtd/nand/raw/nomadik_nand.c
 
-diff --git a/Documentation/boards/davinci.rst b/Documentation/boards/davinci.rst
+diff --git a/drivers/clocksource/Kconfig b/drivers/clocksource/Kconfig
+index a86bb63516..e16eeb4d51 100644
+--- a/drivers/clocksource/Kconfig
++++ b/drivers/clocksource/Kconfig
+@@ -48,10 +48,6 @@ config CLOCKSOURCE_MVEBU
+ 	bool "MVEBU clock source" if COMPILE_TEST
+ 	depends on ARCH_MVEBU || COMPILE_TEST
+ 
+-config CLOCKSOURCE_NOMADIK
+-	bool "Nomadik clock source" if COMPILE_TEST
+-	depends on ARM || COMPILE_TEST
+-
+ config CLOCKSOURCE_ORION
+ 	bool "ORION clock source" if COMPILE_TEST
+ 	depends on ARCH_MVEBU || COMPILE_TEST
+diff --git a/drivers/clocksource/Makefile b/drivers/clocksource/Makefile
+index af3deb6112..dd6d8f9a47 100644
+--- a/drivers/clocksource/Makefile
++++ b/drivers/clocksource/Makefile
+@@ -6,7 +6,6 @@ obj-$(CONFIG_CLOCKSOURCE_CLPS711X) += clps711x.o
+ obj-$(CONFIG_CLOCKSOURCE_EFI) += efi.o
+ obj-$(CONFIG_CLOCKSOURCE_EFI_X86) += efi_x86.o
+ obj-$(CONFIG_CLOCKSOURCE_MVEBU)   += mvebu.o
+-obj-$(CONFIG_CLOCKSOURCE_NOMADIK) += nomadik.o
+ obj-$(CONFIG_CLOCKSOURCE_ORION)   += orion.o
+ obj-$(CONFIG_CLOCKSOURCE_UEMD)    += uemd.o
+ obj-$(CONFIG_CLOCKSOURCE_ROCKCHIP)+= rk_timer.o
+diff --git a/drivers/clocksource/nomadik.c b/drivers/clocksource/nomadik.c
 deleted file mode 100644
-index 588cc483b0..0000000000
---- a/Documentation/boards/davinci.rst
+index cffe9cdd03..0000000000
+--- a/drivers/clocksource/nomadik.c
 +++ /dev/null
-@@ -1,53 +0,0 @@
--TI Davinci
--==========
+@@ -1,143 +0,0 @@
+-// SPDX-License-Identifier: GPL-2.0-only
+-/*
+- * linux/arch/arm/mach-nomadik/timer.c
+- *
+- * Copyright (C) 2008 STMicroelectronics
+- * Copyright (C) 2009 Alessandro Rubini, somewhat based on at91sam926x
+- */
+-#include <common.h>
+-#include <clock.h>
+-#include <io.h>
+-#include <init.h>
+-#include <driver.h>
+-#include <errno.h>
+-#include <linux/clk.h>
+-#include <linux/err.h>
 -
--virt2real
-----------
+-/*
+- * The MTU device hosts four different counters, with 4 set of
+- * registers. These are register names.
+- */
 -
--virt2real is a miniature board for creation of WiFi
--or Internet controllable smart devices.
+-#define MTU_IMSC	0x00	/* Interrupt mask set/clear */
+-#define MTU_RIS		0x04	/* Raw interrupt status */
+-#define MTU_MIS		0x08	/* Masked interrupt status */
+-#define MTU_ICR		0x0C	/* Interrupt clear register */
 -
--The board has
+-/* per-timer registers take 0..3 as argument */
+-#define MTU_LR(x)	(0x10 + 0x10 * (x) + 0x00)	/* Load value */
+-#define MTU_VAL(x)	(0x10 + 0x10 * (x) + 0x04)	/* Current value */
+-#define MTU_CR(x)	(0x10 + 0x10 * (x) + 0x08)	/* Control reg */
+-#define MTU_BGLR(x)	(0x10 + 0x10 * (x) + 0x0c)	/* At next overflow */
 -
--  * TI DaVinci DM365 running at 300 MHz;
--  * 128 MiB DDR2 SDRAM;
--  * 256 MiB NAND Flash Memory;
--  * 2 x UART serial interfaces;
--  * 1 x Ethernet interface (Micrel KS8851);
--  * 1 x USB interface;
--  * microSD card slot.
+-/* bits for the control register */
+-#define MTU_CRn_ENA		0x80
+-#define MTU_CRn_PERIODIC	0x40	/* if 0 = free-running */
+-#define MTU_CRn_PRESCALE_MASK	0x0c
+-#define MTU_CRn_PRESCALE_1		0x00
+-#define MTU_CRn_PRESCALE_16		0x04
+-#define MTU_CRn_PRESCALE_256		0x08
+-#define MTU_CRn_32BITS		0x02
+-#define MTU_CRn_ONESHOT		0x01	/* if 0 = wraps reloading from BGLR*/
 -
--The board uses U-Boot as bootloader.
+-/* Other registers are usual amba/primecell registers, currently not used */
+-#define MTU_ITCR	0xff0
+-#define MTU_ITOP	0xff4
 -
+-#define MTU_PERIPH_ID0	0xfe0
+-#define MTU_PERIPH_ID1	0xfe4
+-#define MTU_PERIPH_ID2	0xfe8
+-#define MTU_PERIPH_ID3	0xfeC
 -
--Running barebox
--^^^^^^^^^^^^^^^
+-#define MTU_PCELL0	0xff0
+-#define MTU_PCELL1	0xff4
+-#define MTU_PCELL2	0xff8
+-#define MTU_PCELL3	0xffC
 -
--  1. Connect to the board's UART0 (115200 8N1);
--     Use J2.2 (GND), J2.4 (UART0_TXD), J2.6 (UART0_RXD) pins.
+-static __iomem void *mtu_base;
+-static u32 clk_prescale;
+-static u32 nmdk_cycle;		/* write-once */
 -
--  2. Turn board's power on;
+-/*
+- * clocksource: the MTU device is a decrementing counters, so we negate
+- * the value being read.
+- */
+-static uint64_t nmdk_read_timer(void)
+-{
+-	return nmdk_cycle - readl(mtu_base + MTU_VAL(0));
+-}
 -
--  3. Wait for ``Hit any key to stop autoboot`` prompt and press the space key.
+-static struct clocksource nmdk_clksrc = {
+-	.read	= nmdk_read_timer,
+-	.shift	= 20,
+-	.mask	= CLOCKSOURCE_MASK(32),
+-	.priority = 60,
+-};
 -
--  4. Upload ``barebox.bin`` via Ymodem
+-static void nmdk_timer_reset(void)
+-{
+-	u32 cr;
 -
--.. code-block:: none
+-	/* Disable */
+-	writel(0, mtu_base + MTU_CR(0)); /* off */
 -
--    virt2real ># loady
--..
+-	/* configure load and background-load, and fire it up */
+-	writel(nmdk_cycle, mtu_base + MTU_LR(0));
+-	writel(nmdk_cycle, mtu_base + MTU_BGLR(0));
 -
--  5. Run barebox
+-	cr = clk_prescale | MTU_CRn_32BITS;
+-	writel(cr, mtu_base + MTU_CR(0));
+-	writel(cr | MTU_CRn_ENA, mtu_base + MTU_CR(0));
+-}
 -
--.. code-block:: none
+-static int nmdk_mtu_probe(struct device *dev)
+-{
+-	struct resource *iores;
+-	static struct clk *mtu_clk;
+-	u32 rate;
+-	int ret;
 -
--    virt2real ># go 0x82000000
--..
+-	mtu_clk = clk_get(dev, NULL);
+-	if (IS_ERR(mtu_clk)) {
+-		ret = PTR_ERR(mtu_clk);
+-		dev_err(dev, "clock not found: %d\n", ret);
+-		return ret;
+-	}
 -
+-	ret = clk_enable(mtu_clk);
+-	if (ret < 0) {
+-		dev_err(dev, "clock failed to enable: %d\n", ret);
+-		clk_put(mtu_clk);
+-		return ret;
+-	}
 -
--Links
--^^^^^
+-	rate = clk_get_rate(mtu_clk);
+-	if (rate > 32000000) {
+-		rate /= 16;
+-		clk_prescale = MTU_CRn_PRESCALE_16;
+-	} else {
+-		clk_prescale = MTU_CRn_PRESCALE_1;
+-	}
 -
--  * http://virt2real.com/
--  * http://wiki.virt2real.ru/
--  * https://github.com/virt2real
-diff --git a/Documentation/boards/digic.rst b/Documentation/boards/digic.rst
+-	nmdk_cycle = (rate + 1000 / 2) / 1000;
+-
+-	/* Save global pointer to mtu, used by functions above */
+-	iores = dev_request_mem_resource(dev, 0);
+-	if (IS_ERR(iores))
+-		return PTR_ERR(iores);
+-	mtu_base = IOMEM(iores->start);
+-
+-	/* Init the timer and register clocksource */
+-	nmdk_timer_reset();
+-
+-	nmdk_clksrc.mult = clocksource_hz2mult(rate, nmdk_clksrc.shift);
+-
+-	return init_clock(&nmdk_clksrc);
+-}
+-
+-static struct driver nmdk_mtu_driver = {
+-	.name = "nomadik_mtu",
+-	.probe = nmdk_mtu_probe,
+-};
+-
+-coredevice_platform_driver(nmdk_mtu_driver);
+diff --git a/drivers/mtd/nand/raw/Kconfig b/drivers/mtd/nand/raw/Kconfig
+index b6c6e62731..0155b4c573 100644
+--- a/drivers/mtd/nand/raw/Kconfig
++++ b/drivers/mtd/nand/raw/Kconfig
+@@ -149,12 +149,6 @@ config MTD_NAND_ECC_SW_HAMMING_SMC
+ 	  Software ECC according to the Smart Media Specification.
+ 	  The original Linux implementation had byte 0 and 1 swapped.
+ 
+-config MTD_NAND_NOMADIK
+-	tristate "ST Nomadik 8815 NAND support"
+-	depends on ARCH_NOMADIK
+-	help
+-	  Driver for the NAND flash controller on the Nomadik, with ECC.
+-
+ config MTD_NAND_DENALI
+ 	tristate "Support Denali NAND controller"
+ 	depends on HAS_DMA
+diff --git a/drivers/mtd/nand/raw/Makefile b/drivers/mtd/nand/raw/Makefile
+index 38c7cc809d..08057e48c7 100644
+--- a/drivers/mtd/nand/raw/Makefile
++++ b/drivers/mtd/nand/raw/Makefile
+@@ -9,7 +9,6 @@ obj-$(CONFIG_MTD_RAW_NAND)		+= nand_micron.o nand_samsung.o nand_toshiba.o
+ obj-$(CONFIG_MTD_RAW_NAND)		+= nand_jedec.o
+ obj-$(CONFIG_MTD_RAW_NAND)		+= nand_bbt.o
+ 
+-obj-$(CONFIG_MTD_NAND_NOMADIK)		+= nomadik_nand.o
+ obj-$(CONFIG_NAND_IMX)			+= mxc_nand.o
+ obj-$(CONFIG_NAND_OMAP_GPMC)		+= nand_omap_gpmc.o nand_omap_bch_decoder.o
+ obj-$(CONFIG_MTD_NAND_OMAP_ELM)		+= omap_elm.o
+diff --git a/drivers/mtd/nand/raw/nomadik_nand.c b/drivers/mtd/nand/raw/nomadik_nand.c
 deleted file mode 100644
-index e2c49b6514..0000000000
---- a/Documentation/boards/digic.rst
+index 1be3021e99..0000000000
+--- a/drivers/mtd/nand/raw/nomadik_nand.c
 +++ /dev/null
-@@ -1,16 +0,0 @@
--Canon DIGIC
--===========
+@@ -1,238 +0,0 @@
+-// SPDX-License-Identifier: GPL-2.0-or-later
+-/*
+- *  drivers/mtd/nand/nomadik_nand.c
+- *
+- *  Overview:
+- *  	Driver for on-board NAND flash on Nomadik Platforms
+- *
+- * Copyright (C) 2007 STMicroelectronics Pvt. Ltd.
+- * Author: Sachin Verma <sachin.verma@st.com>
+- *
+- * Copyright (C) 2009 Alessandro Rubini
+- *
+- */
 -
--Canon PowerShot A1100 IS
--------------------------
+-#include <common.h>
+-#include <driver.h>
+-#include <malloc.h>
+-#include <init.h>
 -
--Running barebox on QEMU
--^^^^^^^^^^^^^^^^^^^^^^^
+-#include <linux/err.h>
+-#include <linux/types.h>
+-#include <linux/mtd/mtd.h>
+-#include <linux/mtd/nand.h>
+-#include <linux/mtd/rawnand.h>
 -
--QEMU supports Canon A1100 camera emulation since version 2.0.
+-#include <io.h>
+-#include <mach/nomadik/nand.h>
+-#include <mach/nomadik/fsmc.h>
 -
--Usage::
+-#include <errno.h>
 -
--  $ qemu-system-arm -M canon-a1100 \
--      -nographic -monitor null -serial stdio \
--      -bios barebox.canon-a1100.bin
-diff --git a/Documentation/boards/kvx/kalray-k200.rst b/Documentation/boards/kvx/kalray-k200.rst
-deleted file mode 100644
-index 2757d7649b..0000000000
---- a/Documentation/boards/kvx/kalray-k200.rst
-+++ /dev/null
-@@ -1,11 +0,0 @@
--Kalray K200
--===========
+-struct nomadik_nand_host {
+-	struct nand_chip	nand;
+-	void __iomem *cmd_va;
+-	void __iomem *addr_va;
+-	struct nand_bbt_descr *bbt_desc;
+-};
 -
--This board is based on an MPPA3-80 SoC. The board is shipped with:
+-static inline int parity(int b) /* uses low 8 bits: returns 0 or all-1 */
+-{
+-	b = b ^ (b >> 4);
+-	b = b ^ (b >> 2);
+-	return (b ^ (b >> 1)) & 1
+-		? ~0 : 0;
+-}
 -
--  - 128MiB NOR flash Memory
--  - 8GiB DDR4 SDRAM
--  - 2 x 100G Ethernet controllers supporting 8 x 1G, 10 and 25G
--  - PCIe GEN4 X16 port
+-/*
+- * This is the ECC routine used in hardware, according to the manual.
+- * HW claims to make the calculation but not the correction. However,
+- * I haven't managed to get the desired data out of it; so do it in sw.
+- * There is problably some errata involved, but currently miss the info.
+- */
+-static int nomadik_ecc512_calc(struct nand_chip *nand, const u_char *data,
+-			u_char *ecc)
+-{
+-	int gpar = 0;
+-	int i, val, par;
+-	int pbits = 0;		/* P8, P16, ... P2048 */
+-	int pprime = 0;		/* P8', P16', ... P2048' */
+-	int lowbits;		/* P1, P2, P4 and primes */
 -
--See https://www.kalrayinc.com/portfolio/boards/ for more information.
-diff --git a/Documentation/boards/uemd.rst b/Documentation/boards/uemd.rst
-deleted file mode 100644
-index 5f94e3d225..0000000000
---- a/Documentation/boards/uemd.rst
-+++ /dev/null
-@@ -1,40 +0,0 @@
--UEMD
--====
+-	for (i = 0; i < 512; i++) {
+-		par = parity((val = data[i]));
+-		gpar ^= val;
+-		pbits ^= (i & par);
+-	}
+-	/*
+-	 * Ok, now gpar is global parity (xor of all bytes)
+-	 * pbits are all the parity bits (non-prime ones)
+-	 */
+-	par = parity(gpar);
+-	pprime = pbits ^ par;
+-	/* Put low bits in the right position for ecc[2] (bits 7..2) */
+-	lowbits = 0
+-		| (parity(gpar & 0xf0) & 0x80)	/* P4  */
+-		| (parity(gpar & 0x0f) & 0x40)	/* P4' */
+-		| (parity(gpar & 0xcc) & 0x20)	/* P2  */
+-		| (parity(gpar & 0x33) & 0x10)	/* P2' */
+-		| (parity(gpar & 0xaa) & 0x08)	/* P1  */
+-		| (parity(gpar & 0x55) & 0x04);	/* P1' */
 -
--MB 77.07
----------
+-	ecc[2] = ~(lowbits | ((pbits & 0x100) >> 7) | ((pprime & 0x100) >> 8));
+-	/* now intermix bits for ecc[1] (P1024..P128') and ecc[0] (P64..P8') */
+-	ecc[1] = ~(    (pbits & 0x80) >> 0  | ((pprime & 0x80) >> 1)
+-		    | ((pbits & 0x40) >> 1) | ((pprime & 0x40) >> 2)
+-		    | ((pbits & 0x20) >> 2) | ((pprime & 0x20) >> 3)
+-		    | ((pbits & 0x10) >> 3) | ((pprime & 0x10) >> 4));
 -
--MB 77.07 board uses MBOOT as bootloader.
--MBOOT is a U-Boot clone with reduced functionality.
--See https://github.com/RC-MODULE/mboot for details.
+-	ecc[0] = ~(    (pbits & 0x8) << 4  | ((pprime & 0x8) << 3)
+-		    | ((pbits & 0x4) << 3) | ((pprime & 0x4) << 2)
+-		    | ((pbits & 0x2) << 2) | ((pprime & 0x2) << 1)
+-		    | ((pbits & 0x1) << 1) | ((pprime & 0x1) << 0));
+-	return 0;
+-}
 -
--Running barebox
--^^^^^^^^^^^^^^^
+-static int nomadik_ecc512_correct(struct nand_chip *chip, uint8_t *dat,
+-				uint8_t *r_ecc, uint8_t *c_ecc)
+-{
+-	uint32_t r, c, d, diff; /*read, calculated, xor of them */
 -
--  1. Connect to the board's UART (38400 8N1);
+-	if (!memcmp(r_ecc, c_ecc, chip->ecc.bytes))
+-		return 0;
 -
--  2. Turn board's power on;
+-	/* Reorder the bytes into ascending-order 24 bits -- see manual */
+-	r = r_ecc[2] << 22 | r_ecc[1] << 14 | r_ecc[0] << 6 | r_ecc[2] >> 2;
+-	c = c_ecc[2] << 22 | c_ecc[1] << 14 | c_ecc[0] << 6 | c_ecc[2] >> 2;
+-	diff = (r ^ c) & ((1 << 24) - 1); /* use 24 bits only */
 -
--  3. Wait for the ``Hit any key (in 2 sec) to skip autoload...`` prompt and press the space key;
+-	/* If 12 bits are different, one per pair, it's correctable */
+-	if (((diff | (diff>>1)) & 0x555555) == 0x555555) {
+-		int bit = ((diff & 2) >> 1)
+-			| ((diff & 0x8) >> 2) | ((diff & 0x20) >> 3);
+-		int byte;
 -
--  4. Compile ``zbarebox.bin`` image and upload it to the board via tftp
+-		d = diff >> 6; /* remove bit-order info */
+-		byte =  ((d & 2) >> 1)
+-			| ((d & 0x8) >> 2) | ((d & 0x20) >> 3)
+-			| ((d & 0x80) >> 4) | ((d & 0x200) >> 5)
+-			| ((d & 0x800) >> 6) | ((d & 0x2000) >> 7)
+-			| ((d & 0x8000) >> 8) | ((d & 0x20000) >> 9);
+-		/* correct the single bit */
+-		dat[byte] ^= 1 << bit;
+-		return 0;
+-	}
+-	/* If 1 bit only differs, it's one bit error in ECC, ignore */
+-	if ((diff ^ (1 << (ffs(diff) - 1))) == 0)
+-		return 0;
+-	/* Otherwise, uncorrectable */
+-	return -1;
+-}
 -
--.. code-block:: none
+-static struct nand_ecclayout nomadik_ecc_layout = {
+-	.eccbytes = 3 * 4,
+-	.eccpos = { /* each subpage has 16 bytes: pos 2,3,4 hosts ECC */
+-		0x02, 0x03, 0x04,
+-		0x12, 0x13, 0x14,
+-		0x22, 0x23, 0x24,
+-		0x32, 0x33, 0x34},
+-	/* let's keep bytes 5,6,7 for us, just in case we change ECC algo */
+-	.oobfree = { {0x08, 0x08}, {0x18, 0x08}, {0x28, 0x08}, {0x38, 0x08} },
+-};
 -
--  MBOOT # tftpboot zbarebox.bin
--  greth: greth_halt
--  TFTP Using GRETH_10/100 device
--  TFTP params: server 192.168.0.1 our_ip 192.168.0.7
--  TFTP params: filename 'zbarebox.bin' load_address 0x40100000
--  TFTP Loading: ################
--  TFTP done
+-static void nomadik_ecc_control(struct nand_chip *nand, int mode)
+-{
+-	/* No need to enable hw ecc, it's on by default */
+-}
 -
--..
+-static void nomadik_cmd_ctrl(struct nand_chip *nand, int cmd, unsigned int ctrl)
+-{
+-	struct nomadik_nand_host *host = nand->priv;
 -
--  5. Run barebox
+-	if (cmd == NAND_CMD_NONE)
+-		return;
 -
--.. code-block:: none
+-	if (ctrl & NAND_CLE)
+-		writeb(cmd, host->cmd_va);
+-	else
+-		writeb(cmd, host->addr_va);
+-}
 -
--  MBOOT # go 0x40100000
+-static int nomadik_nand_probe(struct device *dev)
+-{
+-	struct nomadik_nand_platform_data *pdata = dev->platform_data;
+-	struct nomadik_nand_host *host;
+-	struct mtd_info *mtd;
+-	struct nand_chip *nand;
+-	int ret = 0;
 -
--..
+-	/* Allocate memory for the device structure (and zero it) */
+-	host = kzalloc(sizeof(struct nomadik_nand_host), GFP_KERNEL);
+-	if (!host) {
+-		dev_err(dev, "Failed to allocate device structure.\n");
+-		return -ENOMEM;
+-	}
+-
+-	/* Call the client's init function, if any */
+-	if (pdata->init && (ret = pdata->init()) < 0) {
+-		dev_err(dev, "Init function failed\n");
+-		goto err;
+-	}
+-
+-	host->cmd_va = dev_request_mem_region_by_name(dev, "nand_cmd");
+-	if (IS_ERR(host->cmd_va))
+-		return PTR_ERR(host->cmd_va);
+-	host->addr_va = dev_request_mem_region_by_name(dev, "nand_addr");
+-	if (IS_ERR(host->addr_va))
+-		return PTR_ERR(host->addr_va);
+-
+-	/* Link all private pointers */
+-	nand = &host->nand;
+-	mtd = nand_to_mtd(nand);
+-	nand->priv = host;
+-	mtd->dev.parent = dev;
+-
+-	nand->legacy.IO_ADDR_W = nand->legacy.IO_ADDR_R =
+-		dev_request_mem_region_by_name(dev, "nand_data");
+-	if (IS_ERR(nand->legacy.IO_ADDR_W))
+-		return PTR_ERR(nand->legacy.IO_ADDR_W);
+-	nand->legacy.cmd_ctrl = nomadik_cmd_ctrl;
+-
+-	nand->ecc.engine_type = NAND_ECC_ENGINE_TYPE_ON_HOST;
+-	mtd_set_ecclayout(mtd, &nomadik_ecc_layout);
+-	nand->ecc.calculate = nomadik_ecc512_calc;
+-	nand->ecc.correct = nomadik_ecc512_correct;
+-	nand->ecc.hwctl = nomadik_ecc_control;
+-	nand->ecc.size = 512;
+-	nand->ecc.bytes = 3;
+-	nand->ecc.strength = 1;
+-
+-	nand->options = pdata->options;
+-
+-	/*
+-	 * Scan to find existance of the device
+-	 */
+-	if (nand_scan(nand, 1)) {
+-		ret = -ENXIO;
+-		goto err;
+-	}
+-
+-	pr_info("Registering %s as whole device\n", mtd->name);
+-	add_mtd_nand_device(mtd, "nand");
+-
+-	return 0;
+-
+-err:
+-	kfree(host);
+-	return ret;
+-}
+-
+-static struct driver nomadik_nand_driver = {
+-	.probe = nomadik_nand_probe,
+-	.name = "nomadik_nand",
+-};
+-device_platform_driver(nomadik_nand_driver);
+-
+-MODULE_LICENSE("GPL");
+-MODULE_AUTHOR("ST Microelectronics (sachin.verma@st.com)");
+-MODULE_DESCRIPTION("NAND driver for Nomadik Platform");
 
 
