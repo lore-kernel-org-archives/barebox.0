@@ -1,125 +1,124 @@
-Delivery-date: Tue, 15 Dec 2026 16:25:52 +0100
-Received: from mx1.white.stw.pengutronix.de ([2a0a:edc0:0:b01:1d::107])
+Delivery-date: Tue, 15 Dec 2026 16:32:11 +0100
+Received: from mx1.white.stw.pengutronix.de ([185.203.200.13])
 	by lore.white.stw.pengutronix.de with esmtps  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.96)
 	(envelope-from <barebox-bounces+lore=pengutronix.de@lists.infradead.org>)
-	id 1xdUPY-002Fwq-2l
+	id 1xdUVf-002G0c-0g
 	for lore@lore.pengutronix.de;
-	Tue, 15 Dec 2026 16:25:52 +0100
+	Tue, 15 Dec 2026 16:32:11 +0100
 Received: from bombadil.infradead.org (bombadil.infradead.org [IPv6:2607:7c80:54:3::133])
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPS id 4E55A205C5C
-	for <lore@pengutronix.de>; Tue, 15 Dec 2026 16:25:48 +0100 (CET)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPS id A06A2205A9A
+	for <lore@pengutronix.de>; Tue, 15 Dec 2026 16:32:06 +0100 (CET)
 Authentication-Results: mx1.white.stw.pengutronix.de;
-	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=5C5QVsZv;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b="GfO/w/gS";
+	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=Thu9cjQA;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=NX8PhKin;
 	dmarc=pass (policy=none) header.from=gmail.com;
 	spf=pass (mx1.white.stw.pengutronix.de: domain of "barebox-bounces+lore=pengutronix.de@lists.infradead.org" designates 2607:7c80:54:3::133 as permitted sender) smtp.mailfrom="barebox-bounces+lore=pengutronix.de@lists.infradead.org"
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797348348;
+	s=20260414; t=1797348726;
 	h=from:from:sender:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:list-id:list-help:
 	 list-unsubscribe:list-subscribe:list-post:dkim-signature;
-	bh=FFEo0k2Khsdw35Yb/g9oJOsPznXbu2pR4L+VhvmtSW8=;
-	b=H6Hhmw100awHp3D29Brnphra9l3G3Vs4E3Ows0s38ZZFVRTG0Htp/gIu6MBPzBdKI8mYTv
-	R3pj1XBuTy7J/Ms/PUQ3Dygc1Hdz/ureGPWgdGwRgl4Z97P5DsUqu73K2iNKhX4znEvuI7
-	+eEpsqB8gCPim2FqbZLVMo4cWr5yVG/GzKGZ/DoDNg34ACp1HN80y2LX7XUqnyV2XXfEan
-	flCmYGfKrCrBClMFdo8EhDfqiEpPidrMtXQhpwlnjKGDOmtY/sSmto1Rzceu6pdj6DoFz7
-	mzmXmRO1GuzGw13gxRunW2uCW3DHI6KYV1ksdZA8K4a9AnqbxR329WlXBlCftw==
+	bh=ZPSa6eLmkWcsvtGvQTtwuOWOnWiMEmdJfFPbZ6U/O40=;
+	b=Ixo/6LQoDSljjrFF9VRiFextgcPtV8Of6A7xr3He8PjWasLRaZBKVL/gG5MmNw+VWo5ri2
+	8RB3okLmwRxFFU4U8KWROG1fxsjVnojqnCv7JdU5pLN/l8VWmXtlb88hwL6CHlXl3muu50
+	0823VGlcczQjC+VpArehm+jgI+GnnhkxGW4er7p+QW//xrZZeZgrLlhpC4oPiQh0fD219l
+	/KWzD1bOmFxdiatn7fkBIZM0pTzy36oxRjwLUCZWE8L9nJYSAodS6RSPF8LoyrwPi/VMoq
+	Gkhz+c7diVKPOYbepj4PdDEgMiWX6Bh2Sfkq3+K46GXN4Ahx9UqeGQ3PidMyrQ==
 ARC-Authentication-Results: i=1;
 	mx1.white.stw.pengutronix.de;
-	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=5C5QVsZv;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b="GfO/w/gS";
+	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=Thu9cjQA;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=NX8PhKin;
 	dmarc=pass (policy=none) header.from=gmail.com;
 	spf=pass (mx1.white.stw.pengutronix.de: domain of "barebox-bounces+lore=pengutronix.de@lists.infradead.org" designates 2607:7c80:54:3::133 as permitted sender) smtp.mailfrom="barebox-bounces+lore=pengutronix.de@lists.infradead.org"
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797348348; a=rsa-sha256;
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797348726; a=rsa-sha256;
 	cv=none;
-	b=SCb3inp4jzppj2X82SWAiz+Ela7oS7YYyQRji3xFxetkGvG5O79WCvGXiaFav1dhS1/X51
-	gmd4v2D5c8ISz6GcJ8HO2NdnJgIM7pPjP4PepgAoX9MafI8MS3GyzoKbV26GBO1IEJrjVV
-	J7TMwPOeE0aFvBLuPPBAnXRP5XciUJUlzZ8j0G/NFMZCjDCHVuls+I/iDquG5BBBAlcNKC
-	UzNloz/Lhx6AmWrQEVV2fZkecx1E604+OWyXyMQNCTwfzHBopQ4VQS2bboCKppz/v+57RW
-	JKsM2yWzYnGKAz3pCeI/xFpBTOZYK40lEidMYZtME7j8/X8dTPXvExEV9Rq0JQ==
+	b=ghlvW7gdCv/MsMFZ9c42rChZQB40+M5rDmvBMpSHTXGGxSjw+wESrzLSLaMuyXi7GrTDh0
+	9NkyRou8fS5JnLEL+2X2C7gq4zWR4/iHz4S8h9/gmC1NXNriaSXp5WDFsxHFIBaygxgPPE
+	PKwLGny6ZEXQxYsiT5gFOT1QeKz8V6yrbvpn/1NgmqZ0uQyYSsuX2jkh1pPzbTlz9Haf25
+	C4znn9AkolMOtGsJg0crL3RWz9KQLS0D1tq7h06EpaKelwBhiLsUOc8lq5m9z54V9M+FLh
+	LZuBoZhJ5Sy3QTQ9GmCaPUKF4gj7uLOYoJwXpOwVZGD0l6Q1RCMpTanC93LD2w==
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=FFEo0k2Khsdw35Yb/g9oJOsPznXbu2pR4L+VhvmtSW8=; b=5C5QVsZvN/JLcS
-	oKCU+M7cIKSvMaNJ9Pc9OX6PsBQgdtkX9+Br+TiN3U81MBjJcmBFmoHh+P5SY612kSv6gPPIXXlCa
-	6xH0ggh2wwbVdPmfqYYh070Y4dEyNbgw0CUSQxkuwn/md9tuEr32Ozu6pTduBhktIRvPP8IEq6tet
-	ABxs0ol3CcQ0+zuImyzvO6Q7k9GhFWOB5JZeRiV9fGnX3OoTklatFgeh2gVa5j/Ul4d4ocOPnsMWS
-	uP/fMHIoSlxhuIo6HmeD2db1KFILG4NgZYlWjOI7EG2Lt58yTa4uQfkWagV2iZ5U5u3ZfYlqoFGs8
-	1wzPUjYqceOUL7+Yz/YQ==;
+	List-Owner; bh=ZPSa6eLmkWcsvtGvQTtwuOWOnWiMEmdJfFPbZ6U/O40=; b=Thu9cjQAGsA33c
+	H3G3fF6HmM89IyRAnKttFA/S04qWNQDPw/2eVWYuhpwuNl4yJ1KZ0tZCZ7VUEn3/CJvgdDR+YdjQ4
+	jccSnRTx+p5DlubzOHNqOSte+n7hXU/4KYuScojQdRXUUO5afwK5l5SeF95S9twa/sNL1BeLb5HLT
+	DY6Er+1RWRA0mpdpT8L1ZvcuBi+PQXOtq/2RO06KSfUGcG4WXKqT38yt94uGsY8R8/pkh57fhJ86f
+	XZJ7N+VtszKDFuOG//CFtblawM7AyNRwV8UOc4cYMCfY6B3BE3tPn/3TaB/sdJC48y8wLV00YTYa/
+	srfi6UNhzo346BU9LzLg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdTFH-0000000An7p-2tBe;
-	Tue, 15 Dec 2026 14:11:11 +0000
-Received: from mail-lj1-x234.google.com ([2a00:1450:4864:20::234])
+	id 1xdTEz-0000000AmqE-3gky;
+	Tue, 15 Dec 2026 14:10:53 +0000
+Received: from mail-lj1-x232.google.com ([2a00:1450:4864:20::232])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdTF3-0000000AmsN-0U5X
+	id 1xdTEw-0000000Amk8-2T1q
 	for barebox@lists.infradead.org;
-	Tue, 15 Dec 2026 14:10:59 +0000
-Received: by mail-lj1-x234.google.com with SMTP id 38308e7fff4ca-3b02ef6d3fbso7645391fa.3
-        for <barebox@lists.infradead.org>; Tue, 15 Dec 2026 06:10:56 -0800 (PST)
+	Tue, 15 Dec 2026 14:10:52 +0000
+Received: by mail-lj1-x232.google.com with SMTP id 38308e7fff4ca-3b0310a1be0so8592431fa.0
+        for <barebox@lists.infradead.org>; Tue, 15 Dec 2026 06:10:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797343855; x=1797948655; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1797343848; x=1797948648; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=FFEo0k2Khsdw35Yb/g9oJOsPznXbu2pR4L+VhvmtSW8=;
-        b=GfO/w/gSpJgqaYi/q78OqERYUsRvSlvdkLTgG+uZM0QJkrWmkF69BxHjwOtgEpzr4G
-         uejLnxtFCWjG4LgBuTFVo7hUxM9Ga4I+Qovm4ArQbdgw7T9I+DQ2EEiORQk3ONPepQNg
-         YMEvbysH319SoQyTNWGwtXIUfCWUnw7WN42HOcIVHwCrNQhX57mTJNVHiOy659kubvno
-         0D8OnAfz/+KOaIyyDMBm9OoDVum0U6qJXKvY4K2nZ4TS9PJCeQlhEBo03lCXPpDRyKa7
-         sb1TBW+wo+wn7MGjwd0olM6Sy3LrI3f3ql/YaJmOas3a/mNzr4bfbJETtG/VVHMd0wtG
-         Z2YA==
+        bh=ZPSa6eLmkWcsvtGvQTtwuOWOnWiMEmdJfFPbZ6U/O40=;
+        b=NX8PhKin6ff8CDyLGcgaMhWZjIulwOMel8JDD56Parxiho+hyQ7OduxTOGV24mBJd8
+         ZK2yo0Mf5ZBRwsxSAdaQHk+yDkigWNtqCGJWuW4H1DIEYeYfD++oIKEFbiVYZWB0v6cJ
+         UvrqGoyRIFvwxVQPF98T98zcacc11BrANwOmDRLfkszjR7J8wK7HI0jE/UfVRbUm0lDX
+         CTaGn4PyFGtKHz0VdK/ehvsbkK4oyO57ZdbCqN7TWr+VHgzFkCEwTYdbcY4Ax1DoeMcT
+         5cGXwhxTORmSl+MlE6njlv2WXdEsgDqSOXIEf42eq5aTWbRcsI7W6TEea7PcAFTMvrIl
+         htNw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797343855; x=1797948655;
+        d=1e100.net; s=20260707; t=1797343848; x=1797948648;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=FFEo0k2Khsdw35Yb/g9oJOsPznXbu2pR4L+VhvmtSW8=;
-        b=BEhw+uTuKCxAz9Z3SPfa8zHHyx8zPb3aFQEcpE1/MllmqwBlCBIZgNcuP101cs/2En
-         aKPVe5sz3myCYQKDrBMDq4KSTGUS3iZX+oFwiSVAcol5g2mEsdLuCpoCqp9G3fzRJq/l
-         tuNR1RVXA2RNcq/Fmp6MAU7w32GBS0NumnZDC1BE+pg4vhhnz8hA+11EStqND6QczAg1
-         08YEj8YzUmqTWVjSuPHvXl834gvduh+iWml9PdNpnPNNP9Gx706sOzqX/UCYIddhsTU+
-         qIzgPsDJdnS+yIIY2mEc840rOTxtvEH5Ji1rYTEpWOA/ydNdFgGG0ddwoNHLvJn3ZQKm
-         7WLg==
-X-Gm-Message-State: AB4q+uG+LVAK1ymZp2/yQuwmbZrEEy1Tjh70d6oSDOUpd+CZWB+IXuQ6
-	IPh3PBnfj6hS+4v6JAnD9Q8XbHsQjV0pkeXrApBnWtx1F948h4kCVPE+3uOeHfEq
-X-Gm-Gg: AZFdTZdahNOvyI7XnXo3IeDMIVBHQFrsfn+48cl4jL7QI0VW5kvLJSpLawAw31xiMj1
-	LsUm0Tudk9JxOR3tTy137ljXzBGlLekryKdjge4jDBZgpjEnPglUuv6+y25Vf4SihW2pJ2/nksT
-	DLriUve6jYsSSxeqOeD3Mtafsq+Ro9jS8aqCbvXjk5VXnxo28seatd5UxO9u7/0IIzg+d4yRcMB
-	yu7iuDnQacnmRE3lPXdzSidQccMn7afoi5ZKJNYPRHGnrVOpxn2AfPiW7uNKkMqtwrA+SPY0IR+
-	hvsoPyizkFEAx1iA0C71Dpw3jHrwH7ykyibfoxMHtU6ZMaqjsC2P8puK5lc6er5cF4pwwe+/11i
-	5VFsBCetleOJYh+TAb8q96Kv4bHGCMlNwv/zNhIBm0PBfqdu4432BjVKeL9I3dbewX2kw/K/H+6
-	ZgYChDzIlVaj+N4DQ8MJpT4CDyLcOhCThoKT9FeIPcp5R//V4cUB0sT5KubGi0vNAv+hgnWKtij
-	fnJMaJRTDrNovtSJ6f0f9F8ePHJpS9/kO+yshr05z0arFUH20Yg29lzyp5x0mGQ+j+kEnB7HJ1F
-	J4MWHX7pzFXjbE28xr5lVh4CwtQ95OG9phDcNTdAGVNy3wkhVwFZ8WOCn7GLUfXyZmJxtBwmyDv
-	RCwb3CNRCNopV9bY=
-X-Received: by 2002:a05:651c:3137:b0:3b0:3528:b613 with SMTP id 38308e7fff4ca-3b4c19bb979mr23511381fa.7.1797343854741;
-        Tue, 15 Dec 2026 06:10:54 -0800 (PST)
+        bh=ZPSa6eLmkWcsvtGvQTtwuOWOnWiMEmdJfFPbZ6U/O40=;
+        b=lkkBL+czX3cRVc0tOmDJWbutf0PQD/V5w9ytKlIEpH0I84IMNqHy5XYoHzuPe1myFF
+         M5jUuLT5J2NXFz2fuh+Q1iarZyMfc0CoGOJYd5C+QFN+OVLw/UJOHgies12Pw1OQj9EC
+         aHjKEfvwjBo+YfHYTqLbxwGjF9MuG5KXcOVDW4AbKZVB+WWq7hDwB6CbqIaIJZ/F41N3
+         SBg7mvMUSUgY42DR7QWYHQJugSHkX0Aw6kydSY3Sgm8UM4/5pSisgfA/w+USvhm73Sm5
+         1UuZlEqctYds5gsHCMzwF0ChPD3JHYwQEeKuNBvQpQPdxdPo/tNRjJ+H/Ur6dRw7nbsZ
+         xKYA==
+X-Gm-Message-State: AB4q+uH0JM1ZQIORHzi7u/w2pOoGPFFInBmgNBbMw/6r90xljN2DBvCR
+	/M72wtCvtLJsOrrZZ9Ci1qoCuBetBvx/2RysCbd1RDBLciL3QX7H7tgAQdd7mi/V
+X-Gm-Gg: AZFdTZdNPS4pCuoK1lTFBHEW/LQ2MI4RbivjS735XtMR8OETSIA4XVvgQJ4klXmSZ8S
+	fwibcMovbkgrOQBikIKtIDJWCNumWRgbKKlFBouEoRn7xqEPwReOybxXPjEdUkHU3ILbDDC2tYG
+	KXImxqp5JB+5/Sq1Op/qkiabvWNYzhA9Jqwskj7Gxtb9p6g8JfOAi3LVqn7FSCJOSBvoZypukE0
+	5M+IgPUPs8dZTsEws/uICTDfBhR7pvS4PoL0J/7yUSJMaBFBOfIO7lPm0AjHlvkm00i4U142c9Q
+	b0oHW4CWCH4JBHUMaySFr/tIKmp43f518grNNS/GeowNP6qHcQYQPR6l026LVd4X4ARc/PzONYQ
+	vvx0xvSQUwoMW3QhpaSwhnjUlah0UKVPKJKJlBVkAGEAaxKRQ9sFHK6nPprwyE+HSLalbkHZUfi
+	gX+WTrkp29/LApbEB0pP2GAK+RVESlB0CP3UGhBc3/nF99EZVxsdwqZlD5o/l7PLutO2nTy6JYz
+	HpUOBhtmt2tBg2thiClRcOMNRhJiVM+L349OmkA0+/du2gW/NixaWeRmDqneo4BZtLm1gzp/3jU
+	x5mbhREVx3TIkLgT6LlgGB8yoonPyQtpkaUOVwuomv+0gzdaTq1ySL0Uh3KmaN9z6jzTGPQWM1M
+	jKnuiP2X4YnM2rPk=
+X-Received: by 2002:a05:651c:1585:b0:3b0:48c1:f4cc with SMTP id 38308e7fff4ca-3b877cb5a71mr8513371fa.29.1797343848086;
+        Tue, 15 Dec 2026 06:10:48 -0800 (PST)
 Received: from gentoo ([95.161.223.236])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b8d9d7db71sm4601801fa.9.2026.12.15.06.10.53
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b8d9d7db71sm4601801fa.9.2026.12.15.06.10.47
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 06:10:54 -0800 (PST)
+        Tue, 15 Dec 2026 06:10:47 -0800 (PST)
 From: Alexander Shiyan <eagle.alexander923@gmail.com>
 To: barebox@lists.infradead.org
 Cc: Alexander Shiyan <eagle.alexander923@gmail.com>
-Subject: [PATCH 12/17] ARM: rockchip: drop the unreachable RK3399 debug UART option
-Date: Tue, 15 Dec 2026 17:10:31 +0300
-Message-ID: <20261215141036.2225194-13-eagle.alexander923@gmail.com>
+Subject: [PATCH 06/17] usb: musb: drop conditions on removed architecture symbols
+Date: Tue, 15 Dec 2026 17:10:25 +0300
+Message-ID: <20261215141036.2225194-7-eagle.alexander923@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261215141036.2225194-1-eagle.alexander923@gmail.com>
 References: <20261215141036.2225194-1-eagle.alexander923@gmail.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261215_061057_179239_188C3020 
-X-CRM114-Status: UNSURE (   9.57  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261215_061050_655837_9AA14A05 
+X-CRM114-Status: GOOD (  11.91  )
 X-Spam-Score: -1.9 (-)
 X-Spam-Report: Spam detection software, running on the system "bombadil.infradead.org",
  has NOT identified this incoming email as spam.  The original
@@ -127,9 +126,9 @@ X-Spam-Report: Spam detection software, running on the system "bombadil.infradea
  similar future email.  If you have any questions, see
  the administrator of that system for details.
  
- Content preview:  RK3399 support was removed in 045dc2101a ("ARM: rockchip:
-   Remove support for RK3399"), so ARCH_RK3399 no longer exists and DEBUG_ROCKCHIP_RK3399_UART
-    can never be enabled. Remove the option, its entry [...] 
+ Content preview:  The flat register access selection and a leftover "#if 1"
+   in the host code still refer to CONFIG_ARCH_DAVINCI and CONFIG_SOC_OMAP2430/3430.
+    None of these symbols exist anymore, so the conditions are r [...] 
  
  Content analysis details:   (-1.9 points, 5.0 required)
  
@@ -143,12 +142,12 @@ X-Spam-Report: Spam detection software, running on the system "bombadil.infradea
   0.1 DKIM_SIGNED            Message has a DKIM or DK signature, not necessarily valid
  -0.1 DKIM_VALID_AU          Message has a valid DKIM or DK signature from author's
                              domain
- -1.9 BAYES_00               BODY: Bayes spam probability is 0 to 1%
-                             [score: 0.0000]
  -0.0 RCVD_IN_DNSWL_NONE     RBL: Sender listed at https://www.dnswl.org/, no
                              trust
-                             [2a00:1450:4864:20:0:0:0:234 listed in]
+                             [2a00:1450:4864:20:0:0:0:232 listed in]
                              [list.dnswl.org]
+ -1.9 BAYES_00               BODY: Bayes spam probability is 0 to 1%
+                             [score: 0.0000]
   0.2 FREEMAIL_ENVFROM_END_DIGIT Envelope-from freemail username ends in
                              digit
                              [eagle.alexander923(at)gmail.com]
@@ -167,7 +166,7 @@ List-Help: <mailto:barebox-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/barebox>,
  <mailto:barebox-request@lists.infradead.org?subject=subscribe>
 Sender: "barebox" <barebox-bounces@lists.infradead.org>
-X-Rspamd-Queue-Id: 4E55A205C5C
+X-Rspamd-Queue-Id: A06A2205A9A
 X-Rspamd-Server: mx1
 X-Spamd-Result: default: False [-11.41 / 15.00];
 	KNOWN_LIST_ID(-5.00)[barebox.lists.infradead.org];
@@ -183,7 +182,7 @@ X-Spamd-Result: default: False [-11.41 / 15.00];
 	MIME_GOOD(-0.10)[text/plain];
 	HAS_LIST_UNSUB(-0.01)[];
 	RCVD_COUNT_THREE(0.00)[4];
-	ARC_SIGNED(0.00)[pengutronix.de:s=20260414:i=1];
+	DWL_DNSWL_NONE(0.00)[gmail.com:dkim];
 	RCVD_TLS_LAST(0.00)[];
 	RCPT_COUNT_TWO(0.00)[2];
 	TO_DN_SOME(0.00)[];
@@ -193,7 +192,7 @@ X-Spamd-Result: default: False [-11.41 / 15.00];
 	ARC_NA(0.00)[];
 	MIME_TRACE(0.00)[0:+];
 	DKIM_TRACE(0.00)[lists.infradead.org:+,gmail.com:+];
-	RCVD_IN_DNSWL_NONE(0.00)[2a00:1450:4864:20::234:received];
+	RCVD_IN_DNSWL_NONE(0.00)[2a00:1450:4864:20::232:received];
 	RECEIVED_SPAMHAUS_PBL(0.00)[95.161.223.236:received];
 	MID_RHS_MATCH_FROM(0.00)[];
 	PREVIOUSLY_DELIVERED(0.00)[barebox@lists.infradead.org];
@@ -204,68 +203,58 @@ X-Spamd-Result: default: False [-11.41 / 15.00];
 	RCVD_VIA_SMTP_AUTH(0.00)[];
 	FORGED_RECIPIENTS_MAILLIST(0.00)[];
 	TAGGED_RCPT(0.00)[];
-	DWL_DNSWL_NONE(0.00)[gmail.com:dkim];
+	ARC_SIGNED(0.00)[pengutronix.de:s=20260414:i=1];
 	ASN(0.00)[asn:7247, ipnet:2607:7c80:54::/48, country:US];
 	FORGED_SENDER_MAILLIST(0.00)[]
 X-Rspamd-Action: no action
-X-Stat-Signature: cc3jcka1ptqp8gj7osdugaknnbtgmodk
+X-Stat-Signature: 9u7qmo8grqc7zx7d4qkg7u6gkkk7qwbb
 
-RK3399 support was removed in 045dc2101a ("ARM: rockchip: Remove
-support for RK3399"), so ARCH_RK3399 no longer exists and
-DEBUG_ROCKCHIP_RK3399_UART can never be enabled. Remove the option, its
-entry in the RK3xxx port prompt and the matching block in the debug_ll
-header.
+The flat register access selection and a leftover "#if 1" in the host
+code still refer to CONFIG_ARCH_DAVINCI and CONFIG_SOC_OMAP2430/3430.
+None of these symbols exist anymore, so the conditions are reduced to
+the remaining ARCH_OMAP4 test and the permanently enabled block is
+unconditional.
+
+No functional change, the preprocessor output stays the same.
 
 Signed-off-by: Alexander Shiyan <eagle.alexander923@gmail.com>
 ---
- common/Kconfig.debug_ll          | 11 +----------
- include/mach/rockchip/debug_ll.h |  5 -----
- 2 files changed, 1 insertion(+), 15 deletions(-)
+ drivers/usb/musb/musb_core.h | 8 ++------
+ drivers/usb/musb/musb_host.c | 2 --
+ 2 files changed, 2 insertions(+), 8 deletions(-)
 
-diff --git a/common/Kconfig.debug_ll b/common/Kconfig.debug_ll
-index bd6fd5208c..a491030699 100644
---- a/common/Kconfig.debug_ll
-+++ b/common/Kconfig.debug_ll
-@@ -257,14 +257,6 @@ config DEBUG_ROCKCHIP_RK3588_UART
- 	  Say Y here if you want kernel low-level debugging support
- 	  on RK3588.
+diff --git a/drivers/usb/musb/musb_core.h b/drivers/usb/musb/musb_core.h
+index d954719161..37966a4ad1 100644
+--- a/drivers/usb/musb/musb_core.h
++++ b/drivers/usb/musb/musb_core.h
+@@ -96,12 +96,8 @@ enum musb_g_ep0_state {
+  * directly with the "flat" model, or after setting up an index register.
+  */
  
--config DEBUG_ROCKCHIP_RK3399_UART
--	bool "RK3399 Debug UART"
--	depends on ARCH_RK3399
--	select DEBUG_ROCKCHIP_UART
--	help
--	  Say Y here if you want kernel low-level debugging support
--	  on RK3399.
--
- config DEBUG_SOCFPGA_UART
- 	bool "SoCFPGA Debug UART"
- 	depends on ARCH_SOCFPGA
-@@ -507,8 +499,7 @@ config DEBUG_ROCKCHIP_UART_PORT
- 				DEBUG_ROCKCHIP_RK3562_UART || \
- 				DEBUG_ROCKCHIP_RK3568_UART || \
- 				DEBUG_ROCKCHIP_RK3576_UART || \
--				DEBUG_ROCKCHIP_RK3588_UART || \
--				DEBUG_ROCKCHIP_RK3399_UART
-+				DEBUG_ROCKCHIP_RK3588_UART
- 	default 2
- 	depends on ARCH_ROCKCHIP
- 	help
-diff --git a/include/mach/rockchip/debug_ll.h b/include/mach/rockchip/debug_ll.h
-index c2392d71e4..afd119db56 100644
---- a/include/mach/rockchip/debug_ll.h
-+++ b/include/mach/rockchip/debug_ll.h
-@@ -45,11 +45,6 @@
- #define RK_DEBUG_UART_CLOCK	24000000
- #define RK_DEBUG_SOC		RK3588
- 
--#elif defined CONFIG_DEBUG_ROCKCHIP_RK3399_UART
--
--#define RK_DEBUG_UART_CLOCK	24000000
--#define RK_DEBUG_SOC		RK3399
--
+-#if defined(CONFIG_ARCH_DAVINCI) || defined(CONFIG_SOC_OMAP2430) \
+-		|| defined(CONFIG_SOC_OMAP3430) \
+-		|| defined(CONFIG_ARCH_OMAP4)
+-/* REVISIT indexed access seemed to
+- * misbehave (on DaVinci) for at least peripheral IN ...
+- */
++#if defined(CONFIG_ARCH_OMAP4)
++/* REVISIT indexed access seemed to misbehave for at least peripheral IN */
+ #define	MUSB_FLAT_REG
  #endif
  
- #define __RK_UART_BASE(soc, num) soc##_UART##num##_BASE
+diff --git a/drivers/usb/musb/musb_host.c b/drivers/usb/musb/musb_host.c
+index 3b5fde42b1..827bc5e6f0 100644
+--- a/drivers/usb/musb/musb_host.c
++++ b/drivers/usb/musb/musb_host.c
+@@ -245,9 +245,7 @@ musb_start_urb(struct musb *musb, int is_in, struct musb_qh *qh)
+ 			qh->frame = urb->start_frame;
+ 			/* enable SOF interrupt so we can count down */
+ 			dev_dbg(musb->controller, "SOF for %d\n", epnum);
+-#if 1 /* ifndef	CONFIG_ARCH_DAVINCI */
+ 			musb_writeb(mbase, MUSB_INTRUSBE, 0xff);
+-#endif
+ 		}
+ 		break;
+ 	default:
 
 
