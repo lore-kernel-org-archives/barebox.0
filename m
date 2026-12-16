@@ -1,153 +1,143 @@
-Delivery-date: Wed, 16 Dec 2026 10:37:39 +0100
+Delivery-date: Wed, 16 Dec 2026 10:43:23 +0100
 Received: from mx1.white.stw.pengutronix.de ([2a0a:edc0:0:b01:1d::107])
 	by lore.white.stw.pengutronix.de with esmtps  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.96)
 	(envelope-from <barebox-bounces+lore=pengutronix.de@lists.infradead.org>)
-	id 1xdlS7-002Vzh-1x
+	id 1xdlXf-002W8H-0R
 	for lore@lore.pengutronix.de;
-	Wed, 16 Dec 2026 10:37:39 +0100
+	Wed, 16 Dec 2026 10:43:23 +0100
 Received: from bombadil.infradead.org (bombadil.infradead.org [IPv6:2607:7c80:54:3::133])
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPS id 06A42201A2A
-	for <lore@pengutronix.de>; Wed, 16 Dec 2026 10:37:39 +0100 (CET)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPS id C9E7A20210F
+	for <lore@pengutronix.de>; Wed, 16 Dec 2026 10:43:21 +0100 (CET)
 Authentication-Results: mx1.white.stw.pengutronix.de;
-	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=i2oroKp0;
-	dkim=pass header.d=pengutronix.de header.s=20260414 header.b=RJnh9hcV;
+	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=Jnux7vuq;
+	dkim=pass header.d=pengutronix.de header.s=20260414 header.b=JrSsuFL0;
 	dmarc=none;
 	arc=pass ("pengutronix.de:s=20260414:i=1");
 	spf=pass (mx1.white.stw.pengutronix.de: domain of "barebox-bounces+lore=pengutronix.de@lists.infradead.org" designates 2607:7c80:54:3::133 as permitted sender) smtp.mailfrom="barebox-bounces+lore=pengutronix.de@lists.infradead.org"
 ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797413859;
+	s=20260414; t=1797414202;
 	h=from:from:sender:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:list-id:list-help:
+	 message-id:message-id:to:to:cc:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:list-id:list-help:
 	 list-unsubscribe:list-subscribe:list-post:dkim-signature;
-	bh=SGj8sBDjUEbCducIjBfiFZmVGWhuqsO1s6LvcgxAXmc=;
-	b=Kwdd9C5trkpKrggtm+PBT1622d1iKZ+mp9qowuSu0sIv+SoNDmmeRd43B1aP+eO/UpHu5N
-	zIjUNZHc4sloyCU6WOxXYtnBcAKPOnUE9K43MjDk+zjEd/DHwcc97n0a3UDsrCU8F4FCAe
-	mMfr82w3S8vWn3RfPv2M3C/pW+CYW05yW5M4Z1sT7ET18lZ9heMmkRSTGCvdu3hUoP4xA7
-	QMCeHp65hTG2PQMCwNEAOibUBoGQXTqBscLkCUxLhqSAv+RST5ioTTj+JfG+JzEjpKkglh
-	UppNzr0E700ns1hitQR+wH0R79XgI6vNZXdAPc3slyFB3bb7olytEypXnWnTIw==
+	bh=tv6LAis7pAJt7xAXEadYIXlS7BuzehjyQJhLNpOQ+Sw=;
+	b=ERjzE9JJA1nd+9cRwEdUBZ1RVnR9dcrLPGYcg2wAEQSWcDCjVV2jJsFSFSRtSrxux1dnnM
+	zSavNpL7rROuUWjjILpsAzmQwGzYYux6EuqvGicdsWmub3Ow4QelRRMoh2zZ2ZDluKMFNX
+	F5UOYxyz4Ce5O6kOyEwFVmu8jZdilL98sg47dLuI84gHyrQUBTzIYdBOq2F68A/X83Lmsj
+	15mSznVBtHDXf0a1uvOZJX9Szx4+Cb6h3WXsaj3wt/cHmKVn1IjYGbmLTlu9virFzygcXe
+	ThLc+jNfLCQlYSyhgdxzSu5i/0o2Sqz+nv1b33ey6720jt6rNrr8E6n8FTWOLQ==
 ARC-Authentication-Results: i=2;
 	mx1.white.stw.pengutronix.de;
-	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=i2oroKp0;
-	dkim=pass header.d=pengutronix.de header.s=20260414 header.b=RJnh9hcV;
+	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=Jnux7vuq;
+	dkim=pass header.d=pengutronix.de header.s=20260414 header.b=JrSsuFL0;
 	dmarc=none;
 	arc=pass ("pengutronix.de:s=20260414:i=1");
 	spf=pass (mx1.white.stw.pengutronix.de: domain of "barebox-bounces+lore=pengutronix.de@lists.infradead.org" designates 2607:7c80:54:3::133 as permitted sender) smtp.mailfrom="barebox-bounces+lore=pengutronix.de@lists.infradead.org"
-ARC-Seal: i=2; s=20260414; d=pengutronix.de; t=1797413859; a=rsa-sha256;
+ARC-Seal: i=2; s=20260414; d=pengutronix.de; t=1797414202; a=rsa-sha256;
 	cv=pass;
-	b=Cpize4pbaLPQ3q55ZzY1YEpgdZl15NReZXwIXWUmmrVgaO+img9ZpTnEdqdTuAZwJ/SX7E
-	jfX2ayeunswZVJLUiQKyZU5QVY4tkhs+5q1eLop4DW6nbheC7J93uwVgzMQZNUTlIHQ2xV
-	ivmEtqEnwxCuSLFzIzNLOVEba8GzaCMqm2jwyuiWDvXKQqlXa/feuV/Vrp5CzfJXXX62wk
-	n02MwpCeLHioFx1q+kaROjqQYg+a1b1fatP6KL0zu8UU1vqxUs3KHeH2plMB8QCFJit3Fd
-	/m32oy07ALb2DPAkdO2Z1jzUPZLL4VwBmEAlxWX+cviLPE3toaSG8LPCU9GonQ==
+	b=MJqf3BlvSq0Dh2QmXuvRCONbx5GDGnqF0qYxC0n6pFhQYqBM5nI8Zp1tWzgNNSbIOAIWig
+	E9vO6bt69huSV6VBtSL5oi0UZHbdYNlswkwIUaDvNqbpUKMakrQJD6LprDyp1dEXVp+3jG
+	ad8HdjBLya/tONyjWwIgsfclvfsWPQKudyJp0p7vY618RwCZzeX08YDbfe8iIvQzT4RsUi
+	iCERTLEfhu3pizsLVVy/xNy59R5bKpCtZBaT9LWXBv5VkjIA0tqYnn5QsWoHynAJxA1pNb
+	842igbD+TxKWhYHLgUYGvp1WvN0DxCQv1eGjCLBRpdR1Oyjd64jwD0LWK/zwRQ==
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:Date:Message-Id:Subject:References:In-Reply-To:To:
-	From:Reply-To:Cc:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=SGj8sBDjUEbCducIjBfiFZmVGWhuqsO1s6LvcgxAXmc=; b=i2oroKp0vb2451
-	imhkhqUtZAk+k8c1KrNJUR9/YXxXfgiobMtzrDYesiX/w1+TLZkoHqswTC+W8UFGN/lbHBuET60yj
-	c3nj/8HxZ+YdcNZbtOKugw1izMSB4ct+cKe+noHqzMY2FRDrvti82GzAur0RIuHFGz1LH3+EUa9SS
-	EWZVFdfKuywnZx3x7qCiZw50SVdd9e5Nv02MeLA9J/CEUeVNa0LVi9m1Cy/L5qkeUPU0bFvpFkguR
-	VfNH9HGKY0YY+LINjRUOlpZ5zKxZ1lDjn00a7E1Nz1fHzp7y9uWS/4tAyx+dqvK6h+fx7pBGbeGWi
-	LxAHV0VvxsnYoY9mOg4Q==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Date:
+	Content-Transfer-Encoding:Content-Type:To:Subject:From:Message-ID:Reply-To:Cc
+	:MIME-Version:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=tv6LAis7pAJt7xAXEadYIXlS7BuzehjyQJhLNpOQ+Sw=; b=Jnux7vuq7g1QEVjzkv2tikmooi
+	ooDrJ6ixNoczVcPd9Cz3vdvvcKo3EMvyEaxJltshX0UeaXxetYu5TyP/1xvq0zN7GylNlGLNyLKyh
+	MYhfRzZ6OD2AlKuVO4SWBBdmXf6iYeo7MRj7q4h2kZC85FCyEgsnx9RE1Shu+mc/8BrW/qd+9VMhh
+	wdFsqVEnAPW8sXG8JvxWhexgkasKhg8a3RRhkaCpsjj/bkl75qV7GE2gTBVRwt7vPLtrYtVUjRtMH
+	+uvH2o9Wh6jlv1e2TfFmsac0XLV1CcspCaenQpORUgWK/0mw5NiytqwkHpDQg//xJpfdL+okg/mUu
+	42FPaoJA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdkoJ-0000000D1uA-1GuJ;
-	Wed, 16 Dec 2026 08:56:31 +0000
-Received: from mx1.white.stw.pengutronix.de ([185.203.200.13])
+	id 1xdlQE-0000000DAPH-0dAl;
+	Wed, 16 Dec 2026 09:35:42 +0000
+Received: from mx1.white.stw.pengutronix.de ([2a0a:edc0:0:b01:1d::107])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdkoF-0000000D1t7-2bwN
+	id 1xdlQA-0000000DAOQ-3TgT
 	for barebox@lists.infradead.org;
-	Wed, 16 Dec 2026 08:56:30 +0000
-Received: from dude02.red.stw.pengutronix.de (dude02.red.stw.4.pengutronix.de [10.17.1.16])
-	(Authenticated sender: relay-from-dude02.red.stw.pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 1776220128A;
-	Wed, 16 Dec 2026 09:56:24 +0100 (CET)
+	Wed, 16 Dec 2026 09:35:40 +0000
+Received: from [127.0.0.1] (unknown [IPv6:2a02:560:5c0a:3200:9ebf:dff:fe00:fdb5])
+	(Authenticated sender: sha@pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 27A1F201A2A
+	for <barebox@lists.infradead.org>; Wed, 16 Dec 2026 10:35:37 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797411384;
+	s=20260414; t=1797413737;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=SGj8sBDjUEbCducIjBfiFZmVGWhuqsO1s6LvcgxAXmc=;
-	b=RJnh9hcVO1gWC83rK0wGIIOXZvao4TVsdiZT2TTbVEh2HE4MO3g6k16gTdTA3v8z2pBsSB
-	JNogt+4DeJjSEPyBotMbTje9eXIdSJJUR5ua6+IAVAXACKDR5JNcDBZ+HmfRdxC/NGXUxb
-	Cw9sxX9l6Ruo36x+gYQATF3WoAVt5M8r4XY3A0Hed9QyaPVyDHH7DKpOv102cndTGH5zrH
-	1bPMYhFfplManlKlkYQx+4ruSCXdu9yfcZ6+1+heBEyoPUYa37iPGS69REVXJFzpfvOhiG
-	M7uttd9mXQmvkZaZM97jGzGndfTHOvB/FjX7nqWVXL8RAFS1pGTkM2Eqqnm+aA==
+	 to:to:cc:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=tv6LAis7pAJt7xAXEadYIXlS7BuzehjyQJhLNpOQ+Sw=;
+	b=JrSsuFL0EdEp11CktrjJ+Pqx5VrKfwFcnJOLD6SQeLRwnGouPS/xAmvkokw/XpeAeREGb5
+	t5Lhre4WclFHLMHpVYCOy3TrkTTiA3ZCZ5hy6kjzDRrwKyCY8vTE29uxdjX36ZN+QEqXTr
+	O98TRB4d6hPUlOTrMLdsaJrgQs32pmPzizTP2PqEH88shdZrEKThsyYWKGzTdzqSmU36+K
+	AEvsTB9RdOWxfPRGfNOcmJAQn4v4tBVtPb7UBgPBFC985BRDENx9W68vQr9UI/AtB//+XD
+	IeKUGoVn2Z2u/hd8QEKHyXcY/uupnkYsvuK6C2aas+17tfUtuFRXHS9r+ZiZKw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797411384;
+	s=20260414; t=1797413737;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=SGj8sBDjUEbCducIjBfiFZmVGWhuqsO1s6LvcgxAXmc=;
-	b=T6+7O2EutzPd7Ir9ZX9M1S2inXV6Orywt4ahQg8mZIul7nq49q54ggoC1cgy0ea7pfQ1hq
-	Q0S0dY4oCriPq7jjo8G2761Ou69R4zwHU8QWXQbdSHF83Lb0noBMcKffBP/0vFypkFaOYe
-	FADaLoD6iH6xqg7dwg/uIy9zP4USLHoIOu3NjN6JXUDI7fuRmtmodzzbrV1nPJEqB49lIW
-	JGKAGqbujAzziktbV9+q1WWk0vvTeEUUUCWxiwMgpz+Z6JMsLCsI9XCGAFIl21QF1NXxAT
-	4smlYmXxc1ONSmspIAcF6e9jD+EKM82rQwGzuy+yvoilEjzzZsWdghVi5lwglA==
+	 to:to:cc:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=tv6LAis7pAJt7xAXEadYIXlS7BuzehjyQJhLNpOQ+Sw=;
+	b=F1gCySqjtfLEIQ+Or0K/1QDZc/NxXp/VH/lG2R32NmXXjAP1GvAwGia7nkmpMWveJBT1VU
+	CXipZ6YqUKIVU6JbPkie2r8v21MAHOAv1bVrPDC46wC634z6z70ixcI8MSkmmDFpyKk9QN
+	pfetfTkPQqCyvsqYBIVK94TddS+3eFFPf1AhhUZ/3mAty9QT5U+pBPZurKOJdppX4d7CAL
+	UmOtTXO6w+VCX3E7reXr9cbw6kJ4yiaJQUbWKpcS/AkwLJVGeWh6qJm3IcGx/zTncOOv4i
+	9dBAjkF+rjvKWG57I6h1ItL9DFxhYkmtjv/vSFQyfJQNzZEY/ZwB6wz8cEFsow==
 ARC-Authentication-Results: i=1;
 	ORIGINATING;
-	auth=pass smtp.auth=relay-from-dude02.red.stw.pengutronix.de smtp.mailfrom=s.hauer@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797411384; a=rsa-sha256;
+	auth=pass smtp.auth=sha@pengutronix.de smtp.mailfrom=s.hauer@pengutronix.de
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797413737; a=rsa-sha256;
 	cv=none;
-	b=AirAoCeQaRRvS8ZxPIhbJjpe54XZbulL7RhYfdhxcyFvQTTbgq7pnjr5QIJ0QwN8/avJHz
-	YZKkjghX+GFhdDD5D2BWqdI7h4iq/OythqRCRLAv+36ou0gq84PYxEdLNktv82SjrSac2m
-	D80qdhjakJEpUKetP6jaN9ptLdhmLvMLZI4TrxZBRFNzYu3ozKYit6xlnY8SSsCdRi3Ylg
-	mrclrFOmYrCVdOBHjFycBdQRv9VCu368QTG3ieQa4a+CDuq+YyHEfL3tFI3LNt/9Fl/d2x
-	UppF+Zw7U2RnHRVgr0o9PG3SWlyXx+0UGreFoSaPBBZpabq1DKfv538I7NFaag==
-Received: from dude02.red.stw.pengutronix.de (localhost [IPv6:::1])
-	by dude02.red.stw.pengutronix.de (Postfix) with ESMTP id 0C8E7FF88C;
-	Wed, 16 Dec 2026 09:56:24 +0100 (CET)
-From: Sascha Hauer <s.hauer@pengutronix.de>
-To: barebox@lists.infradead.org, 
- Alexander Shiyan <eagle.alexander923@gmail.com>
-In-Reply-To: <20261215141036.2225194-1-eagle.alexander923@gmail.com>
-References: <20261215141036.2225194-1-eagle.alexander923@gmail.com>
-Subject: Re: [PATCH 00/17] remove leftovers of removed architectures and
- SoCs
-Message-Id: <179741138403.2965597.13756891429147745920.b4-ty@pengutronix.de>
-Date: Wed, 16 Dec 2026 09:56:24 +0100
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.14.3
+	b=bQlUTs9JDyXGQR0wLN0qSHN1WTs632KGByVBGdnLteCkqTkZZ3nu9U4xhzc94pBoeLSnRT
+	+fL+XLwfONnOGV+Rv/IiLS4/8AtZ08vjO9fM+y79CskPPbdkDeFeiI3S0eyQelOhRyGwR+
+	RfZaCa0Xcz7EKjs0YIZWagV0n0yHVUTecFJ4PNrlHmqkSw4t2pDLVYGl821jAMKVjdNub3
+	HMPp5oRtm9YPwg1t1zbN7Bsb7lEfhc9hKmsMfjli0ljbw+dPe9Nog8P7dS9aI0Q4CQP7jU
+	a7rwlsbhyaZmD4S7A5PJYxp6fwdJnNlSRfDjjwVrFV4XByk0o+OxtsCWMnGR2w==
+Message-ID: <d69ae298-cf0c-4e9b-8158-4d1622943c0e@pengutronix.de>
+From: "Sascha Hauer" <s.hauer@pengutronix.de>
+Subject: [ANNOUNCE] barebox v2026.12.0
+To: barebox@lists.infradead.org
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Wed, 16 Dec 2026 09:35:36 +0000
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261216_005627_983863_881EF579 
-X-CRM114-Status: UNSURE (   9.01  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.8 (--)
+X-CRM114-CacheID: sfid-20261216_013539_017851_125E030C 
+X-CRM114-Status: GOOD (  17.50  )
+X-Spam-Score: -2.1 (--)
 X-Spam-Report: Spam detection software, running on the system "bombadil.infradead.org",
  has NOT identified this incoming email as spam.  The original
  message has been attached to this so you can view it or label
  similar future email.  If you have any questions, see
  the administrator of that system for details.
  
- Content preview:  On Tue, 15 Dec 2026 17:10:19 +0300, Alexander Shiyan wrote:
-    > Several architectures and SoCs were removed from barebox, but parts of
-   > their support stayed behind: documentation pages, the last drive [...] 
+ Content preview:  Hi All, barebox v2026.12.0 is out. This release has 393 non-merge
+    commits from 12 contributors. There are some changes to the release mail
+   format. I skipped the individual patch summary this time in favour fo [...]
+    
  
- Content analysis details:   (-2.8 points, 5.0 required)
+ Content analysis details:   (-2.1 points, 5.0 required)
  
   pts rule name              description
  ---- ---------------------- --------------------------------------------------
+  0.0 URIBL_BLOCKED          ADMINISTRATOR NOTICE: The query to URIBL was blocked.
+                             See
+                             http://wiki.apache.org/spamassassin/DnsBlocklists#dnsbl-block
+                              for more information.
+                             [URI: pengutronix.de]
  -0.0 SPF_HELO_PASS          SPF: HELO matches SPF record
- -0.7 RCVD_IN_DNSWL_LOW      RBL: Sender listed at https://www.dnswl.org/, low
-                             trust
-                             [185.203.200.13 listed in list.dnswl.org]
  -0.0 SPF_PASS               SPF: sender matches SPF record
  -0.1 DKIM_VALID             Message has at least one valid DKIM or DK signature
- -0.1 DKIM_VALID_EF          Message has a valid DKIM or DK signature from
-                             envelope-from domain
-  0.1 DKIM_SIGNED            Message has a DKIM or DK signature, not necessarily valid
  -0.1 DKIM_VALID_AU          Message has a valid DKIM or DK signature from author's
                              domain
+  0.1 DKIM_SIGNED            Message has a DKIM or DK signature, not necessarily valid
+ -0.1 DKIM_VALID_EF          Message has a valid DKIM or DK signature from
+                             envelope-from domain
  -1.9 BAYES_00               BODY: Bayes spam probability is 0 to 1%
                              [score: 0.0000]
   0.0 DMARC_MISSING          Missing DMARC policy
@@ -163,99 +153,138 @@ List-Help: <mailto:barebox-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/barebox>,
  <mailto:barebox-request@lists.infradead.org?subject=subscribe>
 Sender: "barebox" <barebox-bounces@lists.infradead.org>
-X-Rspamd-Queue-Id: 06A42201A2A
+X-Rspamd-Queue-Id: C9E7A20210F
 X-Rspamd-Server: mx1
-X-Spamd-Result: default: False [-64.51 / 15.00];
+X-Spamd-Result: default: False [-62.41 / 15.00];
 	RECEIVED_AUTHENTICATED_BY_MX1(-50.00)[];
 	KNOWN_LIST_ID(-5.00)[barebox.lists.infradead.org];
 	BAYES_HAM(-3.00)[99.99%];
 	ARC_ALLOW_TRUSTED(-2.00)[pengutronix.de:s=20260414:i=1];
+	MISSING_MIME_VERSION(2.00)[];
 	DWL_DNSWL_MED(-2.00)[infradead.org:dkim];
 	ARC_ALLOW(-1.00)[pengutronix.de:s=20260414:i=1];
 	RCVD_DKIM_ARC_DNSWL_MED(-0.50)[];
-	RCVD_IN_DNSWL_MED(-0.20)[2607:7c80:54:3::133:from];
 	R_SPF_ALLOW(-0.20)[+mx:c];
 	MAILLIST(-0.20)[mailman];
 	R_DKIM_ALLOW(-0.20)[lists.infradead.org:s=bombadil.20210309,pengutronix.de:s=20260414];
-	RCVD_IN_DNSWL_LOW(-0.10)[185.203.200.13:received];
+	RCVD_IN_DNSWL_MED(-0.20)[2607:7c80:54:3::133:from];
 	MIME_GOOD(-0.10)[text/plain];
 	HAS_LIST_UNSUB(-0.01)[];
-	RECEIVED_HELO_LOCALHOST(0.00)[];
-	FROM_NEQ_ENVFROM(0.00)[s.hauer@pengutronix.de,barebox-bounces@lists.infradead.org];
-	RCPT_COUNT_TWO(0.00)[2];
-	FREEMAIL_TO(0.00)[lists.infradead.org,gmail.com];
-	FROM_HAS_DN(0.00)[];
-	DMARC_NA(0.00)[pengutronix.de];
-	TO_DN_SOME(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	RCVD_COUNT_THREE(0.00)[4];
-	MID_RHS_MATCH_FROM(0.00)[];
 	RCVD_TLS_LAST(0.00)[];
-	ASN(0.00)[asn:7247, ipnet:2607:7c80:54::/48, country:US];
-	NEURAL_HAM(-0.00)[-1.000];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	TAGGED_RCPT(0.00)[];
-	ARC_SIGNED(0.00)[pengutronix.de:s=20260414:i=2];
-	DKIM_TRACE(0.00)[lists.infradead.org:+,pengutronix.de:+];
-	FORGED_RECIPIENTS_MAILLIST(0.00)[];
+	RECEIVED_HELO_LOCALHOST(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	RCPT_COUNT_ONE(0.00)[1];
+	RCVD_COUNT_THREE(0.00)[3];
+	DMARC_NA(0.00)[pengutronix.de];
+	MIME_TRACE(0.00)[0:+];
 	TAGGED_FROM(0.00)[lore=pengutronix.de];
+	DKIM_TRACE(0.00)[lists.infradead.org:+,pengutronix.de:+];
+	PREVIOUSLY_DELIVERED(0.00)[barebox@lists.infradead.org];
+	TO_DN_NONE(0.00)[];
+	MID_RHS_MATCH_FROM(0.00)[];
+	NEURAL_HAM(-0.00)[-1.000];
+	FROM_NEQ_ENVFROM(0.00)[s.hauer@pengutronix.de,barebox-bounces@lists.infradead.org];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	ASN(0.00)[asn:7247, ipnet:2607:7c80:54::/48, country:US];
+	ARC_SIGNED(0.00)[pengutronix.de:s=20260414:i=2];
+	FORGED_RECIPIENTS_MAILLIST(0.00)[];
+	MISSING_XM_UA(0.00)[];
 	FORGED_SENDER_MAILLIST(0.00)[]
 X-Rspamd-Action: no action
-X-Stat-Signature: h5kni356jtrgriffk1kwc98qcgzxkscr
+X-Stat-Signature: 7fwboquj3mraw1jzdaibriyqiq6axyk3
 
+Hi All,
 
-On Tue, 15 Dec 2026 17:10:19 +0300, Alexander Shiyan wrote:
-> Several architectures and SoCs were removed from barebox, but parts of
-> their support stayed behind: documentation pages, the last drivers, stale
-> machine types, headers nothing includes anymore, and Kconfig options that
-> can no longer be reached because the symbol they depend on does not exist.
-> 
-> Everything here is unreachable code. Rather than deleting it piecemeal,
-> this series removes the leftovers in one go, so that a later search for a
-> removed SoC name does not turn up false hits.
-> 
-> [...]
+barebox v2026.12.0 is out. This release has 393 non-merge commits from 12
+contributors. There are some changes to the release mail format. I skipped
+the individual patch summary this time in favour for a more detailed summary
+of changes. Also I dropped including the migration guide in the release
+mail, check it directly at the link provided below.
 
-Applied, thanks!
+ Here are the highlights:
 
-[01/17] doc: remove documentation for removed boards and architectures
-        https://git.pengutronix.de/cgit/barebox/commit/?id=472feb8d9109 (link may not be stable)
-[02/17] ARM: digic: remove the remaining DIGIC support
-        https://git.pengutronix.de/cgit/barebox/commit/?id=d05409c3d85f (link may not be stable)
-[03/17] ARM: nomadik: remove the remaining Nomadik support
-        https://git.pengutronix.de/cgit/barebox/commit/?id=6038033ff0c3 (link may not be stable)
-[04/17] ARM: uemd: remove the UEMD clock source driver
-        https://git.pengutronix.de/cgit/barebox/commit/?id=5c4de38b7bbb (link may not be stable)
-[05/17] gpio: davinci: drop the reference to the removed ARCH_DAVINCI symbol
-        https://git.pengutronix.de/cgit/barebox/commit/?id=33a6d0e82a1a (link may not be stable)
-[06/17] usb: musb: drop conditions on removed architecture symbols
-        https://git.pengutronix.de/cgit/barebox/commit/?id=6f7b7f8221f0 (link may not be stable)
-[07/17] ARM: mach-types: drop machine types of removed boards
-        https://git.pengutronix.de/cgit/barebox/commit/?id=70895c9e016f (link may not be stable)
-[08/17] ARM: mach-types: drop machine types and helpers nobody uses
-        https://git.pengutronix.de/cgit/barebox/commit/?id=051efde9d070 (link may not be stable)
-[09/17] ARM: i.MX: delete unused mach/imx/iomux-mx50.h
-        https://git.pengutronix.de/cgit/barebox/commit/?id=8659e0ee0352 (link may not be stable)
-[10/17] ARM: OMAP: delete the unused mach/omap/intc.h
-        https://git.pengutronix.de/cgit/barebox/commit/?id=7be9599f1c41 (link may not be stable)
-[11/17] ARM: pxa: delete the unused mach/pxa/regs-intc.h and regs-ost.h
-        https://git.pengutronix.de/cgit/barebox/commit/?id=0b752762bb6e (link may not be stable)
-[12/17] ARM: rockchip: drop the unreachable RK3399 debug UART option
-        https://git.pengutronix.de/cgit/barebox/commit/?id=41e504005331 (link may not be stable)
-[13/17] ARM: rockchip: dmc: remove the leftover RK3399 support
-        https://git.pengutronix.de/cgit/barebox/commit/?id=baed6adddf21 (link may not be stable)
-[14/17] ARM: rockchip: drop the now unused rk3399-regs.h
-        https://git.pengutronix.de/cgit/barebox/commit/?id=0da14f49e5c6 (link may not be stable)
-[15/17] clk: rockchip: drop the unreachable RK3399 PLL support
-        https://git.pengutronix.de/cgit/barebox/commit/?id=212496e6c421 (link may not be stable)
-[16/17] pinctrl: rockchip: drop the unreachable RK3399 support
-        https://git.pengutronix.de/cgit/barebox/commit/?id=c2416dfb51fa (link may not be stable)
-[17/17] amba: drop the unused device creation helpers
-        https://git.pengutronix.de/cgit/barebox/commit/?id=c35246be66eb (link may not be stable)
+Security:
+- A heap overflow in the FIP parser (fip_image_open()) is fixed. Corrupt FI=
+Ps
+  with duplicate ToC entries are now rejected, and the parser got a fuzz te=
+st
+  (GHSA-xr36-vh7x-r97f).
 
-Best regards,
--- 
-Sascha Hauer <s.hauer@pengutronix.de>
+Rust support:
+- barebox can now be built with Rust code on ARM and sandbox. The series
+  includes a global allocator, a log crate backend routed to pr_print(), and
+  vendored crates. A rust.config fragment and a sandbox rust_defconfig are
+  provided. The new rustlog command exercises the log support, and CI tests
+  multi_v7, multi_v8 and sandbox with Rust enabled.
+
+Booting:
+- devboot is now implemented in C as `boot -D`. The devboot command remains=
+ as
+  a shorthand.
+- Boot related globalvars (global.bootm.*, global.linux.*, global.of.*,
+  global.boot.watchdog_timeout) are snapshotted before each boot entry and
+  each bootm, and restored afterwards. Changes made while booting no longer
+  leak into the next boot attempt, so the .dyn bootargs infix is no longer
+  needed.
+- When barebox runs as an EFI payload, it gets the new global.efi.bootargs
+  for bootm'd EFI applications. It now always shuts down before starting
+  them, and EFI zboot images are treated like other EFI-stubbed kernels.
+
+Clocks:
+- The clk_ops::round_rate callback has been replaced by determine_rate, as =
+in
+  Linux, and mux rate selection now rounds down like Linux does.
+- A new clk_assigned_check command and the scripts/clk-dump-diff script
+  compare clock trees against known-good dumps to catch regressions in CI.
+
+Architecture and PBL:
+- The PBL to barebox proper handover is unified across ARM and RISC-V.
+  Memory, stack, guard page and the ramoops area are now taken from a common
+  barebox_layout.
+- ARM now unmasks asynchronous aborts (SError on ARM64) early, so stray
+  aborts are reported in barebox instead of later in Linux.
+- RISC-V builds now link with LLVM's lld (ld.lld).
+- Memory ending at 4 GiB is handled correctly on ARM.
+- KVX support has been removed.
+
+File systems:
+- Many fixes came out of file system fuzzing: reference counting and leaks
+  in the VFS, and bugs in fat, cramfs, uimagefs, bpkfs, ubootvarfs, pstore =
+and
+  ramfs.
+- Absolute symlinks are now resolved from the root directory, and ln accepts
+  -s.
+
+Drivers:
+- New pinctrl drivers for Amlogic A4 and Meson G12A, plus a generic pinctrl
+  parser closer to Linux.
+- Many USB fixes: xhci on big endian, route strings for devices behind
+  hubs, and mass storage with large sectors.
+- Marvell Orion/Kirkwood NAND works again and is now called nand0.
+- dm-verity hardening.
+- A mipi_dsi command for DCS experimentation.
+- An OP-TEE core memory isolation selftest.
+
+Device trees have been updated to Linux v7.4-rc1.
+
+Some of these changes are not backwards compatible: async aborts, boot
+globalvar scope, clk mux and round_rate, devboot, EFI payload bootm and
+load options, the legacy bootargs fallback, absolute symlinks and the Orion
+NAND name. Please check the migration guide before updating:
+
+  https://www.barebox.org/doc/latest/migration-guides/migration-2026.12.0.h=
+tml
+
+Thanks to everyone who contributed to this release!
+
+Have Fun!
+  Sascha
+
+--=20
+Pengutronix e.K.                           |                             |
+Steuerwalder Str. 21                       | http://www.pengutronix.de/  |
+31137 Hildesheim, Germany                  | Phone: +49-5121-206917-0    |
+Amtsgericht Hildesheim, HRA 2686           | Fax:   +49-5121-206917-5555 |
 
 
 
