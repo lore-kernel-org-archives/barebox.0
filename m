@@ -1,142 +1,146 @@
-Delivery-date: Wed, 16 Dec 2026 10:14:41 +0100
+Delivery-date: Wed, 16 Dec 2026 10:14:45 +0100
 Received: from mx1.white.stw.pengutronix.de ([2a0a:edc0:0:b01:1d::107])
 	by lore.white.stw.pengutronix.de with esmtps  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.96)
 	(envelope-from <barebox-bounces+lore=pengutronix.de@lists.infradead.org>)
-	id 1xdl5t-002Vhu-2p
+	id 1xdl5x-002ViR-1G
 	for lore@lore.pengutronix.de;
-	Wed, 16 Dec 2026 10:14:41 +0100
+	Wed, 16 Dec 2026 10:14:45 +0100
 Received: from bombadil.infradead.org (bombadil.infradead.org [IPv6:2607:7c80:54:3::133])
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPS id 5AC89205A6A
-	for <lore@pengutronix.de>; Wed, 16 Dec 2026 10:14:41 +0100 (CET)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPS id D844A201A7F
+	for <lore@pengutronix.de>; Wed, 16 Dec 2026 10:14:44 +0100 (CET)
 Authentication-Results: mx1.white.stw.pengutronix.de;
-	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=zdkn30rK;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=MyJnZiEK;
-	dmarc=pass (policy=none) header.from=gmail.com;
+	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=nYaR8u2J;
+	dkim=pass header.d=pengutronix.de header.s=20260414 header.b=UbzIiY3i;
+	dmarc=none;
+	arc=pass ("pengutronix.de:s=20260414:i=1");
 	spf=pass (mx1.white.stw.pengutronix.de: domain of "barebox-bounces+lore=pengutronix.de@lists.infradead.org" designates 2607:7c80:54:3::133 as permitted sender) smtp.mailfrom="barebox-bounces+lore=pengutronix.de@lists.infradead.org"
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797412481;
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1797412485;
 	h=from:from:sender:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 message-id:message-id:to:to:cc:mime-version:mime-version:
+	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:list-id:list-help:
 	 list-unsubscribe:list-subscribe:list-post:dkim-signature;
-	bh=0TeTRxWu7ujDEWnPirH+Pr+tVfbYqMZc+pBCaUNOq5U=;
-	b=dQ843u+E7rKYhhrihxUI9VmPVnNnCe8yatE9CADrZG6rFM3s2mpwiJbPoMGNwrvsgw6EdW
-	xGI0U+4pqRTNMWpf03PgbAtxcslQmeDms1qEP6787UyFOq1TpD2HCN8iJkQdX8kxvlkshk
-	7iAkSGlcs1qVRpjTyNJfGmBohaZycN6f5dhLJQMYtD33q6KOYBuhD29d59FZWLApe1LMPT
-	cReZeaAsUxDvklxz8+WSYL1nDLM3d9iIMA+xxINtR4hap9MEgPPPO9thI0q4AC7jqQvgpP
-	Fi1WGHRSYxIlZ1MD5zQ5I3OHOsrWNQ5viahy0Tl4OGy/lSpyUxm46m9ntbWEEA==
-ARC-Authentication-Results: i=1;
+	bh=+U/h+d7NxDEBrvF34RoDkgIGkm5EdiJBd7POG7ZDCyw=;
+	b=UY/+nabikiLKm9e7InjjnnXHkFbLd/0AN5mLBfA7frqzhtDgmq/S9RlCuzGrQ+3l75/XXR
+	+mV6j2IWzAnGRFSNwKVUIOsbMbyCHCXTq/PQsQb+3hXiAsHU/97unSr+o2dvQX7wKpbutb
+	ZxX9tM9is3dbirSS3TMvtcP6AYZaCJFKOCZGeNv8kLaENb7RtMGCMEiP6pbgsId/KAz4zP
+	Evn7vgAfKzVkCGjGVj3NQmmv6H/XOTeZ+VoHuavRZdAJYei+8EVXQsu7HlQtRqEB7DOw2I
+	Fev6McNu4N/SFEODd9LFCzl6v2Xt5jWqe60PzBr8qrEYr/VT0821gmIgspfT8g==
+ARC-Authentication-Results: i=2;
 	mx1.white.stw.pengutronix.de;
-	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=zdkn30rK;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=MyJnZiEK;
-	dmarc=pass (policy=none) header.from=gmail.com;
+	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=nYaR8u2J;
+	dkim=pass header.d=pengutronix.de header.s=20260414 header.b=UbzIiY3i;
+	dmarc=none;
+	arc=pass ("pengutronix.de:s=20260414:i=1");
 	spf=pass (mx1.white.stw.pengutronix.de: domain of "barebox-bounces+lore=pengutronix.de@lists.infradead.org" designates 2607:7c80:54:3::133 as permitted sender) smtp.mailfrom="barebox-bounces+lore=pengutronix.de@lists.infradead.org"
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797412481; a=rsa-sha256;
-	cv=none;
-	b=GOGUQNFKVwJNWv2+FYi2mZwJKH81sChKDkyGVY7q2HRITL1zgEL2/+MNpMb9yYPJM/aWgq
-	0EDQ9ETs1lbDPj+MpldUS0x4PbH0xqydcGAD++heG/jnng/nVrI7SZiIlx9/7EmqyxLRIy
-	okZK7douEZL/BvFNEMSfEYrT/b+0MC0IC2Gi+omsiURsXqbs4mQEtseQBNOXPXYWsBxMw5
-	jfyLS4pvjfio6Z+Lh1ga5GK4U6XpcymwkZykDNCLqQmycaJ+Dqkwr8iOum7YGeO8B0Qfgc
-	6YwAkmc+WaOxhp+lndQBafeje5N7RJ4VafGnrAgEwSEQ92zmC2JXxbiEx3Zmcg==
+ARC-Seal: i=2; s=20260414; d=pengutronix.de; t=1797412485; a=rsa-sha256;
+	cv=pass;
+	b=dxSIFiSr9Laj9/s6Waj5lOSe591lZf2aLxsi6pF8V5Mv1F9kgEGJcuh32Qwn4NJBTpBFnp
+	3LTU2rnCLW+gtdCzMmuzJqCVrWukSxI14l9KEWro3eTs0M8aE+RaEJhsCh3pjajSslqAoJ
+	XJSBrcuSH714HI6h64hXClHve7XujWDJFjNaHKc5uIffjL9Mq2g03oq/eT3JmWvcpQrE46
+	bYDGobfRvTHBDjM/eyQOLfowc96bs5+ZFZEUQdkHm+26LLQKogApW+IFnZSKvPVcPH4ZCS
+	YcOVRMfO35NPV8kBK/i4gU8w/mulCr1K3iTVN1Abwxym/yHZMEi59duT1ynI9g==
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=0TeTRxWu7ujDEWnPirH+Pr+tVfbYqMZc+pBCaUNOq5U=; b=zdkn30rK4o1FvS
-	K/y0Pq8Ps74I+ojbgzk0z7sIZhu9GkJsnMI0/zByvZmRlqg7vLUYplOoWk28qirfMir/i1dotXrwE
-	jmLxm1/9DotBNP9CpYt57kS6/wu0QJR0KCPE3liQKTGDLs0QeHFEgN96IgZL77M6/AqUO0uwVtChW
-	fId26wb/0VqkFcD+uTLSAhA1KuAzbwbHN1J5X3uXkHECs7eCONaZ8T+R0eA7vNPAIYvdp/aSWmRZ0
-	KjvQQm/Jk6Au7c3oP8gpbpZZ+9U34IQSGqcSQTVAPc0qJkyC8uM0vROxaMrf8rMJETV5tZ7MdYbC+
-	BxjDQZJXRP1MmWjo8/bg==;
+	Content-Type:In-Reply-To:From:References:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Cc:Content-ID:Content-Description:Resent-Date:Resent-From
+	:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=+U/h+d7NxDEBrvF34RoDkgIGkm5EdiJBd7POG7ZDCyw=; b=nYaR8u2Jg35J7H
+	yoQTL9qJU+LcALFf/WqDaCp1dNKA9dFrcyJa4tiVCbQ0Fzb4NnSKwP5PhM8RIqIU87F0Bktgr7tlt
+	Rn5CsX2rUhsaoOSpf9lIMzeqgkpPca4IDGs6ndFohWM+mQDYjfuB5dHtIZzloZZeMAq0V4KMHSi2x
+	f3xE6BBFLZs/RSlB/eZrxfZ6dFUPTjvqfkFlrYJ49GF7KFEYVxVOzJDijb8xxKC4rLYBUJ35F5b+x
+	bN35laggvSsrfrTpI2/1ogQ6a/ueMiCMsimqFO9ds+ls3CmJ8pS6FrhVNq0OdW/FjLVCog5/nOtE0
+	jlhOdDU9Q/zioC4Q/lWQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdl4t-0000000D5r6-3zh5;
-	Wed, 16 Dec 2026 09:13:39 +0000
-Received: from mail-lj1-x230.google.com ([2a00:1450:4864:20::230])
+	id 1xdl51-0000000D5uy-1yaq;
+	Wed, 16 Dec 2026 09:13:47 +0000
+Received: from mx1.white.stw.pengutronix.de ([2a0a:edc0:0:b01:1d::107])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdl4q-0000000D5p7-3f13
+	id 1xdl4x-0000000D5th-48Qc
 	for barebox@lists.infradead.org;
-	Wed, 16 Dec 2026 09:13:37 +0000
-Received: by mail-lj1-x230.google.com with SMTP id 38308e7fff4ca-3b035644debso17367321fa.3
-        for <barebox@lists.infradead.org>; Wed, 16 Dec 2026 01:13:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797412415; x=1798017215; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=0TeTRxWu7ujDEWnPirH+Pr+tVfbYqMZc+pBCaUNOq5U=;
-        b=MyJnZiEK7C3+yMpht9EljuQJA7wGukkUQbpdNt7R1n4QEemJbPU0GEWecXR9fwB9Fp
-         mqs/VcPB8Fp2CPZNH+78v+B6+s8OdYItgKQmi38qAGxjf/1JBSayD9tmIe4tqpTbc6lI
-         YRYf+afLtnEYjEstByQygFvJN0WUQQIGPnuB/920PTroGazjdnAHDio3wjYjfs9IEaqs
-         Gn4PAShHziChAR7IQCLU9ToGsLT3x96LiAYzW5EL3e5IOab8RexLhwnRZinvk23yd8W/
-         B0SCrLTElUwqVTIOhosbgQcnTPyus+ZoPRHvJVoM13k7tuxiOfdPUfllFo6LqPsw8w19
-         8MeA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797412415; x=1798017215;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=0TeTRxWu7ujDEWnPirH+Pr+tVfbYqMZc+pBCaUNOq5U=;
-        b=Pn4Z0G5vkOd1ESCV/E7ao3gSbW8uNw5HffLU1/Cx2sQQNmJnfYKpjmBUibHknVVw5x
-         EpEOPKX8XlsE5YQQ3izqvqgosx6i+m7K/qUPwa2rifbioqkKrZV72oksLc86T6xKPaXc
-         uBcRKe9ldSs5cpp6+4JXEkU9S+ewd1Q6K9K82SMtwDATjees80yXuXPoNeiIeOgqUimY
-         9Xyawzi2kv1ahlUB2FN5x0+qkfMBCO18nIc4P6YS9OcrwfP2hLxSJYjU5vbfi8Dpe1rp
-         j23aRTEZnoZ1a4wHfMMynCl1qpaFpZBqCuEsIErJRitT/tr5nOOGjLwtJpleXqOMx5dD
-         O+KQ==
-X-Gm-Message-State: AB4q+uGor4IGLiy4cKU8M84rdlCPGzPDIm83kO02stBJV9bO/fFigAh0
-	+M3utAwHmH6khB5iP1e8yGpztL7YzRjlz1yYnbmgrDy31CcUNiRDwy7PUtqxf1fE
-X-Gm-Gg: AZFdTZfrL7n+oBp8l57oR/tRAR5djxMtrb/LzwvMqMsxcKRKYq01cA0qrH63vHOUaPn
-	3z+aCHiKP1U8cU7oqxCNsVeN9FYpjbxqGMRsPJvmkP9aKr+0xiJKQfCpH4st7gQMOVF+5ZP+dj3
-	MllvjOaeeb+6lflHuNYCn+Pk4yvRwrL123izmgAVHTMNmLpbx7A86Kz5H5anqcUdE+gN5jDiZ6H
-	LdixhXMkVnrU01Ho3scnZiWdXc4bSJ7/hboqaFQuw2TgdL2pdjzjnV0g+U2lXkL+Mj84NlIpvhM
-	nCtxbZpkKQPLfQXXfiK4akl3A0sJkTwAM/giIloHWaaT3iD+2zLbN61Km3bzNOoxkLNdSBhBdiV
-	wpiPwmU0eA9OGF2aLREYUZ3tzCGUxJ6xVLONatqD5g1TVH4hlxb8Lr+aPtOeG/v8ZlWfINIpTtA
-	b1ljiSs0vklN9EtrUTpLk4A8ubA4TndRFwYxoawSCHY8jhRaBsy/l8qENsLehLlDjRQx8PeAEKe
-	oGdsde+am3ShDQBxsdHuBg4/qpzvp2c2jGjlsfhAGIh7kuvfOZZkVv/y87PuVD7a4d1qYW76qxA
-	X31zk4BREBCpHkVImd5RjteGdjM4xFcx2YwOVufbe9oPoG2/TgPHLFbrjlGOXE0gJPwmdCtJuhF
-	lb0nL6oYPmhjMGyTi
-X-Received: by 2002:a05:651c:a20e:10b0:3ac:dd62:754d with SMTP id 38308e7fff4ca-3b9c930e053mr4488271fa.17.1797412414680;
-        Wed, 16 Dec 2026 01:13:34 -0800 (PST)
-Received: from gentoo ([95.161.223.236])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b9de993972sm5097521fa.26.2026.12.16.01.13.33
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 01:13:34 -0800 (PST)
-From: Alexander Shiyan <eagle.alexander923@gmail.com>
-To: barebox@lists.infradead.org
-Cc: Alexander Shiyan <eagle.alexander923@gmail.com>
-Subject: [PATCH 2/4] tee: optee: sort Kconfig and Makefile entries
-Date: Wed, 16 Dec 2026 12:13:16 +0300
-Message-ID: <20261216091318.3844392-3-eagle.alexander923@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261216091318.3844392-1-eagle.alexander923@gmail.com>
-References: <20261216091318.3844392-1-eagle.alexander923@gmail.com>
+	Wed, 16 Dec 2026 09:13:45 +0000
+Received: from [0.0.0.0] (ptz.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::77])
+	(Authenticated sender: afa@pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 1A5C020128A;
+	Wed, 16 Dec 2026 10:13:42 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1797412422;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=+U/h+d7NxDEBrvF34RoDkgIGkm5EdiJBd7POG7ZDCyw=;
+	b=UbzIiY3ifGO6y006wS3qkz370G08stZnZcEMTtz8SduNEEkxbQf2BzgR5v5tqGzrp+KHoE
+	9liIJaOWr75Nm6wKSK2CENBVG8DF+/Apv9p9bG0EGiw+r2vokh3m0ovtBTbMyZK8HYi79E
+	ps2dy9fDFnwntnBLw7tvN2dGBJh3H//03pCTi0L4iDPQV9Gau/o27Lk+OwUlxPgnSJ6OEy
+	sf1OviIYdJDxGmNtCJYnANsIl3W2keeuUb41FycIcH0PDpaI9lzRQJi3tYKQHU4ygarEup
+	1J2MDLVhXQM0tCfs2Op5BjIcOM8oYCTftRRzeK3I2zhavnVmPonJ+7aC4GMJ6A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1797412422;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=+U/h+d7NxDEBrvF34RoDkgIGkm5EdiJBd7POG7ZDCyw=;
+	b=WKCoCtpfXUlYStc+pCDQJ3vPSPFS2/TKqKTBGzR3hMMplqtRuxkajWl6hjfs6YqjdbM7lA
+	N5sCcrfdBP8EcNKQpsC8ejF9duSKcDmSIgI3O5b2rmmIpNBRBCFBk6K41Xj/Ld9cOFHlgu
+	VrKb9LcBfsnBpSFQmrjh0TGyfK3+MSG5jMyxuvRssS4F8Dg4LDzg1+9DCDOSMiIHgABhks
+	AA2nn54F5aR1m2tPZjCSkzplbnGoAV+5CLqKc2TtZAQA/TinRfOHZ+HpuHvLoX6U41NA4u
+	y0yMXhSySglNnNogmN/vd+nEp3RbOJCSoN+bxTNgRGovkbVUWcThQoeY9bkC0g==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=afa@pengutronix.de smtp.mailfrom=a.fatoum@pengutronix.de
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797412422; a=rsa-sha256;
+	cv=none;
+	b=MJ1eRBlZ86QtW9NIVUtu2AtYQ/1P7RiJQWyCkKcZwSTXJUx4UCa+2fM/EuaF1ltEU9crkx
+	snKCzZ1Yz/g28agJ/AwIoYP5CPLTVzs7+gyzddaFpefqbIas9tAOYAoweT4X31dWB7D8DN
+	kB1pZ2XalhrSk+wF10MMXjnMIDThBZUWZYnjnVNMoj+22E0f3BkTjs/QJ/+r8cmPc9aQmx
+	mk446RC6yu8z5BXfnxp2ElGVtRgETqkkixBX9Al+opkah6qXS6qxDVvB7+aC6MdomNfJWD
+	R6J/oEHnEBC3QJgWXvjmNYvyLeRFuqPKMXMfvZ5ipuaok48C9C1Or9l+X8dQMA==
+Message-ID: <2b151e17-b546-41a7-940a-6acae0045843@pengutronix.de>
+Date: Wed, 16 Dec 2026 10:13:41 +0100
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/4] of: move BUILTIN_DTB and BUILTIN_DTB_NAME to the
+ common Kconfig
+To: Alexander Shiyan <eagle.alexander923@gmail.com>,
+ barebox@lists.infradead.org
+References: <20261216084301.3677911-1-eagle.alexander923@gmail.com>
+ <20261216084301.3677911-2-eagle.alexander923@gmail.com>
+Content-Language: en-US, de-DE, de-BE
+From: Ahmad Fatoum <a.fatoum@pengutronix.de>
+In-Reply-To: <20261216084301.3677911-2-eagle.alexander923@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261216_011336_927888_A2F55D79 
-X-CRM114-Status: GOOD (  11.59  )
-X-Spam-Score: -1.9 (-)
+X-CRM114-CacheID: sfid-20261216_011344_187057_774697EB 
+X-CRM114-Status: GOOD (  22.76  )
+X-Spam-Score: -2.1 (--)
 X-Spam-Report: Spam detection software, running on the system "bombadil.infradead.org",
  has NOT identified this incoming email as spam.  The original
  message has been attached to this so you can view it or label
  similar future email.  If you have any questions, see
  the administrator of that system for details.
  
- Content preview:  OPTEE_DEVFS was placed before OPTEE_AVB_PERSISTENT_VALUES
-   although the symbols are otherwise alphabetical. Move it to the right place
-    and sort the Makefile entries as well. No functional change. Signed-off-by:
-    Alexander Shiyan --- drivers/tee/optee/Kconfig | 18 +++++++++--------- drivers/tee/optee/Makefile
-    | 2 +- 2 files changed, 10 insertions(+), 10 deletions(-) 
+ Content preview:  Hello Alexander, On 12/16/26 9:42 AM, Alexander Shiyan wrote:
+    > Both symbols are duplicated verbatim in arch/mips/Kconfig and > arch/openrisc/Kconfig,
+    and nothing in either one is architecture > specific: the blob is [...] 
  
- Content analysis details:   (-1.9 points, 5.0 required)
+ Content analysis details:   (-2.1 points, 5.0 required)
  
   pts rule name              description
  ---- ---------------------- --------------------------------------------------
-  0.0 SPF_HELO_NONE          SPF: HELO does not publish an SPF Record
+  0.0 URIBL_BLOCKED          ADMINISTRATOR NOTICE: The query to URIBL was blocked.
+                             See
+                             http://wiki.apache.org/spamassassin/DnsBlocklists#dnsbl-block
+                              for more information.
+                             [URI: pengutronix.de]
+ -0.0 SPF_HELO_PASS          SPF: HELO matches SPF record
  -0.0 SPF_PASS               SPF: sender matches SPF record
  -0.1 DKIM_VALID             Message has at least one valid DKIM or DK signature
  -0.1 DKIM_VALID_AU          Message has a valid DKIM or DK signature from author's
@@ -146,16 +150,7 @@ X-Spam-Report: Spam detection software, running on the system "bombadil.infradea
                              envelope-from domain
  -1.9 BAYES_00               BODY: Bayes spam probability is 0 to 1%
                              [score: 0.0000]
- -0.0 RCVD_IN_DNSWL_NONE     RBL: Sender listed at https://www.dnswl.org/, no
-                             trust
-                             [2a00:1450:4864:20:0:0:0:230 listed in]
-                             [list.dnswl.org]
-  0.2 FREEMAIL_ENVFROM_END_DIGIT Envelope-from freemail username ends in
-                             digit
-                             [eagle.alexander923(at)gmail.com]
-  0.0 FREEMAIL_FROM          Sender email is commonly abused enduser mail provider
-                             [eagle.alexander923(at)gmail.com]
- -0.0 DMARC_PASS             DMARC pass policy
+  0.0 DMARC_MISSING          Missing DMARC policy
 X-BeenThere: barebox@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -168,116 +163,104 @@ List-Help: <mailto:barebox-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/barebox>,
  <mailto:barebox-request@lists.infradead.org?subject=subscribe>
 Sender: "barebox" <barebox-bounces@lists.infradead.org>
-X-Rspamd-Queue-Id: 5AC89205A6A
+X-Rspamd-Queue-Id: D844A201A7F
 X-Rspamd-Server: mx1
-X-Spamd-Result: default: False [-11.41 / 15.00];
+X-Spamd-Result: default: False [-64.61 / 15.00];
+	RECEIVED_AUTHENTICATED_BY_MX1(-50.00)[];
 	KNOWN_LIST_ID(-5.00)[barebox.lists.infradead.org];
-	BAYES_HAM(-3.00)[99.99%];
+	BAYES_HAM(-3.00)[100.00%];
+	ARC_ALLOW_TRUSTED(-2.00)[pengutronix.de:s=20260414:i=1];
 	DWL_DNSWL_MED(-2.00)[infradead.org:dkim];
-	DMARC_POLICY_ALLOW(-0.50)[gmail.com,none];
+	ARC_ALLOW(-1.00)[pengutronix.de:s=20260414:i=1];
 	RCVD_DKIM_ARC_DNSWL_MED(-0.50)[];
-	R_MISSING_CHARSET(0.50)[];
-	R_SPF_ALLOW(-0.20)[+mx:c];
-	R_DKIM_ALLOW(-0.20)[lists.infradead.org:s=bombadil.20210309,gmail.com:s=20260707];
+	RCVD_IN_DNSWL_MED(-0.40)[2a0a:edc0:0:900:1d::77:received,2607:7c80:54:3::133:from];
 	MAILLIST(-0.20)[mailman];
-	RCVD_IN_DNSWL_MED(-0.20)[2607:7c80:54:3::133:from];
+	R_DKIM_ALLOW(-0.20)[lists.infradead.org:s=bombadil.20210309,pengutronix.de:s=20260414];
+	R_SPF_ALLOW(-0.20)[+mx:c];
 	MIME_GOOD(-0.10)[text/plain];
 	HAS_LIST_UNSUB(-0.01)[];
-	RECEIVED_HELO_LOCALHOST(0.00)[];
-	RCVD_COUNT_THREE(0.00)[4];
+	FORGED_RECIPIENTS(0.00)[m:eagle.alexander923@gmail.com,m:barebox@lists.infradead.org,m:eaglealexander923@gmail.com,s:lore@pengutronix.de];
 	RCPT_COUNT_TWO(0.00)[2];
-	ARC_NA(0.00)[];
-	PREVIOUSLY_DELIVERED(0.00)[barebox@lists.infradead.org];
+	DMARC_NA(0.00)[pengutronix.de];
 	TO_DN_SOME(0.00)[];
-	ARC_SIGNED(0.00)[pengutronix.de:s=20260414:i=1];
+	RCVD_COUNT_THREE(0.00)[3];
+	FORWARDED(0.00)[barebox@lists.infradead.org];
 	MIME_TRACE(0.00)[0:+];
-	DWL_DNSWL_NONE(0.00)[gmail.com:dkim];
-	FREEMAIL_FROM(0.00)[gmail.com];
-	RCVD_TLS_LAST(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	FREEMAIL_CC(0.00)[gmail.com];
-	MID_RHS_MATCH_FROM(0.00)[];
-	NEURAL_HAM(-0.00)[-1.000];
-	FORGED_SENDER_MAILLIST(0.00)[];
-	RECEIVED_SPAMHAUS_PBL(0.00)[95.161.223.236:received];
+	RECEIVED_HELO_LOCALHOST(0.00)[];
+	FORGED_SENDER(0.00)[a.fatoum@pengutronix.de,barebox-bounces@lists.infradead.org];
+	FREEMAIL_TO(0.00)[gmail.com,lists.infradead.org];
+	FORGED_RECIPIENTS_MAILLIST(0.00)[];
 	TAGGED_FROM(0.00)[lore=pengutronix.de];
+	NEURAL_HAM(-0.00)[-1.000];
+	MID_RHS_MATCH_FROM(0.00)[];
+	FORGED_SENDER_FORWARDING(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	FROM_NEQ_ENVFROM(0.00)[a.fatoum@pengutronix.de,barebox-bounces@lists.infradead.org];
+	RCVD_TLS_LAST(0.00)[];
 	TAGGED_RCPT(0.00)[];
 	ASN(0.00)[asn:7247, ipnet:2607:7c80:54::/48, country:US];
-	FROM_NEQ_ENVFROM(0.00)[eaglealexander923@gmail.com,barebox-bounces@lists.infradead.org];
+	DKIM_TRACE(0.00)[lists.infradead.org:+,pengutronix.de:+];
 	RCVD_VIA_SMTP_AUTH(0.00)[];
-	RCVD_IN_DNSWL_NONE(0.00)[2a00:1450:4864:20::230:received];
-	FORGED_RECIPIENTS_MAILLIST(0.00)[];
-	DKIM_TRACE(0.00)[lists.infradead.org:+,gmail.com:+]
+	ARC_SIGNED(0.00)[pengutronix.de:s=20260414:i=2];
+	FORGED_RECIPIENTS_FORWARDING(0.00)[];
+	FORGED_SENDER_MAILLIST(0.00)[]
 X-Rspamd-Action: no action
-X-Stat-Signature: bz94gyqqtukszu6154bx9bcech4acicw
+X-Stat-Signature: rox7p75cfmyo8y5p4431jro73etz3ab3
 
-OPTEE_DEVFS was placed before OPTEE_AVB_PERSISTENT_VALUES although the
-symbols are otherwise alphabetical. Move it to the right place and sort
-the Makefile entries as well.
+Hello Alexander,
 
-No functional change.
+On 12/16/26 9:42 AM, Alexander Shiyan wrote:
+> Both symbols are duplicated verbatim in arch/mips/Kconfig and
+> arch/openrisc/Kconfig, and nothing in either one is architecture
+> specific: the blob is embedded through the generic __dtb_start/__dtb_end
+> section and the build rule lives in scripts/Makefile.dtbs.
+> 
+> Move them next to OFDEVICE in drivers/of/Kconfig, so a new architecture
+> does not have to copy them again. No functional change.
+> 
+> Signed-off-by: Alexander Shiyan <eagle.alexander923@gmail.com>
 
-Signed-off-by: Alexander Shiyan <eagle.alexander923@gmail.com>
----
- drivers/tee/optee/Kconfig  | 18 +++++++++---------
- drivers/tee/optee/Makefile |  2 +-
- 2 files changed, 10 insertions(+), 10 deletions(-)
+I would rather see us remove this special case instead of pushing it
+into common code. Can you not replace it with normal
+lwl-$(CONFIG_something) += something.dtb?
 
-diff --git a/drivers/tee/optee/Kconfig b/drivers/tee/optee/Kconfig
-index 92174a1a41..0b1078e735 100644
---- a/drivers/tee/optee/Kconfig
-+++ b/drivers/tee/optee/Kconfig
-@@ -23,15 +23,6 @@ config OPTEE
- 
- 	  If unsure, say n here.
- 
--config OPTEE_DEVFS
--	bool "Provide /dev/tee0 interface"
--	depends on OPTEE && FS_DEVFS && EXPERIMENTAL
--	help
--	  Userspace accesses OP-TEE via ioctls and mmaps of the /dev/tee0
--	  device. This are no current in-tree users of this interface,
--	  but it's useful for compiling libteeclient + optee_tests for
--	  use inside barebox to verify proper operation of CONFIG_OPTEE.
--
- config OPTEE_AVB_PERSISTENT_VALUES
- 	bool "Android Verified Boot (AVB) persistent values support"
- 	depends on OPTEE
-@@ -41,6 +32,15 @@ config OPTEE_AVB_PERSISTENT_VALUES
- 	  pairs. AVB itself is not implemented in barebox, but enabling this option
- 	  allows barebox to use the AVB persistent value store.
- 
-+config OPTEE_DEVFS
-+	bool "Provide /dev/tee0 interface"
-+	depends on OPTEE && FS_DEVFS && EXPERIMENTAL
-+	help
-+	  Userspace accesses OP-TEE via ioctls and mmaps of the /dev/tee0
-+	  device. This are no current in-tree users of this interface,
-+	  but it's useful for compiling libteeclient + optee_tests for
-+	  use inside barebox to verify proper operation of CONFIG_OPTEE.
-+
- config OPTEE_RKSECURE
- 	bool "Rockchip Secure Boot PTA support"
- 	depends on OPTEE
-diff --git a/drivers/tee/optee/Makefile b/drivers/tee/optee/Makefile
-index e89edc876d..a5ae55e67d 100644
---- a/drivers/tee/optee/Makefile
-+++ b/drivers/tee/optee/Makefile
-@@ -1,5 +1,4 @@
- # SPDX-License-Identifier: GPL-2.0
--obj-$(CONFIG_OF_FIXUP_OPTEE) += of_fixup.o
- obj-$(CONFIG_OPTEE) += optee.o
- optee-objs += core.o
- optee-objs += call.o
-@@ -7,5 +6,6 @@ optee-objs += rpc.o
- optee-objs += device.o
- optee-objs += smc_abi.o
- obj-$(CONFIG_MCI_MMC_RPMB) += rpmb.o
-+obj-$(CONFIG_OF_FIXUP_OPTEE) += of_fixup.o
- obj-$(CONFIG_OPTEE_AVB_PERSISTENT_VALUES) += avb.o
- obj-$(CONFIG_OPTEE_RKSECURE) += rksecure.o
+> +config BUILTIN_DTB
+> +	bool "link a DTB into the barebox image"
+> +	depends on OFTREE
+
+Seems like this can now be selected on ARM and have no effect there?
+
+> +	help
+> +	  Build a device tree blob into the barebox image and hand it to the
+> +	  kernel on boot. The blob is looked up by name at build time, see
+> +	  BUILTIN_DTB_NAME. This is useful on boards whose device tree is not
+> +	  passed in by the preceding boot stage, so that barebox and Linux can
+> +	  boot from the same image without an external DTB file.
+
+That's only correct when BOOTM_OFTREE_FALLBACK is enabled. I rather want
+this option removed, but if we were to add a help text it should start
+by saying that the DT is used for barebox in the first place.
+
+Thanks,
+Ahmad
+
+> +
+> +config BUILTIN_DTB_NAME
+> +	string "DTB to build into the barebox image"
+> +	depends on BUILTIN_DTB
+> +	help
+> +	  Name of the device tree to build into the image, without the .dtb
+> +	  suffix. The blob is taken from the architecture's dts directory.
+> +
+>  config FEATURE_CONTROLLER_FIXUP
+>  	bool "Fix up DT nodes gated by feature controller"
+>  	depends on FEATURE_CONTROLLER
+
 -- 
-2.56.1
+Pengutronix e.K.                  |                             |
+Steuerwalder Str. 21              | http://www.pengutronix.de/  |
+31137 Hildesheim, Germany         | Phone: +49-5121-206917-0    |
+Amtsgericht Hildesheim, HRA 2686  | Fax:   +49-5121-206917-5555 |
 
 
 
