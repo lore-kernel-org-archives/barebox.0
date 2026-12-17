@@ -1,46 +1,44 @@
-Delivery-date: Wed, 16 Dec 2026 16:23:32 +0100
-Received: from mx1.white.stw.pengutronix.de ([2a0a:edc0:0:b01:1d::107])
+Delivery-date: Thu, 17 Dec 2026 13:15:45 +0100
+Received: from mx1.white.stw.pengutronix.de ([185.203.200.13])
 	by lore.white.stw.pengutronix.de with esmtps  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.96)
 	(envelope-from <barebox-bounces+lore=pengutronix.de@lists.infradead.org>)
-	id 1xdqqq-002bYn-1G
+	id 1xeAOe-002tWk-39
 	for lore@lore.pengutronix.de;
-	Wed, 16 Dec 2026 16:23:32 +0100
+	Thu, 17 Dec 2026 13:15:45 +0100
 Received: from bombadil.infradead.org (bombadil.infradead.org [IPv6:2607:7c80:54:3::133])
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPS id CF92F205B48
-	for <lore@pengutronix.de>; Wed, 16 Dec 2026 16:23:27 +0100 (CET)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPS id 639CC200100
+	for <lore@pengutronix.de>; Thu, 17 Dec 2026 13:15:44 +0100 (CET)
 Authentication-Results: mx1.white.stw.pengutronix.de;
-	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=HN3pRD8a;
-	dkim=pass header.d=pengutronix.de header.s=20260414 header.b=Wanb5IST;
-	dmarc=none;
-	arc=pass ("pengutronix.de:s=20260414:i=1");
-	spf=pass (mx1.white.stw.pengutronix.de: domain of "barebox-bounces+lore=pengutronix.de@lists.infradead.org" designates 2607:7c80:54:3::133 as permitted sender) smtp.mailfrom="barebox-bounces+lore=pengutronix.de@lists.infradead.org"
-ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797434608;
+	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=SEDBCAu+;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=HfB8b9PP;
+	spf=pass (mx1.white.stw.pengutronix.de: domain of "barebox-bounces+lore=pengutronix.de@lists.infradead.org" designates 2607:7c80:54:3::133 as permitted sender) smtp.mailfrom="barebox-bounces+lore=pengutronix.de@lists.infradead.org";
+	dmarc=pass (policy=none) header.from=gmail.com
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797509744; a=rsa-sha256;
+	cv=none;
+	b=g5XS9wNgPiV7gGv+dY2waHTxOxKONvtgXVaUAVPij4xEXKPqS2mWZfe04aIV8xOcEvGwK9
+	JS08O/L2bDYqK9fpCZmcUl9hvA497zQAb5BYBkIbg7/k74FVafZe/s/9wSBR1u7Pqz0k6S
+	ME6E7aB6h4fujuy8+hOND7AZd15910NPXVM3iWs6Esn+cLgTc8jXkIgELr3QKb90dKFHAF
+	UoyFr8zCWmwaY7n3CZPx/UPfqd9dGyOUqssrdU8cmn3EgOJFZ1DwJGUxWYVAUq45ew3CX9
+	j+J+992TAC2y2l6v7AWYydV0hUt3G1o7xHSiHdf48ScMMvK2OAbeyWzXULCmXg==
+ARC-Authentication-Results: i=1;
+	mx1.white.stw.pengutronix.de;
+	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=SEDBCAu+;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=HfB8b9PP;
+	spf=pass (mx1.white.stw.pengutronix.de: domain of "barebox-bounces+lore=pengutronix.de@lists.infradead.org" designates 2607:7c80:54:3::133 as permitted sender) smtp.mailfrom="barebox-bounces+lore=pengutronix.de@lists.infradead.org";
+	dmarc=pass (policy=none) header.from=gmail.com
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1797509744;
 	h=from:from:sender:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:list-id:list-help:
 	 list-unsubscribe:list-subscribe:list-post:dkim-signature;
-	bh=VkggTjlvYhOx/p8ThBjwLO+HvgDjlKiraUvgcuMCmR0=;
-	b=WD43R2VfHn3DtYn0HD5Gelsr9OkPMVvg4No5ZDi8jXhFzK2eG92An4Z3VHZfba/jKoTAep
-	c0zickmzGf446/6+QyiWevTzlOSvQPpk3J57zwqI8eKPF1IcrA99RG/V/6DkmIJuXhj1pa
-	sO2cmTkoG4jzF5TeOkgNSuYs018iP5om2LbVKtodr/RBTQfyDkN+UR1r3QUhfEBYIGb3pY
-	sgwyem5tg9C0gJ1SdZJS/QAx9HPPd2Gsp38dE7HvyaC2neTVEM/bbpof79uI/wWKMvN6sg
-	A0HX4Xs926fNen4LslD5x/cQn7Z34o4XIP6qbwbemIzL1aUgjVSzbKn5yDpPtA==
-ARC-Authentication-Results: i=2;
-	mx1.white.stw.pengutronix.de;
-	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=HN3pRD8a;
-	dkim=pass header.d=pengutronix.de header.s=20260414 header.b=Wanb5IST;
-	dmarc=none;
-	arc=pass ("pengutronix.de:s=20260414:i=1");
-	spf=pass (mx1.white.stw.pengutronix.de: domain of "barebox-bounces+lore=pengutronix.de@lists.infradead.org" designates 2607:7c80:54:3::133 as permitted sender) smtp.mailfrom="barebox-bounces+lore=pengutronix.de@lists.infradead.org"
-ARC-Seal: i=2; s=20260414; d=pengutronix.de; t=1797434608; a=rsa-sha256;
-	cv=pass;
-	b=OU4gKiPYhUs3NZazJm6ZdrBpSjn8HXsXJubMkeQm6b9xdM1y57V8fPbALqDv/2YI5DTxj/
-	BbKHUP5veaKNCSwgaFDz2eMqBIMVwl/1eeE52qLZz7SiTzPHvixD4oIqjE4ZwBxg/QPMcl
-	ctDjz0I51egWQtykSJdp2hkXLtHOF8+9B3XadMPtYbZPn8fuguCkuayvi0x8NBBk+p+DBk
-	4hT7pvstYQ3OBcQRu/FVlj8ms/1duTuBZD9p18+jxOBuCkXAiS+4fdaYig9QQVZtHPC14s
-	ZyeR6jLD/RpVhYWTYxZriF2Dfad+LIRZ0unF9mfWOBQ4KwLJpvSRpiIm1T3rXQ==
+	bh=rGzy4wNm3dZO0q6rClbztQ8ld1pcggFIzlYfcEfhftM=;
+	b=NWinmIwcl4x2Fm5VQsen1qZrtFP3gqsqhTkWfPeOy1HWiDveRaygp1wpQGbfkT4aSNjX0w
+	Ihm33Eo9mLf8Yiabm20/1Qz1GM3xUPQJQ6oJ3uV52gS9ciuDzcPE2ZPPcke1mJVP45LkcA
+	9CeKC/qnOk7if6EQDNdbqT0VxASzUBIJM40VoSdHuMDm3XGSPUpzCtciV/GSATvu8n6x0W
+	/LTBcWmkIqoiCdxpYIYLhkvNl5lWKgFfzsQAAI/b+NdJA3f4SUR9xWtYrR0iQhWpXNOVKi
+	6iv61eDixUvg7VqKAx7OPSc3jD2V13QNv3ENqncqotZowwBJUHwo4UGlaxFubQ==
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
@@ -48,108 +46,111 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
 	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=VkggTjlvYhOx/p8ThBjwLO+HvgDjlKiraUvgcuMCmR0=; b=HN3pRD8aQehhU8ir3TN9gKBrjz
-	IBvC/xDkmDxBlj/gD63yO38zcmPZdm658bachGX6Tf1bUHhAtZF4sW9oIS+0/YFwnD0Q2tVtC2/cT
-	nQwswj0iYGsg/5HTfL89jW9R59GCScBQbmTs5zYyT1F2soxiuhLiXrnYv7/WlmDHzgNr5hW8Ur4i5
-	ILSDlCQ7v6LWd5wzGS1Oy8Bf68wXColPJv8yXUW7rwixZoHGT57J92rskBw5sY0RS+STI1F1tp//a
-	dDFR453Cp/7/dFaUucPFVc4bK2hrQa4pd8PB8/kDgi/usT69i9bFFbw4tM8DZ0F52sL11WV2hdG5L
-	Frx4JeIg==;
+	bh=rGzy4wNm3dZO0q6rClbztQ8ld1pcggFIzlYfcEfhftM=; b=SEDBCAu+J0Ice503Eu/oSB4ppV
+	3nWYI25G9mDnItbCnC4rEZpZBJm0Bf5Yl376YRA050jLh/HVxNPJxhnUZF6AbhojVIDQydGXmwKxB
+	5XbFO4qUJGUMCxj5niBxkYzQuJxWu02McjJXn/Lx0pBNQMp1qh4ajxohozKMPTsorvJUoA0kZ421q
+	5/1VuhdDgbkms9wv1X12cw16VrSf87Ff50mfB/Pe374VusuGwIBoFzpRSLBR8siEuOAoUdmJpOBgC
+	h334YI8qlEq28GO21/vezXyuBMGxbJYUHIcoqet04d9Q7S8BbPjzEASn5DPdHdSrz6PbnJqZY+hBw
+	TK6SGbKg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdqpR-0000000EAtq-2Myj;
-	Wed, 16 Dec 2026 15:22:05 +0000
-Received: from mx1.white.stw.pengutronix.de ([185.203.200.13])
+	id 1xeANM-0000000GgyV-1WRH;
+	Thu, 17 Dec 2026 12:14:24 +0000
+Received: from mail-ed1-x532.google.com ([2a00:1450:4864:20::532])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdqpJ-0000000EAtP-422Y
+	id 1xeANJ-0000000GgxE-2GJn
 	for barebox@lists.infradead.org;
-	Wed, 16 Dec 2026 15:22:03 +0000
-Received: from dude05.red.stw.pengutronix.de (dude05.red.stw.pengutronix.de [IPv6:2a0a:edc0:0:1101:1d::54])
-	(Authenticated sender: relay-from-dude05.red.stw.pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 4EEEA201A2A;
-	Wed, 16 Dec 2026 16:21:51 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797434511;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=VkggTjlvYhOx/p8ThBjwLO+HvgDjlKiraUvgcuMCmR0=;
-	b=Wanb5ISTZ6A0DNttygNrftNJJHCe4d5OcKaNAc0l6qIH5rxahnttyucgctU4p/Hj9NS6dc
-	gI5O+1nEtxJC+0scG/6ChErqOOWeHkwHxFlwN37MWu9udFHJSDjl63f87Mf76aPQExDu7Q
-	z1SdiSvw5ekuRROdhHgsN6bZBJwDcOKtAOwPKe7Y4kBls0ghuiQWNfaD6Pv0sjTMowrgem
-	NNghFmso06gPHKtL5YZHCA2Sgj3zpNciA8GvzCCGcvN5bD3PdSJtosmVrjeKAm4rNXtTfq
-	dTim5F/hu6jUyyYbb9Evck735beA+9IGNN2ZBTMGd8anrxmdW7wHmqQriizDqQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797434511;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=VkggTjlvYhOx/p8ThBjwLO+HvgDjlKiraUvgcuMCmR0=;
-	b=O8leNlMaUQkIpDeah1CFQIfE3uZbnuUAdwpT4Ae9/4An56GdQeGBJKOC/mmE7GyOTygM+w
-	hAP29VBQg8VVDOwKzBkVXCqaCGWla2vakBru1aPSfCritx7M9wYJNGaBEkkLWapdyX62+D
-	dzo36bu0xNR378bzLGWwR8Alw9718no/6vSD9ai439Ak+GGGijP5rMmCA3krN5SkMId2NK
-	BMZsNFk/Lxr2lcrAn3LHQRwV4TWep6b8Y4zeRpcSr2gfDgCHDTGkOxW/ji/OKv/SkUk0CR
-	AeyQ+bm+2KdfTOd4xUrmSXYD4vol6TGgTpCS6MvFvC6mUD1oyGz2Z+PLSz/GHw==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=relay-from-dude05.red.stw.pengutronix.de smtp.mailfrom=a.fatoum@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797434511; a=rsa-sha256;
-	cv=none;
-	b=RUDsCGJ+3oVlpVykwATlCf+0x0SuASSlICa/4crrvpMM7EkRY39sQaf4TXOJw1vChAkEG3
-	mF9NVc6vFHLEkAWKqNs06i1NLbr6QXp6WP9wU9obk0M3kFkhy1UuH/Rm7ZXvHlNf6SeHc7
-	0nBXs6nzooQMVNfIy1hPKQg9fUOe+N7uW5rlVZONUu4Yq0kXQPhKHmMqOtBeMzH//5exeH
-	GFqxvYmJndbQSTv88kA2N4JDcGXCEIuWow+fT7vuj+qqQQlmvCHZ2jYBeesDPFrnK3sJ18
-	ZIx5cggF8teJCHA0FNc3PK6/Liog0mHtfw28TVcLVzv/YuJgI+uux2KZpXSIEQ==
-Received: from dude05.red.stw.pengutronix.de (localhost [IPv6:::1])
-	by dude05.red.stw.pengutronix.de (Postfix) with ESMTP id 39A977413B9;
-	Wed, 16 Dec 2026 16:21:51 +0100 (CET)
-From: Ahmad Fatoum <a.fatoum@pengutronix.de>
+	Thu, 17 Dec 2026 12:14:23 +0000
+Received: by mail-ed1-x532.google.com with SMTP id 4fb4d7f45d1cf-6c94d1ef71fso651527a12.2
+        for <barebox@lists.infradead.org>; Thu, 17 Dec 2026 04:14:20 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797509659; x=1798114459; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=rGzy4wNm3dZO0q6rClbztQ8ld1pcggFIzlYfcEfhftM=;
+        b=HfB8b9PPnE+Qk20GkL6j8QEzQycY2eGVrlJQRUQMry4pdPjcJMU7odB4YIUkc37vVR
+         imuq3Fr3fKeJr9k9FHzIxw5che6aeYbiVKdrZTvlB2TxNeMeAyGsXDgBagLDpTnYUEmS
+         03n2Lxgz/I5Bznzv4p8lUldokAy7lmvxBwGEkXn20pnvhVDmIuAmpLYCgp80DAJ5qDuQ
+         p2zvL7vJ/WCLhAm4xO4k4F61k+Wq8z9+ao66jlHkPw1nRqu/HvCb/R5utuVkoTtsJiWb
+         5QLM93Mg/vUpivB1f4xszzrog6mORqYRQ8TWRathD0OyrgK+DnzSEa0GPOz5QedxMdlc
+         1DSw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797509659; x=1798114459;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=rGzy4wNm3dZO0q6rClbztQ8ld1pcggFIzlYfcEfhftM=;
+        b=SblIrVAjPfp0egDXbRwECEjR8CVfJn3QvMupkLfDWV38crK2Fg1u/G4l3VryBqPj/s
+         YsNUcWMJtxqgtNvqER+zX410adnfGnmk3Mty8VxMnQAz62czo+HaxAfYLG9gg3dez8MW
+         OHGsGbe8ee2h0DmtpFCfaL8c1Tm3itb5bIEfTQVR5l9MqExjzMHCHaWc+R8wedaavucW
+         WWr8nGhjCPMRjV6u7GxKqrvDS91tMEWGI1ea6ARTHf9edBTPwEUQgWtKkiau99MszQMD
+         K0GjKAl/hbP5TupsmubP5nCOgO6tRqxqZHLj4LbvIk6jafpwBZdhDf/oy4DmzD7oT4dS
+         S/bw==
+X-Gm-Message-State: AB4q+uESTcDD+GVmrQuBpK7y7K2zVIYaO4uynWDZ0mLI8ZYF6fIu6IEP
+	ZI9y/8BLgdp9QxmpPfYUTXiIBp3zBaWm0JuVSQhKk4Fb6rep5O9c9NrkQJC6NsqDH9M=
+X-Gm-Gg: AZFdTZeTrPeJKVjKOkxqjUXWvwk/a5j9lOESzJsCsvJhYRVUBC6vw5DmzqGOEBFJjcX
+	xGA3uarUz0+0DT23CVurN1fl3kKYn4QhHQM7xdYVEhhUVGt0oi/O64i4Ry3FfFRT/OVP/BAWQ3R
+	UpZLyssAdxPgbZlSniCKyD67QyWgOEaj4OgR7BuC1YL9TgFIQKwBp4oIvL/aBELOqlhZZP2flww
+	nTWDeRODon8hjkPJ/23TRFpNc+DiX0QC4dKiEJ/YutuwTXqg7Q24/vLmWJxN3u6cWzStEjWF5lV
+	eqX0j7m0Z8GSz1Jn8CpH7Q+yo6XFvvSMdyeSmykTcci7msxr/DKrHzAQqNcA63abX5kjebgX7Fj
+	ia3GxraincgKu7JpuZnzrDbN9b+WtkQU0jGFUjhmJPrp6KzzmDdpwrE7FtnRCKaxXaQhZ9BO3KK
+	NU3TPS3QvOiph1uL3uCdIvcS81pp36PIEjG0Wfw924Ncz59u58jNslsWgsSDX+vPdXrcbGRISvL
+	2iYrBTTDC8ZLntCWGZiTGdayRxjmOZOtl/iAtWHnPakP0SUTXd6QeVPcf4beVfbeHl5jzr7EGbY
+	sHLtodi6rrbs9JrbE2kSG1OpcuutEQNt+vbgfVsht2C6Y8T/DV0oEkFm+6bgX4BeXnTYUJcEc+Z
+	SUnvfd95iHgRwPYo=
+X-Received: by 2002:a05:6402:5106:b0:6ba:b1ea:398f with SMTP id 4fb4d7f45d1cf-6cb348be200mr976027a12.10.1797509658988;
+        Thu, 17 Dec 2026 04:14:18 -0800 (PST)
+Received: from gentoo ([95.161.223.236])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c805b28464sm2800601a12.14.2026.12.17.04.14.15
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 04:14:17 -0800 (PST)
+From: Alexander Shiyan <eagle.alexander923@gmail.com>
 To: barebox@lists.infradead.org
-Cc: Ahmad Fatoum <a.fatoum@pengutronix.de>
-Subject: [PATCH] globalvar: propagate dev_set_param return value from globalvar_set*
-Date: Wed, 16 Dec 2026 16:21:48 +0100
-Message-ID: <20261216152150.2360993-1-a.fatoum@pengutronix.de>
-X-Mailer: git-send-email 2.47.3
+Cc: Alexander Shiyan <eagle.alexander923@gmail.com>
+Subject: [PATCH] clk: clkdev: report a deferred clock lookup at debug level
+Date: Thu, 17 Dec 2026 15:14:12 +0300
+Message-ID: <20261217121412.2310476-1-eagle.alexander923@gmail.com>
+X-Mailer: git-send-email 2.56.1
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261216_072158_405533_CC5220A9 
-X-CRM114-Status: GOOD (  10.72  )
-X-Spam-Score: -2.8 (--)
+X-CRM114-CacheID: sfid-20261217_041421_589610_0A123C01 
+X-CRM114-Status: GOOD (  13.47  )
+X-Spam-Score: -1.9 (-)
 X-Spam-Report: Spam detection software, running on the system "bombadil.infradead.org",
  has NOT identified this incoming email as spam.  The original
  message has been attached to this so you can view it or label
  similar future email.  If you have any questions, see
  the administrator of that system for details.
  
- Content preview:  dev_set_param() already returns an error code, which can be
-    useful for non-simple globalvars. Propagate it out of globalvar_set and globalvar_set_match
-    as well for use in board code. Signed-off-by: Ahmad Fatoum <a.fatoum@pengutronix.de>
-    --- common/globalvar.c | 17 ++++++++++++----- include/globalvar.h | 8 ++++----
-    2 files changed, 16 insertions(+), 9 deletions(-) 
+ Content preview:  of_clk_get_by_name() prints an error when the clock is described
+    in the device tree but its provider has not registered yet. That is a normal,
+    transient state while a driver waits for its provider, an [...] 
  
- Content analysis details:   (-2.8 points, 5.0 required)
+ Content analysis details:   (-1.9 points, 5.0 required)
  
   pts rule name              description
  ---- ---------------------- --------------------------------------------------
-  0.0 URIBL_BLOCKED          ADMINISTRATOR NOTICE: The query to URIBL was blocked.
-                             See
-                             http://wiki.apache.org/spamassassin/DnsBlocklists#dnsbl-block
-                              for more information.
-                             [URI: pengutronix.de]
- -0.7 RCVD_IN_DNSWL_LOW      RBL: Sender listed at https://www.dnswl.org/, low
-                             trust
-                             [185.203.200.13 listed in list.dnswl.org]
- -0.0 SPF_HELO_PASS          SPF: HELO matches SPF record
+  0.0 SPF_HELO_NONE          SPF: HELO does not publish an SPF Record
  -0.0 SPF_PASS               SPF: sender matches SPF record
+ -0.1 DKIM_VALID_EF          Message has a valid DKIM or DK signature from
+                             envelope-from domain
  -0.1 DKIM_VALID             Message has at least one valid DKIM or DK signature
  -0.1 DKIM_VALID_AU          Message has a valid DKIM or DK signature from author's
                              domain
   0.1 DKIM_SIGNED            Message has a DKIM or DK signature, not necessarily valid
- -0.1 DKIM_VALID_EF          Message has a valid DKIM or DK signature from
-                             envelope-from domain
  -1.9 BAYES_00               BODY: Bayes spam probability is 0 to 1%
                              [score: 0.0000]
-  0.0 DMARC_MISSING          Missing DMARC policy
+  0.2 FREEMAIL_ENVFROM_END_DIGIT Envelope-from freemail username ends in
+                             digit
+                             [eagle.alexander923(at)gmail.com]
+  0.0 FREEMAIL_FROM          Sender email is commonly abused enduser mail provider
+                             [eagle.alexander923(at)gmail.com]
+ -0.0 DMARC_PASS             DMARC pass policy
+ -0.0 RCVD_IN_DNSWL_NONE     RBL: Sender listed at https://www.dnswl.org/, no
+                             trust
+                             [2a00:1450:4864:20:0:0:0:532 listed in]
+                             [list.dnswl.org]
 X-BeenThere: barebox@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -162,124 +163,84 @@ List-Help: <mailto:barebox-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/barebox>,
  <mailto:barebox-request@lists.infradead.org?subject=subscribe>
 Sender: "barebox" <barebox-bounces@lists.infradead.org>
-X-Rspamd-Queue-Id: CF92F205B48
 X-Rspamd-Server: mx1
-X-Spamd-Result: default: False [-63.21 / 15.00];
-	RECEIVED_AUTHENTICATED_BY_MX1(-50.00)[];
+X-Rspamd-Queue-Id: 639CC200100
+X-Spamd-Result: default: False [-11.41 / 15.00];
 	KNOWN_LIST_ID(-5.00)[barebox.lists.infradead.org];
-	BAYES_HAM(-3.00)[100.00%];
-	ARC_ALLOW_TRUSTED(-2.00)[pengutronix.de:s=20260414:i=1];
+	BAYES_HAM(-3.00)[99.99%];
 	DWL_DNSWL_MED(-2.00)[infradead.org:dkim];
-	MID_CONTAINS_FROM(1.00)[];
-	ARC_ALLOW(-1.00)[pengutronix.de:s=20260414:i=1];
-	R_MISSING_CHARSET(0.50)[];
+	DMARC_POLICY_ALLOW(-0.50)[gmail.com,none];
 	RCVD_DKIM_ARC_DNSWL_MED(-0.50)[];
-	RCVD_IN_DNSWL_MED(-0.40)[2a0a:edc0:0:1101:1d::54:received,2607:7c80:54:3::133:from];
-	R_DKIM_ALLOW(-0.20)[lists.infradead.org:s=bombadil.20210309,pengutronix.de:s=20260414];
+	R_MISSING_CHARSET(0.50)[];
 	R_SPF_ALLOW(-0.20)[+mx:c];
+	RCVD_IN_DNSWL_MED(-0.20)[2607:7c80:54:3::133:from];
 	MAILLIST(-0.20)[mailman];
+	R_DKIM_ALLOW(-0.20)[lists.infradead.org:s=bombadil.20210309,gmail.com:s=20260707];
 	MIME_GOOD(-0.10)[text/plain];
-	RCVD_IN_DNSWL_LOW(-0.10)[185.203.200.13:received];
 	HAS_LIST_UNSUB(-0.01)[];
-	RCPT_COUNT_TWO(0.00)[2];
-	ARC_SIGNED(0.00)[pengutronix.de:s=20260414:i=2];
-	MIME_TRACE(0.00)[0:+];
-	DMARC_NA(0.00)[pengutronix.de];
-	TO_DN_SOME(0.00)[];
 	RCVD_COUNT_THREE(0.00)[4];
-	DKIM_TRACE(0.00)[lists.infradead.org:+,pengutronix.de:+];
+	DWL_DNSWL_NONE(0.00)[gmail.com:dkim];
 	RCVD_TLS_LAST(0.00)[];
-	FROM_NEQ_ENVFROM(0.00)[a.fatoum@pengutronix.de,barebox-bounces@lists.infradead.org];
-	FROM_HAS_DN(0.00)[];
+	RCPT_COUNT_TWO(0.00)[2];
+	TO_DN_SOME(0.00)[];
 	RECEIVED_HELO_LOCALHOST(0.00)[];
-	NEURAL_HAM(-0.00)[-1.000];
-	ASN(0.00)[asn:7247, ipnet:2607:7c80:54::/48, country:US];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
+	FREEMAIL_FROM(0.00)[gmail.com];
 	TAGGED_FROM(0.00)[lore=pengutronix.de];
+	ARC_NA(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	DKIM_TRACE(0.00)[lists.infradead.org:+,gmail.com:+];
+	RCVD_IN_DNSWL_NONE(0.00)[2a00:1450:4864:20::532:received];
+	RECEIVED_SPAMHAUS_PBL(0.00)[95.161.223.236:received];
+	MID_RHS_MATCH_FROM(0.00)[];
+	PREVIOUSLY_DELIVERED(0.00)[barebox@lists.infradead.org];
+	FROM_HAS_DN(0.00)[];
+	FROM_NEQ_ENVFROM(0.00)[eaglealexander923@gmail.com,barebox-bounces@lists.infradead.org];
+	FREEMAIL_CC(0.00)[gmail.com];
+	NEURAL_HAM(-0.00)[-1.000];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	FORGED_RECIPIENTS_MAILLIST(0.00)[];
+	TAGGED_RCPT(0.00)[];
+	ARC_SIGNED(0.00)[pengutronix.de:s=20260414:i=1];
+	ASN(0.00)[asn:7247, ipnet:2607:7c80:54::/48, country:US];
 	FORGED_SENDER_MAILLIST(0.00)[]
 X-Rspamd-Action: no action
-X-Stat-Signature: ndzk8xemhgsb7tq7bdkjdq9p798fw741
+X-Stat-Signature: kucqzm4u7grigahcznq4zf13u38kayh9
 
-dev_set_param() already returns an error code, which can be useful
-for non-simple globalvars. Propagate it out of globalvar_set and
-globalvar_set_match as well for use in board code.
+of_clk_get_by_name() prints an error when the clock is described in the
+device tree but its provider has not registered yet. That is a normal,
+transient state while a driver waits for its provider, and callers that
+use clk_get_optional() ask for such a clock on purpose, so the message
+reported a condition that is not an error.
 
-Signed-off-by: Ahmad Fatoum <a.fatoum@pengutronix.de>
+Signed-off-by: Alexander Shiyan <eagle.alexander923@gmail.com>
 ---
- common/globalvar.c  | 17 ++++++++++++-----
- include/globalvar.h |  8 ++++----
- 2 files changed, 16 insertions(+), 9 deletions(-)
+ drivers/clk/clkdev.c | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
-diff --git a/common/globalvar.c b/common/globalvar.c
-index 4b56c1b5edaa..1d7c5d431bc6 100644
---- a/common/globalvar.c
-+++ b/common/globalvar.c
-@@ -450,14 +450,21 @@ char *globalvar_get_match(const char *match, const char *separator)
- 	return val;
- }
+diff --git a/drivers/clk/clkdev.c b/drivers/clk/clkdev.c
+index 1ce2eb95b8..5794b6ed10 100644
+--- a/drivers/clk/clkdev.c
++++ b/drivers/clk/clkdev.c
+@@ -70,8 +70,15 @@ struct clk *of_clk_get_by_name(struct device_node *np, const char *name)
+ 		if (!IS_ERR(clk))
+ 			break;
+ 		else if (name && index >= 0) {
+-			pr_err("ERROR: could not get clock %pOF:%s(%i)\n",
+-				np, name ? name : "", index);
++			/*
++			 * The clock is described but its provider is not there
++			 * yet. Say so quietly: this is the normal state while
++			 * a driver waits for its provider to probe, and
++			 * callers using clk_get_optional() ask for it on
++			 * purpose.
++			 */
++			pr_debug("could not get clock %pOF:%s(%i)\n",
++				 np, name, index);
+ 			return clk;
+ 		}
  
--void globalvar_set_match(const char *match, const char *val)
-+int globalvar_set_match(const char *match, const char *val)
- {
- 	struct param_d *param;
-+	int ret, err = 0;
- 
- 	dev_for_each_param(&global_device, param) {
--		if (!strncmp(match, param->name, strlen(match)))
--			dev_set_param(&global_device, param->name, val);
-+		if (strncmp(match, param->name, strlen(match)))
-+		    continue;
-+
-+		ret = dev_set_param(&global_device, param->name, val);
-+		if (ret)
-+			err = ret;
- 	}
-+
-+	return err;
- }
- 
- struct globalvar_scope_var {
-@@ -603,9 +610,9 @@ void globalvar_scope_pop(struct globalvar_scope *scope)
- 	free(scope);
- }
- 
--void globalvar_set(const char *name, const char *val)
-+int globalvar_set(const char *name, const char *val)
- {
--	dev_set_param(&global_device, name, val);
-+	return dev_set_param(&global_device, name, val);
- }
- 
- static int globalvar_simple_set(struct bobject *bobj, struct param_d *p,
-diff --git a/include/globalvar.h b/include/globalvar.h
-index 5712bad7f911..fdcbd6792169 100644
---- a/include/globalvar.h
-+++ b/include/globalvar.h
-@@ -39,8 +39,8 @@ int globalvar_add_simple(const char *name, const char *value);
- 
- void globalvar_remove(const char *name);
- char *globalvar_get_match(const char *match, const char *separator);
--void globalvar_set_match(const char *match, const char *val);
--void globalvar_set(const char *name, const char *val);
-+int globalvar_set_match(const char *match, const char *val);
-+int globalvar_set(const char *name, const char *val);
- 
- struct globalvar_scope *__globalvar_scope_push(const char * const *patterns);
- void globalvar_scope_pop(struct globalvar_scope *scope);
-@@ -143,9 +143,9 @@ static inline char *globalvar_get_match(const char *match, const char *separator
- 	return NULL;
- }
- 
--static inline void globalvar_set_match(const char *match, const char *val) {}
-+static inline int globalvar_set_match(const char *match, const char *val) { return 0; }
- 
--static inline void globalvar_set(const char *name, const char *val) {}
-+static inline int globalvar_set(const char *name, const char *val) { return 0; }
- 
- static inline struct globalvar_scope *
- __globalvar_scope_push(const char * const *patterns)
 -- 
-2.47.3
+2.56.1
 
 
 
