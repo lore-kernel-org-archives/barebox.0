@@ -1,138 +1,156 @@
-Delivery-date: Thu, 17 Dec 2026 14:16:07 +0100
-Received: from mx1.white.stw.pengutronix.de ([2a0a:edc0:0:b01:1d::107])
+Delivery-date: Thu, 17 Dec 2026 15:06:13 +0100
+Received: from mx1.white.stw.pengutronix.de ([185.203.200.13])
 	by lore.white.stw.pengutronix.de with esmtps  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.96)
 	(envelope-from <barebox-bounces+lore=pengutronix.de@lists.infradead.org>)
-	id 1xeBL5-002uNp-0B
+	id 1xeC7Z-002v8J-1e
 	for lore@lore.pengutronix.de;
-	Thu, 17 Dec 2026 14:16:07 +0100
+	Thu, 17 Dec 2026 15:06:13 +0100
 Received: from bombadil.infradead.org (bombadil.infradead.org [IPv6:2607:7c80:54:3::133])
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPS id D89DC200035
-	for <lore@pengutronix.de>; Thu, 17 Dec 2026 14:16:06 +0100 (CET)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPS id DECD92022B4
+	for <lore@pengutronix.de>; Thu, 17 Dec 2026 15:06:08 +0100 (CET)
 Authentication-Results: mx1.white.stw.pengutronix.de;
-	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=4C4puZJe;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=AQJWQQwI;
-	arc=pass ("kernel.org:s=arc20260519:i=1");
+	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=ccDo5WM1;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=CTk1NY9Y;
 	spf=pass (mx1.white.stw.pengutronix.de: domain of "barebox-bounces+lore=pengutronix.de@lists.infradead.org" designates 2607:7c80:54:3::133 as permitted sender) smtp.mailfrom="barebox-bounces+lore=pengutronix.de@lists.infradead.org";
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-ARC-Seal: i=2; s=20260414; d=pengutronix.de; t=1797513366; a=rsa-sha256;
-	cv=pass;
-	b=f/gbITtsPA+l6rOhoKyu/JGucwWij4NfS4j6m2pDnRE6V9yXbJhjBNvEKGn5vvjOaHAJv4
-	KSel59B3ljVG0Jn87a5bFgR90NNpP0vWh+icPAWA7cB112qS/0ievVEIysdLvBhp9Xx6Vb
-	K9MIXQgoz9EmH6CpdZU8ffXz1AOQpt5k316NDVlf9dd3snivjiTgfI/4O5/HFM/AI4OE3+
-	diJRaUfv1mQ4ZgJJx9O/esu4qvESp+qgMPOBbw/HJPSobkvQoTSoGxAgYpHx4BCmX/HoCq
-	ixXc3b8S9oGm0e032V+l4bs72StYZl5uVLGJyjf2l/EiXt4fYsSXLUewwOBDTg==
-ARC-Authentication-Results: i=2;
+	dmarc=pass (policy=none) header.from=gmail.com
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797516369; a=rsa-sha256;
+	cv=none;
+	b=S4G/eBOddkIan/We3OFZRhLhvs++D/2ZvQDTKeTSgixRw9pvKraxLpM9t+YP05A1FOGPJt
+	m49sRLsWaO4wiN9jBciwy+90a4h+wUh66qqz1hEBJyiV3Oy6or+emo0xQOI6NleI/uQFia
+	6tmIkuTQE0JTHicTaxeeJr/tPH8WRpUqWYH9c7ND5cGdP6kGZT47vvudwjpyB5kGE+Gi24
+	P7Ouxh4CgtRzDNbhL9FMx2u6Udi1qrqOTve72SO0UT/ptSbORkZn0GN6r5vnaVgEubqVcN
+	X95P7ivvb6m0eyCDewLq6zVeaDGRZ24QwjycjwGhXs+Nc1TWbz0I713OSmZIGg==
+ARC-Authentication-Results: i=1;
 	mx1.white.stw.pengutronix.de;
-	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=4C4puZJe;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=AQJWQQwI;
-	arc=pass ("kernel.org:s=arc20260519:i=1");
+	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=ccDo5WM1;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=CTk1NY9Y;
 	spf=pass (mx1.white.stw.pengutronix.de: domain of "barebox-bounces+lore=pengutronix.de@lists.infradead.org" designates 2607:7c80:54:3::133 as permitted sender) smtp.mailfrom="barebox-bounces+lore=pengutronix.de@lists.infradead.org";
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797513366;
-	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
+	dmarc=pass (policy=none) header.from=gmail.com
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1797516369;
+	h=from:from:sender:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:list-id:list-help:
 	 list-unsubscribe:list-subscribe:list-post:dkim-signature;
-	bh=KS4zgx/CGfo+y7+6KtCMaI3GAl4dOmhOe7LxH0eGZLI=;
-	b=RupGxDhH4LX1m6V09rxf6Mj/9OwXHi9Nt1Y5THMqAy6wrj3Vwz3V7Gx+4FlDFgVE75Yozm
-	F32ovuLKRcXvgpP+1zeISKOE9hFsqfWenMDbFDIR6Rd6N43rh7ysEsuijQ9ro3mngP/9LY
-	UVIpXGLQc9Nf+6P/6pB65j+ZDYHE/s5XMY8n4KcyuCw53kK5l4Ep2kdMPcZ3UaX/+vo9Py
-	HJezune51OWhgo0IbGO1SvIcE9YIjVt1HddwFjguQp1JHHMEf21Jaxx4HgZnPQZgbaEfEd
-	z4UCku5rR5aWe4DkX0AhPpHLrORmuv89WYUBnWYZ1GvKYfaA679A4DUAuKB6xg==
+	bh=wW9ee+ukORfWfNsHxrvSwEzlAqVh1lNYZIblqLzWkbQ=;
+	b=LzDsSvzZD/IQsG+NqdkiYOIBFp9AZHBEz6YEUX+cUlqNPe/XG92sziAE2+ZH6ZsfisrM6l
+	S7TgQn34so0SBlnjLb2yQYn1pECgwtFBOGp39FxE8hZn9+mC701oFR2qTwQScbNtebjX3t
+	vturJr433SCpr7aoCMVGHtoByUyxDcQJqYqmGmNxCI8J6pIzWwkgfKggWTXlDIw8+UwLwQ
+	fPkLAKTSJRvULyUSHH31wduzwlMt6eMwHr5D9NUGPrJD3KM/oZ+F4Wfzz0MvMiDBNFjHai
+	H0dhO4eUJ7OYlKY6ehfmNtIjjgFTyevhmBJq9vrSitQYSrgzI9fqKRNhN5vt1A==
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:Message-Id:Content-Type:MIME-Version:Subject:
-	Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=KS4zgx/CGfo+y7+6KtCMaI3GAl4dOmhOe7LxH0eGZLI=; b=4C4puZJebVRCL/gzKedPXc+qdl
-	lF0cO7+Tar3XY6F7a6fLMGjK3SOeqgn/ndYoL6dyxXGoQ2JIN7Munq/WYK+R9qt4P6oi5VPsJ/wo6
-	2Ku1Fx4Y19pnqTolOJAGbb+53FN2DWXPxrE9Mo+LTHVHU6qpAItHify1mKC9apYjEvXGq3MVf0AAv
-	7A+o+eWDYv8awJ4QygvAhJ+qT2riB+MXfdsd9TgyP9BtnoYAq/P8+vYjaut4oUP4xk52pjTgN4TAo
-	WIRas4uOMilEgs1xIRZIJs9FTsqzY5f8KKveroDQ8XCcpYBJMmU33H5zNlDODBswQeMGm5c7yPOi0
-	gSbfi2FA==;
+	bh=wW9ee+ukORfWfNsHxrvSwEzlAqVh1lNYZIblqLzWkbQ=; b=ccDo5WM1TgRTjyVZgbUPvM91rw
+	AUMrQklBLmRwB5di4HsCVaNjlriYHbT01v8ldclSB+gCwQwJ76u0csI37MTRELjTQ/CWEHgoCKqnE
+	f03jhfP0SznXo/WQpauapB50EVCznpdCUpty3oKZAodiDEh8IhJtf3su34h10VqJyZEjx1b7jvOzk
+	eeEKAHNpBCN98k3OAKbTMOemGPdd76GhYuRtoJK/AVF3GcS7oN5K94xPjrIWKAru7YUOp9w70yVAF
+	vdc/WFGBDdr1tLZUoYcjLbFnAEsJjjKKoo2yIt/DGqw2KwDAggfGNYiNQ771UTX6/HkJZ7b87MK6S
+	A41Q548Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeBJz-0000000GqyT-3qcD;
-	Thu, 17 Dec 2026 13:14:59 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xeC6C-0000000Gz0I-3IkG;
+	Thu, 17 Dec 2026 14:04:48 +0000
+Received: from mail-wr1-x434.google.com ([2a00:1450:4864:20::434])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeBJy-0000000GqyN-0ta1
+	id 1xeC68-0000000Gyym-01bD
 	for barebox@lists.infradead.org;
-	Thu, 17 Dec 2026 13:14:58 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 58DE46230F;
-	Thu, 17 Dec 2026 13:14:57 +0000 (UTC)
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797513297;
-	b=hWVgjVzLsjmWJmRd5KOaYX/bgH6TuPqGN/gspCmkvKprbawRvFuAuqj/q+sb+RmS3Rm+
-	 XfXigPnr9Qjt5Im43lO0XR1nY/u3Z4crmh+yCgnbJiKuuA2JVrejGWk36v0BwPkehN62E
-	 orrhkKTLXRtdjthTTloSEjW2vWi67kHO8LHIAYaaSBbGUTJskPbKVwpr8Kx7zNLT8FX9x
-	 RykvfUDosQ+O/6/f/aP8N2kCY1WmesCKwUiXHleJicroUeewSJGTcz1fSAmHn1pW8GDNO
-	 0eH2nkKum6RnzghFQjMJdDtHJ/i3ftHSAIMOgNQKj+7Iv3bN7F4bvAu7vDO+NzP7+8g==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797513297;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=KS4zgx/CGfo+y7+6KtCMaI3GAl4dOmhOe7LxH0eGZLI=;
-	b=fHTgFqIqE7xC8lFSketnccuYEtgFCcKY72QDhT2z1jecWW9O+/Kk5wGPdlS09xb55h5K
-	 p+UlFbbmYGeEtf4kG1l8R07ftUd6++Csb6JPcSqnx0tyAFtCLzXJ+c3SH9a6MX1WIZ45z
-	 FU2AIAIbGoiRxdta4ucIBq4fI8Tc79w0dYS9fD0dpqPm6LhH5GI/FPUPwmmTT1VQ/CCL4
-	 w1lYS/Xs67sTiRaRcIR4R2prsYyj7C1KH0BZFnaFde8Hq+cyRWcSC37BUqhkBANZ7eqYd
-	 ecruKaXcVeLjBqGKzLa9cH5M1dVBUVSwDviG8U7KshBoTFTvF/MksUot1r8wtpGZxSg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 87E3D1F00936;
-	Thu, 17 Dec 2026 13:14:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797513297;
-	bh=KS4zgx/CGfo+y7+6KtCMaI3GAl4dOmhOe7LxH0eGZLI=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=AQJWQQwIVwChiuWWd6hFGVcshERTO4w50X95Ha7zAeTsCsQjSUGmIApWCyziklzuV
-	 xzYTN3kz5Pb26N6kGdO6LSQpd2QXgN+NM1DyQ+fxFa5p4DTecARwNF7z4S4H+phwDF
-	 9Qk5hnW4qEMez52dFDYqHcAmAzzGI0HlQR48CcVE9x3zo2MiSPJ1io2VzqRqADtvVr
-	 KNTGJ0m6EUAlxUiJZZcnx14T3k8NhXGIGLmxBqoUHr0Uc+OxYD7F4/kR3wvLcY9GNj
-	 /ZtmI5F6K9hcQ2pmZ1IGaSfMgkODyJT4n/MHq6fpfa0iTjg4WkQzAdbrRd0KIN5zdH
-	 Dle5FHpwoEKdA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id DF1B654C6D;
-	Thu, 17 Dec 2026 13:14:55 +0000 (UTC)
-From: Andrei Lalaev via B4 Relay <devnull+andrei.lalaev.anton-paar.com@kernel.org>
-Date: Thu, 17 Dec 2026 14:14:45 +0100
-Subject: [PATCH] ARM: add Cortex-A76 define
+	Thu, 17 Dec 2026 14:04:46 +0000
+Received: by mail-wr1-x434.google.com with SMTP id ffacd0b85a97d-4a5024b3c28so796435f8f.0
+        for <barebox@lists.infradead.org>; Thu, 17 Dec 2026 06:04:43 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797516282; x=1798121082; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=wW9ee+ukORfWfNsHxrvSwEzlAqVh1lNYZIblqLzWkbQ=;
+        b=CTk1NY9YxiEyBD3rm8C7KLiin7V7HAdj/pcVenJm3P3qk+WW1QFRTjrXaazgD2C3kD
+         PeyDceHORUPNDxcy80HQMXpy2uYAUQKAVekvMconKjwSCwFTusJoEHWxENJB+uPTDnpZ
+         iefel2Pb4PYkimPzHSVFox3HmTduMh0gTz9xxTpoQb/xW8h6HRUt6lHbDxNS/pFDBATK
+         aDahRSs/YyCBh5iMPjipVW05hwPggtaKwoNjQjF/YnhLBluNZ1iypj1C4Cw5IqI0zphd
+         wMAIOudd0CBZmpwLw+IrnEawpj/P6I2AevZ8hp3rgnHab/zgSkHt4wtcoPfLc0Aaj+Q0
+         MDlg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797516282; x=1798121082;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=wW9ee+ukORfWfNsHxrvSwEzlAqVh1lNYZIblqLzWkbQ=;
+        b=2i/k8A6l3XqmhpL79nShlNozk8GhNIDT5gQcw94TxMDZwfGj53DKDxUnTyXJBN89KZ
+         2Qph5wW5bHpt1YRih1fIADCO2mxnZoZpTK5EaXFu1AmbWfjX6hKCp7Rb5sSdKfPr06gY
+         WVYEbvrb7EatNvE8Hg183nHssrZRG/L8Tu4Uuk8KJoqHuO00xDgdctn15LPGDivP/Xyv
+         KvIp6ySPi+H5TaFYNdGwtLciU6+9XNqJXUiQe1ObGQwi7GkYQSSv81xtlTUQ5hS9YAqW
+         TtUydjh83O7get3GrUjM5I/P9vykQ4eMFyV8J/3Al8PqEAm8LCs3nBzJr/hJoucdm3OZ
+         0EJg==
+X-Gm-Message-State: AB4q+uHNJyxt1LaSODaggzRQv/J0QhTNjEQtv0s7XfuUNzIe4RxPFOPQ
+	jm2ZZdUFwqELslzpp1pN8r9ZaXaQxOj6aMVGD2HnwxzgV0uRFFm4V0+NqdXYvPMGfDQ=
+X-Gm-Gg: AZFdTZdt12QvXdtXFfmuBxI0So9SThXG9xjJDY0kYMaTcfMfDaBbixRVg3jD0bCKB7x
+	aNopTKDfwWqDIP643FO21xgRbeuMXguE5yddnBkXDJTmIgtaKXIf3JDGs/c/jvE5FT62TNtvr/b
+	EQLWFdSis6na14DYKLVkZjf6Jru+8+pZ0R6oSOOrPOYHXYEqjnd4SGlSr8hUbeNTja8AK9SkEV8
+	C0b3uCHlCUeDg6U1W94+eR0Mbnje1L1gZtgJnz1KM7cKrCPIu3egEWgazMejxTevqAEDf2ON+m6
+	jusl4P19O1dj0J0sSY8iS1IzUAY5bc4CuQkRcWTamyrp+IlJm5pxwe+ACZlfCyDz4a8usNJ9rl7
+	bD83GrjmJmKb+DXykoSYjakl9PxKw7B+YweTsOnNr2nsnnAQEpCN1ezMZbIgDDv/5MOQPKOd0UI
+	dkJAvqpLo2aMRIr4BLI6kI6yg80c+VHeVgcOURQqp6FCTMozE4dtf9q8pV9KGOiOAjuY+q/XRwm
+	v7dsiZLBV1eYs9xXR0Rju4INWBxTwYHVfK60nVB/UpEOHt/Q4KR4l4bxWrJ3tzuUB7hwulFBbTG
+	iBD5ykfKf+5qINXAyrwC401OqzLB2nJ0Sm3GZfim67urip2BHBVoRYNJuKrSXtMw7yEQ6GdjvOw
+	nMIoB7ASt9esZ9SM=
+X-Received: by 2002:a05:6000:61e:b0:4ce:6b61:1405 with SMTP id ffacd0b85a97d-4eb8153851emr7818210f8f.1.1797516281828;
+        Thu, 17 Dec 2026 06:04:41 -0800 (PST)
+Received: from gentoo ([95.161.223.236])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ecb42d4653sm1826034f8f.50.2026.12.17.06.04.39
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 06:04:41 -0800 (PST)
+From: Alexander Shiyan <eagle.alexander923@gmail.com>
+To: barebox@lists.infradead.org
+Cc: Alexander Shiyan <eagle.alexander923@gmail.com>
+Subject: [PATCH] commands: bfetch: report USB based on the host list, not CONFIG_SDL
+Date: Thu, 17 Dec 2026 17:04:28 +0300
+Message-ID: <20261217140428.2688430-1-eagle.alexander923@gmail.com>
+X-Mailer: git-send-email 2.56.1
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261217-cpuinfo-cortex-a76-v1-1-4185b8788c8d@anton-paar.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ6DIBBA0auYWXcShgZIepWmC8TBThdgQI2J8
- e5FXb7F/ztULsIVXt0OhVepklMDPToIX59GRhmaQSttSZPDMC2SYsaQy8wbemeRyNin0WZQPkI
- Lp8JRtmv6/tyuS//jMJ8nOI4/k/ZYQXYAAAA=
-X-Change-ID: 20261217-cpuinfo-cortex-a76-11563525d0af
-To: Sascha Hauer <s.hauer@pengutronix.de>, 
- "open list:BAREBOX" <barebox@lists.infradead.org>
-Cc: Andrei Lalaev <andrey.lalaev@gmail.com>, 
- Andrei Lalaev <andrei.lalaev@anton-paar.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797513294; l=1652;
- i=andrei.lalaev@anton-paar.com; s=20250820; h=from:subject:message-id;
- bh=59vkr4MD819a7/IKCSHLiGuoVWWYPB3LgFSo0nUwMbE=;
- b=oSQYClyDSS1Bq2X0+rWumb+05hwmdiEUsAHkHdewbVLoB5k9BWUpOOsLEEGrvAW0EggYc+wq6
- OIh8ZuKCNeAA0FW9z9sUhbESfIu7giVHfcxxmXPERtTfL1s5/XZKiab
-X-Developer-Key: i=andrei.lalaev@anton-paar.com; a=ed25519;
- pk=728nZXw7ILalhZmxQ0hPJ77AKRvsdNkq+v6XdryA5fM=
-X-Endpoint-Received: by B4 Relay for andrei.lalaev@anton-paar.com/20250820
- with auth_id=496
-X-Original-From: Andrei Lalaev <andrei.lalaev@anton-paar.com>
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261217_060444_045582_ED40DFC8 
+X-CRM114-Status: GOOD (  11.49  )
+X-Spam-Score: -1.9 (-)
+X-Spam-Report: Spam detection software, running on the system "bombadil.infradead.org",
+ has NOT identified this incoming email as spam.  The original
+ message has been attached to this so you can view it or label
+ similar future email.  If you have any questions, see
+ the administrator of that system for details.
+ 
+ Content preview:  The feature list of bfetch prints "USB" when CONFIG_SDL is
+    enabled. That is a copy-paste leftover: CONFIG_SDL only says that the sandbox
+    is built against SDL 2.0, which has nothing to do with USB. The [...] 
+ 
+ Content analysis details:   (-1.9 points, 5.0 required)
+ 
+  pts rule name              description
+ ---- ---------------------- --------------------------------------------------
+  0.0 SPF_HELO_NONE          SPF: HELO does not publish an SPF Record
+ -0.0 SPF_PASS               SPF: sender matches SPF record
+ -0.1 DKIM_VALID_EF          Message has a valid DKIM or DK signature from
+                             envelope-from domain
+ -0.1 DKIM_VALID             Message has at least one valid DKIM or DK signature
+ -0.1 DKIM_VALID_AU          Message has a valid DKIM or DK signature from author's
+                             domain
+  0.1 DKIM_SIGNED            Message has a DKIM or DK signature, not necessarily valid
+ -1.9 BAYES_00               BODY: Bayes spam probability is 0 to 1%
+                             [score: 0.0000]
+  0.2 FREEMAIL_ENVFROM_END_DIGIT Envelope-from freemail username ends in
+                             digit
+                             [eagle.alexander923(at)gmail.com]
+  0.0 FREEMAIL_FROM          Sender email is commonly abused enduser mail provider
+                             [eagle.alexander923(at)gmail.com]
+ -0.0 RCVD_IN_DNSWL_NONE     RBL: Sender listed at https://www.dnswl.org/, no
+                             trust
+                             [2a00:1450:4864:20:0:0:0:434 listed in]
+                             [list.dnswl.org]
+ -0.0 DMARC_PASS             DMARC pass policy
 X-BeenThere: barebox@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -144,109 +162,80 @@ List-Post: <mailto:barebox@lists.infradead.org>
 List-Help: <mailto:barebox-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/barebox>,
  <mailto:barebox-request@lists.infradead.org?subject=subscribe>
-Reply-To: andrei.lalaev@anton-paar.com
 Sender: "barebox" <barebox-bounces@lists.infradead.org>
 X-Rspamd-Server: mx1
-X-Rspamd-Queue-Id: D89DC200035
-X-Spamd-Result: default: False [-12.51 / 15.00];
+X-Rspamd-Queue-Id: DECD92022B4
+X-Spamd-Result: default: False [-11.41 / 15.00];
 	KNOWN_LIST_ID(-5.00)[barebox.lists.infradead.org];
-	BAYES_HAM(-3.00)[100.00%];
+	BAYES_HAM(-3.00)[99.99%];
 	DWL_DNSWL_MED(-2.00)[infradead.org:dkim];
-	SUSPICIOUS_RECIPS(1.50)[];
-	DWL_DNSWL_LOW(-1.00)[kernel.org:dkim];
-	ARC_ALLOW(-1.00)[kernel.org:s=arc20260519:i=1];
-	DMARC_POLICY_ALLOW(-0.50)[kernel.org,quarantine];
+	DMARC_POLICY_ALLOW(-0.50)[gmail.com,none];
 	RCVD_DKIM_ARC_DNSWL_MED(-0.50)[];
-	R_DKIM_ALLOW(-0.20)[lists.infradead.org:s=bombadil.20210309,kernel.org:s=k20260515];
-	RCVD_IN_DNSWL_MED(-0.20)[2607:7c80:54:3::133:from];
+	R_MISSING_CHARSET(0.50)[];
 	R_SPF_ALLOW(-0.20)[+mx:c];
+	RCVD_IN_DNSWL_MED(-0.20)[2607:7c80:54:3::133:from];
 	MAILLIST(-0.20)[mailman];
+	R_DKIM_ALLOW(-0.20)[lists.infradead.org:s=bombadil.20210309,gmail.com:s=20260707];
 	MIME_GOOD(-0.10)[text/plain];
-	RCVD_IN_DNSWL_LOW(-0.10)[172.105.4.254:received];
 	HAS_LIST_UNSUB(-0.01)[];
-	TAGGED_FROM(0.00)[lore=pengutronix.de,andrei.lalaev.anton-paar.com];
-	ARC_SIGNED(0.00)[pengutronix.de:s=20260414:i=2];
-	TO_DN_ALL(0.00)[];
-	MIME_TRACE(0.00)[0:+];
+	RCVD_COUNT_THREE(0.00)[4];
+	DWL_DNSWL_NONE(0.00)[gmail.com:dkim];
 	RCVD_TLS_LAST(0.00)[];
-	FORWARDED(0.00)[barebox@lists.infradead.org];
-	FORGED_SENDER(0.00)[devnull@kernel.org,barebox-bounces@lists.infradead.org];
+	RCPT_COUNT_TWO(0.00)[2];
+	TO_DN_SOME(0.00)[];
 	RECEIVED_HELO_LOCALHOST(0.00)[];
-	FORGED_SENDER_MAILLIST(0.00)[];
-	REPLYTO_DOM_NEQ_TO_DOM(0.00)[];
-	REPLYTO_DOM_NEQ_FROM_DOM(0.00)[];
-	FORGED_SENDER_FORWARDING(0.00)[];
-	RCVD_COUNT_FIVE(0.00)[5];
-	FROM_NEQ_ENVFROM(0.00)[devnull@kernel.org,barebox-bounces@lists.infradead.org];
+	FREEMAIL_FROM(0.00)[gmail.com];
+	TAGGED_FROM(0.00)[lore=pengutronix.de];
+	ARC_NA(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	DKIM_TRACE(0.00)[lists.infradead.org:+,gmail.com:+];
+	RCVD_IN_DNSWL_NONE(0.00)[2a00:1450:4864:20::434:received];
+	RECEIVED_SPAMHAUS_PBL(0.00)[95.161.223.236:received];
+	MID_RHS_MATCH_FROM(0.00)[];
+	PREVIOUSLY_DELIVERED(0.00)[barebox@lists.infradead.org];
 	FROM_HAS_DN(0.00)[];
-	FREEMAIL_CC(0.00)[gmail.com,anton-paar.com];
+	FROM_NEQ_ENVFROM(0.00)[eaglealexander923@gmail.com,barebox-bounces@lists.infradead.org];
+	FREEMAIL_CC(0.00)[gmail.com];
 	NEURAL_HAM(-0.00)[-1.000];
-	ASN(0.00)[asn:7247, ipnet:2607:7c80:54::/48, country:US];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	FORGED_RECIPIENTS_MAILLIST(0.00)[];
 	TAGGED_RCPT(0.00)[];
-	DKIM_TRACE(0.00)[lists.infradead.org:+,kernel.org:+];
-	RCPT_COUNT_THREE(0.00)[4];
-	HAS_REPLYTO(0.00)[andrei.lalaev@anton-paar.com]
+	ARC_SIGNED(0.00)[pengutronix.de:s=20260414:i=1];
+	ASN(0.00)[asn:7247, ipnet:2607:7c80:54::/48, country:US];
+	FORGED_SENDER_MAILLIST(0.00)[]
 X-Rspamd-Action: no action
-X-Stat-Signature: 4r6chsdukcf6a9z4wobzsecei5ebi6cg
+X-Stat-Signature: 7mhze67tzf1dfin7eixi1sihmdcbhk6h
 
-From: Andrei Lalaev <andrei.lalaev@anton-paar.com>
+The feature list of bfetch prints "USB" when CONFIG_SDL is enabled. That
+is a copy-paste leftover: CONFIG_SDL only says that the sandbox is built
+against SDL 2.0, which has nothing to do with USB. The result is that a
+sandbox build claims USB support and every real target hides it, even
+though the same function prints "SDL" correctly a few lines below.
 
-There is at least 1 board with A76 in Barebox tree (RPI 5), so add an
-appropriate value and update cpuinfo.
+Check CONFIG_USB_HOST and the host list instead, matching how the other
+entries report an actually probed device.
 
-Signed-off-by: Andrei Lalaev <andrei.lalaev@anton-paar.com>
+Fixes: 99285b2c3dfb ("commands: introduce bfetch command")
+Signed-off-by: Alexander Shiyan <eagle.alexander923@gmail.com>
 ---
-Tested on RPI5:
+ commands/bfetch.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-  barebox@Raspberry Pi 5 Model B Rev 1.0:/ cpuinfo
-  implementer: ARM
-  architecture: v8
-  core: Cortex-A76 r4p1
-  Exception level: 2
-  cache: no cache
-  Control register: M C P D Z I DT IT U XP TRE AFE
-
-`bfetch` also returns the correct CPU.
----
- arch/arm/cpu/cpuinfo.c         | 3 +++
- arch/arm/include/asm/cputype.h | 1 +
- 2 files changed, 4 insertions(+)
-
-diff --git a/arch/arm/cpu/cpuinfo.c b/arch/arm/cpu/cpuinfo.c
-index ab760922a5..dd3461897c 100644
---- a/arch/arm/cpu/cpuinfo.c
-+++ b/arch/arm/cpu/cpuinfo.c
-@@ -239,6 +239,9 @@ static int do_cpuinfo(int argc, char *argv[])
- 		case ARM_CPU_PART_CORTEX_A72:
- 			part = "Cortex-A72";
- 			break;
-+		case ARM_CPU_PART_CORTEX_A76:
-+			part = "Cortex-A76";
-+			break;
- 		default:
- 			stprintf("core", "unknown (0x%08lx) r%up%u",
- 				 mainid, major, minor);
-diff --git a/arch/arm/include/asm/cputype.h b/arch/arm/include/asm/cputype.h
-index 6fce15c00c..9f633b1e1a 100644
---- a/arch/arm/include/asm/cputype.h
-+++ b/arch/arm/include/asm/cputype.h
-@@ -126,6 +126,7 @@ static inline int cpu_is_xsc3(void)
- #define ARM_CPU_PART_CORTEX_A55 0xD050
- #define ARM_CPU_PART_CORTEX_A57 0xD070
- #define ARM_CPU_PART_CORTEX_A72 0xD080
-+#define ARM_CPU_PART_CORTEX_A76 0xD0B0
- #define ARM_CPU_PART_CORTEX_R5  0xc150
- 
- #endif
-
----
-base-commit: 1791be321d4d65779dd392aaf200acaf8ef93fc5
-change-id: 20261217-cpuinfo-cortex-a76-11563525d0af
-
-Best regards,
---  
-Andrei Lalaev
-
+diff --git a/commands/bfetch.c b/commands/bfetch.c
+index 3e0ee9c170..e28aa0a5ba 100644
+--- a/commands/bfetch.c
++++ b/commands/bfetch.c
+@@ -402,7 +402,7 @@ static void print_features(unsigned *line)
+ 		string_list_add(&sl, "RTC");
+ 	if (IS_ENABLED(CONFIG_SOUND) && sound_card_get_default())
+ 		string_list_add(&sl, "SOUND");
+-	if (IS_ENABLED(CONFIG_SDL))
++	if (IS_ENABLED(CONFIG_USB_HOST) && !list_empty(&usb_host_list))
+ 		string_list_add(&sl, "USB");
+ 	if (bus_has_devices("virtio"))
+ 		string_list_add(&sl, "VIRTIO");
+-- 
+2.56.1
 
 
 
