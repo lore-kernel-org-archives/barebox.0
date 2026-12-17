@@ -1,141 +1,164 @@
-Delivery-date: Thu, 17 Dec 2026 17:51:58 +0100
-Received: from mx1.white.stw.pengutronix.de ([185.203.200.13])
+Delivery-date: Thu, 17 Dec 2026 18:48:32 +0100
+Received: from mx1.white.stw.pengutronix.de ([2a0a:edc0:0:b01:1d::107])
 	by lore.white.stw.pengutronix.de with esmtps  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.96)
 	(envelope-from <barebox-bounces+lore=pengutronix.de@lists.infradead.org>)
-	id 1xeEhy-002xqQ-2i
+	id 1xeFah-002yfB-3A
 	for lore@lore.pengutronix.de;
-	Thu, 17 Dec 2026 17:51:58 +0100
+	Thu, 17 Dec 2026 18:48:32 +0100
 Received: from bombadil.infradead.org (bombadil.infradead.org [IPv6:2607:7c80:54:3::133])
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPS id 33628202965
-	for <lore@pengutronix.de>; Thu, 17 Dec 2026 17:51:54 +0100 (CET)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPS id 36B882001FC
+	for <lore@pengutronix.de>; Thu, 17 Dec 2026 18:48:31 +0100 (CET)
 Authentication-Results: mx1.white.stw.pengutronix.de;
-	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=R0Wd+GR+;
-	dkim=pass header.d=pengutronix.de header.s=20260414 header.b=ZECZjYSE;
-	arc=pass ("pengutronix.de:s=20260414:i=1");
+	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=xJCp4V+M;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=c5NlwxIE;
+	arc=pass ("google.com:s=arc-20260327:i=1");
 	spf=pass (mx1.white.stw.pengutronix.de: domain of "barebox-bounces+lore=pengutronix.de@lists.infradead.org" designates 2607:7c80:54:3::133 as permitted sender) smtp.mailfrom="barebox-bounces+lore=pengutronix.de@lists.infradead.org";
-	dmarc=none
-ARC-Seal: i=2; s=20260414; d=pengutronix.de; t=1797526314; a=rsa-sha256;
+	dmarc=pass (policy=none) header.from=gmail.com
+ARC-Seal: i=2; s=20260414; d=pengutronix.de; t=1797529711; a=rsa-sha256;
 	cv=pass;
-	b=E6KRVlmBTr8qtKH2ctFWqnyHDIfG3vYgy0VHjgkapOmFvEj1FitVwh86QYSUZ+NfHTBcEQ
-	eZdLgMQavFl/OukS1g/2Ozjbf9FauDKYbkwnHYMkkZXhafdm5Rb0sfZsX9j5fNLUWjlI28
-	5RjYV35BiSgSqaoISIPhuAheLDoGWVvkKcyiMpxOLM1aiL04zDfAimq3HkSjZFvAl9ACFL
-	uBKj40I6Arelo2lobGBYmknrg3aFfzNWtHi7PpmjdbLGXjIYzzALCOQAx6AzGV+srZfwxY
-	sv9CjWNyGsE2E3bOM4ah65JVXyfsf1Q26Kn9OpDvMcbakzznf3DdavoVJJqTUg==
+	b=Sslk2WiGdlygxo6nOcR8/5bbFNmPnHlM/OQRWdIDHI6+LGlV4ZkRuMTYXv1AjY2K9oUfvF
+	Yzop8TeafHOqOYB3g8M43oRU5v2XsBeU6ZU01Qwmim3f+h2RKANk2h2M5RzSpLFSu+8KMu
+	Zb9LAMiJCIz3FdvjgUrC8cn3IurxGFT1RMiTiradErVsk8qJ8RxtdT6G4Ucz4lZFY+xbPh
+	inCHZMeyexFmXpp2kQjU5nGEHSffrYU4QjGbmSqHRW0ZFIEeaRndAhqIgZC0mOm+C5g2TU
+	Y3VRCc314rfYM+3cHD2lLhJz7SyWhM3svyCu9Q1VzD/iV+lE4LRaJPfV0pCkWw==
 ARC-Authentication-Results: i=2;
 	mx1.white.stw.pengutronix.de;
-	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=R0Wd+GR+;
-	dkim=pass header.d=pengutronix.de header.s=20260414 header.b=ZECZjYSE;
-	arc=pass ("pengutronix.de:s=20260414:i=1");
+	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=xJCp4V+M;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=c5NlwxIE;
+	arc=pass ("google.com:s=arc-20260327:i=1");
 	spf=pass (mx1.white.stw.pengutronix.de: domain of "barebox-bounces+lore=pengutronix.de@lists.infradead.org" designates 2607:7c80:54:3::133 as permitted sender) smtp.mailfrom="barebox-bounces+lore=pengutronix.de@lists.infradead.org";
-	dmarc=none
+	dmarc=pass (policy=none) header.from=gmail.com
 ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797526314;
+	s=20260414; t=1797529711;
 	h=from:from:sender:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:mime-version:mime-version:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:list-id:list-help:
 	 list-unsubscribe:list-subscribe:list-post:dkim-signature;
-	bh=i+bmsxK+E7FvaUhyPhMlG5pUrZNLSg+dQdIdfSKTnUY=;
-	b=Flcn1Se3qlT1r4QcFPUsDMT9oeOlB4As6s/wXPAB/H9X9YN6/Sn9G82boLV5jNJcveD0Ih
-	chRyR+Kb/XEiGo+AeSfs7bp4MhDBjDCGKupkzXT3IsXIhD+16GlCi/C4eOaROXsSahuGye
-	nlxviTwa6cHZ3zyYWCae/ya184Hi+x46mmQ8kNtMZxGayAMT31lnK4NDTZxVlChEwvejoO
-	E/q0gUN0NVbj73IHyrTLP8N9XxIzIvzLJwaTa2ZA7H4dKrWNOBTAbYM+hSEEHyH8lXgREU
-	hmmmomRzuXT+p9sribH1jE5NRCgfbzXxXlcGpqF3Uvwwl2lrCO4GsulbKwe8ew==
+	bh=Xqxhq/sjChT/s+n9vJsdEN8YPdkIrJjJ42a2LQ0YC0w=;
+	b=LTcJDdwYRiyawLZcQsCCes7XqJ6O0TG5YRJOD4izJUe8X2Zmw5UDvZh9hYNbSI4Ea4JlZv
+	CFuGwLAsbAU/a77aTIhPPsO9+rap2ssUs8yMlUmyTbe6M6a8PPaOHtfN7ns1bCbWUy4urn
+	zwvxDwPFKMpUg2YSNi/7kPshT3JhrWsB5vsIeM3PYp0zLjg2EAth62VQa8n698Lc5eYgt8
+	OgU/CJouhaSg1gIcarVGAw+jfHLWedMU2dVWm9fZrzPSpfcN1OoiDn9dx6JsKEN84ztoBm
+	9VpWtLHLL5gas0JHiQhq0rnzzOUnuuVn6F7awXVr4nFhOuBMOndJRtt8MJRzbQ==
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Cc:Content-ID:Content-Description:Resent-Date:Resent-From
-	:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=i+bmsxK+E7FvaUhyPhMlG5pUrZNLSg+dQdIdfSKTnUY=; b=R0Wd+GR+KgUqXU
-	qnUotRwrFEcDfOqHxnwpvGOsbyf9312OH5kY0kw3eXeywXGa6KZU/g9EwFsaLl2kG63XeHYFQAiMq
-	QyamxP+ZSmZDg4WVTms8xD2Cs3gWwDNIgMYLBUObxu4Ks+/UKh2vcaYxfTuTRZQgaezoNIz5Furwi
-	PZeXftImMV4LvX79E28jTaYZM8+DS0M5+nD28QXur6t+jv2QdRF9eMrFsNoXGLGY1IFZ/pp1fXqLs
-	7EkCNIPmBtAhR6xCsr2/XSVxENaG9u/H1zmTFX1/mt4/9UwOUSrbCLg+eJoLIUBz6BY7wdQANeyut
-	GSu1cBzsm9LRbFYpopbQ==;
+	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
+	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=Xqxhq/sjChT/s+n9vJsdEN8YPdkIrJjJ42a2LQ0YC0w=; b=xJCp4V+MMvUdpX
+	b4gh31uCeBMVZre8SEyVIosjRx9dQ75k+mocP1BDNmfIQpjTqWQiXLOrzW1YZDJFEk9EMrEGEWzHg
+	JD6k3JK/G6lXCxVcUU1EznQv8hZMWAWnmADplkqac+JLVB3wVT4IcXA6DzOSTT7KNHUc0iT+9xMAo
+	KDaWmRK9bGWvcQQHdY3hz/4Ji2pa51iBmViNKudWjHxvEN0mNWDUVdbArDxcACrF6edoHuZ2/K8Y+
+	KrXJTjy31SOqO4qaPR9Jhsn537R+1xbeX6c1SYSTeWrV5i/PaJFuwnBLZuc4CjeUwEkhJ9qmtqGx/
+	VZyLRieScBeGhTEGZRbQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeDuc-0000000HGl5-2VzP;
-	Thu, 17 Dec 2026 16:00:58 +0000
-Received: from mx1.white.stw.pengutronix.de ([2a0a:edc0:0:b01:1d::107])
+	id 1xeF1s-0000000HW81-2nRO;
+	Thu, 17 Dec 2026 17:12:32 +0000
+Received: from mail-dl1-x1234.google.com ([2607:f8b0:4864:20::1234])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeDuF-0000000HGaH-0zqw
+	id 1xeF1p-0000000HW6t-1FGm
 	for barebox@lists.infradead.org;
-	Thu, 17 Dec 2026 16:00:38 +0000
-Received: from [0.0.0.0] (ptz.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::77])
-	(Authenticated sender: afa@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id C52B3200563;
-	Thu, 17 Dec 2026 17:00:26 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797523226;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=i+bmsxK+E7FvaUhyPhMlG5pUrZNLSg+dQdIdfSKTnUY=;
-	b=ZECZjYSEK/kkO9Op/+1XuC/L9hXIwzJvPf2e4bUG/S6StHxjvAr08aOtkB7tpbCMDnGOHX
-	xUfh1dUMdaWA/C+7s+d6CtJB6Bca5w2EwU3UwuYbSsyjiOaZZnlV3NX3OG4+haSr0UxqLS
-	qdBoTa4XDQLEFxUSNP44Aje00KmPD7Fwyn45xmJWVHdDzrwbJl5tNdH/WBlj93/+fatRvs
-	op1GC6sdKNx1BTODb9A2qYLLylTA4vy0T6xFPJTeg8Uz0KcysNxBrSqRA7iW8BejZWdrPi
-	MLmvJm52OZiklE1wsukevlN6Kwy3txqd5QPj5RSMI4XyVgmVCpVs4y4tLCVIgA==
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797523226; a=rsa-sha256;
-	cv=none;
-	b=F6HSOBVjiOr1+vNOIGJRp812cWkQFtFkKV/siEfVwzALYy3sBBM2P8LP6m68v4UfTh2m3h
-	vCVtzBLxRIHrNBwIgkRbnOqzMVwC2yw0OGCxJW5Julj4w1PjegXbUYlVv8Ej5E/dMEapdO
-	vJpjNuRxb2wwtFG7oUzRxa++9aaZ0ElYREckXpIBSVL9DAmb6U+YbQayCxhnYeUqRS9k0F
-	5qIl69zxhFxVDFffMXxqcpGB3FmVZR5DY1gbD0ZNe9//D2V/c4uiIcRFNt9b4TtykTREuS
-	/km5S8Uv+pvDLIVT3uVM2dBI/z/X5j/GoL5BZOdB5pV8UHIPFw9uKRWrHFf+iA==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=afa@pengutronix.de smtp.mailfrom=a.fatoum@pengutronix.de
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797523226;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=i+bmsxK+E7FvaUhyPhMlG5pUrZNLSg+dQdIdfSKTnUY=;
-	b=VOHhe7t5+2r54YBKmzVl6dRLRFpza+AMQOaA6w9B+k8E84VHPoIs150ZKGl2UMOrCI4sUO
-	gDbqcCQt3kJR7/TSAY7vBSUHbp5j+6+ECD5F8mufwk/+/1Xf5fsUqJ9JKHmIdQW3J1u1eZ
-	pWPcdzVoCasWf1yEl08q7YsdDPxp2buaFesmAbsY+SkFhRV+U/B4cgHJRUtQk61DoRJIg4
-	HMdQrelgF4gibJpOeQJjcxYJfHeJ0yNSL+fjdDxrO/ljtmW6PVutHQ4IYdyGllBzOCWkBy
-	/M3j4c2cVN0b+IzCuZ5FK83bpVI1geiR1f1FEp0o0FiawW0RqyvRWFPKajp09A==
-Message-ID: <e3df6ddd-e268-4e90-aa1d-82a3dadb0df4@pengutronix.de>
-Date: Thu, 17 Dec 2026 17:00:26 +0100
+	Thu, 17 Dec 2026 17:12:31 +0000
+Received: by mail-dl1-x1234.google.com with SMTP id a92af1059eb24-1b7839816d1so1342952c88.1
+        for <barebox@lists.infradead.org>; Thu, 17 Dec 2026 09:12:28 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797527548; cv=none;
+        d=google.com; s=arc-20260327;
+        b=AL68XOUs7+W5GliSP6cNgyTDFmlcFhVzImaebYCfz4WxNY0XWWNaszIQuukPl3tr/X
+         OwmZbeay8jcaWWga287IFbCivfBjbMavaNuhIM/PktNpL/IXW0w4FqmG2K0Nj9rsornk
+         CW5kIhuKrde+hfl42DVjJ5J6AB5Ktw3etotPXie5rS9Qbw8/9fjZyOKIeJWjokXQG6Ym
+         EXew0aOODYb0ub7HTMbR0vU+s8F38RIF09JeirjtVIvZea0ntLlUnYMx6oZJ3Mq82DhL
+         gHuA9FAGIxxY0e8WgG4MkPeOkCFmrqr3E6S2TgnVseArBHsOA9BMLPJYsqDEvi4QNZaH
+         TwMQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=Xqxhq/sjChT/s+n9vJsdEN8YPdkIrJjJ42a2LQ0YC0w=;
+        fh=7Yiba8wXx+vLUz4ud+g5VaEZLPel68E1Fvl1EGss/6I=;
+        b=cIs2kXxqp6J9JwnhAb4uqYPILc05blskNNOsboTo7DwnuShx3doBKNI5F8RIgrGD/b
+         MpSwR5mb+vPYDAqzaDkRiBCg4bbfrUt+VzjZJasKNPQN07sdIRYzxC0e40E2He4aQ/G3
+         dH7+iMqL+vpH2i7nWKABMWqoJ1X2fd/7pfhsFP5i0wok0dc1Nsev1MNHkVCZL7EjOxyL
+         mt+5fcXo+y5sUUClqlKtNrddGg5/YSdmes+Unt5jROCfBGVPpHWJOyCF5YU/J8efG6Cw
+         Dsi+EegElWQDgrtA/JRs/yX2rLzjR38fRszQgGX4TEls5pfXKQHckYr2lFqIq+Xkwu+d
+         ZaCw==;
+        darn=lists.infradead.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797527548; x=1798132348; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Xqxhq/sjChT/s+n9vJsdEN8YPdkIrJjJ42a2LQ0YC0w=;
+        b=c5NlwxIEUNaEqnNwuDZ4NsHiuDCFuacM66eqKwAp8+S64iidEy/Z2uEpHP1AfoZ47Y
+         IaCtvEYpB1RXawImTIf9S3rTBmbUJLaBSgu24VA2kCq2MXqU8CDHPaWtA4Zq3SouosiS
+         RITyB/y6yZauQlJplWZhRByRI/zd+kyrZFSkdUMgnd5KB8uItVeS9ro7/HHI2KRwe8Wn
+         z8ebGHf4qtmM6jUgUIR9362aVli7zhcOcgYUMVzlnYIAG+rBJymJEdRA5FxaYv3tGadY
+         dlJvXWTvLKXIrG/9xfZiHlgNSI6U2JMf1r1aJ7r7ReUl48bV2CnDx7CyMRe1jcsno51A
+         MYyw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797527548; x=1798132348;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Xqxhq/sjChT/s+n9vJsdEN8YPdkIrJjJ42a2LQ0YC0w=;
+        b=btcqFLPTfuJQJrBlSI2wo2gqg+2jVh4t7efVSYNVp39acvC9l91OfYoxWl9NPIBffK
+         tqZeALsWfZZHs7KsFTbv9oWLCC5Hg7EsvPIXJfEKu5bMHR1N1XXwKnyfjniJfCk1FXI6
+         Ov3Z8bghQuFuUCiptJ3d1VSIInqL+Dzv3XwXJprP+ld8jcGVqOKMNGP3RGQZX27b9Ml6
+         /Jyw0DopimgP+APoZp5UdoBEoF8RP0oNQQMPS+cDmQgh/uvvRohCsQ2fqu1JF1n7yF5L
+         NYzzwCBwBK9hxMZNDMOLQnlBiCJ7hdiYQbEtZ8GvoO+11OyVH47Em+SFRcblwU4oBs9k
+         D8qQ==
+X-Gm-Message-State: AB4q+uG+12U9CbcaXhI+CZqDABVOhrLAa6QuW6+qXnZB+Qhk+9xU/mj+
+	AKGv8Bt0xv6qEdBV5zuF/xjAZByuIZncMT+aOy1bW+S0kdwSCnto/u4SRIP4MXl1qfk/44EoTh8
+	TnE32UU99h30cziTiEITD9yCXqdVCrEIFibEn9m9zvw==
+X-Gm-Gg: AZFdTZem809IWiWnBBsua3QhK7v+A4wHQmGMTyorbbAQj49eI3mTi53w+D8xMMvER+M
+	weqvcoP6/t4fPPFsTizi6j/23uxRLxxKdb6yeEYofSCJ6JBrhnJ1FahAxMrWCj6yyvEORqpqX7N
+	oZ3ulG7TAiq0DMU8X0Z+IjP87NAVsrj9x9rWOs4YC44dHKCmIm3mEGVkjbfrzhGU1hnjH7vvb/6
+	4JagyZZH8azvYbgY9VTlMlczin3sfoD2TBO33gnjmw7WuGcZ+Q8qRoQ3j7mILDOO3WVTYW4C7Il
+	oOKmWT5tKOqB0jpJBPsadKjUR7oxuqb6FUSslEASU6jlpn6LpjmkbwVK6X3lpdfZoiMP1YEEssW
+	t0m8sMUDZ34BjJYF8zQSmDkHornn+UNYbQ2fVbgFjanYJiiXmOy2aBz7Jvq7OLILQ8Lq2Z9gLX9
+	GR9m9q9Mps2LJg/E2Uf7K8o2KnkcPGWhWHEjg83SM=
+X-Received: by 2002:a05:7023:e55:20b0:1b6:18db:1664 with SMTP id
+ a92af1059eb24-1bc0c4e65b3mr2126529c88.27.1797527547881; Thu, 17 Dec 2026
+ 09:12:27 -0800 (PST)
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/9] powerpc: fix the gcc and clang builds of the powerpc
- defconfigs
-To: Alexander Shiyan <eagle.alexander923@gmail.com>,
- barebox@lists.infradead.org
 References: <20261217154145.3859463-1-eagle.alexander923@gmail.com>
-Content-Language: en-US, de-DE, de-BE
-From: Ahmad Fatoum <a.fatoum@pengutronix.de>
-In-Reply-To: <20261217154145.3859463-1-eagle.alexander923@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+ <e3df6ddd-e268-4e90-aa1d-82a3dadb0df4@pengutronix.de> <CAP1tNvRZ9rZGz05qFFfU+dY6dVq5f_jtgzv9F_YED3wSO=W25A@mail.gmail.com>
+ <466fb5c7-7f16-4f61-ac34-400a1f5cc7ae@pengutronix.de>
+In-Reply-To: <466fb5c7-7f16-4f61-ac34-400a1f5cc7ae@pengutronix.de>
+From: Alexander Shiyan <eagle.alexander923@gmail.com>
+Date: Thu, 17 Dec 2026 20:12:15 +0300
+X-Gm-Features: Aa3M54qtCoRw3c7vWRLUkNNBPmp4xdjAMuu6J37f4x055QwEstPiRHZuwZKXJcQ
+Message-ID: <CAP1tNvSNdt=aBsT9+DgwwLR0pQxYSP+nJK8aL4h5qmhL3tViYw@mail.gmail.com>
+Subject: Re: [PATCH 0/9] powerpc: fix the gcc and clang builds of the powerpc defconfigs
+To: Ahmad Fatoum <a.fatoum@pengutronix.de>
+Cc: barebox@lists.infradead.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_080035_495814_C20CAC3B 
-X-CRM114-Status: GOOD (  25.56  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261217_091229_337267_364DA508 
+X-CRM114-Status: GOOD (  26.02  )
+X-Spam-Score: -1.9 (-)
 X-Spam-Report: Spam detection software, running on the system "bombadil.infradead.org",
  has NOT identified this incoming email as spam.  The original
  message has been attached to this so you can view it or label
  similar future email.  If you have any questions, see
  the administrator of that system for details.
  
- Content preview:  Hello Alexander, On 12/17/26 4:41 PM, Alexander Shiyan wrote:
-    > A series of fixes found while building the powerpc defconfigs with LLVM=1
-    > next to GCC. > > Three commits are about the compiler: two hand written
-    built [...] 
+ Content preview:  Thanks, will try it. чт, 17 дек. 2026 г. в 19:39, Ahmad
+    Fatoum : > > Hello Alexander, > > On 12/17/26 5:32 PM, Alexander Shiyan wrote:
+    > >> On 12/17/26 4:41 PM, Alexander Shiyan wrote: > >> I haven't looked throug
+    [...] 
  
- Content analysis details:   (-2.1 points, 5.0 required)
+ Content analysis details:   (-1.9 points, 5.0 required)
  
   pts rule name              description
  ---- ---------------------- --------------------------------------------------
- -0.0 SPF_HELO_PASS          SPF: HELO matches SPF record
+  0.0 SPF_HELO_NONE          SPF: HELO does not publish an SPF Record
  -0.0 SPF_PASS               SPF: sender matches SPF record
  -0.1 DKIM_VALID_EF          Message has a valid DKIM or DK signature from
                              envelope-from domain
@@ -145,7 +168,16 @@ X-Spam-Report: Spam detection software, running on the system "bombadil.infradea
   0.1 DKIM_SIGNED            Message has a DKIM or DK signature, not necessarily valid
  -1.9 BAYES_00               BODY: Bayes spam probability is 0 to 1%
                              [score: 0.0000]
-  0.0 DMARC_MISSING          Missing DMARC policy
+ -0.0 RCVD_IN_DNSWL_NONE     RBL: Sender listed at https://www.dnswl.org/, no
+                             trust
+                             [2607:f8b0:4864:20:0:0:0:1234 listed in]
+                             [list.dnswl.org]
+  0.2 FREEMAIL_ENVFROM_END_DIGIT Envelope-from freemail username ends in
+                             digit
+                             [eagle.alexander923(at)gmail.com]
+  0.0 FREEMAIL_FROM          Sender email is commonly abused enduser mail provider
+                             [eagle.alexander923(at)gmail.com]
+ -0.0 DMARC_PASS             DMARC pass policy
 X-BeenThere: barebox@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -159,126 +191,102 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/barebox>,
  <mailto:barebox-request@lists.infradead.org?subject=subscribe>
 Sender: "barebox" <barebox-bounces@lists.infradead.org>
 X-Rspamd-Server: mx1
-X-Rspamd-Queue-Id: 33628202965
-X-Spamd-Result: default: False [-64.61 / 15.00];
-	RECEIVED_AUTHENTICATED_BY_MX1(-50.00)[];
+X-Rspamd-Queue-Id: 36B882001FC
+X-Spamd-Result: default: False [-12.91 / 15.00];
 	KNOWN_LIST_ID(-5.00)[barebox.lists.infradead.org];
 	BAYES_HAM(-3.00)[99.99%];
-	ARC_ALLOW_TRUSTED(-2.00)[pengutronix.de:s=20260414:i=1];
 	DWL_DNSWL_MED(-2.00)[infradead.org:dkim];
-	ARC_ALLOW(-1.00)[pengutronix.de:s=20260414:i=1];
+	ARC_ALLOW(-1.00)[google.com:s=arc-20260327:i=1];
 	RCVD_DKIM_ARC_DNSWL_MED(-0.50)[];
-	RCVD_IN_DNSWL_MED(-0.40)[2a0a:edc0:0:900:1d::77:received,2607:7c80:54:3::133:from];
-	MAILLIST(-0.20)[mailman];
-	R_DKIM_ALLOW(-0.20)[lists.infradead.org:s=bombadil.20210309,pengutronix.de:s=20260414];
+	DMARC_POLICY_ALLOW(-0.50)[gmail.com,none];
 	R_SPF_ALLOW(-0.20)[+mx:c];
+	R_DKIM_ALLOW(-0.20)[lists.infradead.org:s=bombadil.20210309,gmail.com:s=20260707];
+	RCVD_IN_DNSWL_MED(-0.20)[2607:7c80:54:3::133:from];
+	MAILLIST(-0.20)[mailman];
 	MIME_GOOD(-0.10)[text/plain];
 	HAS_LIST_UNSUB(-0.01)[];
-	FORGED_RECIPIENTS(0.00)[m:eagle.alexander923@gmail.com,m:barebox@lists.infradead.org,m:eaglealexander923@gmail.com,s:lore@pengutronix.de];
+	RECEIVED_HELO_LOCALHOST(0.00)[];
 	RCPT_COUNT_TWO(0.00)[2];
-	DMARC_NA(0.00)[pengutronix.de];
-	TO_DN_SOME(0.00)[];
-	RCVD_COUNT_THREE(0.00)[3];
 	FORWARDED(0.00)[barebox@lists.infradead.org];
 	MIME_TRACE(0.00)[0:+];
-	RECEIVED_HELO_LOCALHOST(0.00)[];
-	FORGED_SENDER(0.00)[a.fatoum@pengutronix.de,barebox-bounces@lists.infradead.org];
-	FREEMAIL_TO(0.00)[gmail.com,lists.infradead.org];
-	FORGED_RECIPIENTS_MAILLIST(0.00)[];
-	TAGGED_FROM(0.00)[lore=pengutronix.de];
-	NEURAL_HAM(-0.00)[-1.000];
-	MID_RHS_MATCH_FROM(0.00)[];
-	FORGED_SENDER_FORWARDING(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	FROM_NEQ_ENVFROM(0.00)[a.fatoum@pengutronix.de,barebox-bounces@lists.infradead.org];
-	RCVD_TLS_LAST(0.00)[];
-	TAGGED_RCPT(0.00)[];
-	ASN(0.00)[asn:7247, ipnet:2607:7c80:54::/48, country:US];
-	DKIM_TRACE(0.00)[lists.infradead.org:+,pengutronix.de:+];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
+	RCVD_IN_DNSWL_NONE(0.00)[2607:f8b0:4864:20::1234:received];
+	FORGED_SENDER(0.00)[eaglealexander923@gmail.com,barebox-bounces@lists.infradead.org];
 	ARC_SIGNED(0.00)[pengutronix.de:s=20260414:i=2];
-	FORGED_RECIPIENTS_FORWARDING(0.00)[];
-	FORGED_SENDER_MAILLIST(0.00)[]
+	TO_DN_SOME(0.00)[];
+	FREEMAIL_FROM(0.00)[gmail.com];
+	RCVD_COUNT_THREE(0.00)[3];
+	FORGED_SENDER_MAILLIST(0.00)[];
+	TAGGED_FROM(0.00)[lore=pengutronix.de];
+	FORGED_SENDER_FORWARDING(0.00)[];
+	PREVIOUSLY_DELIVERED(0.00)[barebox@lists.infradead.org];
+	FROM_NEQ_ENVFROM(0.00)[eaglealexander923@gmail.com,barebox-bounces@lists.infradead.org];
+	FROM_HAS_DN(0.00)[];
+	RCVD_TLS_LAST(0.00)[];
+	NEURAL_HAM(-0.00)[-1.000];
+	ASN(0.00)[asn:7247, ipnet:2607:7c80:54::/48, country:US];
+	MID_RHS_MATCH_FROMTLD(0.00)[];
+	DKIM_TRACE(0.00)[lists.infradead.org:+,gmail.com:+];
+	MISSING_XM_UA(0.00)[];
+	DWL_DNSWL_NONE(0.00)[gmail.com:dkim]
 X-Rspamd-Action: no action
-X-Stat-Signature: a8y9gmq9dq3zosck17jwjdzfqd38f8hf
+X-Stat-Signature: dc1kauocrouyjj78de5rzfyogdwzaswi
 
-Hello Alexander,
+Thanks, will try it.
 
-On 12/17/26 4:41 PM, Alexander Shiyan wrote:
-> A series of fixes found while building the powerpc defconfigs with LLVM=1
-> next to GCC.
-> 
-> Three commits are about the compiler: two hand written builtins that clash
-> with the compiler headers, a flag that clang rejects, and a set of macros
-> that need cc-option and as-option probes.
-> 
-> The rest is about the linker scripts. The QEMU ppce500 entry code was
-> placed by a wildcard that also matched the init section, and the output
-> format has to be selected explicitly now that the mpc85xx boards share a
-> script.
-> 
-> Two differences of ld.lld are handled once for the architecture in
-> arch/powerpc/include/asm/barebox.lds.h. An object that only GNU ld loads by
-> itself has to be named with INPUT(); this covers the entry object of
-> pcm030 and the entry and reset vector objects of mpc85xx. And an
-> unmentioned exception frame section is placed wherever ld.lld likes, which
-> moves the entry code away from TEXT_BASE on pcm030 and eats address space
-> the DA923RC image does not have, so the section is discarded. The mpc85xx
-> script also masks the address after the reset vector, because ld.lld does
-> not wrap it back to zero at the 4 GiB boundary.
-> 
-> All six powerpc defconfigs build with GCC and with ld.lld, and both
-> linkers place the entry code at the same address in every image. The rest
-> of .text is not byte identical, because the two linkers order the input
-> sections of the read-only data differently, and the image does not care.
-> 
-> checkpatch reports errors for the two new macros. They are false
-> positives - the tool parses the linker script syntax as C;
-> `--ignore COMPLEX_MACRO,SPACING` brings both patches to 0 errors.
-
-I haven't looked through the patches yet, but I notice that you did not
-touch the Github workflows: Could you extend
-.github/workflows/test-labgrid-pytest.yml with a LLVM-enabled build to
-counteract future bitrot?
-
-Also, is LLVM for other architectures something you are working towards
-or do you just have a sweet spot for PowerPC in particular?
-
-Thanks!
-Ahmad
-
-> 
-> 
-> Alexander Shiyan (9):
->   powerpc: remove the __arch_swab* and ld_le*/st_le* builtins
->   powerpc: probe the compiler flags with cc-option and as-option
->   powerpc: make the hand written assembly build with clang
->   powerpc: fix the place of the QEMU ppce500 entry code
->   powerpc: select the 32 bit output format in the linker scripts
->   powerpc: drop the sectoff relocation from the got2 fixup loops
->   powerpc: name the entry objects for ld.lld
->   powerpc: mpc85xx: wrap the address after the reset vector explicitly
->   powerpc: discard .eh_frame from every linker script
-> 
->  arch/powerpc/Makefile                    | 11 ++--
->  arch/powerpc/boards/pcm030/barebox.lds.S |  5 ++
->  arch/powerpc/cpu-85xx/Makefile           |  2 +-
->  arch/powerpc/cpu-85xx/start.S            |  4 +-
->  arch/powerpc/include/asm/barebox.lds.h   | 30 ++++++++++-
->  arch/powerpc/include/asm/swab.h          | 68 ------------------------
->  arch/powerpc/lib/crtsavres.S             |  5 +-
->  arch/powerpc/lib/setjmp.S                |  3 +-
->  arch/powerpc/lib/ticks.S                 |  2 +-
->  arch/powerpc/mach-mpc5xxx/start.S        |  4 +-
->  arch/powerpc/mach-mpc85xx/barebox.lds.S  | 18 ++++---
->  11 files changed, 62 insertions(+), 90 deletions(-)
-> 
-
--- 
-Pengutronix e.K.                  |                             |
-Steuerwalder Str. 21              | http://www.pengutronix.de/  |
-31137 Hildesheim, Germany         | Phone: +49-5121-206917-0    |
-Amtsgericht Hildesheim, HRA 2686  | Fax:   +49-5121-206917-5555 |
-
+=D1=87=D1=82, 17 =D0=B4=D0=B5=D0=BA. 2026=E2=80=AF=D0=B3. =D0=B2 19:39, Ahm=
+ad Fatoum <a.fatoum@pengutronix.de>:
+>
+> Hello Alexander,
+>
+> On 12/17/26 5:32 PM, Alexander Shiyan wrote:
+> >> On 12/17/26 4:41 PM, Alexander Shiyan wrote:
+> >> I haven't looked through the patches yet, but I notice that you did no=
+t
+> >> touch the Github workflows: Could you extend
+> >> .github/workflows/test-labgrid-pytest.yml with a LLVM-enabled build to
+> >> counteract future bitrot?
+> >
+> > I have never used the workflows myself, so I would not know where to st=
+art
+> > and how they are wired. In theory I could look into it, but I would rat=
+her
+> > not send a CI change I cannot verify.
+>
+> Open a pull request on Github against https://github.com/barebox/barebox
+> and it will run that workflows as well as others. There's already a
+> powerpc configuration in the test matrix, so you just need to add one
+> more, but with LLVM=3D1 as env var. The container already contains
+> LLVM/clang and sets LLVM_SUFFIX, so exporting LLVM=3D1 is all you need to
+> have it build with LLVM/clang.
+>
+> >> Also, is LLVM for other architectures something you are working toward=
+s
+> >> or do you just have a sweet spot for PowerPC in particular?
+> >
+> > No plan behind it, I am afraid. I am ill at the moment and decided to
+> > spend the time building defconfigs. Since I already use clang for my ot=
+her
+> > projects, I started checking barebox with it too, and a group of issues
+> > showed up that could be closed in one go, so I sent them together. It i=
+s a
+> > ready series of accumulated fixes, not a statement about which
+> > architecture matters - there are other series waiting in the same way.
+>
+> Wishing you a speedy recovery and thanks for taking on this cleanup. :)
+> clang/llvm support for RISC-V/ARM has been a feature that has been
+> requested more than once in the past.
+>
+> Cheers,
+> Ahmad
+>
+> >
+> > Thanks!
+>
+> --
+> Pengutronix e.K.                  |                             |
+> Steuerwalder Str. 21              | http://www.pengutronix.de/  |
+> 31137 Hildesheim, Germany         | Phone: +49-5121-206917-0    |
+> Amtsgericht Hildesheim, HRA 2686  | Fax:   +49-5121-206917-5555 |
+>
 
 
