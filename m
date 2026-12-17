@@ -1,147 +1,121 @@
-Delivery-date: Thu, 17 Dec 2026 20:07:06 +0100
-Received: from mx1.white.stw.pengutronix.de ([185.203.200.13])
+Delivery-date: Thu, 17 Dec 2026 20:11:25 +0100
+Received: from mx1.white.stw.pengutronix.de ([2a0a:edc0:0:b01:1d::107])
 	by lore.white.stw.pengutronix.de with esmtps  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.96)
 	(envelope-from <barebox-bounces+lore=pengutronix.de@lists.infradead.org>)
-	id 1xeGok-002zjC-2O
+	id 1xeGsv-002zmG-1o
 	for lore@lore.pengutronix.de;
-	Thu, 17 Dec 2026 20:07:06 +0100
+	Thu, 17 Dec 2026 20:11:25 +0100
 Received: from bombadil.infradead.org (bombadil.infradead.org [IPv6:2607:7c80:54:3::133])
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPS id 266D4205A94
-	for <lore@pengutronix.de>; Thu, 17 Dec 2026 20:07:02 +0100 (CET)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPS id 05F762018D4
+	for <lore@pengutronix.de>; Thu, 17 Dec 2026 20:11:21 +0100 (CET)
 Authentication-Results: mx1.white.stw.pengutronix.de;
-	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=0eMdxyQ1;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=UG1ynb1V;
-	arc=pass ("google.com:s=arc-20260327:i=1");
+	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=ffAh+aTO;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=vT06HXFL;
 	spf=pass (mx1.white.stw.pengutronix.de: domain of "barebox-bounces+lore=pengutronix.de@lists.infradead.org" designates 2607:7c80:54:3::133 as permitted sender) smtp.mailfrom="barebox-bounces+lore=pengutronix.de@lists.infradead.org";
 	dmarc=pass (policy=none) header.from=gmail.com
-ARC-Seal: i=2; s=20260414; d=pengutronix.de; t=1797534422; a=rsa-sha256;
-	cv=pass;
-	b=EfIuQAJ/MVX3ybKmgPG8xW2MXIMb3gFSXnQdTsax0bkVynGCYmnhp2Nq70+oZ2T/VjU8GS
-	tK3RpDowgqSJo0KOMFNmAE3IyLDuGqUC5NtRgh7hrXuekSPTdhKnngOEF9uQaLqVQN7iSX
-	3oYpJzHKrd7BDtRFLDaeZ4Sj3/Lqn4GfZHcpyBNRO+xXjH7VxFcGMOKNR/eHrSj9eJPy7P
-	ODEAVB6HaNklgU+05PbXrEuDRA9hxjbzEgPDiFvW3A0PCEn7uQ1G0iyjhJQI2pzTsNNUwS
-	YXghsO6HthOcnnqET4kfbmSU9ShIGDv8e/oXwS9t6gwDmmooMIkevH25/67WVw==
-ARC-Authentication-Results: i=2;
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797534681; a=rsa-sha256;
+	cv=none;
+	b=V76abJ2U3S1PJ1N/lweya+FjYryfdQxGzv6Rn494TxRaNF4fOEUP4v95TI9kFo8AHRR7Rh
+	oyVQtW7Y61rOgl/PTj8r/JOb7aheVaAM7d2KvK0cNP3BoLgfYH0KI9M246lehoeVJBsf5c
+	bB8tYSIs4c8/P1gpXLrOeZhhzTo773zQf+ef59OVyAph5znXMU2smPl7SXjDvzGcBfRKEF
+	JYUljeCkaUaY8g0kXJ0ysafgqIlidNKSS7v9+l0j/CkiS2AEnEmYHry/AngI1Y+0TXoH6G
+	468dgcTFFJPTG+lc5hsNFkYXpRDv1OiFUO48VGrnNGBC4aHN+DdDE0KRdcoN8Q==
+ARC-Authentication-Results: i=1;
 	mx1.white.stw.pengutronix.de;
-	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=0eMdxyQ1;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=UG1ynb1V;
-	arc=pass ("google.com:s=arc-20260327:i=1");
+	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=ffAh+aTO;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=vT06HXFL;
 	spf=pass (mx1.white.stw.pengutronix.de: domain of "barebox-bounces+lore=pengutronix.de@lists.infradead.org" designates 2607:7c80:54:3::133 as permitted sender) smtp.mailfrom="barebox-bounces+lore=pengutronix.de@lists.infradead.org";
 	dmarc=pass (policy=none) header.from=gmail.com
-ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797534422;
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1797534681;
 	h=from:from:sender:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:list-id:list-help:
+	 content-transfer-encoding:content-transfer-encoding:list-id:list-help:
 	 list-unsubscribe:list-subscribe:list-post:dkim-signature;
-	bh=gccs57Vq4lpN5ElV+Z16LI5H2zLBnmZE8N+8HAgzH4c=;
-	b=Qql7/qVmmzffpl+4mRVPgg23vauJ46tTcmbbAeIV+adhnYZkUMLJ8pGx1ErtQu0k0nDvTz
-	VatYambDJzjn3Hj0utdIxdEgz4yKy3LsCH9rfWKrXTJfU0Wov12T8NH6Y10aW80JJJS1i+
-	Hk0tho2EetvxLJzsjJ0DN8gHtsNdBF8pQHFz4Lk4c6WVkM6S/EbphrR5WRWLRjipER6PLA
-	RWS627A6G2vuRPSqLRO8hUrMJfF1rIZ+cVZNNXHIKp218MqHEh82h6NeG0AbuSnq3VkJEw
-	BrUqM0xqLJlFMlFXA2VLqTUuu0YxXBuLfkKtMpGAkAGUioIkfh7ic8kaO4J0yA==
+	bh=yc+y5n6cN+JtY6TVOCjK5URwLEXN16d/OrVeYbMEuoc=;
+	b=giMlNTZW+hoqYVTeWMt2W3gM5TfiWfVgCuERA7R2AuRQqOH1i7B5WfzC/NEnRsK1jAyyWc
+	8JQ4SMkzLI2cOrm7qPLUQpixHRZzyZfGFX+QPMdBfskiaGRcBZJrnv7dlRu26TVGAnagd7
+	Ujj6rhRCMq/oKXLDZrIJCTW/e61REPGiJynEaV4cppH6tsBP1RkOE5474ooKWnfK0BaSSx
+	lwy1T8jl2JFFMQk0ROAT+PHlEvxCQp9bc3eb7CGx8ljiTtyaWxnxn5450BxR6mDawI8i7w
+	cz0lN1wodEpaQnjKVwIUdi/+WHm7hq/rlW6Bn96yGXvASoEJzVc7aRtmASWc+Q==
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
-	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=gccs57Vq4lpN5ElV+Z16LI5H2zLBnmZE8N+8HAgzH4c=; b=0eMdxyQ1J3TI6A
-	27TFs8iIDfYJ9yVVRmqduL40roQt+yIxY8dgoz+nfQVqPYFOtdzVzvIWpdGYwLH/48fuQ4lP+nFB0
-	FgJQfv13MZIIsLJXMIYsoq734F78pZYSD5AUaacLObAI8DfwP328LF93slqeWnvQExLQhaXfRaR5C
-	lBL8s21f1Do7SId2SfaB9uTZmfxlX+tRNNfpAwtTCy6i5z8eDanmQzCOJmdONZ3OwIZ0RDF5vUm9C
-	+BLgV/L83UBfANHRU9D0cRV1BCpWw61BfjOJDAy4a2bKhXNips9QgylOU/p2eIH7o03GJYW+EE2cE
-	O9CjpMWmzTFZYFuC14kA==;
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=yc+y5n6cN+JtY6TVOCjK5URwLEXN16d/OrVeYbMEuoc=; b=ffAh+aTOS349CsJpg1Rd5xC8PY
+	Oo5jRmlpH2rVgUf0/i2PjwxpgiNHsLs1chkI3cfVfMhD0S6fZId0ZfvjsIuNIhMXGMIiOdcASW6dO
+	LGq/K+Vji5WtghpCl6ZRO03Sn73Bi4Kot4XfzxZUF3tBnfljTJsdH8+K7V66rEOJ0CMLQmVRpFBRw
+	TBpvVXvfJeuWEgXzWOaiLqRxE9y0ohLJkY5EBFpvY8ALIbyznD90gLTmKGYzRSkjmqLwxUCuz/6a4
+	z+5JDhSUzyY3RT5Kd7LYdzME93UwN8+74mrTc1NsRMmA/kSYTYWNv68YBgY1dGvBw6XQBiPa8edzP
+	YWaNyTrA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeGnL-00000000DYf-1hEJ;
-	Thu, 17 Dec 2026 19:05:39 +0000
-Received: from mail-dl1-x122d.google.com ([2607:f8b0:4864:20::122d])
+	id 1xeGrj-00000000DuW-3XYT;
+	Thu, 17 Dec 2026 19:10:11 +0000
+Received: from mail-qt1-x832.google.com ([2607:f8b0:4864:20::832])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeGnH-00000000DY7-39OD
+	id 1xeGri-00000000Dtr-08od
 	for barebox@lists.infradead.org;
-	Thu, 17 Dec 2026 19:05:38 +0000
-Received: by mail-dl1-x122d.google.com with SMTP id a92af1059eb24-1b5d5f9938cso1259165c88.1
-        for <barebox@lists.infradead.org>; Thu, 17 Dec 2026 11:05:35 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797534335; cv=none;
-        d=google.com; s=arc-20260327;
-        b=ZOPm+WNGLnnD/TnfZfS8ady/703veR0jo3YVfRggLwMcr6RqY8SkvN/QuBMZk31jvU
-         Jc48v5vEIEuDirjw/ja3aPZ6GGQ3WI7fonD/OR5m3B01qxt2Yu3qtnJaV7Qd6inK7ldb
-         SZDdvmuHXkiplwD2RqARH/dyXPaKgaN1moLt+LV3PIqUyKRzbkeL6sml2XreefuSrghR
-         mbvlT/JGeb5p0lcaOaH5KbBugYfzpXTZZYukz4b+AIakB0SaiMmt4kJDJZIoNNaeebXW
-         t8rF1OyqLTeAB+PXDMvRaHw36IPjuS0H7BH+v2mkYZ578HqA3gO1CARwMrOxQGVKGBL6
-         EopA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=gccs57Vq4lpN5ElV+Z16LI5H2zLBnmZE8N+8HAgzH4c=;
-        fh=7Yiba8wXx+vLUz4ud+g5VaEZLPel68E1Fvl1EGss/6I=;
-        b=iqvCHvlvihBk8DE3nl0QSJWX1g5vTT0rnL73mbL+iQYjkkr5jg++R2gCoyWLB7m5BS
-         MpV5/cUxsK8iS1a9ON+Rkt/zW0k61kmSt3+9XZCSDgRtBaZWvg7CheSMCaaXnWiDjv2G
-         FNtPi/BLbV+LGG5ktO+fHeuo/G4945mM6iH/gUEJ2KthmiesFB8kVI5td9EOJJhTbiNA
-         3bP1NG5K5/EJMxi9eKW/fLHKaqrPL8aJYEBeX5fo7JGmkYzStBJlPMYs0Mxjd5Q4QNqG
-         6p6oBlW2DmUIMn3UVPGGXKOrRVPFNinyOtdJ2HTdqcudU2knJ7NhBDVaNVMcN7JsIm5M
-         Jd7g==;
-        darn=lists.infradead.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	Thu, 17 Dec 2026 19:10:11 +0000
+Received: by mail-qt1-x832.google.com with SMTP id d75a77b69052e-5361e313e63so11711901cf.3
+        for <barebox@lists.infradead.org>; Thu, 17 Dec 2026 11:10:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797534335; x=1798139135; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=gccs57Vq4lpN5ElV+Z16LI5H2zLBnmZE8N+8HAgzH4c=;
-        b=UG1ynb1VnsPzdDVpJ1UJVooPUpPRz6RU4hTSBpksaiArpAkIU35bILVew0+etm2Cj1
-         Y1uehujLHh69DmX7dmEjJVtVPRfDR7+8Wlmfhxo1n5MpgUlm5QBdCmo2OT8BPQMT1SCD
-         +jFIqT1tSektEkDvQoBmjyQRtJKXLE4+tBm5RfIj1pjnloqmo1p7SeMlxXvCjuw+HSpt
-         s/nwet/kEza3lZSWpc/AcuG1NPxJUg4WJmEn9BE57kvi7WnalznOP0un+T4m1exbxs/B
-         BRstPf92DpXlCFW6e+eq/aH0f/wqxjSh8N5ypvsG6FHqhmZ5UoaSg0hVM60Y7wf2zpvq
-         2ADA==
+        d=gmail.com; s=20260707; t=1797534609; x=1798139409; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=yc+y5n6cN+JtY6TVOCjK5URwLEXN16d/OrVeYbMEuoc=;
+        b=vT06HXFLqrCsDSK3VpFeQsCBMBK0rWTO0lh83VBbGLKNEECHfIiTp1+aj1bQNEhA29
+         bztF6JXfIyvIU2OUf7q/fzPCqBQk/mh9ZLqSkHGaR0gMUnr77nSI1tkYdamD1+fR0IJW
+         k+t5jjxbJpqtfuEvUDdnZNyU6KFS2uyN9eKPf/JsdwPzAzazJQJfRmnYGibZBrUWrP0b
+         Y3S2+p3+IjTGj4ZDDS34l5W+b5cZ0ANRtOgmfxuoobGGj6OcuIL3ownaj1OJh3y4D37i
+         y+38vmFVXQQtqW6yw6CP6FKAjiJjJf+aOmGM15AJ2ktj3/fDBL9yR4XQz+BGNM79Tful
+         S5Ww==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797534335; x=1798139135;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=gccs57Vq4lpN5ElV+Z16LI5H2zLBnmZE8N+8HAgzH4c=;
-        b=fyFra22Duev9rRFd/o3F4xqA61gg+yWCEeYCYwLcEuRXwczzFJ7f8U+J5AWa/gRBlz
-         JVqhnjmDwPbfn3/Vb6Bcbbs+bdNl87Hb9tSW3hz+yHQw/rZKmZnkqHka0tnyE+ZW5iS1
-         EkEpcGddfHIJq5Aoc7UOp9Lks3VMKpvmxI4a20gin1UmUmkB2enkYP9TzzFXg5dKsG5B
-         5T173X1FOMR0jbVD4LASNI5JYDN5bC2mNgSZcnGwOG1oRM9lNPHfYi+TG8Xk1PyqvsIw
-         9epZQiMrkbYssEKUySs30XweWKhzKD+bttQEUxNP2/Mw4yK6603sJjMM7u9UDkFdmbMT
-         Qo6w==
-X-Gm-Message-State: AB4q+uFBi1eXqVgXITPWKZeEq9aqUx5DI0S2lgcZcH7InYU6LTttPUVu
-	JVUraeLnMtvgP11sPt0A+thTTdyfhDDhplyjgVPq78DqRUXHbb9ifmkTWhetGWIRu+MIRss7PgB
-	WsudegAhHK9NNXCHZXRRgA6tPA/MHoIJ27mYLiYFW+Q==
-X-Gm-Gg: AZFdTZdRrXMoYRO1EqR911WGu0FNL8aE997XJLMoq0TfVVFgFuIjZimnq0GZKbruAxH
-	ds8985mzr5LrYY7s/cywl7uNunZV4+Xot1g6BGn0AQbIptqsFMOzANzKFFLTywg8eO1c3xDp65d
-	dGWNI3I0lXjn1EWVxTcOnOGG2QGg7niewxBEGwf9sO9WfbI4kcFKMIo73CajdMCOEdYXvi7/JLE
-	tmoUjpwoWZKx1WP3nSFxoTV16AO00hODVOyFlsY0LKvqgY3VMKEjbrO/fEFM8/NznI8k58fUUjW
-	KvCkuKVSh1XhENE+LXwPxK9G3fD378j9ljIPiR1pDdroTwXdvVjq0AJU+B+L/8arR8pBOPJHrYN
-	o3eOA3qHasep/if7NsDJ/KWDZHtDPtxUQpuJ8wiXFCWMz3sbVRFGgAKhUhzQiUoNsa7dmKjyt0d
-	lov39IfgQegMr0rWW2AQ==
-X-Received: by 2002:a05:701a:814d:20b0:1ba:a4:a0a8 with SMTP id
- a92af1059eb24-1bc0c10b5b9mr2395984c88.27.1797534334565; Thu, 17 Dec 2026
- 11:05:34 -0800 (PST)
-MIME-Version: 1.0
-References: <20261217154145.3859463-1-eagle.alexander923@gmail.com>
- <e3df6ddd-e268-4e90-aa1d-82a3dadb0df4@pengutronix.de> <CAP1tNvRZ9rZGz05qFFfU+dY6dVq5f_jtgzv9F_YED3wSO=W25A@mail.gmail.com>
- <466fb5c7-7f16-4f61-ac34-400a1f5cc7ae@pengutronix.de>
-In-Reply-To: <466fb5c7-7f16-4f61-ac34-400a1f5cc7ae@pengutronix.de>
+        d=1e100.net; s=20260707; t=1797534609; x=1798139409;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=yc+y5n6cN+JtY6TVOCjK5URwLEXN16d/OrVeYbMEuoc=;
+        b=YkC/QZn/v2jJ2AvMKfCxAnhvOQKsnJ2BYiEcD3rn1Vx26sAYXOemgpgAP1wKNOJwfi
+         OIaS3uWGhUoJ6mwjqMQVqGd0/8YUhmOkI+5cC57sTPQxLKrbzaFpkHXlbIe5FrJRs5Hd
+         rnpcQK/MA4pfaqhjn4MZ/yFfmq1Rfoc8iw4QITCauGkQXkaBijqbiMFz25mBWCpdDVtL
+         aMRT4IuyHkgqWYbikLF6LdPhY+/M9xvEQcgISVjLTNFhjXfRkAjcF5/DQbO3jxhUEbA1
+         nua2h0Enf24qd7mAjrfyFUPG6V5YdZ/aO0Y/wvMvJ7AhBM9NlXDS35QAoVfL8cNHe0sG
+         0THg==
+X-Gm-Message-State: AB4q+uFXzzbF5HiMfjBq7fHqtWvDq28VtZNMFFzvF1rFqsrXnhLw+lQV
+	HALDxDF0qNtruGz//Pu68DrjO02vmdY7/P7A618n+BmYEErj2XQVbaffMfXBh8HpGqU=
+X-Gm-Gg: AZFdTZdP8MjMLBmgYxxEYZkg/5W2I+4C+cPjRk6bYUYIVBhEjEIwkUHnl/JxjSM2q3L
+	j96n5ZFzBQB+29OE+PjDDFcnwQ+XQdvsFaj54+RlVg5tYQ7hCceSfihMj7dzmy54LyXtCjZKjME
+	FxSw1YsYIXd6RH9I2XUnbFA36ZeSz1WAfgswVjsmkOhsx5dWeelvpPtQgPAjVHStWnRU01O/J/8
+	lFZryh+EkvK8cE/U2ReU5TtkX217fqeEtN7Om32pCRLk/i6rgboIu4i1+0vcgsCH5UOswEC04Gl
+	qweU+jxzaU8CDkmJc+ClHYpPd2/Is/z9vGfbVQgAyGSjiJJQyL43CjCXO2k/7AAjpwsraFPZeYp
+	JNBdG/E1OUmi9LJLqXevnY67VEiDzLsflK7Wz7nDwNfN4NWAO/OZOqxtF5w06W+9aKSItCN2ma3
+	la18/V3SX8fEo1EUZHT0MEHInBr+l+HSBDPa2KOEDyQeN5TQilMk8JeZ++B37AaxVHaXgTly6vC
+	8JEQW/dgU6DWm+gVvVDA83JPp3B+VPRc14+/srh9pA7FYZ50YBaUvJ6yaERkMXPxRGVdVery11V
+	pKq2GGX9DrqBg4FGx25Qyf83Peqrvvi7kGFNU1MrdTVRfKHE5Jc4AVMXo6EBLfiybEkU0gtdjdV
+	IWCljgeufPbLian940gcJiM1vO4RLnoaqFLWG
+X-Received: by 2002:a05:622b:3c3:b0:560:472f:591d with SMTP id d75a77b69052e-56050ab7e69mr39003811cf.44.1797534608669;
+        Thu, 17 Dec 2026 11:10:08 -0800 (PST)
+Received: from gentoo ([185.119.3.191])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5603e09d06bsm51879871cf.15.2026.12.17.11.10.06
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 11:10:07 -0800 (PST)
 From: Alexander Shiyan <eagle.alexander923@gmail.com>
-Date: Thu, 17 Dec 2026 22:05:22 +0300
-X-Gm-Features: Aa3M54q4ivUAlGYRcGY2pzi1y0MRz35BwMG2W2wC5OkX4KirRiCO1X2obwZUd3g
-Message-ID: <CAP1tNvQ2RXpgZUU+HRbcnKT83KD0JgOLmq1jw2=PFi5a9bh6cQ@mail.gmail.com>
-Subject: Re: [PATCH 0/9] powerpc: fix the gcc and clang builds of the powerpc defconfigs
-To: Ahmad Fatoum <a.fatoum@pengutronix.de>
-Cc: barebox@lists.infradead.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+To: barebox@lists.infradead.org
+Cc: Alexander Shiyan <eagle.alexander923@gmail.com>
+Subject: [PATCH] CI: build the sandbox target once more with LLVM
+Date: Thu, 17 Dec 2026 22:09:59 +0300
+Message-ID: <20261217190959.164649-1-eagle.alexander923@gmail.com>
+X-Mailer: git-send-email 2.56.1
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_110536_961999_5A0F2DC8 
-X-CRM114-Status: GOOD (  31.41  )
+X-CRM114-CacheID: sfid-20261217_111010_083697_F8C726AC 
+X-CRM114-Status: GOOD (  10.76  )
 X-Spam-Score: -1.9 (-)
 X-Spam-Report: Spam detection software, running on the system "bombadil.infradead.org",
  has NOT identified this incoming email as spam.  The original
@@ -149,19 +123,14 @@ X-Spam-Report: Spam detection software, running on the system "bombadil.infradea
  similar future email.  If you have any questions, see
  the administrator of that system for details.
  
- Content preview:  Hi Ahmad, Interesting thing, that I have not used this before.
-    It took me a while to get the fork wiring, but the pull request route works
-    - I pushed a branch, the whole matrix ran, and the result was exactly w [...]
-    
+ Content preview:  The test matrix only ever builds with the host's default compiler,
+    so a change that breaks the clang path goes unnoticed until someone tries
+    it by hand. Add one more entry that builds the same sandbox [...] 
  
  Content analysis details:   (-1.9 points, 5.0 required)
  
   pts rule name              description
  ---- ---------------------- --------------------------------------------------
- -0.0 RCVD_IN_DNSWL_NONE     RBL: Sender listed at https://www.dnswl.org/, no
-                             trust
-                             [2607:f8b0:4864:20:0:0:0:122d listed in]
-                             [list.dnswl.org]
   0.0 SPF_HELO_NONE          SPF: HELO does not publish an SPF Record
  -0.0 SPF_PASS               SPF: sender matches SPF record
  -0.1 DKIM_VALID_EF          Message has a valid DKIM or DK signature from
@@ -177,6 +146,10 @@ X-Spam-Report: Spam detection software, running on the system "bombadil.infradea
                              [eagle.alexander923(at)gmail.com]
   0.0 FREEMAIL_FROM          Sender email is commonly abused enduser mail provider
                              [eagle.alexander923(at)gmail.com]
+ -0.0 RCVD_IN_DNSWL_NONE     RBL: Sender listed at https://www.dnswl.org/, no
+                             trust
+                             [2607:f8b0:4864:20:0:0:0:832 listed in]
+                             [list.dnswl.org]
  -0.0 DMARC_PASS             DMARC pass policy
 X-BeenThere: barebox@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -191,123 +164,98 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/barebox>,
  <mailto:barebox-request@lists.infradead.org?subject=subscribe>
 Sender: "barebox" <barebox-bounces@lists.infradead.org>
 X-Rspamd-Server: mx1
-X-Rspamd-Queue-Id: 266D4205A94
-X-Spamd-Result: default: False [-12.90 / 15.00];
+X-Rspamd-Queue-Id: 05F762018D4
+X-Spamd-Result: default: False [-11.41 / 15.00];
 	KNOWN_LIST_ID(-5.00)[barebox.lists.infradead.org];
-	BAYES_HAM(-2.99)[99.95%];
+	BAYES_HAM(-3.00)[99.99%];
 	DWL_DNSWL_MED(-2.00)[infradead.org:dkim];
-	ARC_ALLOW(-1.00)[google.com:s=arc-20260327:i=1];
 	DMARC_POLICY_ALLOW(-0.50)[gmail.com,none];
+	R_MISSING_CHARSET(0.50)[];
 	RCVD_DKIM_ARC_DNSWL_MED(-0.50)[];
-	MAILLIST(-0.20)[mailman];
-	R_SPF_ALLOW(-0.20)[+mx:c];
-	RCVD_IN_DNSWL_MED(-0.20)[2607:7c80:54:3::133:from];
 	R_DKIM_ALLOW(-0.20)[lists.infradead.org:s=bombadil.20210309,gmail.com:s=20260707];
+	R_SPF_ALLOW(-0.20)[+mx:c];
+	MAILLIST(-0.20)[mailman];
+	RCVD_IN_DNSWL_MED(-0.20)[2607:7c80:54:3::133:from];
 	MIME_GOOD(-0.10)[text/plain];
 	HAS_LIST_UNSUB(-0.01)[];
-	RECEIVED_HELO_LOCALHOST(0.00)[];
 	RCPT_COUNT_TWO(0.00)[2];
-	FORGED_SENDER(0.00)[eaglealexander923@gmail.com,barebox-bounces@lists.infradead.org];
-	FORWARDED(0.00)[barebox@lists.infradead.org];
-	TO_DN_SOME(0.00)[];
-	RCVD_IN_DNSWL_NONE(0.00)[2607:f8b0:4864:20::122d:received];
+	RCVD_TLS_LAST(0.00)[];
+	RCVD_COUNT_THREE(0.00)[4];
 	MIME_TRACE(0.00)[0:+];
-	ARC_SIGNED(0.00)[pengutronix.de:s=20260414:i=2];
+	ARC_NA(0.00)[];
+	DWL_DNSWL_NONE(0.00)[gmail.com:dkim];
+	RECEIVED_HELO_LOCALHOST(0.00)[];
 	FREEMAIL_FROM(0.00)[gmail.com];
-	RCVD_COUNT_THREE(0.00)[3];
-	FORGED_SENDER_MAILLIST(0.00)[];
+	TO_DN_SOME(0.00)[];
 	TAGGED_FROM(0.00)[lore=pengutronix.de];
-	FORGED_SENDER_FORWARDING(0.00)[];
+	DKIM_TRACE(0.00)[lists.infradead.org:+,gmail.com:+];
+	RCVD_IN_DNSWL_NONE(0.00)[2607:f8b0:4864:20::832:received];
 	PREVIOUSLY_DELIVERED(0.00)[barebox@lists.infradead.org];
+	MID_RHS_MATCH_FROM(0.00)[];
 	FROM_NEQ_ENVFROM(0.00)[eaglealexander923@gmail.com,barebox-bounces@lists.infradead.org];
 	FROM_HAS_DN(0.00)[];
-	RCVD_TLS_LAST(0.00)[];
+	FREEMAIL_CC(0.00)[gmail.com];
 	NEURAL_HAM(-0.00)[-1.000];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	FORGED_RECIPIENTS_MAILLIST(0.00)[];
+	TAGGED_RCPT(0.00)[];
+	ARC_SIGNED(0.00)[pengutronix.de:s=20260414:i=1];
 	ASN(0.00)[asn:7247, ipnet:2607:7c80:54::/48, country:US];
-	MID_RHS_MATCH_FROMTLD(0.00)[];
-	DKIM_TRACE(0.00)[lists.infradead.org:+,gmail.com:+];
-	MISSING_XM_UA(0.00)[];
-	DWL_DNSWL_NONE(0.00)[gmail.com:dkim]
+	FORGED_SENDER_MAILLIST(0.00)[]
 X-Rspamd-Action: no action
-X-Stat-Signature: 4rfxrxwoh791zbn9umkdztmp7aqdiw1t
+X-Stat-Signature: 4ancbc3dr8wsfy8wgwaa8i9efdcorwdw
 
-Hi Ahmad,
+The test matrix only ever builds with the host's default compiler, so a
+change that breaks the clang path goes unnoticed until someone tries it by
+hand. Add one more entry that builds the same sandbox_defconfig with
+LLVM=1, which the CI container already provides.
 
-Interesting thing, that I have not used this before. It took me a while to
-get the fork wiring, but the pull request route works - I pushed a branch,
-the whole matrix ran, and the result was exactly what I needed to see.
+The matrix entry sets a new optional `llvm` key and the build step exports
+it, the same way the existing `fragment` key is handled. The test result
+name includes it as well, so the two sandbox runs do not publish their
+results under the same check name.
 
-So I added one entry that builds sandbox_defconfig with LLVM=3D1. The matri=
-x
-key is handled the same way as the existing fragment one, and the test
-result name includes it too, otherwise the two sandbox runs publish under
-the same check name. The CI container provides clang and ld.lld, so
-exporting LLVM=3D1 is all it takes.
+Signed-off-by: Alexander Shiyan <eagle.alexander923@gmail.com>
+---
+ .github/workflows/test-labgrid-pytest.yml | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
-Sandbox is the only architecture that builds with LLVM=3D1 on current maste=
-r,
-so I started with it. Powerpc can be added right after this series of mine
-lands - the compiler flags are fixed there, and the last thing in the way
-is the BookE cache nemonics in arch/powerpc/cpu-85xx/start.S, which I still
-have to rewrite. The other architectures should be added the same way, one
-at a time, as each becomes buildable.
+diff --git a/.github/workflows/test-labgrid-pytest.yml b/.github/workflows/test-labgrid-pytest.yml
+index fb962b2037..e7a8562906 100644
+--- a/.github/workflows/test-labgrid-pytest.yml
++++ b/.github/workflows/test-labgrid-pytest.yml
+@@ -82,6 +82,11 @@ jobs:
+             lgenv: 'test/sandbox/sandbox_defconfig.yaml'
+             defconfig: sandbox_defconfig
+ 
++          - ARCH: sandbox
++            lgenv: 'test/sandbox/sandbox_defconfig.yaml'
++            defconfig: sandbox_defconfig
++            llvm: 1
++
+           - ARCH: sandbox
+             lgenv: 'test/sandbox/allyesconfig.yaml'
+             defconfig: allyesconfig
+@@ -158,6 +163,10 @@ jobs:
+           KCONFIG_ADD="${KCONFIG_ADD} common/boards/configs/${{matrix.fragment}}.config"
+         fi
+ 
++        if [ -n "${{matrix.llvm}}" ]; then
++          export LLVM=${{matrix.llvm}}
++        fi
++
+         if [ "${{ steps.used-features.outputs.testfs }}" = "true" ]; then
+           KCONFIG_ADD="${KCONFIG_ADD} common/boards/configs/enable_dm_testing.config"
+           KCONFIG_ADD="${KCONFIG_ADD} common/boards/configs/enable_tlv_sig_testing.config"
+@@ -207,5 +216,5 @@ jobs:
+       uses: EnricoMi/publish-unit-test-result-action@v2
+       if: steps.build.outcome == 'success'
+       with:
+-        check_name: "Test Results (${{matrix.check || matrix.defconfig}}${{matrix.fragment && format(' + {0}', matrix.fragment) || ''}})"
++        check_name: "Test Results (${{matrix.check || matrix.defconfig}}${{matrix.fragment && format(' + {0}', matrix.fragment) || ''}}${{matrix.llvm && ' + LLVM' || ''}})"
+         files: ./*.tests.xml
+-- 
+2.56.1
 
-Thanks!
-
-=D1=87=D1=82, 17 =D0=B4=D0=B5=D0=BA. 2026=E2=80=AF=D0=B3. =D0=B2 19:39, Ahm=
-ad Fatoum <a.fatoum@pengutronix.de>:
->
-> Hello Alexander,
->
-> On 12/17/26 5:32 PM, Alexander Shiyan wrote:
-> >> On 12/17/26 4:41 PM, Alexander Shiyan wrote:
-> >> I haven't looked through the patches yet, but I notice that you did no=
-t
-> >> touch the Github workflows: Could you extend
-> >> .github/workflows/test-labgrid-pytest.yml with a LLVM-enabled build to
-> >> counteract future bitrot?
-> >
-> > I have never used the workflows myself, so I would not know where to st=
-art
-> > and how they are wired. In theory I could look into it, but I would rat=
-her
-> > not send a CI change I cannot verify.
->
-> Open a pull request on Github against https://github.com/barebox/barebox
-> and it will run that workflows as well as others. There's already a
-> powerpc configuration in the test matrix, so you just need to add one
-> more, but with LLVM=3D1 as env var. The container already contains
-> LLVM/clang and sets LLVM_SUFFIX, so exporting LLVM=3D1 is all you need to
-> have it build with LLVM/clang.
->
-> >> Also, is LLVM for other architectures something you are working toward=
-s
-> >> or do you just have a sweet spot for PowerPC in particular?
-> >
-> > No plan behind it, I am afraid. I am ill at the moment and decided to
-> > spend the time building defconfigs. Since I already use clang for my ot=
-her
-> > projects, I started checking barebox with it too, and a group of issues
-> > showed up that could be closed in one go, so I sent them together. It i=
-s a
-> > ready series of accumulated fixes, not a statement about which
-> > architecture matters - there are other series waiting in the same way.
->
-> Wishing you a speedy recovery and thanks for taking on this cleanup. :)
-> clang/llvm support for RISC-V/ARM has been a feature that has been
-> requested more than once in the past.
->
-> Cheers,
-> Ahmad
->
-> >
-> > Thanks!
->
-> --
-> Pengutronix e.K.                  |                             |
-> Steuerwalder Str. 21              | http://www.pengutronix.de/  |
-> 31137 Hildesheim, Germany         | Phone: +49-5121-206917-0    |
-> Amtsgericht Hildesheim, HRA 2686  | Fax:   +49-5121-206917-5555 |
->
 
 
