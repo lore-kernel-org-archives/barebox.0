@@ -1,124 +1,124 @@
-Delivery-date: Fri, 18 Dec 2026 14:27:33 +0100
+Delivery-date: Fri, 18 Dec 2026 14:27:43 +0100
 Received: from mx1.white.stw.pengutronix.de ([2a0a:edc0:0:b01:1d::107])
 	by lore.white.stw.pengutronix.de with esmtps  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.96)
 	(envelope-from <barebox-bounces+lore=pengutronix.de@lists.infradead.org>)
-	id 1xeXzh-003FaJ-0Q
+	id 1xeXzr-003Fb3-0v
 	for lore@lore.pengutronix.de;
-	Fri, 18 Dec 2026 14:27:33 +0100
+	Fri, 18 Dec 2026 14:27:43 +0100
 Received: from bombadil.infradead.org (bombadil.infradead.org [IPv6:2607:7c80:54:3::133])
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPS id 993D3205BD0
-	for <lore@pengutronix.de>; Fri, 18 Dec 2026 14:27:32 +0100 (CET)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPS id C373B205AD5
+	for <lore@pengutronix.de>; Fri, 18 Dec 2026 14:27:42 +0100 (CET)
 Authentication-Results: mx1.white.stw.pengutronix.de;
-	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=gClUwTYV;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=rFyKBLXL;
+	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=fdWIFZ73;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=WYjy1g0A;
 	spf=pass (mx1.white.stw.pengutronix.de: domain of "barebox-bounces+lore=pengutronix.de@lists.infradead.org" designates 2607:7c80:54:3::133 as permitted sender) smtp.mailfrom="barebox-bounces+lore=pengutronix.de@lists.infradead.org";
 	dmarc=pass (policy=none) header.from=gmail.com
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797600452; a=rsa-sha256;
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797600463; a=rsa-sha256;
 	cv=none;
-	b=BvUgKysPImWkOEyHkKgCKnzJZ8dEkr3dAkKfpxz17bWpWUeR5Pq9sFaGi7zYdcoJtTRXUX
-	Zv14HBUJWnCJWgmM4h9P+Ha8YghvrMCYYYTtZHo9ROBhe1jQTIOVPSNxF0V8xQJ76Nbqj8
-	oVjSVgBlvNyVOHZzXARs8rUu0fQT36kW6krYevizLa8KHkpwwb76q6UAJ1Ez9xydOqKfZS
-	q4egztkYYVyZS6mtf97AU54Uzm9J1GdHm/OKYbVHwbeFmWFMZo8S9vSYkoZr05qUrR0ym5
-	8H8whMo3NMj0gBLeSucNrUXpC8EtQ2tku2jZ6FO/gvuNkCuH7EhM6hVQdw2MGA==
+	b=aFxxblDfLfTLKJjdqcmuFXWi1/WOvHiVy4YfVDX8Tm+MDLKGl9OLXduCOAgMiJ728c2ExB
+	mP//GoP/l/OUU/7rQLhF4CNuuJm8/LjJZgtC17kpCFh9ojGT5OjwRrQN2CyJqpubegGrZV
+	u9OPPLNo1uWwl9PfaMIfgsEv7wQxciRfWSUXH+raopllkJFHREWJiAwW+gDkGfoB9Awf4u
+	oUT26QVVQuxogQfzYQiJFiU8VFcWETyPGWmII4RvlLDwAGedWZ1i6puiYaaeIrA3+TTn95
+	0KIxKrWsqxA0VjmXkVxnajVzt+kRTQIWclhpF8xrm/zNL4g7Hljo+Fm+kh7Fjw==
 ARC-Authentication-Results: i=1;
 	mx1.white.stw.pengutronix.de;
-	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=gClUwTYV;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=rFyKBLXL;
+	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=fdWIFZ73;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=WYjy1g0A;
 	spf=pass (mx1.white.stw.pengutronix.de: domain of "barebox-bounces+lore=pengutronix.de@lists.infradead.org" designates 2607:7c80:54:3::133 as permitted sender) smtp.mailfrom="barebox-bounces+lore=pengutronix.de@lists.infradead.org";
 	dmarc=pass (policy=none) header.from=gmail.com
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797600452;
+	s=20260414; t=1797600463;
 	h=from:from:sender:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:list-id:list-help:
 	 list-unsubscribe:list-subscribe:list-post:dkim-signature;
-	bh=X9b2ul2mEoYi9DNlZwS800XKRhFcWGb7cTJmVWh3ick=;
-	b=Msf9Sq0DLyeokV6hu3HD5Rq1Qd1TdgYovBXJCVgP5MmlsVIMpFoxXuCQt2vweSTX2tCdkK
-	xzOYibODR4Mj+rtPLUUtXV8Pln0oaMU9S/dZN2EU7fflpE5oiZ6ihqT5TTF5vfUGwukHsi
-	Yj/fKchl7hCayCokatz9fEycGKculHGa+t19XbjJ/WNRs2VUVZ57io0MM+q+GYSdSRzq5e
-	oc6tPi6WI2zAqnpq78XuqHjMaQdjXgsLYMqpzzjjEemhT2DATwnIkMayL1WqL0a0F/0FN3
-	h3sh6+/o5PEcA2KxPrhMTI/Eiok647TfmsbFeqOouIL43K7aGYfHyKWeKoF8Ag==
+	bh=lBXiZ/BudpWTcOrwYoLptu/24Ned+Bec5zwhZ2rnKE8=;
+	b=Wip3SwsocDXIVXK2Gaqn1fDnt2Qsl8IeCE2tO76iJlDTka68r8N4bDpJTSVIY57niOHrsY
+	/5NsguGfgnkAr/L5TTNjjRgUUHAHvm1b5zPX2Y+3gcx2qf4fCptscEJ+eWoD2z/chOwcbQ
+	d3K974M32U3dcXhXFxlnP3QwmobTrzz+Hc2qQVj0ctcNJ/JzbfBMvx+qY2g3RdlhR1L3SR
+	CEd7aVh/whOecMqUGaqXDshzPhOWQQuRo7Mfrvl3ar67uBkGaQcZT7f2IRkHYAP/T6FeS7
+	AyxoBgf5FHLSvbcKoO6nCIF5v1pBQP2L1YpVH44T8R505a7UYOiteyTs/xTKoQ==
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=X9b2ul2mEoYi9DNlZwS800XKRhFcWGb7cTJmVWh3ick=; b=gClUwTYVxyuF3n
-	Pe6QaG4RBbSgAisc5I3Ua0tFxKGamAP7EjH1bt7gz1TGvcx0FsyHEDMeitLm2IyXoY7f3VU0OrYhD
-	3hdN/CUs2Nng6a5WDbma9D1zCNxQftxT+Ua+IAFS32ns1tgjFAa0/V7ek3NzNV3tq6W8qw6/FQ+Cd
-	BfTdJ52Rr97L9qCFjh/w/inqfd2enlcmHpqO0eHSuBDPwmfZntyB2t6JzS1xOqeLjXeLJJU1lNiDi
-	If3Xvm7i9b3T6C7EN2SJ1uwQTv5P+tWsKSOrYYv6B44aRf7bGbnVXcqkk9tIa3ABZx4PEsBmaqs7P
-	FcSac5BdKf7+WIlg+X7A==;
+	List-Owner; bh=lBXiZ/BudpWTcOrwYoLptu/24Ned+Bec5zwhZ2rnKE8=; b=fdWIFZ73dCfi0s
+	W051qXsOCQVINKVtHmmaHp9h/t8k0V4TmzKBz1xtp3XZe4aySaype9I484c1PwI2rkF1G9FDMbGWY
+	OtHnn1jMV4eWha6HuhBgWzYh5GBCe82YF++tTSR5+JEJjSagXR45TBDLi/1UIS2p0cgAPbwtUmwUY
+	TFPMjdK2YLhl0MQBf2uWLPT1SHtMBhBOQIfKkCkeRtCJ20FATmFIEHwJwUIUVY2ThPif6Q9MBUGmo
+	RETHqQ2uLFIk+Q2fg+xlp8k+uKSMI6dXMFIhM6B315RE8C6HRorUjcaVbG6ab2DbYvhbMjYeNCGb7
+	6NCfGsgXhDlKKVu+hstQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeXv8-00000002ZGX-0wxq;
-	Fri, 18 Dec 2026 13:22:50 +0000
-Received: from mail-ed1-x533.google.com ([2a00:1450:4864:20::533])
+	id 1xeXv9-00000002ZM7-2Fbc;
+	Fri, 18 Dec 2026 13:22:51 +0000
+Received: from mail-wr1-x434.google.com ([2a00:1450:4864:20::434])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeXv3-00000002ZBi-2iA1
+	id 1xeXv4-00000002ZCn-1pLN
 	for barebox@lists.infradead.org;
-	Fri, 18 Dec 2026 13:22:46 +0000
-Received: by mail-ed1-x533.google.com with SMTP id 4fb4d7f45d1cf-6b8815693e2so2096676a12.0
+	Fri, 18 Dec 2026 13:22:47 +0000
+Received: by mail-wr1-x434.google.com with SMTP id ffacd0b85a97d-4eb2bb4c578so1380322f8f.0
         for <barebox@lists.infradead.org>; Fri, 18 Dec 2026 05:22:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.com; s=20260707; t=1797600164; x=1798204964; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=X9b2ul2mEoYi9DNlZwS800XKRhFcWGb7cTJmVWh3ick=;
-        b=rFyKBLXLDhK30sPOeGB4zJXcArI0KuOQMov+kNjYgBrPNBkhRuL6tW8lGzyEMbnZAy
-         DULJFfuKVCUzrdSVy1qwHRSGOSx+LBjO6cghgFG94KqsZRq8miWUlW7yQyyrQEciQmER
-         CC0NrEVcsvp1d2gBw10ddKlfat4z5r2leNJ3V6uSVwZKZ5M0WVQr1CWha+FdrwxOpRmg
-         I4LM5oqmzrXFLMlVf6gFUaqXARnEXeDL2B3XAMbsn+H+JbalDJr+yVF2Q+kRqhSfmkJA
-         uPg20/hELKCigy1+03TPYJvAPJcRtd9JY6AdVlhlaxDaTrQh7Ncw2xcwT1fjbVBoOsbU
-         6G5w==
+        bh=lBXiZ/BudpWTcOrwYoLptu/24Ned+Bec5zwhZ2rnKE8=;
+        b=WYjy1g0ALm6nwOp3q/PnR5fN6iPdFxdmLWmmYDQfFRcOBdD2Fg+NcLcrm+tHfSkcOd
+         3Jmwuz1YQGAVdX2lzvppE4+3XeU4ekW9cthS7CLRdJifrZTyMxS1DnwG2vTY0YD++YCl
+         G4E6vpihJ4kWMLbHZCxdI3egleqVN6sOjDefAfp4JXmqocpv8lIONsq1OWO7uSx4hQlR
+         qOqOEsW5EExGvJqs5IcroSPUrSa6Co4WefINOnRoMCIXket29eZlI6psfVvktTyw1k4L
+         gpI47UWTvixOA0UN6g///KiCZ8+N9HIMNmBoLn9cozRLaS6YH7fmnKS+exi1L1X9+ZWz
+         angQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1797600164; x=1798204964;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=X9b2ul2mEoYi9DNlZwS800XKRhFcWGb7cTJmVWh3ick=;
-        b=uNZJylv98skEM7zE2kYQxOqq/BGyqoeMtlMUJ8vnynh9A4vKASuTE4lVKdUsKN5GQu
-         6rMgWuHA4B8skKCrPst7kc6O+wSM0vyOIXJ2wDSy8gglgb1OGyKhNlj1pXiEj0Q9Vf2G
-         ESFtPXvK5p/m7jJ7eYxGq7HN9K3iBlyYMgbXj8ZKMXFLK/4NoB3n8fWyv5HW1INAC6Nq
-         HH/HGtFD6dICFFd1uUzcm86mmgoAtuivN8COMi7FFe+zLi5973r9UjJznyevTsWYypcz
-         ABv2QeFc+W4cD/3a7heFi+ytivt7YuLPFXXdBE1LxMkZzsScu/tYLKQ2+2ROwiZFUxua
-         Rxfg==
-X-Gm-Message-State: AB4q+uFOQMNyvsjZs9atCXo96Jwl90FZqI6rh6VaskOzKMTBVRAN7Df2
-	YhUtQ8aQZjAnKn5jLARzNfjSub40x3TG7GIw+8/5zimV4FGEOH3DmVWHe8+i3TnV
-X-Gm-Gg: AZFdTZcKyKm8/rEkrLlkfBjzryq0m1qr6R9Q8Pi9lHvv72mWFapegYU4DcZa6GT9IiT
-	2feNgEx63RwwtB2IklN3MGlDGdjct/8rlDr4NgVVM5NSVSVax4PjHfXeblEMY5m8w8qk75CG1pp
-	G01dv/L8dQGS7PWUJ/h3LbNR6mjR02mixd02tCqXF+Q0ZOKtFYeO3xk7XqAcj78mbBlYkwsyBal
-	9DW0a3GyCEIoBxdXyUByhRFsGCVfm1dRFrY3FJsGX7Pnv0xMf+I8YRITpdFxYA/NiWQrsbe3fHZ
-	wUfN02OQbDbfCGdZ7ilizzJrdFmVC6QpIJb3Dc/Q7+jDiNt/ey55yFhi3VdRnUDLkr3+Eoqv/hB
-	joTLU7aQ5W+w5LVhXH8GbtlyOjvqIz4dM5SaPOIFOHF/zektZ4AtiJjhWYE3ytjQ4a+fCWSV0jE
-	2K8rxh6QI8GMBH5ouDbEYhtOBddwraeyUdh6Ps8ev92PpgV+Adjym5s1SNV3vABYXvqMRKi79/9
-	P3awTYPLAEbiUO37rMLwALjvuNYI5y5AEvaZvuJuM1uTlVPUfbEGtlWr2/CttDf6tlqcJwSL0YJ
-	SOaEz/HisKP520S/nZZ2LNx9S/KL4t2XXf182NT2kWT+xooj/dxBZwvzQNho8ErDqwjL6M1iIV3
-	g9HDnrg1YRcQLm5o=
-X-Received: by 2002:a05:6402:2750:b0:6b6:eefc:ae7a with SMTP id 4fb4d7f45d1cf-6cb31afac9amr3369780a12.4.1797600163379;
-        Fri, 18 Dec 2026 05:22:43 -0800 (PST)
+        bh=lBXiZ/BudpWTcOrwYoLptu/24Ned+Bec5zwhZ2rnKE8=;
+        b=FU9GJbbgTJ/A0oLcmZBbQXqnuhSS/yWcEc+bUKTM/fNcZ0KZKiY3WYQeU+cr9JiTpI
+         5qzAxj8W7vNVtqPPzEOk1lypkgVDVkai4CwDVNjd4po3CojG/qevClpZ1y9rbJ22iGxI
+         eEaWPZSvW2x3eGlCkR5fYwLm2KUwnzoHKyRBek4y+oRyH5seJOIsG3+G4UQ6WQcRwm7w
+         yzFE0ph/rIzb+Yeevf3knJvMGAMTha2+47VG2seQMsQVsgpE+/hUg7BYr4l1Mfu5dpfd
+         0VoitBuF5jDXKxQ7GLIvX7qo2CZRxtmm0R9mUyBXm8rL8b+IEknFRrzBQKHeCojWyqBP
+         jIkA==
+X-Gm-Message-State: AB4q+uFKHC/Xbaq6h2ALKpoYdPb5lwazTLDYsNWzrMUPF8KvzDCFTdgg
+	Qqs9sbboghzmhGwOs3V96Y87mqxD9+1yALHMRpk+rF9HmdOILlGYgJX9oIqRQ0Aw
+X-Gm-Gg: AZFdTZckfaF3LD+t7e+78JNGNCqvd81w5u3mi6KXHqV1yL+M25Em1yxlAXtIEYLYkcT
+	Z8hOwwNS0iLp2w2CqlKvM+eblKMf2C/F47ypo7EbFTJe8tW90p9tXMf8alHMGtUUIi0Tk5O3X75
+	pwfGwRx4nw2nk7TOgH76yQg29E9wnSY1J8IEODopX206uM5iCmjoHlYLuAeeqn5c3yMdcxUb5YE
+	RUWF6Tc8D5YKOP8p5snxEvpgeC5W/pqF8JHa/lch6jqT9dVmTSzT26VthQaZhVE4W7UAQGifril
+	MT9ypQg6BitvemrMGSs4HDrAYf/1qbNHfEKBAxrn1AI/r5V60psvPTrK+CLelPC/cn4XJL90W8T
+	zyBDOV3Fnq/UHuupt5PufrVXEJKUDzDvvuiRQbG3aFP3YGq/z402g+QWNwzPyh7HQHMwDVYNNLE
+	Wz6r0u85ltuYocx2mmL1PvnFau6HlaLWgQC9Ut0b50h5aW6RIsFyHd4pl8e6LA9OSpv0b9vz78U
+	Qvm9Tm7ak/Y9nPCP8Qlicl/ZXrtSrii5F0Xro7xnktroFR8NtAnusWh5EtAksVOwpxgYE96mIPt
+	yqveelnKhsMNbxvogypuYuDgs+kIOQgsRpAihEBqX4vlyPsFFjRRgWRQcPhjkqOTBSm+53sJATH
+	tWvbLG+60NXyNKrY=
+X-Received: by 2002:a05:6000:40d9:b0:4ed:95f5:d2b7 with SMTP id ffacd0b85a97d-4ed95f5d4f1mr3662410f8f.44.1797600164442;
+        Fri, 18 Dec 2026 05:22:44 -0800 (PST)
 Received: from gentoo ([185.119.3.191])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ecc2063730sm7695938f8f.46.2026.12.18.05.22.42
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ecc2063730sm7695938f8f.46.2026.12.18.05.22.43
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 05:22:42 -0800 (PST)
+        Fri, 18 Dec 2026 05:22:43 -0800 (PST)
 From: Alexander Shiyan <eagle.alexander923@gmail.com>
 To: barebox@lists.infradead.org
 Cc: Alexander Shiyan <eagle.alexander923@gmail.com>
-Subject: [PATCH v2 13/14] powerpc: mpc85xx: wrap the address after the reset vector explicitly
-Date: Fri, 18 Dec 2026 16:22:19 +0300
-Message-ID: <20261218132220.1828138-14-eagle.alexander923@gmail.com>
+Subject: [PATCH v2 14/14] powerpc: discard .eh_frame from every linker script
+Date: Fri, 18 Dec 2026 16:22:20 +0300
+Message-ID: <20261218132220.1828138-15-eagle.alexander923@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261218132220.1828138-1-eagle.alexander923@gmail.com>
 References: <20261218132220.1828138-1-eagle.alexander923@gmail.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261218_052245_696388_70FE1BEC 
-X-CRM114-Status: GOOD (  11.43  )
+X-CRM114-CacheID: sfid-20261218_052246_503577_2A8CB8C1 
+X-CRM114-Status: GOOD (  11.05  )
 X-Spam-Score: 1.5 (+)
 X-Spam-Report: Spam detection software, running on the system "bombadil.infradead.org",
  has NOT identified this incoming email as spam.  The original
@@ -126,9 +126,9 @@ X-Spam-Report: Spam detection software, running on the system "bombadil.infradea
  similar future email.  If you have any questions, see
  the administrator of that system for details.
  
- Content preview:  The script continues at RESET_VECTOR_ADDRESS + 0x4 after the
-    reset vector. For the boards that place the vector at 0xfffffffc this lands
-    exactly on the 4 GiB boundary, and the two linkers disagree abo [...] 
+ Content preview:  clang emits an exception frame section for every C object,
+    while GCC leaves it out of the objects this configuration builds. The section
+    is of no use for barebox, and because none of the two powerpc l [...] 
  
  Content analysis details:   (1.5 points, 5.0 required)
  
@@ -137,6 +137,10 @@ X-Spam-Report: Spam detection software, running on the system "bombadil.infradea
   3.3 RCVD_IN_SBL_CSS        RBL: Received via a relay in Spamhaus SBL-CSS
                              [185.119.3.191 listed in zen.spamhaus.org]
   0.0 SPF_HELO_NONE          SPF: HELO does not publish an SPF Record
+ -0.0 RCVD_IN_DNSWL_NONE     RBL: Sender listed at https://www.dnswl.org/, no
+                             trust
+                             [2a00:1450:4864:20:0:0:0:434 listed in]
+                             [list.dnswl.org]
  -0.0 SPF_PASS               SPF: sender matches SPF record
  -0.1 DKIM_VALID_AU          Message has a valid DKIM or DK signature from author's
                              domain
@@ -151,10 +155,6 @@ X-Spam-Report: Spam detection software, running on the system "bombadil.infradea
                              [eagle.alexander923(at)gmail.com]
   0.0 FREEMAIL_FROM          Sender email is commonly abused enduser mail provider
                              [eagle.alexander923(at)gmail.com]
- -0.0 RCVD_IN_DNSWL_NONE     RBL: Sender listed at https://www.dnswl.org/, no
-                             trust
-                             [2a00:1450:4864:20:0:0:0:533 listed in]
-                             [list.dnswl.org]
  -0.0 DMARC_PASS             DMARC pass policy
 X-BeenThere: barebox@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -169,7 +169,7 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/barebox>,
  <mailto:barebox-request@lists.infradead.org?subject=subscribe>
 Sender: "barebox" <barebox-bounces@lists.infradead.org>
 X-Rspamd-Server: mx1
-X-Rspamd-Queue-Id: 993D3205BD0
+X-Rspamd-Queue-Id: C373B205AD5
 X-Spamd-Result: default: False [-8.61 / 15.00];
 	KNOWN_LIST_ID(-5.00)[barebox.lists.infradead.org];
 	BAYES_HAM(-3.00)[99.99%];
@@ -209,46 +209,79 @@ X-Spamd-Result: default: False [-8.61 / 15.00];
 	DMARC_POLICY_ALLOW(0.00)[gmail.com,none];
 	ASN(0.00)[asn:7247, ipnet:2607:7c80:54::/48, country:US];
 	DKIM_TRACE(0.00)[lists.infradead.org:+,gmail.com:+];
-	RCVD_IN_DNSWL_NONE(0.00)[2a00:1450:4864:20::533:received];
+	RCVD_IN_DNSWL_NONE(0.00)[2a00:1450:4864:20::434:received];
 	FORGED_RECIPIENTS_MAILLIST(0.00)[]
 X-Rspamd-Action: no action
-X-Stat-Signature: n333r14td4aaqmsm6pqqu8kfkwq17f7m
+X-Stat-Signature: en8xgtf7u1ktgeaq93j8jsoep3d3oso6
 
-The script continues at RESET_VECTOR_ADDRESS + 0x4 after the reset vector.
-For the boards that place the vector at 0xfffffffc this lands exactly on
-the 4 GiB boundary, and the two linkers disagree about what happens next:
-GNU ld wraps the address back to zero and starts .bss at 0x10, while
-ld.lld keeps counting in 64 bits:
+clang emits an exception frame section for every C object, while GCC
+leaves it out of the objects this configuration builds. The section is of
+no use for barebox, and because none of the two powerpc linker scripts
+mentions it, it becomes an orphan and ld.lld puts it wherever it sees
+fit. Both placements break the image:
 
-  ld.lld: error: section .bss at 0x100000010 of size 0x5770 exceeds
-  available address space
+  - on pcm030 the orphan lands in front of .text, so the entry code no
+    longer starts at TEXT_BASE:
 
-Mask the value to 32 bits so both linkers compute the same address. The
-existing wrap-around tweak below it then does what it always did.
+      _start 0x3e0eec0 instead of 0x3e00100
+
+  - on the mpc85xx boards it lands in front of .rodata, and on DA923RC
+    the image no longer fits between TEXT_BASE and the boot page:
+
+      ld.lld: error: section .rodata at 0xfffefa60 of size 0x14880
+      exceeds available address space
+
+Discard the section from the architecture header, so both scripts pick it
+up and no future script has to remember it.
 
 Signed-off-by: Alexander Shiyan <eagle.alexander923@gmail.com>
 ---
- arch/powerpc/mach-mpc85xx/barebox.lds.S | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ arch/powerpc/boards/pcm030/barebox.lds.S | 2 ++
+ arch/powerpc/include/asm/barebox.lds.h   | 8 ++++++++
+ arch/powerpc/mach-mpc85xx/barebox.lds.S  | 2 ++
+ 3 files changed, 12 insertions(+)
 
+diff --git a/arch/powerpc/boards/pcm030/barebox.lds.S b/arch/powerpc/boards/pcm030/barebox.lds.S
+index a0466419f0..5f8f02fe02 100644
+--- a/arch/powerpc/boards/pcm030/barebox.lds.S
++++ b/arch/powerpc/boards/pcm030/barebox.lds.S
+@@ -126,4 +126,6 @@ SECTIONS
+   __bss_stop = .;
+   _end = . ;
+   PROVIDE (end = .);
++
++  BAREBOX_DISCARD_UNUSED
+ }
+diff --git a/arch/powerpc/include/asm/barebox.lds.h b/arch/powerpc/include/asm/barebox.lds.h
+index af9757f338..6bc5522b2e 100644
+--- a/arch/powerpc/include/asm/barebox.lds.h
++++ b/arch/powerpc/include/asm/barebox.lds.h
+@@ -5,6 +5,14 @@
+ 
+ #include <asm-generic/barebox.lds.h>
+ 
++/*
++ * clang emits an exception frame section for every C object. It serves no
++ * purpose at runtime and, being unmentioned in the linker scripts, becomes
++ * an orphan section that ld.lld places wherever it sees fit.
++ */
++#define BAREBOX_DISCARD_UNUSED				\
++	/DISCARD/ : { *(.eh_frame) *(.eh_frame.*) }
++
+ /*
+  * The entry objects are listed in extra-y, so they never become part of
+  * built-in.a and never appear on the linker command line. GNU ld loads an
 diff --git a/arch/powerpc/mach-mpc85xx/barebox.lds.S b/arch/powerpc/mach-mpc85xx/barebox.lds.S
-index 4220d52eaa..c0c3cb81f9 100644
+index c0c3cb81f9..6679a35b1a 100644
 --- a/arch/powerpc/mach-mpc85xx/barebox.lds.S
 +++ b/arch/powerpc/mach-mpc85xx/barebox.lds.S
-@@ -144,7 +144,12 @@ SECTIONS
-     arch/powerpc/cpu-85xx/resetvec.o	(.resetvec)
-   } :text = 0xffff
- 
--  . = RESET_VECTOR_ADDRESS + 0x4;
-+  /*
-+   * The reset vector ends exactly at the 4 GiB boundary for the boards that
-+   * put it at 0xfffffffc. GNU ld wraps the address back to zero, ld.lld
-+   * keeps counting in 64 bits, so mask explicitly to get the same layout.
-+   */
-+  . = (RESET_VECTOR_ADDRESS + 0x4) & 0xffffffff;
- 
- #if (RESET_VECTOR_ADDRESS == 0xfffffffc)
-   /* This avoids wrapping around to offset 0 */
+@@ -169,4 +169,6 @@ SECTIONS
+   __bss_stop = .;
+   _end = . ;
+   PROVIDE (end = .);
++
++  BAREBOX_DISCARD_UNUSED
+ }
 -- 
 2.56.1
 
