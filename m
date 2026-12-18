@@ -1,30 +1,30 @@
 Delivery-date: Fri, 18 Dec 2026 14:23:46 +0100
-Received: from mx1.white.stw.pengutronix.de ([2a0a:edc0:0:b01:1d::107])
+Received: from mx1.white.stw.pengutronix.de ([185.203.200.13])
 	by lore.white.stw.pengutronix.de with esmtps  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.96)
 	(envelope-from <barebox-bounces+lore=pengutronix.de@lists.infradead.org>)
-	id 1xeXw2-003FTN-1z
+	id 1xeXw2-003FTQ-27
 	for lore@lore.pengutronix.de;
 	Fri, 18 Dec 2026 14:23:46 +0100
 Received: from bombadil.infradead.org (bombadil.infradead.org [IPv6:2607:7c80:54:3::133])
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPS id DDC9F205BE0
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPS id DC2C0205BD0
 	for <lore@pengutronix.de>; Fri, 18 Dec 2026 14:23:45 +0100 (CET)
 Authentication-Results: mx1.white.stw.pengutronix.de;
-	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=dmNNUoOS;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=Io1Hu55P;
+	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=lTxde7eV;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=Yide9PZZ;
 	spf=pass (mx1.white.stw.pengutronix.de: domain of "barebox-bounces+lore=pengutronix.de@lists.infradead.org" designates 2607:7c80:54:3::133 as permitted sender) smtp.mailfrom="barebox-bounces+lore=pengutronix.de@lists.infradead.org";
 	dmarc=pass (policy=none) header.from=gmail.com
 ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797600226; a=rsa-sha256;
 	cv=none;
-	b=Hykwi0Zn4N4ptyVxa3t65jXsH/LGpJjr3owrOTLvvq8KEIT2LsOVTqM/2RNK5AbOcK4u4P
-	WUEtgTV+lRgrJ7OrefOaU98GkCg91xyVMf7CvezprrfntKKfPpAUQyEMmsZx83tJeisYsw
-	7Qiw1YUYulXOocrXbhBvAaErdoTfM42P5SpObGDo3IjXyuD08pp/Tl1HA11+sCigUsZ6eG
-	33+Nk97jVfiSE8ZlRitsdD1zXsG1XPdWR0yH7YQ1SFrBG8g5ik8/D3idH7OBclw1F8NljN
-	ARoa2vDwWTN0f1zxtnV/VxLbmxuim/Pon6n5by4Ikx20CYYJfHUgWPuPB6Gk9Q==
+	b=Bx/rpCOoGvBGJXl232qRja9oaUn1KdNB/Yp+TF3SFAJ6QoxLc1bcwI184bkUMydvvJ6Mv5
+	QtaS59kv4ILSafo/BaOtRpwBIfMgiF6ZGAgcqgsE1icJVi7RK0jwqfxc4NGb5tKXQyf8UI
+	O1QbMQqGlBoH2Hg+boQqJBlYD0Xs6yhmh2GCJTtuCssbKnpxmMfAVjYXLD4LvXAD+zhn3V
+	Y06g0KYgTDVbDXa2/lr/sA7UmTJv4FrRULtRAKgpOJ+AVtTkrZPcyfGLN8ZBLTDF4T3Sqg
+	jAsKLdiNbc0lPMjvLiHzEok5/NUbK2Xycb8DvnYv3WZJMTgkMtgKV7STt11Org==
 ARC-Authentication-Results: i=1;
 	mx1.white.stw.pengutronix.de;
-	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=dmNNUoOS;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=Io1Hu55P;
+	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=lTxde7eV;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=Yide9PZZ;
 	spf=pass (mx1.white.stw.pengutronix.de: domain of "barebox-bounces+lore=pengutronix.de@lists.infradead.org" designates 2607:7c80:54:3::133 as permitted sender) smtp.mailfrom="barebox-bounces+lore=pengutronix.de@lists.infradead.org";
 	dmarc=pass (policy=none) header.from=gmail.com
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
@@ -34,91 +34,92 @@ ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:list-id:list-help:
 	 list-unsubscribe:list-subscribe:list-post:dkim-signature;
-	bh=/DWoAC1H73Zq2F8aMM/EdGEuNivZkLmMI0kc/eY9x+M=;
-	b=dRRIsolzo8qPacIIAM7nPUO3saDpwkrHTgL6hp8hHcDNdnBvig3fNgjV1gicYykqXrTonF
-	NEFpBVy5cOOYtl6tExpG1Uue0POvRtlUm8jrk5woLetArEDbb0QzxuM5gcnHOicJfZz5lF
-	xAqXNfzbQ3u+nu+XciQnGqCm7lvV2eJmfdPjV0sqQneUyWuvD7F9dy/QOTmGEQx3Xn2D6x
-	+waHAxcAZKbLKgpa0V5FnO8vVHlFccvOsTfK6lIRzBh+0hTUqXhkKJ9Gddr5gnUCiEaiun
-	bPp4grWPYJqd/GBMY7lQrhkyuM60ff0R9h5Y6YOCgUDyzyG5ukAOUBfY3Juz8w==
+	bh=IqG8Ut4Nn+RTz9ub5WFHZoE1ijHA0OODXz6Q9b9qdws=;
+	b=BZBT9nxavf5FmZFVG+ITOLA71jZ4xc3fMDrAO0/aZfm8cAhFsas+qVk8sJ1tHRiuOKCS4c
+	oW9towO32PFMBbxI6O9Ai9IWc5vCQEUzBfkTYyJwLu2URoxq2bKrXYA4XBObjBfBux+VDO
+	OZDqHfX35nXY5mHaORDzCug8JFBZb9ET+kemdcyoqgiGL25P1bndnmeefE9gbwiWYnsAig
+	/bVXK7zO4WBAPywoK2ZTFw9ZL2kvo3Kn426jF5xeSCpXf0VPSpigmvkRAnu/StOEQlSWze
+	soqB3yLmBhU6hmK5w2AFAk0M1CVFuYg913lWtZbL3D8Gj0ecSVcF3E+4XdbPUA==
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=/DWoAC1H73Zq2F8aMM/EdGEuNivZkLmMI0kc/eY9x+M=; b=dmNNUoOSSiBX6z
-	F64Qvc/tqFVk+6l+tzB0kjjIUlCAkd6t1NOlVbQqM5FQ1lc2AdwBAsy4j6IH5JrSsDohCf9hD2T5O
-	HMj07HtwHZpaD7Yo0Xe1ai2dSU8heO4uRW24Myynmp+QzIiXFlUOzavsN9rjFpcUtK+wEtfimTlB1
-	tfdYf+brYv0fjY+6744gvtpZnzwBYTuo9DeX6DquP2tyGASNUsqGCoX+Y9/dp3kbDONzPuLLp27Q2
-	eByqSs4iIksoJNQCvGNTN4H72n9B+xWsjPSRN82Q4zuKPMvSadJ5SqFbkpyXfbqf5blA8XfgzteFt
-	GT9mYo7jrVqvAfGBhlig==;
+	List-Owner; bh=IqG8Ut4Nn+RTz9ub5WFHZoE1ijHA0OODXz6Q9b9qdws=; b=lTxde7eVd0Tvd+
+	Bdrl3yWmdS5ou1A2sHqgJtkx3OgMJV12uGNYWbTog0NMwmW7M6KU+d0lVEpktSq21tCcjmtFohgkW
+	F6x97PCB8ZRt66J4ApHLIqES65AtD31lXz6N1RgSXWqV0mpBs47HaxqahX2pZ7e5uvbbWb0CuIEqM
+	NkWCtNc9U5ALWYUSGv7I6mwweFar/zuLWDjUMYQZiQgy2QdrwzVgNoj7VlHOerU9dy5cW0ZUZzSYZ
+	N3CO0Jd5hcRE3LQ0oLmY5b0BZChAJFnPorf8TSRw/RaT7cPDBoFO1EtbSXrOKY+PoOTxIQp69ab3J
+	rfKI33OxaiOUndNNIuag==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeXuz-00000002Z6e-2IwF;
-	Fri, 18 Dec 2026 13:22:41 +0000
-Received: from mail-wm1-x32f.google.com ([2a00:1450:4864:20::32f])
+	id 1xeXur-00000002Yy6-3lxe;
+	Fri, 18 Dec 2026 13:22:33 +0000
+Received: from mail-wr1-x435.google.com ([2a00:1450:4864:20::435])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeXuw-00000002Z1N-1ivv
+	id 1xeXup-00000002Ywk-1riP
 	for barebox@lists.infradead.org;
-	Fri, 18 Dec 2026 13:22:39 +0000
-Received: by mail-wm1-x32f.google.com with SMTP id 5b1f17b1804b1-4bd97590eb2so16468015e9.2
-        for <barebox@lists.infradead.org>; Fri, 18 Dec 2026 05:22:37 -0800 (PST)
+	Fri, 18 Dec 2026 13:22:32 +0000
+Received: by mail-wr1-x435.google.com with SMTP id ffacd0b85a97d-4ed3146c1c5so506739f8f.0
+        for <barebox@lists.infradead.org>; Fri, 18 Dec 2026 05:22:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797600156; x=1798204956; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1797600149; x=1798204949; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=/DWoAC1H73Zq2F8aMM/EdGEuNivZkLmMI0kc/eY9x+M=;
-        b=Io1Hu55PqLc/ja5NgquImdw79fbrA1cEmOM4RRB3DPkz2AYYd3rTnUfpgEM3N6hiQm
-         Y62be2HR7hkMRCfbbyACZRten/Okim4Xnu/PCQwhhklo//nUTDrKNOIFdqQGMfkA2TfS
-         aisFDi4OD8Kzi3lN4toJwszAar6juogISpsyf+Nh+48xlEivPnTx+eryH/Nz5pOEwlAU
-         8DFSnYiiMVjLUDEqRGmo9Ls+QRMhBmWke/r5VPcG6TTjCfXJOg2koKTmku7Y5gYje8Hs
-         MMwpiHXtygQ06R9m6RKOvfjVPEfiy4M+7SmyAWbT0n58l8HOyhEmgF4cAbBQa6mRG0QP
-         NOJw==
+        bh=IqG8Ut4Nn+RTz9ub5WFHZoE1ijHA0OODXz6Q9b9qdws=;
+        b=Yide9PZZwfZBB+oOfEyRchbTWoTAoPsDTmoew2kbtJpd86N9oOcaZWA0XGJbgGTO7q
+         4132ALUDsWx40Vi359Kii6H9KUKhZ8x0CMlQ93tY4U2duNT/IZNDYuz/lKb5RugpduBS
+         86l71Bn2ApcIueT5twNmBzl5rmzermuIGcVjx/KPiQbks1ZMlFskJJB0WI2BGCY1F3kM
+         GtfYKnB62Ddh5on05hAG0vOnHqsA+kCXg6wZFBFVtIuUQsItdYHM5M/5jw7pkcg5CWHd
+         g3sBov52AnPYFM9nyBl8CpZSAczBfuoXqTXB2FE8rHKTZkVdm6TaoTkEnLCVMA8Y3QJS
+         qbGA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797600156; x=1798204956;
+        d=1e100.net; s=20260707; t=1797600149; x=1798204949;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=/DWoAC1H73Zq2F8aMM/EdGEuNivZkLmMI0kc/eY9x+M=;
-        b=MxDA59+o52dbJ/prmI/ho2IxajlTrZiG8pwaEOChPwKaPYdJmG/bslpu71v7BJ5sfN
-         KBJiGO5cRqo4SZihAdT1v5JfbKd60IpGdfeANZU230s89YYKpBAz4Z7DGXy+BHNTA/sn
-         Adq6mG6So494d8u+qHhngS1xMKRCyJoOc/Aqj8ygdzutnRW2lUkeSV0KkaIcBUynLJ9F
-         DgNQBxUrHWOE34ESrnm61psgkR0gZfg1Ze4Vc9EVDrXPU4FjV2FAv4cLkkUgoigKX7pI
-         5DZL7pzIYPENoymDpEP6o4HxwFF8sttYaGISuobdD1SddnQ4mvLOjPiwADFSmkkkQFnS
-         Unag==
-X-Gm-Message-State: AB4q+uG4NS6oMjngU3B4CoPm4msFiyz8DGrleQNJmYU45rCYOlJgenf1
-	raw3H1/Lp5au+qe1klEDo0IpmOAjaaENFiZO9oVcfZ2M7RoJMv+kKT5/kK+POOYT
-X-Gm-Gg: AZFdTZfZ+JXD8N4JOPjbUxeK3AGQiHUkHn8XPRPD8wYaCZyLGMLImPay+7jzGlooV9b
-	qVH6GAitO+FX3h3O9KgRUV/vZCoEIS0WUePJW7nCkQKSq5AKgCQYEZ7smIh3pdseZsO78g7IgIY
-	BaIPKjSeqy47AMYqld+ViqF+tXaAgB7/5cCc7EBfJ1oNvUhWq/Kfh68xSYL8F5ONnLeHd+/NuCN
-	Mb3hCIF4emU/lPXpbFmPxKO4drZAvvGY6zYPm1I7T+HZ8nC8iCjPfWtBkZFulDZM1qqn6fJyCUb
-	VThWEhswngpPVnTE8XqozaebCf/KOZWvj8HSovprXHmTz0q4omfJEvM2u2gDmNtMPNT2hKG01CT
-	ppM0PX6LinQErRqA/wTcWkz+gpXrNRVqCkOalW3P8kj0NZPpuMp2gQYhoEg00r2kMeocEx9BTsg
-	MpptWHB3+97vYXEsh5WPg/3T2sKbJjZtOn4sSlrOAth9DK6Snn0N5TUmZ/KIdC/BGrQz0O+FtHV
-	4pekX3fu9hcNGR0HJoi7q2cNK+3Ezvkc7RmyIhn7uCxfcFevEpbamNHPietrrbvAMkrvdys6t2r
-	ZtRlvb23HdWl+pA++FDVsd88Ae03cidfL32EQhOf6efgc4MCnf+WljFCUEmsjiyGZUpg+gpK2mO
-	fE9KZNQpAlT2G8j0=
-X-Received: by 2002:a05:600c:8b63:b0:4bc:1bc8:d17b with SMTP id 5b1f17b1804b1-4bda5f6814amr35104355e9.29.1797600156252;
-        Fri, 18 Dec 2026 05:22:36 -0800 (PST)
+        bh=IqG8Ut4Nn+RTz9ub5WFHZoE1ijHA0OODXz6Q9b9qdws=;
+        b=YVNoUk49BlNYoSD1DDF3JPmUrXsq4juG/hqzCxEVpaRjdKXqiOVkbbZWuAT33pkXTc
+         bSuNFIhb0hOdLkS+Lx7dh10/RJu52XeYh2x2+kOzNxzSXDoaA9DCDks6vlpON5GaAw9D
+         CVha5fxJ1BmutyfzzrK5pJIFMXpVaO84bVFZuUxzRab2OGiI1SrBo8HoezQ9wLVkAw5a
+         kfzI+eCq7+FswK9wypbLNHeZuvOwIDgARkRgjP+cd9NkSGU7NQBkVq+vIP7gpAOz4D2O
+         BCiBAartG4KygHFOC5CwC515qD+mBKbh8hriJbZEbIiRqbbXXX2gJwXREsl6N974WhPo
+         WEVg==
+X-Gm-Message-State: AB4q+uEbk2/cDH43GmPZQCtqpWzz/OnBScZLyqHqn1jgAUp+RdBHBqzU
+	NqEUqXyxkLlnB1gMTLN5oS96V5zXve3ymnyJEAV6Ji/eMCZZ8xcJ6DA4F5mF2K/M
+X-Gm-Gg: AZFdTZeBlp04FcrzUVALNB/aHUWStrPwtZXCnIbB94StTGMxuhNlWoV16s4Oq/HyqbI
+	lPiyJieVPUBDQ48ii8a+gESh6IMCXp6ZS+KRcK21PDbJyOSIvicIjvoGM1MmLwiiHnMhSPzzLkc
+	xaY9YdT2naeePrYUXZCO4mVjWwospfHONxiEbv5DlGQlsA+fXpDDGhmuHZCGQA11PRK34/h5X2/
+	TlAa5GsFUsgfuI7SV7MVe9NZ1X4tKDyiWYN/QRRgRtk/yW1puZJOGlIdyp27e/jUxQsKjeoC5yF
+	715PwPvdGEHHHHVM8bEld5hjduJSd+ZHkmmy2Quu2hZuzaSHo9H/H5j4XRREnIO6kdpTG0rEvFP
+	RU8k6tAr9f4KhlSJWXFqGyQGoW86uHhtvLkhtJrQ7sdtkSob9orYjvrYvOt36EiaIkEj0SYE/lc
+	ImveEhkC29HxtzTAQyo1y/AnqpoP/1vExwVgqvU5TncqOLB2P8fZ1PearaS0lKnvOAd1341XKUk
+	Qcr31e1YBHXgKd5VIdzzJXVzg9E+e1fjpo6xHFl17T2KQbJ6nry/gtK0KIVykzJSwUbRiGPtTN9
+	HikxL785Le8Ytz7+czGK1CNjclfzq1YpSat3Ednnei9Spmd0sqKYHQVf2JWBlVrFfed2eKJVAWO
+	14RvJ+PM1H3fj6JA=
+X-Received: by 2002:a05:600c:3b97:b0:4bd:99cb:5dbc with SMTP id 5b1f17b1804b1-4bd9df4b3f1mr92828595e9.4.1797600149329;
+        Fri, 18 Dec 2026 05:22:29 -0800 (PST)
 Received: from gentoo ([185.119.3.191])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ecc2063730sm7695938f8f.46.2026.12.18.05.22.35
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ecc2063730sm7695938f8f.46.2026.12.18.05.22.28
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 05:22:35 -0800 (PST)
+        Fri, 18 Dec 2026 05:22:28 -0800 (PST)
 From: Alexander Shiyan <eagle.alexander923@gmail.com>
 To: barebox@lists.infradead.org
 Cc: Alexander Shiyan <eagle.alexander923@gmail.com>
-Subject: [PATCH v2 07/14] powerpc: mpc85xx: lock the initial RAM with a hand coded dcbtls
-Date: Fri, 18 Dec 2026 16:22:13 +0300
-Message-ID: <20261218132220.1828138-8-eagle.alexander923@gmail.com>
+Subject: [PATCH v2 01/14] powerpc: remove the __arch_swab* and ld_le*/st_le* builtins
+Date: Fri, 18 Dec 2026 16:22:07 +0300
+Message-ID: <20261218132220.1828138-2-eagle.alexander923@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261218132220.1828138-1-eagle.alexander923@gmail.com>
 References: <20261218132220.1828138-1-eagle.alexander923@gmail.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261218_052238_470232_BAD20D02 
-X-CRM114-Status: GOOD (  13.71  )
+X-CRM114-CacheID: sfid-20261218_052231_490675_4ECE94E2 
+X-CRM114-Status: UNSURE (   8.80  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: 1.5 (+)
 X-Spam-Report: Spam detection software, running on the system "bombadil.infradead.org",
  has NOT identified this incoming email as spam.  The original
@@ -126,16 +127,18 @@ X-Spam-Report: Spam detection software, running on the system "bombadil.infradea
  similar future email.  If you have any questions, see
  the administrator of that system for details.
  
- Content preview:  The clang integrated assembler does not implement dcbtls,
-   which the switch_as() loop needs to lock the top of the data cache so that
-    the initial RAM used as a stack survives until DDR is up: arch/powerpc/cpu-85xx/start.S:464:2:
-    error: invalid instruction, did you mean: dcbt, dcbtds, dcbtst, icbtls? dcbtls
-    0,r0,r3 ^ 
+ Content preview:  The architecture specific byte swap helpers and the little
+    endian accessors duplicate what <linux/swab.h> and <asm-generic/io.h> provide
+    already, and arch/powerpc/include/asm/swab.h only exists becaus [...] 
  
  Content analysis details:   (1.5 points, 5.0 required)
  
   pts rule name              description
  ---- ---------------------- --------------------------------------------------
+ -0.0 RCVD_IN_DNSWL_NONE     RBL: Sender listed at https://www.dnswl.org/, no
+                             trust
+                             [2a00:1450:4864:20:0:0:0:435 listed in]
+                             [list.dnswl.org]
   3.3 RCVD_IN_SBL_CSS        RBL: Received via a relay in Spamhaus SBL-CSS
                              [185.119.3.191 listed in zen.spamhaus.org]
   0.0 SPF_HELO_NONE          SPF: HELO does not publish an SPF Record
@@ -153,10 +156,6 @@ X-Spam-Report: Spam detection software, running on the system "bombadil.infradea
                              [eagle.alexander923(at)gmail.com]
   0.0 FREEMAIL_FROM          Sender email is commonly abused enduser mail provider
                              [eagle.alexander923(at)gmail.com]
- -0.0 RCVD_IN_DNSWL_NONE     RBL: Sender listed at https://www.dnswl.org/, no
-                             trust
-                             [2a00:1450:4864:20:0:0:0:32f listed in]
-                             [list.dnswl.org]
  -0.0 DMARC_PASS             DMARC pass policy
 X-BeenThere: barebox@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -171,119 +170,153 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/barebox>,
  <mailto:barebox-request@lists.infradead.org?subject=subscribe>
 Sender: "barebox" <barebox-bounces@lists.infradead.org>
 X-Rspamd-Server: mx1
-X-Rspamd-Queue-Id: DDC9F205BE0
+X-Rspamd-Queue-Id: DC2C0205BD0
 X-Spamd-Result: default: False [-8.61 / 15.00];
 	KNOWN_LIST_ID(-5.00)[barebox.lists.infradead.org];
 	BAYES_HAM(-3.00)[99.99%];
 	DWL_DNSWL_MED(-2.00)[infradead.org:dkim];
-	RECEIVED_SPAMHAUS_XBL(1.00)[185.119.3.191:received];
 	RECEIVED_SPAMHAUS_CSS(1.00)[185.119.3.191:received];
-	RCVD_DKIM_ARC_DNSWL_MED(-0.50)[];
+	RECEIVED_SPAMHAUS_XBL(1.00)[185.119.3.191:received];
 	R_MISSING_CHARSET(0.50)[];
-	RCVD_IN_DNSWL_MED(-0.20)[2607:7c80:54:3::133:from];
+	RCVD_DKIM_ARC_DNSWL_MED(-0.50)[];
 	R_DKIM_ALLOW(-0.20)[lists.infradead.org:s=bombadil.20210309,gmail.com:s=20260707];
 	MAILLIST(-0.20)[mailman];
-	MIME_GOOD(-0.10)[text/plain];
+	RCVD_IN_DNSWL_MED(-0.20)[2607:7c80:54:3::133:from];
 	BAD_REP_POLICIES(0.10)[];
+	MIME_GOOD(-0.10)[text/plain];
 	HAS_LIST_UNSUB(-0.01)[];
 	RCPT_COUNT_TWO(0.00)[2];
-	RECEIVED_SPAMHAUS_PBL(0.00)[185.119.3.191:received];
 	RCVD_COUNT_THREE(0.00)[4];
-	RECEIVED_HELO_LOCALHOST(0.00)[];
-	MIME_TRACE(0.00)[0:+];
 	RCVD_TLS_LAST(0.00)[];
-	RCVD_IN_DNSWL_NONE(0.00)[2a00:1450:4864:20::32f:received];
 	ARC_NA(0.00)[];
 	DWL_DNSWL_NONE(0.00)[gmail.com:dkim];
-	TO_DN_SOME(0.00)[];
+	RCVD_IN_DNSWL_NONE(0.00)[2a00:1450:4864:20::435:received];
+	RECEIVED_HELO_LOCALHOST(0.00)[];
 	FREEMAIL_FROM(0.00)[gmail.com];
+	MIME_TRACE(0.00)[0:+];
+	TO_DN_SOME(0.00)[];
 	TAGGED_FROM(0.00)[lore=pengutronix.de];
-	FROM_HAS_DN(0.00)[];
-	FREEMAIL_CC(0.00)[gmail.com];
-	TAGGED_RCPT(0.00)[];
-	R_SPF_ALLOW(0.00)[+mx:c];
-	FORGED_SENDER_MAILLIST(0.00)[];
-	MID_RHS_MATCH_FROM(0.00)[];
-	NEURAL_HAM(-0.00)[-1.000];
-	PREVIOUSLY_DELIVERED(0.00)[barebox@lists.infradead.org];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	ARC_SIGNED(0.00)[pengutronix.de:s=20260414:i=1];
-	DMARC_POLICY_ALLOW(0.00)[gmail.com,none];
-	ASN(0.00)[asn:7247, ipnet:2607:7c80:54::/48, country:US];
 	DKIM_TRACE(0.00)[lists.infradead.org:+,gmail.com:+];
+	DMARC_POLICY_ALLOW(0.00)[gmail.com,none];
+	RECEIVED_SPAMHAUS_PBL(0.00)[185.119.3.191:received];
+	MID_RHS_MATCH_FROM(0.00)[];
+	PREVIOUSLY_DELIVERED(0.00)[barebox@lists.infradead.org];
+	FROM_HAS_DN(0.00)[];
 	FROM_NEQ_ENVFROM(0.00)[eaglealexander923@gmail.com,barebox-bounces@lists.infradead.org];
-	FORGED_RECIPIENTS_MAILLIST(0.00)[]
+	FREEMAIL_CC(0.00)[gmail.com];
+	NEURAL_HAM(-0.00)[-1.000];
+	R_SPF_ALLOW(0.00)[+mx:c];
+	FORGED_RECIPIENTS_MAILLIST(0.00)[];
+	TAGGED_RCPT(0.00)[];
+	ARC_SIGNED(0.00)[pengutronix.de:s=20260414:i=1];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	ASN(0.00)[asn:7247, ipnet:2607:7c80:54::/48, country:US];
+	FORGED_SENDER_MAILLIST(0.00)[]
 X-Rspamd-Action: no action
-X-Stat-Signature: hw7rgjxfqrizqsdd3umf4y9rm86opk7q
+X-Stat-Signature: fqwtpgejzum3a7r4usoo4e1nbhcmzydr
 
-The clang integrated assembler does not implement dcbtls, which the
-switch_as() loop needs to lock the top of the data cache so that the
-initial RAM used as a stack survives until DDR is up:
+The architecture specific byte swap helpers and the little endian
+accessors duplicate what <linux/swab.h> and <asm-generic/io.h> provide
+already, and arch/powerpc/include/asm/swab.h only exists because of
+them.
 
-  arch/powerpc/cpu-85xx/start.S:464:2: error: invalid instruction, did you
-  mean: dcbt, dcbtds, dcbtst, icbtls?
-   dcbtls 0,r0,r3
-   ^
+clang rejects the 16 bit variant of the inline assembly:
 
-There is no replacement instruction that locks the cache line: dcbt and
-dcbtst touch a line without locking it, dcblc and dcbzl only exist on
-e500mc and later, and dcbzl would additionally overwrite the line. The
-loop also cannot move to C because it runs before a stack exists.
+  arch/powerpc/include/asm/swab.h:68:19: error: unsupported inline asm:
+  input with type 'int' matching output with type '__u16'
 
-Hand code the opcode instead, in the same way ppc-opcode.h in the kernel
-does for instructions older assemblers do not know. PPC_RAW_DCBTLS() takes
-the three register fields as arguments, so the call site reads as the
-instruction it is and the encoding stays in one place. The value was
-checked against binutils with -me500x2.
+Drop the custom helpers, so that the generic byte swap and I/O accessors
+are used. The 64 bit byte swap definition stays, 32 bit PowerPC still
+needs __SWAB_64_THRU_32__.
+
+Ported from Linux commit 716821c9438b ("powerpc: Remove __arch_swab*")
+and Linux commit 0eebf9b5d2da ("powerpc: Remove unused st_le*() and
+ld_le* functions").
 
 Signed-off-by: Alexander Shiyan <eagle.alexander923@gmail.com>
 ---
- arch/powerpc/cpu-85xx/start.S    |  9 ++++++++-
- arch/powerpc/include/asm/cache.h | 11 +++++++++++
- 2 files changed, 19 insertions(+), 1 deletion(-)
+ arch/powerpc/include/asm/swab.h | 68 ---------------------------------
+ 1 file changed, 68 deletions(-)
 
-diff --git a/arch/powerpc/cpu-85xx/start.S b/arch/powerpc/cpu-85xx/start.S
-index 10b845f877..a2a488d9bc 100644
---- a/arch/powerpc/cpu-85xx/start.S
-+++ b/arch/powerpc/cpu-85xx/start.S
-@@ -461,7 +461,14 @@ switch_as:
- 	li	r0,0
- 1:
- 	dcbz	r0,r3
--	dcbtls	0,r0,r3
-+	/*
-+	 * dcbtls 0,r0,r3 - lock the line so that the initial RAM stays in
-+	 * the data cache until the stack is no longer needed. The clang
-+	 * integrated assembler does not implement the mnemonic, so the
-+	 * opcode word is used, as ppc-opcode.h does for the instructions
-+	 * older binutils do not know.
-+	 */
-+	.long PPC_RAW_DCBTLS(0,r0,r3)
- 	addi	r3,r3,CACHELINE_SIZE
- 	bdnz	1b
+diff --git a/arch/powerpc/include/asm/swab.h b/arch/powerpc/include/asm/swab.h
+index 110488e641..ea9ceadb9d 100644
+--- a/arch/powerpc/include/asm/swab.h
++++ b/arch/powerpc/include/asm/swab.h
+@@ -17,74 +17,6 @@
+ #define __SWAB_64_THRU_32__
+ #endif /* __powerpc64__ */
  
-diff --git a/arch/powerpc/include/asm/cache.h b/arch/powerpc/include/asm/cache.h
-index 0315f48621..769098bf26 100644
---- a/arch/powerpc/include/asm/cache.h
-+++ b/arch/powerpc/include/asm/cache.h
-@@ -17,6 +17,17 @@
- #endif
+-#ifdef __KERNEL__
+-
+-static inline __u16 ld_le16(const volatile __u16 *addr)
+-{
+-	__u16 val;
+-
+-	__asm__ __volatile__ ("lhbrx %0,0,%1" : "=r" (val) : "r" (addr), "m" (*addr));
+-	return val;
+-}
+-#define __arch_swab16p ld_le16
+-
+-static inline void st_le16(volatile __u16 *addr, const __u16 val)
+-{
+-	__asm__ __volatile__ ("sthbrx %1,0,%2" : "=m" (*addr) : "r" (val), "r" (addr));
+-}
+-
+-static inline void __arch_swab16s(__u16 *addr)
+-{
+-	st_le16(addr, *addr);
+-}
+-#define __arch_swab16s __arch_swab16s
+-
+-static inline __u32 ld_le32(const volatile __u32 *addr)
+-{
+-	__u32 val;
+-
+-	__asm__ __volatile__ ("lwbrx %0,0,%1" : "=r" (val) : "r" (addr), "m" (*addr));
+-	return val;
+-}
+-#define __arch_swab32p ld_le32
+-
+-static inline void st_le32(volatile __u32 *addr, const __u32 val)
+-{
+-	__asm__ __volatile__ ("stwbrx %1,0,%2" : "=m" (*addr) : "r" (val), "r" (addr));
+-}
+-
+-static inline void __arch_swab32s(__u32 *addr)
+-{
+-	st_le32(addr, *addr);
+-}
+-#define __arch_swab32s __arch_swab32s
+-
+-static inline __attribute_const__ __u16 __arch_swab16(__u16 value)
+-{
+-	__u16 result;
+-
+-	__asm__("rlwimi %0,%1,8,16,23"
+-	    : "=r" (result)
+-	    : "r" (value), "0" (value >> 8));
+-	return result;
+-}
+-#define __arch_swab16 __arch_swab16
+-
+-static inline __attribute_const__ __u32 __arch_swab32(__u32 value)
+-{
+-	__u32 result;
+-
+-	__asm__("rlwimi %0,%1,24,16,23\n\t"
+-	    "rlwimi %0,%1,8,8,15\n\t"
+-	    "rlwimi %0,%1,24,0,7"
+-	    : "=r" (result)
+-	    : "r" (value), "0" (value >> 24));
+-	return result;
+-}
+-#define __arch_swab32 __arch_swab32
+-
+-#endif /* __KERNEL__ */
+-
+ #endif /* __GNUC__ */
  
- #define	L1_CACHE_ALIGN(x)       (((x)+(L1_CACHE_BYTES-1))&~(L1_CACHE_BYTES-1))
-+
-+/*
-+ * dcbtls r0,rA,rB - data cache block touch and lock.
-+ *
-+ * The clang integrated assembler does not implement this mnemonic, so the
-+ * opcode word is emitted directly, the same way ppc-opcode.h in the kernel
-+ * hand codes the instructions older binutils do not know. The register
-+ * operands are part of the encoding and are passed in.
-+ */
-+#define PPC_RAW_DCBTLS(t, a, b)	\
-+	(0x7c000000 | ((t) << 21) | ((a) << 16) | ((b) << 11) | (166 << 1))
- #define	L1_CACHE_PAGES		8
- 
- #define	SMP_CACHE_BYTES L1_CACHE_BYTES
+ #endif /* _ASM_POWERPC_SWAB_H */
 -- 
 2.56.1
 
