@@ -1,124 +1,125 @@
-Delivery-date: Fri, 18 Dec 2026 15:39:19 +0100
-Received: from mx1.white.stw.pengutronix.de ([185.203.200.13])
+Delivery-date: Fri, 18 Dec 2026 15:39:26 +0100
+Received: from mx1.white.stw.pengutronix.de ([2a0a:edc0:0:b01:1d::107])
 	by lore.white.stw.pengutronix.de with esmtps  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.96)
 	(envelope-from <barebox-bounces+lore=pengutronix.de@lists.infradead.org>)
-	id 1xeZ79-003GbY-2E
+	id 1xeZ7G-003GcD-2r
 	for lore@lore.pengutronix.de;
-	Fri, 18 Dec 2026 15:39:19 +0100
+	Fri, 18 Dec 2026 15:39:26 +0100
 Received: from bombadil.infradead.org (bombadil.infradead.org [IPv6:2607:7c80:54:3::133])
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPS id 0CA742029FF
-	for <lore@pengutronix.de>; Fri, 18 Dec 2026 15:39:15 +0100 (CET)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPS id 42505205C5C
+	for <lore@pengutronix.de>; Fri, 18 Dec 2026 15:39:22 +0100 (CET)
 Authentication-Results: mx1.white.stw.pengutronix.de;
-	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=kOFAtLMu;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=ZpO7DQ98;
+	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=QulU94JU;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=xjoCQvaK;
 	spf=pass (mx1.white.stw.pengutronix.de: domain of "barebox-bounces+lore=pengutronix.de@lists.infradead.org" designates 2607:7c80:54:3::133 as permitted sender) smtp.mailfrom="barebox-bounces+lore=pengutronix.de@lists.infradead.org";
 	dmarc=pass (policy=none) header.from=gmail.com
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797604755; a=rsa-sha256;
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797604762; a=rsa-sha256;
 	cv=none;
-	b=g6QRPj217kCCwH4nM7Ct5tNzpzen+DA7SVzUbUU7yI3od9iMeNjIX0oLRqYg1MnyT8ZhCY
-	gDrBPWa20XcfK27x0F6mzZtyRgVRQLILxpaDQ3mpLk2kjvGDxTEF+Cl5aHoCTEiul2ZTfQ
-	o9+gMwcdx9T1+oTA+b8HM981HHLx9IK8mn5vemvhLf6lRwPDcRmPFq+QrZiWXwSMnInUA6
-	/TG78uplQW9OV9BaWBpFA+J/ILbaSiVnuZJh0oWV4XIg9g4TkvVuQoFLk8Gyjw3gv+Tni5
-	0SJ3vhf9vROQ2Zzlqwf0ga6RP0f1UsIZhBdmBOCPFSk+HrUsH/mt7jH1HxToag==
+	b=XDO4yrJ5kjENbzfB8WByyK8atBYb2GrInTvxD7OIP/dok1yH4cUMmMaMrN0fWSGRrW40X1
+	iBDPZZxTNVWGN+vfaay5+dNOCYBw+RE/ySY7dPrjjqW4cFbAijQOehx+JK8N6g+KEPm+n+
+	srPx3Pez4IaRwEdgOHTBWAtIvqvAoT9uet5A3Y4fn4AvJ8DIww8SxLcfqjKNqai2NVdKCh
+	S7Cm6EkUGjHM2EXbjPJZve/V0TdOe7skkhZ9H1rwt6zNIW8FPJcSc3F0Cp5WF3A73sKz5Z
+	HVELlZqcrpkozwvxTKT6sh64CWz33n3WPblnMfxokpBd8BXjb3EkksqoqX+8mQ==
 ARC-Authentication-Results: i=1;
 	mx1.white.stw.pengutronix.de;
-	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=kOFAtLMu;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=ZpO7DQ98;
+	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=QulU94JU;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=xjoCQvaK;
 	spf=pass (mx1.white.stw.pengutronix.de: domain of "barebox-bounces+lore=pengutronix.de@lists.infradead.org" designates 2607:7c80:54:3::133 as permitted sender) smtp.mailfrom="barebox-bounces+lore=pengutronix.de@lists.infradead.org";
 	dmarc=pass (policy=none) header.from=gmail.com
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797604755;
+	s=20260414; t=1797604762;
 	h=from:from:sender:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:list-id:list-help:
 	 list-unsubscribe:list-subscribe:list-post:dkim-signature;
-	bh=55ZLNEezK46PgCE/49b9QkQ+TchCnp/fc+6aPIq9qlY=;
-	b=dYz9KHzTnboyyutqha6MQUs1/RzN0ppfJIJZdTCcJQ10/dKczzKFleYoZO61qmf20IA2Qg
-	fSRISlelRAAjEGDBInWmOsZmuOw6seUsQX3hQu02ghJS+aDirddt8Tw8/aowGTxjqA3qGL
-	R/gqudjKvM0thFM5RY7DuUju9eJtoTbBFJ+Tg6bn7DkxHozBn8B1X07DJZKH5wu6ciq1Z6
-	OCpqmHRZuIZnJvRiXF7Gcz0sJGLjPKTl+MEF1wbFD8sml2Y7NV4M5pxSBHjZFjfgyP/rAE
-	OENRs161yUbk4/Ytfq0NVWoQuyHB5UovqRWhPgjHeH6l4d+uJX0KtNfk+y04Hg==
+	bh=uvSuTqPDb6YKqkEhL7Rdytcgs9I/XPzmJ87IyTBdn3c=;
+	b=AotX4Yy3WQ+j+TG9rRD+fnI20AkVu+V26PYsubSQ1OncJ8A3ye/fWScVwFvt6qXAZF1c4D
+	x4WEq/FX0dvzsH4Amx5OE6MRuN66VQHRI+/hGCuDDLP9y4520MoG4/rlKrYVT+DBrfD5Gz
+	g9i4VrXcIlCtcRJ5iXl/RxpVHtnsV+qZxKri72d3Nwn636Lsh67CT+YzqgKXRghI0KC4rW
+	eR19GIDvnCZ/8uYZgiP+KlS6qUaVpT1BMbM1e8I36p8HXqBSGowQ48BP8PqW2XDhYggnxk
+	SfAb/SPqHB/aDs7tG5GSgSnJT8mDgXgnz3YaI9ePr8cahEgYHt1RDzvo6WZBDQ==
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=55ZLNEezK46PgCE/49b9QkQ+TchCnp/fc+6aPIq9qlY=; b=kOFAtLMu1n9zfT
-	/C3a1Te6o0poksBz3A84M6z1Vniqu9WrOnTF4QvJsujESXqw/SfV0aCwuxKB/zHXg8qAjs90uEFpB
-	GbnKKrb/w4xWqeASqfRd65eFhwk34oTHJKfWpcvIQQE56TCWYGsfKjNcJItJpCLhUc9MvJeIwuewe
-	zY8xQDWMylsma2wY7kb0eDP6jsPhM0X/rBZI9FPj2vUBD1NPNh/9aB1z5vrYJFZSSKwuZ2ps8KkE+
-	HupDL3ObNpqwNCh3Msxv5z6ZeixTXsKvR6ElvKQxghFhH+4GUtmqsAVzjzKTh442/PHquin14p3KA
-	YwK32llZ8SQj4tUWPPXw==;
+	List-Owner; bh=uvSuTqPDb6YKqkEhL7Rdytcgs9I/XPzmJ87IyTBdn3c=; b=QulU94JURBwlsV
+	BeCrnQgXvf6NchqQKU1nRedfeDouCswnAyF/SkIt7MIhDYuTYpzIbBQzLdYNLaxDXD67uJmfvu1pM
+	AJXGOfHKJS78W1/XajfL5J7yBJ0vgSOiA/EjxCTb34syZrvjPY7xLAB6XH1EHUUldR8Qlh2Hpp3FG
+	wsApIB7HtE0RQ6XYh9zn+miDJicXnXzSL5azdLyTPkwF8+0gLvAOzkgBsn798gGCJxGrLsO0Vbbqg
+	OQiEgnC6pq6lXeL9rFE1deWpKTSDWTQJ9QX5XX0INjvdIE9f2fdBLlj4uvc0hqQYTNuMUTMkavINT
+	0+3/xlt1PgPAd+MsmpGg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeZ6h-00000002nV3-2uVI;
-	Fri, 18 Dec 2026 14:38:51 +0000
-Received: from mail-wm1-x32c.google.com ([2a00:1450:4864:20::32c])
+	id 1xeZ6b-00000002nKS-3g8G;
+	Fri, 18 Dec 2026 14:38:45 +0000
+Received: from mail-wr1-x429.google.com ([2a00:1450:4864:20::429])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeZ6c-00000002nKo-3lGe
+	id 1xeZ6V-00000002nCn-1qaB
 	for barebox@lists.infradead.org;
-	Fri, 18 Dec 2026 14:38:48 +0000
-Received: by mail-wm1-x32c.google.com with SMTP id 5b1f17b1804b1-4bd8159a322so15421005e9.1
-        for <barebox@lists.infradead.org>; Fri, 18 Dec 2026 06:38:46 -0800 (PST)
+	Fri, 18 Dec 2026 14:38:42 +0000
+Received: by mail-wr1-x429.google.com with SMTP id ffacd0b85a97d-49412eb1474so1323354f8f.3
+        for <barebox@lists.infradead.org>; Fri, 18 Dec 2026 06:38:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797604725; x=1798209525; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1797604717; x=1798209517; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=55ZLNEezK46PgCE/49b9QkQ+TchCnp/fc+6aPIq9qlY=;
-        b=ZpO7DQ98biivxpJbkJgQAsscnx1YvcpQl32yuYJCkcDlJrDkr1S09KeVyZjgZ3ss3s
-         29KNkMHfiRjm9PM8SCTSjBQqVoraXwc3GBn2H0+C35FROwZBaauflI8CNBstJjqPhtS0
-         7iQ9aZCkTEGyQzaYphJ20LtIHY585fu4t6/VJV7/vGqJ4pp3qO8hLqrMHgJj9WOQVuGW
-         PBUKUxt4HtAFk7j9iqMnMz5XHaDRZVtTHGFWvXm0Rsg/1LvKcklb5vLQGK+K01wKXojB
-         xpmRbkNAOHlONl+8cNY60h/aMBUYEbVz4lVx6vKhJmn7VoyrXfpf4c/Od1OaxLS+5Qgv
-         JSMw==
+        bh=uvSuTqPDb6YKqkEhL7Rdytcgs9I/XPzmJ87IyTBdn3c=;
+        b=xjoCQvaKgMyZcDCy0hF/7/sv5EF/BxBpBPuuR6bEuhseO0dMxQyu8jTrnFcgC6Xuwp
+         w77HdZBC0jAjY7GqJXT0US1xcn+V/Cl+zGi4/ffjq9j86cUdROjJvXhd2V0w5OJmm/HS
+         NTceYP3h/BIHC9PK6t6UuYNgaBRYtdZLyvFaj6PrwJqpk55FZdbXw4/hwkNOOFQ7lYWk
+         SDT38hvj+3gyZ3vStzrPN/NAExjB0WW+1XRrLrm2T354v0+3uSHyhdFPeWxSge/XGWsE
+         7LMKCdoW/oU8qFYdNjcPl6Lfy+D7fex4G6Do0fwMlL6CR3GRgN0sGh0csHxahZVl6z2r
+         fGwA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797604725; x=1798209525;
+        d=1e100.net; s=20260707; t=1797604717; x=1798209517;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=55ZLNEezK46PgCE/49b9QkQ+TchCnp/fc+6aPIq9qlY=;
-        b=k9SoCDGbjHUPHADpe0Z+iFCQ+hxBXKkOcfAoTq2tdeDAD+l8UKtreSJu8KhfZpcC2M
-         EJC5Z7RKXzoE0fUayHZ3gtNg6GSTO2RAudZqBBQapjQDrOKOr1J2HAc+W2XqRTfLHnd1
-         ZMkUD6aufzdKqYsncphinL34eeb40s5Xlrn2fiol2XuZE3z841VuEePBwjjRiGqARxaa
-         wJojMNNX8bDMnFOnqzsUg+5GS9v5ithhf9iW15hmWI04TQt0XGbw+RB0Yq2RpueoEkx1
-         Hqrn9mKVpZYhJQ3fhptjR8DS3L5oBnUybbCX7ICQMjo/1sXPzKpiyTmacPJaVvEtQIZQ
-         UypA==
-X-Gm-Message-State: AB4q+uEyFzBTPTFacAu/m8zazldJ+ZlRXnUl6B7oLC6KHBfdzTmOJDPy
-	ZXDzZoC5emejQZAIEL9TgS0ASUtDc1s52cmOGP7KUc6SvIs0irSo5eH7h37EYCRh
-X-Gm-Gg: AZFdTZcixU1kMLteZv9zWKwZNc2n5O6KYLHJ1MOeNJ4Vggm6mG5MNeNyelzV0s5tGpD
-	Q0Tyng9PVs/uFJQcEjwUJ8X8nwjE6SgeBDqZZt1+F+R5hyYWg2SrKelnYuU0cNhEkV3Xzrb66xj
-	0B9q+JET2yQ0ZWWGX211mPDhPUZ2rDgadGnsEVM9L0r4ihJP7WiWBKydzGFw5v0wj3MW8CSn5vf
-	k6gfyTG6wS9bSEu0qvVnOugWCiRJdSuRA/ummRryl9ZX3A81M7sJDhbaBdiymN+q6DfWu27HJXR
-	IeZLP+xbFhPut/Gto94nVB8xOPP1Y10Sr076fOzixuUVJzPLj47lKsAjMIN+hSLs95tOgl5NCeO
-	s0UNLLLKp3RfkT4F3TL4FYUizvgDeDTEwK5wNJOWuMUVXJknsEN+WQ/ZW5qhW+IilhRkUEwWKnT
-	XVAgogTD2tQjRpXdW7PZUjb8+MQCd0TcQ/faKPNPnJ19znQt+CEXV96Ftu/lhYjk+tFC8ePLw4N
-	XrvVBaWP8DalUseWjjQOytz1eEC8mDmWuawrAHCysVKVbYDQD9Ot7J2LF0QuvVvfK+AQwd1A9oN
-	+jpEi6gnKKJE3pnbfmqzSp2hgZKFCK/HQTXss6AhhWtx4Y9BHYIm3T1Zipu+N7OAGyXUhX7vegb
-	a5S/A6IS7SO2i5SNv
-X-Received: by 2002:a05:600c:3e8c:b0:4bd:46dd:e650 with SMTP id 5b1f17b1804b1-4bd9df4b883mr96279635e9.1.1797604725077;
-        Fri, 18 Dec 2026 06:38:45 -0800 (PST)
+        bh=uvSuTqPDb6YKqkEhL7Rdytcgs9I/XPzmJ87IyTBdn3c=;
+        b=ZpnnR5OJzmCGgPjfxhok/zLG9e7I8dUI8R25eQHbg0pSFePYrKblCK9C2G5QdAgDU6
+         X5C5H+WQGJR1voolgsAtJPkwuKoDULV704640KDqPGCNifvzxKJ+6C1DZ4/TXboVAVbW
+         seAOhyucrWN2Pkjh1KtZmC8LbykvvSbNu6eYJ03YBWn5zr83GXpr286kqNF9NyumjDJ3
+         lHtTcvBP/uu8UBGkhWfJMSOh/g0c1Eeo4nAjkl3XsCIVDNvAlSN5aTjcJNgeMsfEy2Md
+         Pn70Vtktv+JNWNquNOyCJAnHGGyZA74hWo1uBkKlbMFwqcfIm1ht4dPqFpCvHy4gqPlH
+         Mamg==
+X-Gm-Message-State: AB4q+uGMIt2yQ2eZFQwUGQfL1u3basmcAcalEeZHUq+KuDCjuB6/8J06
+	1GyhvQLOFghfxrhwXYSMud2j8MNznKD8OLT7gAhQckbKXaMjeR8AZ1aME8sTqTGb
+X-Gm-Gg: AZFdTZc2HcfTBkrA4d+e4AvhQL4OobX+LkcNgLfI+YNh27f5KdeK/gI72KUvDaTM5oO
+	fPrjo3/5Dv6eCrtfIiO5hMU23N7ae+IPtX6Njq42hysMCo0isiowKqmxVe9yu8br3C21TWaBQnd
+	fE87FEQ6W0vgwmVORnQBOeoo8ZsmEAIaLfWqA98edm9rgsKieGl/RiXax45a8xaGkJxLCFE2mGa
+	blVS6hVjwAbEHK1W6oWdyDmE8sy9YAocXAAdsRJbHGYqDIQDGEjYKNHhFNZ6TuvPB9kIFZyL6Zl
+	1VBtnCNO1FITioQgyIJMnCopwjs/JPCz3z1H0RcgUVsYkPtBpejKic7FHPToUvzkTAX6pFqsdpk
+	zjTQHcLk1ER2IPoswekdMikheWqDig0gK/iYNSei85+rXJcWFMx3+xfNwheT+xSzNoT34T+U/mt
+	/itN5N2px6vfN+Uw+Ur+TmXTLugHtP+IA843VuDTaF80EBXNB6PBmKVhO6w9VoSyRppXbdSSy7O
+	k5o5zgng2XiDJDUeD5lnbAg4Xk66AR15PfW7upkULqPmTgXGWwTevxpM2izryEEbkM4s6MdMbBl
+	eKOfaFhhkOQ4P7F5xFPdGcd+7OM2eSOpUHzQ+1NjJ4QVgHvCVtK9SzXp1TNJQvXcGvHGoagdfuT
+	zf7t0a1hYbKmpc1o=
+X-Received: by 2002:a05:6000:1886:b0:492:b1c5:6db4 with SMTP id ffacd0b85a97d-4ed710a32b9mr4346541f8f.26.1797604717389;
+        Fri, 18 Dec 2026 06:38:37 -0800 (PST)
 Received: from gentoo ([185.119.3.191])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ec9c60c76asm9629474f8f.6.2026.12.18.06.38.43
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ec9c60c76asm9629474f8f.6.2026.12.18.06.38.35
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 06:38:44 -0800 (PST)
+        Fri, 18 Dec 2026 06:38:36 -0800 (PST)
 From: Alexander Shiyan <eagle.alexander923@gmail.com>
 To: barebox@lists.infradead.org
 Cc: Alexander Shiyan <eagle.alexander923@gmail.com>
-Subject: [PATCH 13/13] MIPS: stop suppressing format warnings
-Date: Fri, 18 Dec 2026 17:38:20 +0300
-Message-ID: <20261218143820.2840195-14-eagle.alexander923@gmail.com>
+Subject: [PATCH 07/13] MIPS: XBurst: gate the DEBUG_LL driver choice on the CPU
+Date: Fri, 18 Dec 2026 17:38:14 +0300
+Message-ID: <20261218143820.2840195-8-eagle.alexander923@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261218143820.2840195-1-eagle.alexander923@gmail.com>
 References: <20261218143820.2840195-1-eagle.alexander923@gmail.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261218_063846_976932_BCA277E8 
-X-CRM114-Status: GOOD (  10.81  )
+X-CRM114-CacheID: sfid-20261218_063841_411869_A30805B7 
+X-CRM114-Status: UNSURE (   9.53  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: 1.5 (+)
 X-Spam-Report: Spam detection software, running on the system "bombadil.infradead.org",
  has NOT identified this incoming email as spam.  The original
@@ -126,9 +127,9 @@ X-Spam-Report: Spam detection software, running on the system "bombadil.infradea
  similar future email.  If you have any questions, see
  the administrator of that system for details.
  
- Content preview:  arch/mips/Makefile disables -Wformat together with -Wuninitialized
-    and -Wmain. The suppression does not work with clang: -Wall is given before
-    -Wno-format and GCC honours that order, but clang re-enab [...] 
+ Content preview:  The "DEBUG_LL driver" choice offers a JZ4750D and a JZ4780
+    UART, but neither entry depends on the CPU model, so a random configuration
+    can pick the driver of the other SoC. With BOARD_CI20=y (CPU_JZ47 [...] 
  
  Content analysis details:   (1.5 points, 5.0 required)
  
@@ -136,7 +137,7 @@ X-Spam-Report: Spam detection software, running on the system "bombadil.infradea
  ---- ---------------------- --------------------------------------------------
  -0.0 RCVD_IN_DNSWL_NONE     RBL: Sender listed at https://www.dnswl.org/, no
                              trust
-                             [2a00:1450:4864:20:0:0:0:32c listed in]
+                             [2a00:1450:4864:20:0:0:0:429 listed in]
                              [list.dnswl.org]
   3.3 RCVD_IN_SBL_CSS        RBL: Received via a relay in Spamhaus SBL-CSS
                              [185.119.3.191 listed in zen.spamhaus.org]
@@ -169,7 +170,7 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/barebox>,
  <mailto:barebox-request@lists.infradead.org?subject=subscribe>
 Sender: "barebox" <barebox-bounces@lists.infradead.org>
 X-Rspamd-Server: mx1
-X-Rspamd-Queue-Id: 0CA742029FF
+X-Rspamd-Queue-Id: 42505205C5C
 X-Spamd-Result: default: False [-8.61 / 15.00];
 	KNOWN_LIST_ID(-5.00)[barebox.lists.infradead.org];
 	BAYES_HAM(-3.00)[99.99%];
@@ -209,42 +210,47 @@ X-Spamd-Result: default: False [-8.61 / 15.00];
 	DMARC_POLICY_ALLOW(0.00)[gmail.com,none];
 	ASN(0.00)[asn:7247, ipnet:2607:7c80:54::/48, country:US];
 	DKIM_TRACE(0.00)[lists.infradead.org:+,gmail.com:+];
-	RCVD_IN_DNSWL_NONE(0.00)[2a00:1450:4864:20::32c:received];
+	RCVD_IN_DNSWL_NONE(0.00)[2a00:1450:4864:20::429:received];
 	FORGED_RECIPIENTS_MAILLIST(0.00)[]
 X-Rspamd-Action: no action
-X-Stat-Signature: wp1ud1bb4gb3mkw5fkrzf5jf4nx9138s
+X-Stat-Signature: gkndyqrx1zx674jsaij7asjau583bqro
 
-arch/mips/Makefile disables -Wformat together with -Wuninitialized and
--Wmain. The suppression does not work with clang: -Wall is given before
--Wno-format and GCC honours that order, but clang re-enables -Wformat
-whenever -Wall appears anywhere on the command line, so LLVM=1 builds
-still report the warnings while CROSS_COMPILE builds stay silent.
+The "DEBUG_LL driver" choice offers a JZ4750D and a JZ4780 UART, but
+neither entry depends on the CPU model, so a random configuration can
+pick the driver of the other SoC. With BOARD_CI20=y (CPU_JZ4780) a
+DEBUG_JZ4750D_UART=y selection is accepted, and the build then fails in
+arch/mips/include/asm/debug_ll_ns16550.h with
 
-There is no reason to hide them in the first place. Drop -Wno-format and
-fix the only mismatch it was covering: do_bootm_elf() printed a u64 entry
-point with a 32-bit format.
+  #error DEBUG_LL_UART_ADDR is undefined!
 
-The whole defconfig matrix builds without format warnings for both GCC
-and clang after this change.
+because the JZ4750D UART base is only defined in mach/jz4750d_regs.h,
+which is built for CPU_JZ4755 only.
 
+Make the choice entries depend on the matching CPU, so that the driver
+selected in the choice always has a base address.
+
+Fixes: 102676feb218 ("MIPS: port all mach* to multiimage")
 Signed-off-by: Alexander Shiyan <eagle.alexander923@gmail.com>
 ---
- arch/mips/Makefile | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ arch/mips/mach-xburst/Kconfig | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/arch/mips/Makefile b/arch/mips/Makefile
-index 8569bcbabe..869e000d3a 100644
---- a/arch/mips/Makefile
-+++ b/arch/mips/Makefile
-@@ -25,7 +25,7 @@ KBUILD_CPPFLAGS += -D__MIPS__ -fno-strict-aliasing $(call cc-option,-fno-merge-c
+diff --git a/arch/mips/mach-xburst/Kconfig b/arch/mips/mach-xburst/Kconfig
+index 954e295fd1..0ee557c1d8 100644
+--- a/arch/mips/mach-xburst/Kconfig
++++ b/arch/mips/mach-xburst/Kconfig
+@@ -28,9 +28,11 @@ choice
+ 	prompt "DEBUG_LL driver"
  
- cflags-y += -G 0 -mno-abicalls -fno-pic -pipe
- cflags-y += -Wall -Wstrict-prototypes \
--	-Wno-uninitialized -Wno-format -Wno-main
-+	-Wno-uninitialized -Wno-main
+ config DEBUG_JZ4750D_UART
++	depends on CPU_JZ4755
+ 	bool "JZ4750D Debug UART"
  
- ifdef CONFIG_32BIT
- ld-emul		= $(32bit-emul)
+ config DEBUG_JZ4780_UART
++	depends on CPU_JZ4780
+ 	bool "JZ4780 Debug UART"
+ 
+ endchoice
 -- 
 2.56.1
 
