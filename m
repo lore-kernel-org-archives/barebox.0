@@ -3,28 +3,28 @@ Received: from mx1.white.stw.pengutronix.de ([2a0a:edc0:0:b01:1d::107])
 	by lore.white.stw.pengutronix.de with esmtps  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.96)
 	(envelope-from <barebox-bounces+lore=pengutronix.de@lists.infradead.org>)
-	id 1xeXzh-003FaI-01
+	id 1xeXzh-003FaJ-0Q
 	for lore@lore.pengutronix.de;
 	Fri, 18 Dec 2026 14:27:33 +0100
 Received: from bombadil.infradead.org (bombadil.infradead.org [IPv6:2607:7c80:54:3::133])
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPS id 7C3382029FF
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPS id 993D3205BD0
 	for <lore@pengutronix.de>; Fri, 18 Dec 2026 14:27:32 +0100 (CET)
 Authentication-Results: mx1.white.stw.pengutronix.de;
-	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=zCJvstTF;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b="h6T8kP/L";
+	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=gClUwTYV;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=rFyKBLXL;
 	spf=pass (mx1.white.stw.pengutronix.de: domain of "barebox-bounces+lore=pengutronix.de@lists.infradead.org" designates 2607:7c80:54:3::133 as permitted sender) smtp.mailfrom="barebox-bounces+lore=pengutronix.de@lists.infradead.org";
 	dmarc=pass (policy=none) header.from=gmail.com
 ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797600452; a=rsa-sha256;
 	cv=none;
-	b=ewJg7Z7xqOJqk5PfbaQzR3adMn6h7R05Rz6pidA/rY5qXXHeEKTqkvOJ/nBGgzwg6H+5js
-	BEEIlQa67Xy+y02q/GXBx2faRTLfgjQ1uavLkKuv6+aJSHyI8xzu35pvNhi3aJIxDbSJbR
-	zmu1pk1P2x37UAH/Q60Zkvi5QCCMBGX8sWwd6HrlYnTNUI9gZD+92hWLfkdhhyfnl0Crz3
-	JNPk1JWF969jpkASWqtzhQt3FMiXqqftgS16N2ajrWYTmD+kkZP2YB6VcTYmr69xmBnP+v
-	3/ZfmOidQRqqtn48C7+D9Ps5GRqeHe7bEMBRH7BJUQe3+/sIx0v3PKtl6y0Tkg==
+	b=BvUgKysPImWkOEyHkKgCKnzJZ8dEkr3dAkKfpxz17bWpWUeR5Pq9sFaGi7zYdcoJtTRXUX
+	Zv14HBUJWnCJWgmM4h9P+Ha8YghvrMCYYYTtZHo9ROBhe1jQTIOVPSNxF0V8xQJ76Nbqj8
+	oVjSVgBlvNyVOHZzXARs8rUu0fQT36kW6krYevizLa8KHkpwwb76q6UAJ1Ez9xydOqKfZS
+	q4egztkYYVyZS6mtf97AU54Uzm9J1GdHm/OKYbVHwbeFmWFMZo8S9vSYkoZr05qUrR0ym5
+	8H8whMo3NMj0gBLeSucNrUXpC8EtQ2tku2jZ6FO/gvuNkCuH7EhM6hVQdw2MGA==
 ARC-Authentication-Results: i=1;
 	mx1.white.stw.pengutronix.de;
-	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=zCJvstTF;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b="h6T8kP/L";
+	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=gClUwTYV;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=rFyKBLXL;
 	spf=pass (mx1.white.stw.pengutronix.de: domain of "barebox-bounces+lore=pengutronix.de@lists.infradead.org" designates 2607:7c80:54:3::133 as permitted sender) smtp.mailfrom="barebox-bounces+lore=pengutronix.de@lists.infradead.org";
 	dmarc=pass (policy=none) header.from=gmail.com
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
@@ -34,91 +34,91 @@ ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:list-id:list-help:
 	 list-unsubscribe:list-subscribe:list-post:dkim-signature;
-	bh=z0tEEayV6rSbOfRJ5ZY+ZB0wN2y6zNpKsS+Gmya1x0w=;
-	b=FrZ45MkXNMaxKJOw48EKd0MV5K5u5cqeSIM5X4GSNh5oMLgsP7wDD3LiDG2fks9Jqt/hQA
-	MUD29TUjiUYYdQ0aTQUjOlsx5Mw7EgH6yfBtz1rCa31by21BDtxkjaLBBarZbDhD78IRgx
-	a466s3i4wyqhi5z2WXsnthUL2tFVQvIp6uTi3zmXwl145KTce8QYrObP4ZCH80VfWgmL2Y
-	xxA1Oc8cK786wuLyO8yaatcMKR9Y3ZE3h2j5h6wl2pdhpCjSXsojLv1hXAzbMVdlZGINEH
-	5Is+L2oxAXzWEOMcd0EIgkPCs6wvy3pJQPy0b1E/bg+FZOCk3Kjo723MsZtKOA==
+	bh=X9b2ul2mEoYi9DNlZwS800XKRhFcWGb7cTJmVWh3ick=;
+	b=Msf9Sq0DLyeokV6hu3HD5Rq1Qd1TdgYovBXJCVgP5MmlsVIMpFoxXuCQt2vweSTX2tCdkK
+	xzOYibODR4Mj+rtPLUUtXV8Pln0oaMU9S/dZN2EU7fflpE5oiZ6ihqT5TTF5vfUGwukHsi
+	Yj/fKchl7hCayCokatz9fEycGKculHGa+t19XbjJ/WNRs2VUVZ57io0MM+q+GYSdSRzq5e
+	oc6tPi6WI2zAqnpq78XuqHjMaQdjXgsLYMqpzzjjEemhT2DATwnIkMayL1WqL0a0F/0FN3
+	h3sh6+/o5PEcA2KxPrhMTI/Eiok647TfmsbFeqOouIL43K7aGYfHyKWeKoF8Ag==
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=z0tEEayV6rSbOfRJ5ZY+ZB0wN2y6zNpKsS+Gmya1x0w=; b=zCJvstTFBqLa5S
-	VURiCgKYpuCeSjKO2P1X7rf0BrdQg8p7yjF7yijPIlwViEx/Czx5LkC2rSqQFvX14Okw3/HK+AlHa
-	IQ+q2CsboyPwYZ+F141ztt71fhmYOH3LuXxfN4qUjom0z/oFt8bSav8hF3pyLb+bd5Vfb9sZOIdN1
-	9zwhrEZxNMHKNUhVl62Va9eCWjTFVF7CKYilIPFKmCV3To8A2EHUTDEPaTq91eZAKRO/jtVHvWvjf
-	WJo5kO4BUcW2lmxkyUOX5K2IDaJYLGVZmsNGZTiHn/lF0qkuM0tY6Dp5i1I8/FeLHO/7P7wgO/djh
-	hNtubJwmgpYMqh8GSmcQ==;
+	List-Owner; bh=X9b2ul2mEoYi9DNlZwS800XKRhFcWGb7cTJmVWh3ick=; b=gClUwTYVxyuF3n
+	Pe6QaG4RBbSgAisc5I3Ua0tFxKGamAP7EjH1bt7gz1TGvcx0FsyHEDMeitLm2IyXoY7f3VU0OrYhD
+	3hdN/CUs2Nng6a5WDbma9D1zCNxQftxT+Ua+IAFS32ns1tgjFAa0/V7ek3NzNV3tq6W8qw6/FQ+Cd
+	BfTdJ52Rr97L9qCFjh/w/inqfd2enlcmHpqO0eHSuBDPwmfZntyB2t6JzS1xOqeLjXeLJJU1lNiDi
+	If3Xvm7i9b3T6C7EN2SJ1uwQTv5P+tWsKSOrYYv6B44aRf7bGbnVXcqkk9tIa3ABZx4PEsBmaqs7P
+	FcSac5BdKf7+WIlg+X7A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeXv4-00000002ZEI-1kq6;
-	Fri, 18 Dec 2026 13:22:46 +0000
-Received: from mail-ed1-x52b.google.com ([2a00:1450:4864:20::52b])
+	id 1xeXv8-00000002ZGX-0wxq;
+	Fri, 18 Dec 2026 13:22:50 +0000
+Received: from mail-ed1-x533.google.com ([2a00:1450:4864:20::533])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeXv2-00000002Z9I-0bnl
+	id 1xeXv3-00000002ZBi-2iA1
 	for barebox@lists.infradead.org;
-	Fri, 18 Dec 2026 13:22:45 +0000
-Received: by mail-ed1-x52b.google.com with SMTP id 4fb4d7f45d1cf-6c7627eda34so2346789a12.0
-        for <barebox@lists.infradead.org>; Fri, 18 Dec 2026 05:22:43 -0800 (PST)
+	Fri, 18 Dec 2026 13:22:46 +0000
+Received: by mail-ed1-x533.google.com with SMTP id 4fb4d7f45d1cf-6b8815693e2so2096676a12.0
+        for <barebox@lists.infradead.org>; Fri, 18 Dec 2026 05:22:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797600162; x=1798204962; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1797600164; x=1798204964; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=z0tEEayV6rSbOfRJ5ZY+ZB0wN2y6zNpKsS+Gmya1x0w=;
-        b=h6T8kP/LBfflxW3J9PsBWx3/OdTwV62yka1isgZ1XFzljFhNXecq3Xoil65yf8JyHH
-         QKoFH+fP7MgnqdHhczRvi/yol7RrNbqd4FH390WfLzIfs43ZXFe/lOKn1wdKiVIfSCn1
-         e3WKJJ+1akZnGyvW1rWzbRax2Nzi9iNl8rvdAVlR8JfK4tfGo06XYV37AsukKhN/2oug
-         4BciSKTfeoFG1RqLzW3Ds7uN1Q+GtNxTCBSsbuofidleJug4vmxj/6HD4QQPhr42Xq/9
-         Wl5Al8PunezNWRX1zIJdBFkkTcbRSxaH65kAnJ/8/D99NnAk2vGI9N/30/RAUaPGjQTH
-         ra0Q==
+        bh=X9b2ul2mEoYi9DNlZwS800XKRhFcWGb7cTJmVWh3ick=;
+        b=rFyKBLXLDhK30sPOeGB4zJXcArI0KuOQMov+kNjYgBrPNBkhRuL6tW8lGzyEMbnZAy
+         DULJFfuKVCUzrdSVy1qwHRSGOSx+LBjO6cghgFG94KqsZRq8miWUlW7yQyyrQEciQmER
+         CC0NrEVcsvp1d2gBw10ddKlfat4z5r2leNJ3V6uSVwZKZ5M0WVQr1CWha+FdrwxOpRmg
+         I4LM5oqmzrXFLMlVf6gFUaqXARnEXeDL2B3XAMbsn+H+JbalDJr+yVF2Q+kRqhSfmkJA
+         uPg20/hELKCigy1+03TPYJvAPJcRtd9JY6AdVlhlaxDaTrQh7Ncw2xcwT1fjbVBoOsbU
+         6G5w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797600162; x=1798204962;
+        d=1e100.net; s=20260707; t=1797600164; x=1798204964;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=z0tEEayV6rSbOfRJ5ZY+ZB0wN2y6zNpKsS+Gmya1x0w=;
-        b=SdmAcb7u/j2CccZNtpWTRlAXi90oTCKR0CFCh4aVh/71p0+soURvbeWSzLdmojHjIs
-         3d74WBIWuedh4a7JBQYMO1odTsS1qE+GojbIElsqzngDwMbKVTWxDiQ+ARJVKg8S90gs
-         4GMxvcsC8MToESN4v0nRqdK4yr7eMWiu2qSu0VFEYxII7y7K/+ae4l5DBfWx3QERw9uL
-         OVfb0601MeEws//qpxXaWoVvt2iJWXJ8aaaTzoaR9pUpLQC6MsP8gWEFP4FxNtAItx3q
-         ZtbrQuU3Ndn4v8NrRsPAmBKRYKDMhpZS7WLdHaIul4jJluCb5zWCVOOQ8rZAaMuKW31z
-         zYqg==
-X-Gm-Message-State: AB4q+uG5zyxji8Qinx/lHT67SAmviD8v9Zgd02Cpr/t8gjbon1XRu7Jo
-	mvSczpQZlcGe3kELeWiGA+uRY39QYmunbeB5+T5x04QFIE+e3NxDxhqD3IpTuo/a
-X-Gm-Gg: AZFdTZckWTSqjP8xZUL5Fi1WfAx5lRHKQwlMjrksRD+gmbYVChMfNWYFWJdYqC8o+H3
-	EM9tqJOhqWr1RSEqK+hSuP2YaN77CXvPmO14MN1tisOghcRC5s5MeUuXoSO2Uk35uVZ1vhUsMrx
-	mPAfOxCwnG2/qXG4DfUFxXKoVm5mgkYc4vJVl/m5kRQrp6x1RyPV4XMMTiH+oxHpTlRWV//96/h
-	I3P+y1hReQ2yFNb9hhxTWKA18W1O53uT7cyhVJ7cGUke49EQAZbc+w23e/F4gtJe8wwl9EWLNR4
-	tHCnAE3gUEpWmu6bWhGhimB4HjqEIYfJl9jW1CXD5POGzhwN6FK9dySYNnnq5fKrAIasDK9UP1+
-	CJMK5/Nd8dX2DAf2Fq0nzzT82R7deNSDbucWtyJHMOn4J3DycqCkDKq7oeSA32bMOtJDqyt/Ink
-	Z+lFJ+51ybKysj9dmRNFLNTwryuO50xNsaIE1oUAq3KEZ11ctOlWoEFE3H+wgoaP38RzurK1Kok
-	ULfWrhQavx+kZA/kMwfOfjmrqo0B3MrAWXbqmLK6IdNKOGqV/qCwrYw2JU8VZxOUIAbADT35A7a
-	fwfb60oCCrtGyninsl4JV5D9c3pj5CImzBwAArZp5kPV4zUazhx4bLZpyOpYdpCA8MeD2JHqp5/
-	cfjnjJ/r4FxFT7wc=
-X-Received: by 2002:a05:6402:194e:b0:6bb:9224:d502 with SMTP id 4fb4d7f45d1cf-6cb3557caf9mr3281173a12.37.1797600162239;
-        Fri, 18 Dec 2026 05:22:42 -0800 (PST)
+        bh=X9b2ul2mEoYi9DNlZwS800XKRhFcWGb7cTJmVWh3ick=;
+        b=uNZJylv98skEM7zE2kYQxOqq/BGyqoeMtlMUJ8vnynh9A4vKASuTE4lVKdUsKN5GQu
+         6rMgWuHA4B8skKCrPst7kc6O+wSM0vyOIXJ2wDSy8gglgb1OGyKhNlj1pXiEj0Q9Vf2G
+         ESFtPXvK5p/m7jJ7eYxGq7HN9K3iBlyYMgbXj8ZKMXFLK/4NoB3n8fWyv5HW1INAC6Nq
+         HH/HGtFD6dICFFd1uUzcm86mmgoAtuivN8COMi7FFe+zLi5973r9UjJznyevTsWYypcz
+         ABv2QeFc+W4cD/3a7heFi+ytivt7YuLPFXXdBE1LxMkZzsScu/tYLKQ2+2ROwiZFUxua
+         Rxfg==
+X-Gm-Message-State: AB4q+uFOQMNyvsjZs9atCXo96Jwl90FZqI6rh6VaskOzKMTBVRAN7Df2
+	YhUtQ8aQZjAnKn5jLARzNfjSub40x3TG7GIw+8/5zimV4FGEOH3DmVWHe8+i3TnV
+X-Gm-Gg: AZFdTZcKyKm8/rEkrLlkfBjzryq0m1qr6R9Q8Pi9lHvv72mWFapegYU4DcZa6GT9IiT
+	2feNgEx63RwwtB2IklN3MGlDGdjct/8rlDr4NgVVM5NSVSVax4PjHfXeblEMY5m8w8qk75CG1pp
+	G01dv/L8dQGS7PWUJ/h3LbNR6mjR02mixd02tCqXF+Q0ZOKtFYeO3xk7XqAcj78mbBlYkwsyBal
+	9DW0a3GyCEIoBxdXyUByhRFsGCVfm1dRFrY3FJsGX7Pnv0xMf+I8YRITpdFxYA/NiWQrsbe3fHZ
+	wUfN02OQbDbfCGdZ7ilizzJrdFmVC6QpIJb3Dc/Q7+jDiNt/ey55yFhi3VdRnUDLkr3+Eoqv/hB
+	joTLU7aQ5W+w5LVhXH8GbtlyOjvqIz4dM5SaPOIFOHF/zektZ4AtiJjhWYE3ytjQ4a+fCWSV0jE
+	2K8rxh6QI8GMBH5ouDbEYhtOBddwraeyUdh6Ps8ev92PpgV+Adjym5s1SNV3vABYXvqMRKi79/9
+	P3awTYPLAEbiUO37rMLwALjvuNYI5y5AEvaZvuJuM1uTlVPUfbEGtlWr2/CttDf6tlqcJwSL0YJ
+	SOaEz/HisKP520S/nZZ2LNx9S/KL4t2XXf182NT2kWT+xooj/dxBZwvzQNho8ErDqwjL6M1iIV3
+	g9HDnrg1YRcQLm5o=
+X-Received: by 2002:a05:6402:2750:b0:6b6:eefc:ae7a with SMTP id 4fb4d7f45d1cf-6cb31afac9amr3369780a12.4.1797600163379;
+        Fri, 18 Dec 2026 05:22:43 -0800 (PST)
 Received: from gentoo ([185.119.3.191])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ecc2063730sm7695938f8f.46.2026.12.18.05.22.41
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ecc2063730sm7695938f8f.46.2026.12.18.05.22.42
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 05:22:41 -0800 (PST)
+        Fri, 18 Dec 2026 05:22:42 -0800 (PST)
 From: Alexander Shiyan <eagle.alexander923@gmail.com>
 To: barebox@lists.infradead.org
 Cc: Alexander Shiyan <eagle.alexander923@gmail.com>
-Subject: [PATCH v2 12/14] powerpc: name the entry objects for ld.lld
-Date: Fri, 18 Dec 2026 16:22:18 +0300
-Message-ID: <20261218132220.1828138-13-eagle.alexander923@gmail.com>
+Subject: [PATCH v2 13/14] powerpc: mpc85xx: wrap the address after the reset vector explicitly
+Date: Fri, 18 Dec 2026 16:22:19 +0300
+Message-ID: <20261218132220.1828138-14-eagle.alexander923@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261218132220.1828138-1-eagle.alexander923@gmail.com>
 References: <20261218132220.1828138-1-eagle.alexander923@gmail.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261218_052244_200792_B7906F7C 
-X-CRM114-Status: GOOD (  14.09  )
+X-CRM114-CacheID: sfid-20261218_052245_696388_70FE1BEC 
+X-CRM114-Status: GOOD (  11.43  )
 X-Spam-Score: 1.5 (+)
 X-Spam-Report: Spam detection software, running on the system "bombadil.infradead.org",
  has NOT identified this incoming email as spam.  The original
@@ -126,10 +126,9 @@ X-Spam-Report: Spam detection software, running on the system "bombadil.infradea
  similar future email.  If you have any questions, see
  the administrator of that system for details.
  
- Content preview:  The pcm030 and mpc85xx linker scripts place the entry code
-    from start.o, and the mpc85xx one the reset vector from resetvec.o, by file
-    name: arch/powerpc/mach-mpc5xxx/start.o (.text) arch/powerpc/cpu-85xx/start.o
-    (.bootpg) arch/powerpc/cpu-85xx/resetvec.o (.resetvec) 
+ Content preview:  The script continues at RESET_VECTOR_ADDRESS + 0x4 after the
+    reset vector. For the boards that place the vector at 0xfffffffc this lands
+    exactly on the 4 GiB boundary, and the two linkers disagree abo [...] 
  
  Content analysis details:   (1.5 points, 5.0 required)
  
@@ -154,7 +153,7 @@ X-Spam-Report: Spam detection software, running on the system "bombadil.infradea
                              [eagle.alexander923(at)gmail.com]
  -0.0 RCVD_IN_DNSWL_NONE     RBL: Sender listed at https://www.dnswl.org/, no
                              trust
-                             [2a00:1450:4864:20:0:0:0:52b listed in]
+                             [2a00:1450:4864:20:0:0:0:533 listed in]
                              [list.dnswl.org]
  -0.0 DMARC_PASS             DMARC pass policy
 X-BeenThere: barebox@lists.infradead.org
@@ -170,7 +169,7 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/barebox>,
  <mailto:barebox-request@lists.infradead.org?subject=subscribe>
 Sender: "barebox" <barebox-bounces@lists.infradead.org>
 X-Rspamd-Server: mx1
-X-Rspamd-Queue-Id: 7C3382029FF
+X-Rspamd-Queue-Id: 993D3205BD0
 X-Spamd-Result: default: False [-8.61 / 15.00];
 	KNOWN_LIST_ID(-5.00)[barebox.lists.infradead.org];
 	BAYES_HAM(-3.00)[99.99%];
@@ -193,113 +192,63 @@ X-Spamd-Result: default: False [-8.61 / 15.00];
 	RCVD_TLS_LAST(0.00)[];
 	ARC_SIGNED(0.00)[pengutronix.de:s=20260414:i=1];
 	ARC_NA(0.00)[];
-	DWL_DNSWL_NONE(0.00)[gmail.com:dkim];
+	FROM_HAS_DN(0.00)[];
 	TO_DN_SOME(0.00)[];
 	FREEMAIL_FROM(0.00)[gmail.com];
 	TAGGED_FROM(0.00)[lore=pengutronix.de];
-	FROM_HAS_DN(0.00)[];
+	FROM_NEQ_ENVFROM(0.00)[eaglealexander923@gmail.com,barebox-bounces@lists.infradead.org];
 	FREEMAIL_CC(0.00)[gmail.com];
 	TAGGED_RCPT(0.00)[];
-	FROM_NEQ_ENVFROM(0.00)[eaglealexander923@gmail.com,barebox-bounces@lists.infradead.org];
+	R_SPF_ALLOW(0.00)[+mx:c];
 	FORGED_SENDER_MAILLIST(0.00)[];
 	MID_RHS_MATCH_FROM(0.00)[];
 	NEURAL_HAM(-0.00)[-1.000];
 	PREVIOUSLY_DELIVERED(0.00)[barebox@lists.infradead.org];
-	R_SPF_ALLOW(0.00)[+mx:c];
-	ASN(0.00)[asn:7247, ipnet:2607:7c80:54::/48, country:US];
-	DMARC_POLICY_ALLOW(0.00)[gmail.com,none];
 	RCVD_VIA_SMTP_AUTH(0.00)[];
+	DWL_DNSWL_NONE(0.00)[gmail.com:dkim];
+	DMARC_POLICY_ALLOW(0.00)[gmail.com,none];
+	ASN(0.00)[asn:7247, ipnet:2607:7c80:54::/48, country:US];
 	DKIM_TRACE(0.00)[lists.infradead.org:+,gmail.com:+];
-	RCVD_IN_DNSWL_NONE(0.00)[2a00:1450:4864:20::52b:received];
+	RCVD_IN_DNSWL_NONE(0.00)[2a00:1450:4864:20::533:received];
 	FORGED_RECIPIENTS_MAILLIST(0.00)[]
 X-Rspamd-Action: no action
-X-Stat-Signature: ywsjb7fdwsoqgo85jcmy91wd738zhsat
+X-Stat-Signature: n333r14td4aaqmsm6pqqu8kfkwq17f7m
 
-The pcm030 and mpc85xx linker scripts place the entry code from start.o,
-and the mpc85xx one the reset vector from resetvec.o, by file name:
+The script continues at RESET_VECTOR_ADDRESS + 0x4 after the reset vector.
+For the boards that place the vector at 0xfffffffc this lands exactly on
+the 4 GiB boundary, and the two linkers disagree about what happens next:
+GNU ld wraps the address back to zero and starts .bss at 0x10, while
+ld.lld keeps counting in 64 bits:
 
-  arch/powerpc/mach-mpc5xxx/start.o	(.text)
-  arch/powerpc/cpu-85xx/start.o		(.bootpg)
-  arch/powerpc/cpu-85xx/resetvec.o	(.resetvec)
+  ld.lld: error: section .bss at 0x100000010 of size 0x5770 exceeds
+  available address space
 
-All three objects are listed in extra-y, so they never become part of
-built-in.a and never appear on the linker command line. GNU ld loads an
-object that the script names, ld.lld does not, so the images fail to link
-with
-
-  ld.lld: error: symbol not found: _start
-  ld.lld: error: undefined symbol: e500_write_tlb
-
-Name the objects with INPUT() as well, which keeps them on the command
-line for both linkers and preserves their placement inside the output
-sections. The QEMU ppce500 build takes the other branch of the mpc85xx
-script and has no boot page, so nothing is added there.
-
-The selection lives in the architecture header next to the other per-
-machine definitions, and it is a macro rather than plain statements
-because the header is included by the generated .bbenv.S as well, where
-linker script syntax would reach the assembler.
+Mask the value to 32 bits so both linkers compute the same address. The
+existing wrap-around tweak below it then does what it always did.
 
 Signed-off-by: Alexander Shiyan <eagle.alexander923@gmail.com>
 ---
- arch/powerpc/boards/pcm030/barebox.lds.S |  2 ++
- arch/powerpc/include/asm/barebox.lds.h   | 19 +++++++++++++++++++
- arch/powerpc/mach-mpc85xx/barebox.lds.S  |  2 ++
- 3 files changed, 23 insertions(+)
+ arch/powerpc/mach-mpc85xx/barebox.lds.S | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/arch/powerpc/boards/pcm030/barebox.lds.S b/arch/powerpc/boards/pcm030/barebox.lds.S
-index 1d7a8ac317..a0466419f0 100644
---- a/arch/powerpc/boards/pcm030/barebox.lds.S
-+++ b/arch/powerpc/boards/pcm030/barebox.lds.S
-@@ -19,6 +19,8 @@
- OUTPUT_FORMAT(BAREBOX_OUTPUT_FORMAT)
- OUTPUT_ARCH(BAREBOX_OUTPUT_ARCH)
- ENTRY(_start)
-+
-+BAREBOX_INPUT_ENTRY
- /* Do we need any of these for elf?
-    __DYNAMIC = 0;    */
- SECTIONS
-diff --git a/arch/powerpc/include/asm/barebox.lds.h b/arch/powerpc/include/asm/barebox.lds.h
-index 1b1e7d0dd3..af9757f338 100644
---- a/arch/powerpc/include/asm/barebox.lds.h
-+++ b/arch/powerpc/include/asm/barebox.lds.h
-@@ -4,3 +4,22 @@
- #define BAREBOX_OUTPUT_ARCH	"powerpc:common"
- 
- #include <asm-generic/barebox.lds.h>
-+
-+/*
-+ * The entry objects are listed in extra-y, so they never become part of
-+ * built-in.a and never appear on the linker command line. GNU ld loads an
-+ * object that a script names, ld.lld does not, so every script of the
-+ * architecture has to name them. Which ones depends on the machine.
-+ *
-+ * This is a macro rather than plain statements because the header is
-+ * included by the generated .bbenv.S as well, where linker script syntax
-+ * would end up in the assembler.
-+ */
-+#if defined(CONFIG_MPC5xxx)
-+#define BAREBOX_INPUT_ENTRY	INPUT(arch/powerpc/mach-mpc5xxx/start.o)
-+#elif defined(CONFIG_MPC85xx) && !defined(CONFIG_QEMU_PPCE500)
-+#define BAREBOX_INPUT_ENTRY	INPUT(arch/powerpc/cpu-85xx/start.o) \
-+				INPUT(arch/powerpc/cpu-85xx/resetvec.o)
-+#else
-+#define BAREBOX_INPUT_ENTRY
-+#endif
 diff --git a/arch/powerpc/mach-mpc85xx/barebox.lds.S b/arch/powerpc/mach-mpc85xx/barebox.lds.S
-index 748ea5ae03..4220d52eaa 100644
+index 4220d52eaa..c0c3cb81f9 100644
 --- a/arch/powerpc/mach-mpc85xx/barebox.lds.S
 +++ b/arch/powerpc/mach-mpc85xx/barebox.lds.S
-@@ -29,6 +29,8 @@ ENTRY(_start_qemu_e500)
- ENTRY(_start_e500)
- #endif
+@@ -144,7 +144,12 @@ SECTIONS
+     arch/powerpc/cpu-85xx/resetvec.o	(.resetvec)
+   } :text = 0xffff
  
-+BAREBOX_INPUT_ENTRY
-+
- PHDRS
- {
-   text PT_LOAD;
+-  . = RESET_VECTOR_ADDRESS + 0x4;
++  /*
++   * The reset vector ends exactly at the 4 GiB boundary for the boards that
++   * put it at 0xfffffffc. GNU ld wraps the address back to zero, ld.lld
++   * keeps counting in 64 bits, so mask explicitly to get the same layout.
++   */
++  . = (RESET_VECTOR_ADDRESS + 0x4) & 0xffffffff;
+ 
+ #if (RESET_VECTOR_ADDRESS == 0xfffffffc)
+   /* This avoids wrapping around to offset 0 */
 -- 
 2.56.1
 
