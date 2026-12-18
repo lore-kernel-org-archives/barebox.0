@@ -1,30 +1,30 @@
-Delivery-date: Fri, 18 Dec 2026 15:39:34 +0100
-Received: from mx1.white.stw.pengutronix.de ([185.203.200.13])
+Delivery-date: Fri, 18 Dec 2026 15:39:35 +0100
+Received: from mx1.white.stw.pengutronix.de ([2a0a:edc0:0:b01:1d::107])
 	by lore.white.stw.pengutronix.de with esmtps  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.96)
 	(envelope-from <barebox-bounces+lore=pengutronix.de@lists.infradead.org>)
-	id 1xeZ7O-003Gcd-1J
+	id 1xeZ7O-003Gcy-38
 	for lore@lore.pengutronix.de;
 	Fri, 18 Dec 2026 15:39:34 +0100
 Received: from bombadil.infradead.org (bombadil.infradead.org [IPv6:2607:7c80:54:3::133])
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPS id D826C205CD7
-	for <lore@pengutronix.de>; Fri, 18 Dec 2026 15:39:29 +0100 (CET)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPS id 6D536205A6F
+	for <lore@pengutronix.de>; Fri, 18 Dec 2026 15:39:30 +0100 (CET)
 Authentication-Results: mx1.white.stw.pengutronix.de;
-	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b="fSUP/7VO";
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=sqomwTvg;
+	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=o53TCko3;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=lTAg++qW;
 	spf=pass (mx1.white.stw.pengutronix.de: domain of "barebox-bounces+lore=pengutronix.de@lists.infradead.org" designates 2607:7c80:54:3::133 as permitted sender) smtp.mailfrom="barebox-bounces+lore=pengutronix.de@lists.infradead.org";
 	dmarc=pass (policy=none) header.from=gmail.com
 ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797604770; a=rsa-sha256;
 	cv=none;
-	b=RgqgFG1gC5xrOgoO+NDa4H8DPORescsQsnt7a8WvM86/j76bcw+ym3GvSOMperAaoJl6ea
-	roahMCk+aqq2lCq3p/AvCAgFi9+cjQ0ycge5q8yPvDJwwsXxC9+kMdqnI0mF5/3PaYdro/
-	nduHj85ew1iQdQuOB8lb8WRyRsLoO7zuAy8vv06Fez6NxOguQcaaC1KSVlM5aUqR8mtfbL
-	Z3diZ9kmcPTHMxxBuLAunhfXp6N6Fr3sNRaQ8TsgK4iCMRvTKOpA+ljbYRpbX5CCgVWmO8
-	9iQkYFKhzD6UbsMVroK5b/Jt5DH2W0EgA/2snwq7G1F9k66f33cuPTCN8WwN2g==
+	b=UHMdQ/QMXfP5tMcY/ykli45Pmb6JsdzN+2nHAG1GlAPX07JtSj4S9NABQUn8o5newFgqSc
+	VJiZ5eHe8NgNNx6eVrXCBXSrZ/5Pr9Xq42K1iDi0V2sKMRCd6+lcmuEfOa7hLZWuSk2GQO
+	7pHlnbFYwywI4RkZ1+GlBZqIkgOel6jnraxEKQsW92OMnbPNWiqkmY8zU+RZuqG/h+qLK7
+	9WaOmsoE0kEW550Nn2y3zN/F8JhuKORvGtQZYfWUt3q9tqCBj9u5pqappoYVp+jfRnhfTQ
+	72VajslpnPhxfMH6hE7GY9k9T+Ve2JdQsnXts66Q2BD9XxyjnLin3qrEFdS7yw==
 ARC-Authentication-Results: i=1;
 	mx1.white.stw.pengutronix.de;
-	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b="fSUP/7VO";
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=sqomwTvg;
+	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=o53TCko3;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=lTAg++qW;
 	spf=pass (mx1.white.stw.pengutronix.de: domain of "barebox-bounces+lore=pengutronix.de@lists.infradead.org" designates 2607:7c80:54:3::133 as permitted sender) smtp.mailfrom="barebox-bounces+lore=pengutronix.de@lists.infradead.org";
 	dmarc=pass (policy=none) header.from=gmail.com
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
@@ -34,107 +34,111 @@ ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:list-id:list-help:
 	 list-unsubscribe:list-subscribe:list-post:dkim-signature;
-	bh=GedQ7PARErzOQvb4eLOtudXxT2URFeBqNGsj4MBd5Ss=;
-	b=VKtvu68fOXxvE+liS2aueQIEJr2FPQfp8Ohu5O/lcemsFdc+kVwhQNoGDQHsMc0Kvay2Xp
-	ArzeWmBQlEkKtuVTIOVHLJu+malh2MvskuhA72A2clMZTht+z/AdpsdUmxUqocE/ocS8Gi
-	yVpHy1OHJAr2ixkAPnuRnUjXg8IPp6TEAimOnx+Ni+Ix2hJEJpCRink3E+3kNrFH7llBIJ
-	S6h2DB9lxs2zWYhe7h4iPRj9SOIEhLVbvTfmSkSTFdoR89yWSe0GR/dRsPu6TYhDHU9d9m
-	VYeqOcgbHtY+VeNKh8jd+/kJ55FhxX0j9AB6+ZmTs/h6ENQ5ainlV/xabJ2SUw==
+	bh=JwIkpTWdCdnv8CuNIdGNVFiOL8ovBMlw9SfWMIHgwZM=;
+	b=NeDMISY/ZPJCfeX7SHD3PzTQg+Jn1BKvs8heZEFZxAIkk+F6JKflPEGtx8+gQUsU/Oe66S
+	rpaF8rwbTPAcEgMp7/OYrNB6PYPTVE8doEcbMSNIIdgk+TinGOdCVL5jfzO5VvFKmcKIu6
+	gRbzvBOCbvNwBtljz8xm4iOEpKsS+4MWOvvZ4ZAPr+6EYHZNhDtIg9TJHwjK2fFrG3gfqH
+	P149tJOk4NLsa3EeDM+W+hHrbiEV9V/rQcfJAsYpaYHlym07no4ZqcBsRAODew8ZUWl6ew
+	Tc+26wWEdA7yDDqdzishPwLcfnPw9k5jkvozuAZWFfa1/iTGKeAFdku9s/mazQ==
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=GedQ7PARErzOQvb4eLOtudXxT2URFeBqNGsj4MBd5Ss=; b=fSUP/7VOMy3+w0
-	EgBpFIJRqfBcOHN96AQFr7k8P+Cy5ce1STxMx6DcZHLC98ZwIj/pvp64bSM1Z0KJddCy4f8n8muUZ
-	xkmIZx/r0Sj21EdGopmI/KKuOIk0Ew3p9sr1NhlhvW/IlSVOc5EqgzX3T2+GkxT6wDzaz+CakkEe5
-	/9/+6wzexFtCd/czHX8pnPdT5DauNmNY0LigZDjRJiU86CxxHB32agZAbetE9uwUY17WQNfOEUnka
-	3ErIX2Jn6DLyB8gofu8OcRHSLLfRdoPV6gUbKz3VaZShtmahF+ZyHO8G4bBVEqMYGsfGkyf2GsNOK
-	yz9EU8CLkQq6k2ctWOyw==;
+	List-Owner; bh=JwIkpTWdCdnv8CuNIdGNVFiOL8ovBMlw9SfWMIHgwZM=; b=o53TCko3U5m/kC
+	iTXIjWuuYMOkoBAJFLU6h9TS6IuoLgXg9OzDKWbFlktaEj23aWcmjNNLzNllRM+vGVmF7HepXbQYa
+	nOoLd0o895j0S73gCK089s8n5r1LFrC6nKfDlScM1hXQY1sK6I2LcGqqt0hR8HP6aAgGdj9Ld0mJL
+	6SE6WW/reesmx881O3/eo1vZhjNryQu6Gfe2AawhNQsdBWTKfDbQLv5KHHyvv0SNvvDX2K5h/F04u
+	krXgJNWfTiyDGzkz5u3n9YL9GlaQNK3boVg9zRch7RxmQv6yiq859Cyugob8hN+CnBJZ87S/Xo2yU
+	jx539Ry4mOEaGoo3mslQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeZ6S-00000002nBY-3yyw;
-	Fri, 18 Dec 2026 14:38:36 +0000
-Received: from mail-wr1-x42c.google.com ([2a00:1450:4864:20::42c])
+	id 1xeZ6R-00000002n9S-2AEq;
+	Fri, 18 Dec 2026 14:38:35 +0000
+Received: from mail-wr1-x431.google.com ([2a00:1450:4864:20::431])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeZ6R-00000002n8P-0p0M
+	id 1xeZ6N-00000002n71-0SGQ
 	for barebox@lists.infradead.org;
-	Fri, 18 Dec 2026 14:38:36 +0000
-Received: by mail-wr1-x42c.google.com with SMTP id ffacd0b85a97d-4c84abcb549so1544370f8f.1
-        for <barebox@lists.infradead.org>; Fri, 18 Dec 2026 06:38:34 -0800 (PST)
+	Fri, 18 Dec 2026 14:38:32 +0000
+Received: by mail-wr1-x431.google.com with SMTP id ffacd0b85a97d-4c4b8e58c9aso1428604f8f.0
+        for <barebox@lists.infradead.org>; Fri, 18 Dec 2026 06:38:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797604713; x=1798209513; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1797604709; x=1798209509; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=GedQ7PARErzOQvb4eLOtudXxT2URFeBqNGsj4MBd5Ss=;
-        b=sqomwTvgA5IEH9SNywz4bkBqkkMAGYo0PAgqxCbxv7dblaBy++pYLCGMmY7V0m8ZyP
-         5pNsdQKek9tepa/QCypWq6/sZoyc/kTgCGhQjfERtcEzsKQHjjzAZK4fzREsSfSQNoVG
-         Yw6l78jnc8T44p49IAR4XYmlyPedTqkfobD1RRNnCg+u5rv0sorxiPEry/St/iERVapa
-         tHhhAv8A+KDHxV/1kRkJBcr6cTVep7u4ZD345hvsLBqDRdjoRXi0FgjNOtWHt0MODdc1
-         NimlRWyTYY4gzoJqh3xCPgKoEvegqFmXGlJe/cM5Lx698/SeNVFjZcKS78yu1RidIBFR
-         FtRw==
+        bh=JwIkpTWdCdnv8CuNIdGNVFiOL8ovBMlw9SfWMIHgwZM=;
+        b=lTAg++qW95HtL7A9jukHVhey3JdaI8Ywns3YEMn5kGrCckFxkbYdAT0ol+rsREOcAR
+         VNFYYzabWNdPvZYs1KxkYQLmH5pOgjyrzzFns9ydaF+1zkEmURjjEGwFTQOodYyLj2Cs
+         Z1z92wuOLXMNWdVFY7Trf7kYxab7LKGF3i/Yl1wzmFhn4PRST8TgQbULdZBSp7lSLKoO
+         nIghSw2XbQKWHU6ky3pbj/ppr3i3tuDA9LGtfVPWDYEzmACN2Sdybg7nt4siqT6scn9N
+         7c9o1tlARmX2KdEkSYGg61KCs/UHDidzGEKhICkMhwzgcgdi0UIGYCDoke/QMSvw+e9F
+         /gKw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797604713; x=1798209513;
+        d=1e100.net; s=20260707; t=1797604709; x=1798209509;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=GedQ7PARErzOQvb4eLOtudXxT2URFeBqNGsj4MBd5Ss=;
-        b=FUp7YI+bPrv0xy5h0UYZ40ZbBCYAENPdOV7y2AUyqXalFVhYz0YwnBDhrwEusc9kxE
-         47FXZo1JOPiPaI1hZ+rU/eRFJtuELWCjRvvp3aWi5Ov0JL8rRCGHEzdaYvm5t1hkX8wd
-         n71PJUJV8/ICqTXgZlTbvL+H5GgHXgbzxbGev7KrZCPU3mX1diF5VHXPFiwtWdosKFQn
-         dtLPZmEwVlIG9+OinjhZdAAi6CBHyQM4PP9GX1a50ZJLnIkdMJcLDMqtJr+u7rMp9dsl
-         dqJu4zwv2fph1U0a7Ogl+u/ypl065fYlv0PYdLaoc28ZgvN3DDNp+IIyz5BYfA5xklXi
-         FASQ==
-X-Gm-Message-State: AB4q+uHVqLjVg3O5rbAYFdAH28SWt+Q16tfee1U4hSVPg4wCxoTVxkfz
-	Qwr8J/jpvWhg1BoU5lG/6WkC6TWmal4yPKOFF/Llqew4Xm0G+r0MwPbUkvw7CG4U
-X-Gm-Gg: AZFdTZeUZcjSh9nUuSGgmciORIyz5z4dsUkZV8Bp/okbA2ieI3nkCVOArsWfjxNXR0m
-	/Imqa3MX1x6JoRn+he7bGMZBr5yQNyZjYCZ6ZGVkWwtHBwDgh/7IPGorthgVvIijsTBQhPqAmYS
-	JO1PKw+UARvJ/IZkSEOab5f2z7xz83s1kMmX0mTq8IZCDl/YSfrTXLMoBHFAhCzfuSVp/ASB6SV
-	rjqrUt3XaRwqHe/7jo4n9fqOKsh8MZOfdVB1p0kH+taynvjP3jbs8WNAguN1pDa5aZFHTkxFaeM
-	49MPKgggNdsYEQQEcEZoPhxqyIkCbEgW7SR/78S/k5hARHOb5xivgXr1Y4/Ywkp+M/pxQdMsUqp
-	Fxhv5w6Tw5ev6WiCucK1RI7uBjo7dprQHJaVDGaKuQVEfP36JNIAryWUClgZavCBfR6x6ABbnEX
-	4m24c+NKAIrlpji1tqyH3WeAs8w+e+89oGDTo3ZMvympXxxSdx+r3ulHORPV5b7C6PihiCQW7Lf
-	7jXRzXUbMJf+/3pwZVWf14y38wRQatvI03+ThwYJLrxvLL2CdZ8j0yPuj6aO4QPbOLJsJ2VG8tO
-	Ldy08TCBwbo/7LDQfMu3sK0pDREnHr8HKvQVYfdfjmS/0Gnroue8wavbVukeV+f+xnbDPKE0LDY
-	r
-X-Received: by 2002:a05:6000:25c5:b0:4a7:a8f:527a with SMTP id ffacd0b85a97d-4ed6e066ef9mr4332621f8f.7.1797604712959;
-        Fri, 18 Dec 2026 06:38:32 -0800 (PST)
+        bh=JwIkpTWdCdnv8CuNIdGNVFiOL8ovBMlw9SfWMIHgwZM=;
+        b=ZiHXMGvLLZXrAOVd2J+M86s8gMFqiYZosk1WH14XA6HNtIjMamQjlF2kQyCWJqq8Uh
+         QddSXdO9qOSgyZSWnDNnTcOl5kSjqgWP9pT9onv5Udrsf4soNKNAJRs0/1ukLzSqiRLc
+         Zv+kJFqxmGr5HPzqfdl0pEtP75kNPcoysZog/apR0LosPcNjjP+SviflFJNXHoYuboWK
+         kjuGkZHSPm9S38kUPV5cVrj72cIA84yTxqGNjjkj7OdB6gw+sBjZEMC+s+GoUzk1HjdG
+         wWeloVfdbLOkbk6msE2mnmMgRxkH2LIOqa97bcM932a41RWniOGpU0TzldATFp970+dq
+         nEhA==
+X-Gm-Message-State: AB4q+uGUjZXn0m+2/Tc5S4+azkcK8w2KNbNCh4+VS1PVmU+PXsMsC414
+	V69KQybgoqq7hz/EOPLdiiDaEHc73zvwEWW3/WCP6kJs0Dx7DKBfbQYO9tEiBGqo
+X-Gm-Gg: AZFdTZdvtqCtC5LEzziWiarFN9nnnY2Pzwccr0kdW+S9Z5TExm8fJzkXkuDSKbfgeoD
+	+ilyf1X9PP17JN2YJSxS1XCAkqVXIFAURJDFaW5Ajzz+gTgSLnGXOD6RX5uT5D9g7/hDEwP3iJr
+	9kt5BxlE92nXN5Gdr+DbtC2HLEVi61K8uGbZXlN4+YpIpRx7oWENNv5KY2VKe/iWOU4dacMmVZ3
+	w75fMt51YWbom3rh9VvOdxs4Xye8ZnsRRZXWn4BN8ubECTzViGB/H36d5zwW1c1X0oaqYIEREXR
+	dBa8KR6Kle7yxb2Qc6fPWJVcgLWX8J2mk91P0B+ZsYeZBJANbh6STVVJi845I2cCZ5VUi7OmKnw
+	juS4IdbXbpSpz7kWVg++1xN3JZPcJRxG0EXQg4Olb7EIb25oot3Ht5w3kfSqGe2JR2vga+LnIad
+	Dzz6XUYtJ12fI1/faJxlVD1podaWiuqz1pYQRTaoKyzIIdt398C7O5xJOIB/mMTvt936LmOKs/t
+	ORxVMU5d0GM0nODnuNxmobak+vqQDVcLx3EytrJoEkI2rtVtjRNgQt3oCn31B2zwT9NMTnx30YA
+	3kadJI1d0/6dkkH7bApccjfYw8nYylJqpVDDobbAOFSrUwTnRIJZe/YRG2jUkL+47DtiEB9XEDp
+	rsUE7aVarFBKZqD8=
+X-Received: by 2002:a5d:5d8a:0:b0:4ed:ae18:d4cd with SMTP id ffacd0b85a97d-4edae18d668mr3911017f8f.6.1797604709166;
+        Fri, 18 Dec 2026 06:38:29 -0800 (PST)
 Received: from gentoo ([185.119.3.191])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ec9c60c76asm9629474f8f.6.2026.12.18.06.38.31
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ec9c60c76asm9629474f8f.6.2026.12.18.06.38.28
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 06:38:32 -0800 (PST)
+        Fri, 18 Dec 2026 06:38:28 -0800 (PST)
 From: Alexander Shiyan <eagle.alexander923@gmail.com>
 To: barebox@lists.infradead.org
 Cc: Alexander Shiyan <eagle.alexander923@gmail.com>
-Subject: [PATCH 04/13] MIPS: provide dma_alloc_writecombine()
-Date: Fri, 18 Dec 2026 17:38:11 +0300
-Message-ID: <20261218143820.2840195-5-eagle.alexander923@gmail.com>
+Subject: [PATCH 01/13] MIPS: make the compiler flags work with clang
+Date: Fri, 18 Dec 2026 17:38:08 +0300
+Message-ID: <20261218143820.2840195-2-eagle.alexander923@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261218143820.2840195-1-eagle.alexander923@gmail.com>
 References: <20261218143820.2840195-1-eagle.alexander923@gmail.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261218_063835_281824_94737A9E 
-X-CRM114-Status: UNSURE (   8.06  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: 1.5 (+)
+X-CRM114-CacheID: sfid-20261218_063831_180093_1018EEC2 
+X-CRM114-Status: GOOD (  13.55  )
+X-Spam-Score: 2.5 (++)
 X-Spam-Report: Spam detection software, running on the system "bombadil.infradead.org",
  has NOT identified this incoming email as spam.  The original
  message has been attached to this so you can view it or label
  similar future email.  If you have any questions, see
  the administrator of that system for details.
  
- Content preview:  MIPS is cache coherent and only provides dma_alloc_coherent().
-    Video drivers such as rockchip_drm_vop2.c call dma_alloc_writecombine() unconditionally.
-    That works on ARM and sandbox because their <asm [...] 
+ Content preview:  Two things in arch/mips/Makefile keep a clang build from starting.
+    The endianness is decided by searching the output of "$(CC) -dumpmachine"
+    for a little endian MIPS triple. That only works for a MIPS cross compiler:
+    with clang the command reports the host triple (x8 [...] 
  
- Content analysis details:   (1.5 points, 5.0 required)
+ Content analysis details:   (2.5 points, 5.0 required)
  
   pts rule name              description
  ---- ---------------------- --------------------------------------------------
+ -0.0 RCVD_IN_DNSWL_NONE     RBL: Sender listed at https://www.dnswl.org/, no
+                             trust
+                             [2a00:1450:4864:20:0:0:0:431 listed in]
+                             [list.dnswl.org]
   3.3 RCVD_IN_SBL_CSS        RBL: Received via a relay in Spamhaus SBL-CSS
                              [185.119.3.191 listed in zen.spamhaus.org]
   0.0 SPF_HELO_NONE          SPF: HELO does not publish an SPF Record
@@ -147,13 +151,10 @@ X-Spam-Report: Spam detection software, running on the system "bombadil.infradea
   0.1 DKIM_SIGNED            Message has a DKIM or DK signature, not necessarily valid
  -1.9 BAYES_00               BODY: Bayes spam probability is 0 to 1%
                              [score: 0.0000]
- -0.0 RCVD_IN_DNSWL_NONE     RBL: Sender listed at https://www.dnswl.org/, no
-                             trust
-                             [2a00:1450:4864:20:0:0:0:42c listed in]
-                             [list.dnswl.org]
   0.2 FREEMAIL_ENVFROM_END_DIGIT Envelope-from freemail username ends in
                              digit
                              [eagle.alexander923(at)gmail.com]
+  1.0 FORGED_GMAIL_RCVD      'From' gmail.com does not match 'Received' headers
   0.0 FREEMAIL_FROM          Sender email is commonly abused enduser mail provider
                              [eagle.alexander923(at)gmail.com]
  -0.0 DMARC_PASS             DMARC pass policy
@@ -170,7 +171,7 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/barebox>,
  <mailto:barebox-request@lists.infradead.org?subject=subscribe>
 Sender: "barebox" <barebox-bounces@lists.infradead.org>
 X-Rspamd-Server: mx1
-X-Rspamd-Queue-Id: D826C205CD7
+X-Rspamd-Queue-Id: 6D536205A6F
 X-Spamd-Result: default: False [-8.61 / 15.00];
 	KNOWN_LIST_ID(-5.00)[barebox.lists.infradead.org];
 	BAYES_HAM(-3.00)[99.99%];
@@ -210,48 +211,78 @@ X-Spamd-Result: default: False [-8.61 / 15.00];
 	DMARC_POLICY_ALLOW(0.00)[gmail.com,none];
 	ASN(0.00)[asn:7247, ipnet:2607:7c80:54::/48, country:US];
 	DKIM_TRACE(0.00)[lists.infradead.org:+,gmail.com:+];
-	RCVD_IN_DNSWL_NONE(0.00)[2a00:1450:4864:20::42c:received];
+	RCVD_IN_DNSWL_NONE(0.00)[2a00:1450:4864:20::431:received];
 	FORGED_RECIPIENTS_MAILLIST(0.00)[]
 X-Rspamd-Action: no action
-X-Stat-Signature: 5hc5wkwwu8quwh93g5gmeamjez8w3rrt
+X-Stat-Signature: 4b5n5aos94gt7b387xpoobc9dbe83mdp
 
-MIPS is cache coherent and only provides dma_alloc_coherent(). Video
-drivers such as rockchip_drm_vop2.c call dma_alloc_writecombine()
-unconditionally. That works on ARM and sandbox because their
-<asm/dma.h> aliases it to dma_alloc_coherent(), but on MIPS the symbol
-is undefined and only shows up at link time:
+Two things in arch/mips/Makefile keep a clang build from starting.
 
-  ld: drivers/video/rockchip/rockchip_drm_vop2.o: in function
-      `vop2_register_plane':
-  rockchip_drm_vop2.c:(.text.vop2_register_plane+0x200): undefined
-      reference to `dma_alloc_writecombine'
+The endianness is decided by searching the output of "$(CC) -dumpmachine"
+for a little endian MIPS triple. That only works for a MIPS cross
+compiler: with clang the command reports the host triple
+(x86_64-pc-linux-gnu on a normal build host), the match never succeeds,
+and cflags-y gets neither -EB nor -EL. The Makefile that sets the clang
+target already asks for this: individual arch Makefiles should use
+-EL/-EB to set the intended endianness instead of relying on the target
+triple. The triple there is always mipsel-linux-gnu, so a big endian
+configuration is compiled as little endian and the link fails with
 
-Add the same one-line alias ARM and sandbox already use. Reachable with
-ARCH=mips randconfig and CONFIG_DRIVER_VIDEO_ROCKCHIP_VOP2=y.
+  ld.lld: error: built-in.a(common/misc.o) is incompatible with elf32btsmip
+
+Both gcc and clang accept -EB/-EL and predefine __MIPSEB__/__MIPSEL__
+from them, so the endianness can be selected unconditionally from
+Kconfig, as Linux does. Drop the -dumpmachine probe and pass the flags
+directly.
+
+The second one is -fno-merge-constants, which is added unconditionally
+and which clang rejects outright:
+
+  clang: error: optimization flag '-fno-merge-constants' is not supported
+  [-Werror,-Wignored-optimization-argument]
+
+Probe it with cc-option like the other flags in the file.
+
+Both are needed before anything else compiles, so they are one patch:
+with only the endianness fixed the build still stops on the flag, and with
+only the flag fixed it still stops on the endianness.
 
 Signed-off-by: Alexander Shiyan <eagle.alexander923@gmail.com>
 ---
- arch/mips/include/asm/dma.h | 7 +++++++
- 1 file changed, 7 insertions(+)
+ arch/mips/Makefile | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/arch/mips/include/asm/dma.h b/arch/mips/include/asm/dma.h
-index c1cf0e50af..508e29ffe7 100644
---- a/arch/mips/include/asm/dma.h
-+++ b/arch/mips/include/asm/dma.h
-@@ -46,6 +46,13 @@ static inline void *dma_alloc_coherent(struct device *dev,
- 	return (void *)CKSEG1ADDR(virt);
- }
+diff --git a/arch/mips/Makefile b/arch/mips/Makefile
+index 667a51752b..8569bcbabe 100644
+--- a/arch/mips/Makefile
++++ b/arch/mips/Makefile
+@@ -21,7 +21,7 @@ else
+ 64bit-emul		= elf64btsmip
+ endif
  
-+#define dma_alloc_writecombine dma_alloc_writecombine
-+static inline void *dma_alloc_writecombine(struct device *dev,
-+					   size_t size, dma_addr_t *dma_handle)
-+{
-+	return dma_alloc_coherent(dev, size, dma_handle);
-+}
-+
- #define dma_free_coherent dma_free_coherent
- static inline void dma_free_coherent(struct device *dev,
- 				     void *vaddr, dma_addr_t dma_handle,
+-KBUILD_CPPFLAGS += -D__MIPS__ -fno-strict-aliasing -fno-merge-constants
++KBUILD_CPPFLAGS += -D__MIPS__ -fno-strict-aliasing $(call cc-option,-fno-merge-constants)
+ 
+ cflags-y += -G 0 -mno-abicalls -fno-pic -pipe
+ cflags-y += -Wall -Wstrict-prototypes \
+@@ -43,13 +43,13 @@ predef-be += -DMIPSEB -D_MIPSEB -D__MIPSEB -D__MIPSEB__
+ predef-le += -DMIPSEL -D_MIPSEL -D__MIPSEL -D__MIPSEL__
+ 
+ ifdef CONFIG_CPU_BIG_ENDIAN
+-cflags-y += $(shell $(CC) -dumpmachine |grep -q 'mips.*el-.*' && echo -EB $(undef-all) $(predef-be))
+-mips-ldflags-y += $(shell $(CC) -dumpmachine |grep -q 'mips.*el-.*' && echo -EB )
++cflags-y += -EB $(undef-all) $(predef-be)
++mips-ldflags-y += -EB
+ endif
+ 
+ ifdef CONFIG_CPU_LITTLE_ENDIAN
+-cflags-y += $(shell $(CC) -dumpmachine |grep -q 'mips.*el-.*' || echo -EL $(undef-all) $(predef-le))
+-mips-ldflags-y += $(shell $(CC) -dumpmachine |grep -q 'mips.*el-.*' || echo -EL )
++cflags-y += -EL $(undef-all) $(predef-le)
++mips-ldflags-y += -EL
+ endif
+ 
+ KBUILD_LDFLAGS += $(mips-ldflags-y) -m $(ld-emul)
 -- 
 2.56.1
 
