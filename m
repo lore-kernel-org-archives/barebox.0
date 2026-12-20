@@ -1,124 +1,121 @@
-Delivery-date: Sun, 20 Dec 2026 20:33:31 +0100
-Received: from mx1.white.stw.pengutronix.de ([185.203.200.13])
+Delivery-date: Sun, 20 Dec 2026 20:33:42 +0100
+Received: from mx1.white.stw.pengutronix.de ([2a0a:edc0:0:b01:1d::107])
 	by lore.white.stw.pengutronix.de with esmtps  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.96)
 	(envelope-from <barebox-bounces+lore=pengutronix.de@lists.infradead.org>)
-	id 1xfMex-00405F-2x
+	id 1xfMf8-004070-0R
 	for lore@lore.pengutronix.de;
-	Sun, 20 Dec 2026 20:33:31 +0100
+	Sun, 20 Dec 2026 20:33:42 +0100
 Received: from bombadil.infradead.org (bombadil.infradead.org [IPv6:2607:7c80:54:3::133])
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPS id 69530205D14
-	for <lore@pengutronix.de>; Sun, 20 Dec 2026 20:33:31 +0100 (CET)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPS id 9981B205CF5
+	for <lore@pengutronix.de>; Sun, 20 Dec 2026 20:33:41 +0100 (CET)
 Authentication-Results: mx1.white.stw.pengutronix.de;
-	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=jmwOFu6D;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=eLZAqo8T;
+	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=gHHp8gPo;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=apciUgrz;
 	spf=pass (mx1.white.stw.pengutronix.de: domain of "barebox-bounces+lore=pengutronix.de@lists.infradead.org" designates 2607:7c80:54:3::133 as permitted sender) smtp.mailfrom="barebox-bounces+lore=pengutronix.de@lists.infradead.org";
 	dmarc=pass (policy=none) header.from=gmail.com
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797795211; a=rsa-sha256;
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797795221; a=rsa-sha256;
 	cv=none;
-	b=JlVkPHi3fQjsNI9J0HJ3ibTrOHqGuEw9A8zYlRNNGAXwa7VPhx9zOgg/r/2c5h0NQB1Cei
-	6Q60u5uPmfueBw2MfXMFCDOPdojrQp2wPhZ1tH4xjFtRCz3r6m2Mv6vW/jIxzqF8qKDCD6
-	dzNgxIu2HFB/tZ9do798JVt1J44AESMjZ8NesADAXUMiFESY0dJn2+veG0Pnzcfr7dCrjU
-	NyYfRwPJrTPa81nfnRn3dZkN4fguvehNJaAENQ0m9ZeWQjkJTixl+GP0kifmySvIuE+nin
-	lkByWRtiIpSTMx6A5kBjA9q5aJqaOyHj0k1h6lllfriC1txHTzI14M5qcVSkgw==
+	b=BJcUdvxLSbKT46qhGT1OOgG5cG1uMxBMD6z9PHH0g3IEB+iLOm0EYrieybQrnL9cqPN1GF
+	LcjbV4H4S1kPsA5JsARv5GcSxsuwSHwiMc/AetgB3g2Ehs/l9+w9v68GY3XvGZXEtRF3ZF
+	jFAFoLHxXHWiTI2Q89CCC5DM57Rymcb0WRSuFfRDoBFNKOGZZxSBMMJFrg8sKTtzCxlyw8
+	Dl79hX6Q5PRiuusFJ/GHn66hcXR/sM32HVQe23RwpvFIWRkOyzf236dI6mhQ4NZFbcefpS
+	4dSxpB7fyRWiGZtcnzhyLltuyW4xDwy9zh85ydxyXiNee+vsdQuPEO+9vLE+Iw==
 ARC-Authentication-Results: i=1;
 	mx1.white.stw.pengutronix.de;
-	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=jmwOFu6D;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=eLZAqo8T;
+	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=gHHp8gPo;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=apciUgrz;
 	spf=pass (mx1.white.stw.pengutronix.de: domain of "barebox-bounces+lore=pengutronix.de@lists.infradead.org" designates 2607:7c80:54:3::133 as permitted sender) smtp.mailfrom="barebox-bounces+lore=pengutronix.de@lists.infradead.org";
 	dmarc=pass (policy=none) header.from=gmail.com
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797795211;
+	s=20260414; t=1797795221;
 	h=from:from:sender:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:list-id:list-help:
+	 content-transfer-encoding:content-transfer-encoding:list-id:list-help:
 	 list-unsubscribe:list-subscribe:list-post:dkim-signature;
-	bh=eQAAg9yypjqbuKEFhlxNYmLEV0O3prXHNDg231XRzdA=;
-	b=Le3473Q9zv2J2bIKmXtRenspgZOgnjmBdS4Peaa0II7WI7wTDgmhaVl9vnEudZhNE4NPj4
-	MfGaXHR6XEAUcKIVyTajJPNlruBXOUgFu/oyf932KRbibtjYllJakJKmigzka2pKmDcmEv
-	wz4x25zhvXAQuDdfK6HW6YWyfcyXOkZnA9X+Iru32LvyFwY5o5jtjwRhh6H3fZQGoPZeab
-	HSZ3ah+qmcKhV7gtWVCW3FEV6gPWTHZof0Xw55X4b9yrA0CxGXRXXWEnAn5cJE0a9Vn2ap
-	NwbzjhA8HRFHrqZS+oEOJFsniVMrcNYihRjL0aypyZwrgeHfCBcXZ2d3UhasGQ==
+	bh=S0lDhvn7sPRLwIv7aZIpbRtR4nn3RdgbiXU1/sJ772c=;
+	b=abqOVuvLwzBubCXYm5SgUn9yF9BGJavrQn3JI3Y4L5HeMg05Pty8IHl0CTgC6cJuX4aVsq
+	E15lcvbTgyAXs20dkJ49FOdQnJsTt7XReJFFRQW0ElhxInC5EVEbToLLu5pAiv0w1w3o5D
+	zaKTjbp9qpYgqwrfvJmlETh9rf+jpKzBcC12J8TvUR1a567hufi02xSAkstN6B7+ykajaV
+	P4mBNdnNFHBk9dyC/dJUm9v+2nMhGVJDVUZwK8i8Ge4x0ExYrfgRW3B0WihDp3/0KZ3XIz
+	hT4029b/cgSj7RyvL6v2zClAVJ1sonuNck7tRNTfMlF+2vhtC0lGMvWCxNuFUw==
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=eQAAg9yypjqbuKEFhlxNYmLEV0O3prXHNDg231XRzdA=; b=jmwOFu6DZQMMSn
-	qAfpGuG30H91YMUb5G3sYCw9IrNwq17RhWSIxT6fB2uajK+esVIVkDGTucDvXuPRLVbvKJL9ctG3Z
-	lBvlgmFvK3jJ5aJO5DuKlADl3KoHmhQWjDHWWDGk44En3Gzm5Z4CHXMohibACxrrtUee5Y7J2zFkc
-	Uxho211HG/DC8ks427gl550wUVaBZo7eUeKxkRjG96pfdgT4IV1+IhCh9QFAH0SN+1NTcmSbiRFIg
-	K0J5ryKT3ZCB/vAwzASJHaB5X9nM48vOoQJBmjC9AzKYtvMonFzbY1NTfoNQg2U1vpbbJlqdoxH+W
-	M2XixexDnpKu9Z/R87ig==;
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=S0lDhvn7sPRLwIv7aZIpbRtR4nn3RdgbiXU1/sJ772c=; b=gHHp8gPoqj4hI6jLpP+EiopDR9
+	cCGX0Dco4avYGuwiO7HY57P68w6mncoiLeW3rFyt+cIZwsH/ZwOrUnVw8gZP/Pc9dFF86spmukCh/
+	6vQ4/WKiqLBvRxa32WX4LUCtKAiOZ7EJdqbveYBqWIqQPd/Qpj9WrIWfhEgVNX74eLKnXIk//Q/B2
+	bYkEzXFcx+AeOQCLxOaGn8UsyJTsFf7VmALVzKEIvZhJKf4pbIatUpanZxjp71mOaGwugoej9jXhB
+	m9wNEB0MADzPHlL469a0k671fUItKjAsN7Ur9NwmQM0QoITYfsY3sSWb6qFyEUSA5m3Wf2xGrWycM
+	o2GAfykA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfMdn-00000006izR-1DPv;
-	Sun, 20 Dec 2026 19:32:19 +0000
-Received: from mail-wm1-x32d.google.com ([2a00:1450:4864:20::32d])
+	id 1xfMeJ-00000006jAv-2Xv6;
+	Sun, 20 Dec 2026 19:32:51 +0000
+Received: from mail-wm1-x330.google.com ([2a00:1450:4864:20::330])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfMdk-00000006ixy-3wiO
+	id 1xfMeG-00000006jAD-3ace
 	for barebox@lists.infradead.org;
-	Sun, 20 Dec 2026 19:32:18 +0000
-Received: by mail-wm1-x32d.google.com with SMTP id 5b1f17b1804b1-4bd85564de9so28319195e9.2
-        for <barebox@lists.infradead.org>; Sun, 20 Dec 2026 11:32:16 -0800 (PST)
+	Sun, 20 Dec 2026 19:32:50 +0000
+Received: by mail-wm1-x330.google.com with SMTP id 5b1f17b1804b1-4bdc22dc8efso2293795e9.1
+        for <barebox@lists.infradead.org>; Sun, 20 Dec 2026 11:32:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797795135; x=1798399935; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=eQAAg9yypjqbuKEFhlxNYmLEV0O3prXHNDg231XRzdA=;
-        b=eLZAqo8ToGQQA+UeiBkwcNg5dfA16wOwJvCMPvjd7Lxjl3P01rAY/OTnKRG+PDdamR
-         pmtkBkM1mEnm8eC39H6pGe4EeZ11HN+es0kn36JNGtOvJkB9xzBsRHUJJX0yrdrffSrY
-         Q6j6Tg5nwadDSL36mi8YVAsAc8+k8WRUDpNSIOnc7UJbEKugYxuUyzkKIf48eaMEfikH
-         msoESPZZkiOYYiQdwQr1+yKeZjQdqluhv/0XB+i77/Q3i9DVgo+24PWR07IHUhIJEsfS
-         4QJPW2rels2eMRUt7rPO1Iof6ULB4shydxQOrW4nUpkd4MQl4Uu0/iHhCvA+qBHW+H7o
-         wDOg==
+        d=gmail.com; s=20260707; t=1797795167; x=1798399967; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=S0lDhvn7sPRLwIv7aZIpbRtR4nn3RdgbiXU1/sJ772c=;
+        b=apciUgrzIeHZtb2hwff+FNxWO77tX+2lUW0QiwdkZa9CpTduNo9c147J3lX9liXb5N
+         CPIOOZRMHuShtMmqVzsPs57Ij3hwAzoIFc8Gm6Lyvbp4ZelZnRrsKgZ2osMcYlq7ZgsA
+         LMD2lLgY6PmK+i2JCUkacWD+ClthmWvWdlAdHP6vEadV0juELaeBWbZQGKt1hmZXr6lO
+         H/7UdhzMp6z0FGIxtBPcfMrjeUNXqSHmuG0nfpKvQaRcSo/iezhbtBmAGBEvjRY3n9uR
+         2V+dAGvluVD6J+Rqmc8rn2y1hyIYxQhXPJBGk0FO1aTKfW9KAApHh0MgNsw90m8GbX9y
+         kyAQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797795135; x=1798399935;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=eQAAg9yypjqbuKEFhlxNYmLEV0O3prXHNDg231XRzdA=;
-        b=C5aYNHiQx5UarBuv52jfyvcN6jM6PWFDDC2sDFvM50XvLps+HdHJFWDI1WwdjY56AE
-         1LMGOPXzoDT3O6mjfnRRdIuG8BYeB1nuKOAS2Cn+K8ORGxxWfWb5xB7H/tQ9S2ju8Mqu
-         DpZ60JKxl957Q1Y6jMXOCL++oETrgT0OsF83x6CHHKesYz/1tQbdJOL0XZoogFYgQKoh
-         C4xGBPmsyRLlDaDSz41UjHdOXJ4g7e4K1rBS8yQX3BgtEKjQwLBZQaRN5fdF7bHzq0jc
-         OABsukJenc0uuKhMf8m80xbD6D6XcW0YGA4K1ce1VrK+e/GZkQZevJG7kEkwwAbtWPrU
-         vxew==
-X-Gm-Message-State: AB4q+uHMLzIxChuOC0EmqG5TOSkETyWdNeNzKEAV8z1P5h27B6HwgYea
-	C8Kz/4I8t8c6uzwpyJZgwqfNJK+dnq0ncMacEHBhu+lgiDXhH6CZV4YNrSsJS2xf
-X-Gm-Gg: AZFdTZfJxn1nPh8u3j3TnMgdznTlFTzkQJgJ68DkCSV5iI6xLT6egd9T3JDTdsuyMbH
-	NRgbbX6XV6hT7Wio9GZnzlrKAZoMrhqLa+pQQdyqvrKvoNSMnKPAgSQ53t1UnAj95S7MenHF/c1
-	ZCVceFKOaLNXIWNUBQyXNIljOKDxsSG8fO0QJhJW1Tx95XV6Ifj5Qb/y32OXl7MQbFqssUrDzw0
-	0r6F+u1djTM4KUS4m2phHD5AzM6taOuNEwaKmH5mRE3L/G0sMaID4vP1AImZYZ8JE6u/IwryemW
-	yAgNlV7zAcpBZMRfgfFhu9XJDtnhI51yobAGOt2aVq8B2ExKZODA4R3PTjjxSxYlQniy8/RFBSv
-	jzmj4VOYFRjq4CXzO+VsDYZ18g1oUMGeoAnvXwcgoJv69gE8GFcuVQrM7bdZ9WRmtvlIn4cvGpr
-	8UHMmXDUURUC1rpSLZjcfahwPMsLOvOXSXqOkq6pS/27Sf1O+YOXOVhio3btjdNK7X6BRnFZfiV
-	3R8D4jgEDPU7WMfRLtDek2naSk41+ZFbaudGpwW7bFUNX4jZJw9380lBU+x45IMQZPgOL35vIgi
-	BZr+LURjYoqXSfkl2o8dLNHNlQIXpC9B+e27U/5QHUi64Kh6myf3hswbLR1S93v5qBGvpaFwtAX
-	4fF8uNJfunaGy
-X-Received: by 2002:a05:600c:34c6:b0:4bd:99cb:5dbc with SMTP id 5b1f17b1804b1-4bdb24edd78mr76786875e9.4.1797795134957;
-        Sun, 20 Dec 2026 11:32:14 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797795167; x=1798399967;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=S0lDhvn7sPRLwIv7aZIpbRtR4nn3RdgbiXU1/sJ772c=;
+        b=DW5eSVfm/nRtX31Fo8DO8dfg7pFod8rd/atOhNojCICvxgWth229w/ge8R1vsOdjZI
+         gRyT3W07Tal8RgxFX8EfmhBI0fBN/pLD08WSnQ4scprxIvMGE24W4ssYqlHXMnyUwEK4
+         6hhOLOvwPbI1Knxti/dphemEwTC3ErZB3KJ7I9TiA1/Wd8GwbpXhHWl+kTXp/eALKFds
+         3faMmoDcPKgDV8nM4i3ggaDTEk1mlW0kN76ozB2LNQaOam0fEUkZ27nLnL2sldvtN2ss
+         OzLOk4UVFYtDl5Ap12Dxkgi8bJ6HDBHLiYgj7NFYdyGGMcOYkJ5h1389kdkDaPpaxyrf
+         uVNQ==
+X-Gm-Message-State: AB4q+uFRkhIMQsO/55v+fXVvMNVbVBH0NCdWgiMvAbo0plFyThWeDEHS
+	Squ/Il3ZSTskDjyS04+Ot8nZHV8OQ2xC+u9qE2JqCWSZTMgFIY6RnKBfKsiT/XQH
+X-Gm-Gg: AZFdTZffgg8RlcHP74qMCMm1meCw8d9l/XIi2gtaNQ/Rpox8zwcDEhM86Lp20VN7T3G
+	4aaa4OYuS+voJ4+Pxk9nDFa3M6K+2/otbp6EEaJAdgtq3NNTWGCJLTV3ti5LzuIVPKTYzYsspY8
+	fC6X9+2AjPwESdp6RJnE/R63NKHERqt+TtWzTiCe90NYg/Lyt9YXkARIBwoOny8FTKToBW/webf
+	omwTEu/PJniC9QH9KsVi2Q1puXsXtWgpZleHAiwd13v/aU/E9ZREIhTxwF3XKOnGkGEqQGujjxT
+	j5kGnE4yRutUAuXkaPlYZun+sutuoNqN7+pS504wqOO73XFsXzIwtke6OBd4QllJp4XV8kDPgjG
+	JBKW2Z7PohlhHZDzTcWlB/hCpAv+cQS6rynAVs8Z2kdvvprZyl5Z7+VksklI0hDmoPlits8xYeK
+	cDgDTmAiQyYtolUajlIMCMe8atLsGU4bYKXNszCQAoMYdf9x5HOgzj1BRybtzKX/J4EC0clPSfl
+	NSF8pCT/+2+dHIfgPCwN3p9TPClrVipMgzFgw3Moinl9yYzVdlbKCt/I+xcuiB7UTiZ9BdeN4e2
+	aATbuOv5EzKB9hBG2jM9YPl6KEUHTwefXYsM5sxcdSulDwPh2D4Pjntprvge0POcZ8SYa0faLFk
+	XESGYeFi1DgSEFLBNP6gD2hEyLn5M4OVsvA==
+X-Received: by 2002:a05:600c:a47:b0:4bc:2433:5213 with SMTP id 5b1f17b1804b1-4bdb247f059mr88097915e9.0.1797795167192;
+        Sun, 20 Dec 2026 11:32:47 -0800 (PST)
 Received: from gentoo ([185.119.3.4])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdc3a3fc58sm5793265e9.13.2026.12.20.11.32.13
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee1419f78sm12319372f8f.31.2026.12.20.11.32.45
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 11:32:13 -0800 (PST)
+        Sun, 20 Dec 2026 11:32:45 -0800 (PST)
 From: Alexander Shiyan <eagle.alexander923@gmail.com>
 To: barebox@lists.infradead.org
 Cc: Alexander Shiyan <eagle.alexander923@gmail.com>
-Subject: [PATCH 3/4] RISC-V: make the MMU option a single, S-mode only symbol
-Date: Sun, 20 Dec 2026 22:32:03 +0300
-Message-ID: <20261220193204.4120775-4-eagle.alexander923@gmail.com>
+Subject: [PATCH 00/12] RISC-V: style, Kconfig and documentation cleanups
+Date: Sun, 20 Dec 2026 22:32:30 +0300
+Message-ID: <20261220193242.4121126-1-eagle.alexander923@gmail.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261220193204.4120775-1-eagle.alexander923@gmail.com>
-References: <20261220193204.4120775-1-eagle.alexander923@gmail.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261220_113217_009703_02D2F011 
-X-CRM114-Status: GOOD (  12.29  )
+X-CRM114-CacheID: sfid-20261220_113248_934729_4C7B11D9 
+X-CRM114-Status: GOOD (  10.77  )
 X-Spam-Score: -1.9 (-)
 X-Spam-Report: Spam detection software, running on the system "bombadil.infradead.org",
  has NOT identified this incoming email as spam.  The original
@@ -126,14 +123,18 @@ X-Spam-Report: Spam detection software, running on the system "bombadil.infradea
  similar future email.  If you have any questions, see
  the administrator of that system for details.
  
- Content preview:  config MMU is defined twice: once in arch/riscv/Kconfig and
-    once in common/Kconfig. arch/Kconfig includes the arch Kconfig first, so
-   the RISC-V definition wins, but Kconfig does not merge the two: the [...] 
+ Content preview:  This series collects the remaining findings from an audit
+   of arch/riscv/ against checkpatch and the Kconfig tree. Nothing here is needed
+    to build or to boot, and none of it changes a config option val [...] 
  
  Content analysis details:   (-1.9 points, 5.0 required)
  
   pts rule name              description
  ---- ---------------------- --------------------------------------------------
+ -0.0 RCVD_IN_DNSWL_NONE     RBL: Sender listed at https://www.dnswl.org/, no
+                             trust
+                             [2a00:1450:4864:20:0:0:0:330 listed in]
+                             [list.dnswl.org]
  -0.0 SPF_PASS               SPF: sender matches SPF record
   0.0 SPF_HELO_NONE          SPF: HELO does not publish an SPF Record
   0.1 DKIM_SIGNED            Message has a DKIM or DK signature, not necessarily valid
@@ -144,10 +145,6 @@ X-Spam-Report: Spam detection software, running on the system "bombadil.infradea
                              envelope-from domain
  -1.9 BAYES_00               BODY: Bayes spam probability is 0 to 1%
                              [score: 0.0000]
- -0.0 RCVD_IN_DNSWL_NONE     RBL: Sender listed at https://www.dnswl.org/, no
-                             trust
-                             [2a00:1450:4864:20:0:0:0:32d listed in]
-                             [list.dnswl.org]
   0.0 FREEMAIL_FROM          Sender email is commonly abused enduser mail provider
                              [eagle.alexander923(at)gmail.com]
   0.2 FREEMAIL_ENVFROM_END_DIGIT Envelope-from freemail username ends in
@@ -167,7 +164,7 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/barebox>,
  <mailto:barebox-request@lists.infradead.org?subject=subscribe>
 Sender: "barebox" <barebox-bounces@lists.infradead.org>
 X-Rspamd-Server: mx1
-X-Rspamd-Queue-Id: 69530205D14
+X-Rspamd-Queue-Id: 9981B205CF5
 X-Spamd-Result: default: False [-11.41 / 15.00];
 	KNOWN_LIST_ID(-5.00)[barebox.lists.infradead.org];
 	BAYES_HAM(-3.00)[99.99%];
@@ -187,7 +184,7 @@ X-Spamd-Result: default: False [-11.41 / 15.00];
 	RECEIVED_HELO_LOCALHOST(0.00)[];
 	MIME_TRACE(0.00)[0:+];
 	TO_DN_SOME(0.00)[];
-	RCVD_IN_DNSWL_NONE(0.00)[2a00:1450:4864:20::32d:received];
+	RCVD_IN_DNSWL_NONE(0.00)[2a00:1450:4864:20::330:received];
 	ARC_NA(0.00)[];
 	DWL_DNSWL_NONE(0.00)[gmail.com:dkim];
 	FREEMAIL_FROM(0.00)[gmail.com];
@@ -207,55 +204,55 @@ X-Spamd-Result: default: False [-11.41 / 15.00];
 	FORGED_RECIPIENTS_MAILLIST(0.00)[];
 	DKIM_TRACE(0.00)[lists.infradead.org:+,gmail.com:+]
 X-Rspamd-Action: no action
-X-Stat-Signature: wu7tyus98xsfpis49zgdiffguqc5y9qs
+X-Stat-Signature: 468yzbisyk1fj3i4c1wfag8i95tcy1us
 
-config MMU is defined twice: once in arch/riscv/Kconfig and once in
-common/Kconfig. arch/Kconfig includes the arch Kconfig first, so the
-RISC-V definition wins, but Kconfig does not merge the two: the
-"depends on !CPU_ARM946E" from common/Kconfig does not apply to RISC-V
-and, more importantly, the second prompt keeps the symbol visible
-independently of the RISC-V dependencies. A "depends on RISCV_S_MODE"
-added to the RISC-V definition alone is therefore void: erizo, which runs
-in M-mode, still accepted CONFIG_MMU=y and emitted a "csrw satp" into its
-PBL, which has no supervisor mode to return to.
+This series collects the remaining findings from an audit of arch/riscv/
+against checkpatch and the Kconfig tree. Nothing here is needed to build
+or to boot, and none of it changes a config option value.
 
-Hide the common prompt on RISC-V so the arch definition is the only one
-in effect, and gate it on RISCV_S_MODE as its help text already claims.
+The Kconfig part restricts SOC_SIFIVE to RV64 (its only board already
+depends on it, and on RV32 the SoC produced no image), corrects the
+SOC_STARFIVE help text, which named the wrong vendor, and moves SOC_LITEX
+back next to the other SoCs instead of leaving it under "CPU features".
 
-Verified on rv64i_defconfig (S-mode): MMU defaults to off and can be
-enabled; erizo_generic_defconfig (M-mode) no longer accepts it. arm,
-mips, powerpc, x86 and sandbox configs are byte-identical to before.
+The rest is build hygiene: a duplicated object in obj-pbl-y, whitespace
+regressions from three recent commits, one declaration order, dead page
+table macros, a help text that did not mention memmove, a QEMU test for
+the MMU config (not wired into CI yet) and documentation for the HiFive
+and LiteX boards, which riscv.rst did not cover.
 
-Signed-off-by: Alexander Shiyan <eagle.alexander923@gmail.com>
----
- arch/riscv/Kconfig | 1 +
- common/Kconfig     | 1 +
- 2 files changed, 2 insertions(+)
+All six RISC-V defconfigs build without new warnings.
 
-diff --git a/arch/riscv/Kconfig b/arch/riscv/Kconfig
-index 40a79b6834..b16e00191e 100644
---- a/arch/riscv/Kconfig
-+++ b/arch/riscv/Kconfig
-@@ -135,6 +135,7 @@ config RISCV_SBI
- 
- config MMU
- 	bool "MMU-based memory protection"
-+	depends on RISCV_S_MODE
- 	help
- 	  Enable MMU (Memory Management Unit) support for RISC-V S-mode.
- 	  This provides hardware-enforced W^X (Write XOR Execute) memory
-diff --git a/common/Kconfig b/common/Kconfig
-index 0a363dc899..ce65869969 100644
---- a/common/Kconfig
-+++ b/common/Kconfig
-@@ -299,6 +299,7 @@ source "pbl/Kconfig"
- 
- config MMU
- 	bool "Enable MMU"
-+	depends on !RISCV
- 	depends on !CPU_ARM946E
- 	help
- 	  Saying yes here enables the MMU. This is useful on some architectures
+Alexander Shiyan (12):
+  RISC-V: select ARCH_RV64I for SOC_SIFIVE
+  RISC-V: fix vendor name in SOC_STARFIVE help text
+  RISC-V: move SOC_LITEX out of the CPU features section
+  RISC-V: lib: drop duplicate sections.o from obj-pbl-y
+  RISC-V: cpu: use tabs in dma.c
+  RISC-V: lib: use tabs for struct member and local variable indentation
+  RISC-V: fix misplaced noinline and two spacing issues
+  RISC-V: cpu: mmu: fix declaration after statement warning
+  RISC-V: cpu: mmu: drop unused page size macros
+  RISC-V: mention memmove in the string functions help text
+  RISC-V: add a QEMU test for rv64i_mmu_defconfig
+  RISC-V: document the HiFive and LiteX boards
+
+ Documentation/boards/riscv.rst                | 39 +++++++++++++++++++
+ arch/riscv/Kconfig                            |  6 +--
+ arch/riscv/Kconfig.socs                       | 21 +++++-----
+ arch/riscv/boot/board-dt-2nd.c                |  2 +-
+ arch/riscv/boot/uncompress.c                  |  2 +-
+ arch/riscv/cpu/dma.c                          | 12 +++---
+ arch/riscv/cpu/interrupts.c                   |  2 +-
+ arch/riscv/cpu/mmu.c                          |  4 +-
+ arch/riscv/cpu/mmu.h                          | 26 +++----------
+ arch/riscv/lib/Makefile                       |  2 +-
+ arch/riscv/lib/bootm.c                        |  6 +--
+ arch/riscv/lib/stacktrace.c                   |  2 +-
+ .../qemu-virt64@rv64i_mmu_defconfig.yaml      | 23 +++++++++++
+ 13 files changed, 99 insertions(+), 48 deletions(-)
+ create mode 100644 test/riscv/qemu-virt64@rv64i_mmu_defconfig.yaml
+
 -- 
 2.56.1
 
