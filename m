@@ -1,30 +1,30 @@
 Delivery-date: Sun, 20 Dec 2026 20:33:31 +0100
-Received: from mx1.white.stw.pengutronix.de ([2a0a:edc0:0:b01:1d::107])
+Received: from mx1.white.stw.pengutronix.de ([185.203.200.13])
 	by lore.white.stw.pengutronix.de with esmtps  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.96)
 	(envelope-from <barebox-bounces+lore=pengutronix.de@lists.infradead.org>)
-	id 1xfMex-00404x-2I
+	id 1xfMex-00404y-2S
 	for lore@lore.pengutronix.de;
 	Sun, 20 Dec 2026 20:33:31 +0100
 Received: from bombadil.infradead.org (bombadil.infradead.org [IPv6:2607:7c80:54:3::133])
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPS id 297E1205BD2
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPS id 3BD4E205CF5
 	for <lore@pengutronix.de>; Sun, 20 Dec 2026 20:33:31 +0100 (CET)
 Authentication-Results: mx1.white.stw.pengutronix.de;
-	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=FBp3IndX;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=X+1e6Xlv;
+	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=NcTmfKPY;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=p7lsngnp;
 	spf=pass (mx1.white.stw.pengutronix.de: domain of "barebox-bounces+lore=pengutronix.de@lists.infradead.org" designates 2607:7c80:54:3::133 as permitted sender) smtp.mailfrom="barebox-bounces+lore=pengutronix.de@lists.infradead.org";
 	dmarc=pass (policy=none) header.from=gmail.com
 ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797795211; a=rsa-sha256;
 	cv=none;
-	b=g7pYtUrpX+b6kyJ2VOjRaq/hG24iEogs0J6/WeBcfbaGUY8tpZvPg3XJqrTOtolV6bGt9K
-	BZEkfs4Z0RXxQ80Zc1HFci20u9ksvbtxtwqy8WqNtDYGqmkTlYlSeXqnL87aeTZjNc1ZI3
-	By1u/o9E1pO5g78EjqBtNy/UAcaJSks73D865apcJYK0Gaorj+IJ3MfQvqLqB9KRI6fI8P
-	U8unqDjIhl+DnMswjhk4+zh7QLPn23mSFMB0/xqMKZ/sv1s/BSGFMUNV365hsLusNNETJa
-	v2PvAVxIq5Ts1BMRqio7rxyvrhJB0YryVspG9xnc/NEcesBdvyGEej0/pW43Rg==
+	b=g3aQhgB3qkVcCZJ1oW5OmxmZK3oWf7Fktf1tKCeLTedqk7HZDFUuVnzvcx+KIj1XxhrZdt
+	UDWsx56JncuDmYpGble27mu8Vx+5jos5w7Bg7UCXLcntsllXM6YxV9gxi4fNYe82mNsNLQ
+	PhZMe7o9nE0CkrTYHNLVc7ELj8D1znoPGXeg3kHOBtGpAazwa1u3xRiBLflTMW/FCmZW3d
+	hHl1j7sb3+3RPs3YXPOOxiS8PO9Rm5/P2x2sYljnnmxpajnfOL70TZROkr09cONB6jutZl
+	p3NUCKEbMpwjd/mnxn56CATZSQufhitzWzQG4DXQmoL2NW91bahqZ9RFt5XV4Q==
 ARC-Authentication-Results: i=1;
 	mx1.white.stw.pengutronix.de;
-	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=FBp3IndX;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=X+1e6Xlv;
+	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=NcTmfKPY;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=p7lsngnp;
 	spf=pass (mx1.white.stw.pengutronix.de: domain of "barebox-bounces+lore=pengutronix.de@lists.infradead.org" designates 2607:7c80:54:3::133 as permitted sender) smtp.mailfrom="barebox-bounces+lore=pengutronix.de@lists.infradead.org";
 	dmarc=pass (policy=none) header.from=gmail.com
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
@@ -34,91 +34,91 @@ ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:list-id:list-help:
 	 list-unsubscribe:list-subscribe:list-post:dkim-signature;
-	bh=Nag0XI5i2JQGyRyRD43+gZd9x8BEsZNvkj26QYa6RBQ=;
-	b=SvCMyWJmbLgSSIp5cjxUJE+mnW0iIe2iqqAQHx9Y2dYN7SL6f6+brnkRaZNgaYd6wdmxlK
-	mfvHejNPzib808nty0K/XN9iwblet1Q/OKcHgeLf+H+M9P9kDn54gNf8tRXfxwlKIpk2IE
-	+QooWjOZyC88nzNeJShq0o1q2cgVldXe1yE2wUCoXmTfqh5QgDSor/31U8cDu56kmLu0kb
-	iI4GslD0qd5fsEuwe95jegiVM+SA4VqnzhRXLGKhOmx/ba/VGI1wyWZol3HCdDxyDEoaK9
-	6AFIF/kGB+/t8kYnFpW1ksVj14btP+aADameOvpk+SSvzMpIeA1NHGkFlzTx2w==
+	bh=6OtbmPszfqno0AMLZ9jXm5F1Sp5cedXItutieJxVfcY=;
+	b=gYSIPLTRbQwemlhHt3oQmxLHTT+Shi2780JwZ9zvZ0SyfP2lAB2w4lrJ1C8Zgl8oBfrFfV
+	G09lbb4DVlgIFgXwRwoadZkuRN0tEkHQmM7dx0IK5/1t0GYeyiJyKOwSy52AlX458BYr/v
+	kgnKk3ZbB9SBeSOGNhF+BC/r/wJr//ZlCOxQEJ8QfjQ28pTl4EetJbcIoim4AM/V4tRwlx
+	kWJxhRq+VKmfvaDydJn6HYOQi4fJakVNCBmg1FM13GzhGjWC23fmSa/PrXtzh4vqFVoY25
+	fopS9LTZHjFGlmXXyy01mN6eqA7vD+iIde2NbcqMKURTT/E3tlO4Ka/J8MZ6Vg==
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=Nag0XI5i2JQGyRyRD43+gZd9x8BEsZNvkj26QYa6RBQ=; b=FBp3IndXheR3Ku
-	AYsb8HXE8DZ7q+h1UQ5Rfz8PDZ5SNCIfijN5t8TqTn5a/pUcdaZcSOY38xBeN3vgOF6Ft6iDwYgD7
-	FiiUsOqbx2M4LhecOUW0wKsQi0jcGA7QwU5JeyqZrRCBfyQT0QidbzZz0c0GptneoW5w2ZEBs9MMv
-	4BdTpg2Q0jSOAzYd0JSuLrjplThMHP3mhkBp1etNySQU0pXcUlzM0jYpXYNLM7gD8B2im5sFASdPN
-	6h/NzEDCviwi0vxN+MIJJM0Q1KUq1SGXLdUpvSKJM1zEqONbA+4L2Xwj4s/oiMkVFA3cZprT+S8ue
-	5VsMeUbMREYYimy1Vj7Q==;
+	List-Owner; bh=6OtbmPszfqno0AMLZ9jXm5F1Sp5cedXItutieJxVfcY=; b=NcTmfKPYnJmAhu
+	sy4oyHkIPFf3pdJSuU6SAyRVsnEe2kWQvzuO8qVfgxQt2LHpmpmMakU3tn6SWoUMAhkAsF6hMwjca
+	XSXl8V0W9qABzdfX+JU7z1gmXQo6iRRCc0/Y6R0lFEO6kQSa4cDEN/CoVRRMKUfqFHkIGuLhg3fUN
+	RVYTCxQVKuBDR1nlsd+FS8z433nKtVMFLD5S4mja5Y2bq9P5CmH8kYq2qPZhSjHco+L3hu+cunxv2
+	9GZUjLKz2TfegjaziJ8vCWSEwJHXDBUCfQlTOVOJ7THT0yLxdqd1qg67buLFaccvuPfBCUS6YLh7O
+	gG2Z2bAUra8EzvhGzeqQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfMdl-00000006iyI-08hr;
-	Sun, 20 Dec 2026 19:32:17 +0000
-Received: from mail-wr1-x430.google.com ([2a00:1450:4864:20::430])
+	id 1xfMdm-00000006iyk-0rVq;
+	Sun, 20 Dec 2026 19:32:18 +0000
+Received: from mail-wm1-x330.google.com ([2a00:1450:4864:20::330])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfMdh-00000006ix7-3ZrV
+	id 1xfMdi-00000006ixO-3txb
 	for barebox@lists.infradead.org;
-	Sun, 20 Dec 2026 19:32:15 +0000
-Received: by mail-wr1-x430.google.com with SMTP id ffacd0b85a97d-4ed488691d9so1589346f8f.1
-        for <barebox@lists.infradead.org>; Sun, 20 Dec 2026 11:32:13 -0800 (PST)
+	Sun, 20 Dec 2026 19:32:16 +0000
+Received: by mail-wm1-x330.google.com with SMTP id 5b1f17b1804b1-4bdc09f8e68so3306045e9.1
+        for <barebox@lists.infradead.org>; Sun, 20 Dec 2026 11:32:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797795132; x=1798399932; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1797795133; x=1798399933; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Nag0XI5i2JQGyRyRD43+gZd9x8BEsZNvkj26QYa6RBQ=;
-        b=X+1e6XlvjlmmyL4lzc26MEjatyRAQCmKs1z6WV2FgQrsZbks/VCGDt56esjwTmRDEi
-         kTJpy0ZjuDOMY9Jgyw7sbSRdcCiFg7mSy2o/x9oIxI00NZb8AGKkFADg/jSXEEenN8GJ
-         bEtclrb+2PPlktpH85rlZg6xDz0UUlDx0j/wJZr9RLnvHcB2BREE/cVfxfa8ff8QV5+W
-         EuUl2TjXYRCJm9zWtqVQvyU2LRATOewO9kDfUZ2eTN4VzLtXLAhQ7C3y309BmKzmIz+H
-         Ydpx4mLYUKxmWNAe14AyT9z+c3xAPRG/f10IBinZpowShorR7RIaGJnuAJHVncjxd/+k
-         GbMQ==
+        bh=6OtbmPszfqno0AMLZ9jXm5F1Sp5cedXItutieJxVfcY=;
+        b=p7lsngnpFR2WNRfxtpa8Za/RdW+OUCMcd1W1BhqGmepnyoeOUUGFwZS9Q7jfaXUi1R
+         2jDPDe/45rn2JUt2PoQ9RYQ4E1Km0HL1H/Ul5Q/EaUDgXUYSWpYQeUBhKudUy8agEYV/
+         jxTk4cw9/nApDTpQRxoQW3ojlZ90gv5mD7u/qeqtNJGCKmGcyCPAbagvNe9Z4QhK739a
+         6DinBc4C83+flvlwU5SH8OPFkZoV7aQgCciv5DpIsooDHUi+kDfQ3NcIBw2fCGnzdaUZ
+         xKzwbAogYsp7ZvjNllqLNCoXVavw3qLyMHuinqU+wTqLy3KcEkmFiWBgOOhqtKSVEbZg
+         mokg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797795132; x=1798399932;
+        d=1e100.net; s=20260707; t=1797795133; x=1798399933;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Nag0XI5i2JQGyRyRD43+gZd9x8BEsZNvkj26QYa6RBQ=;
-        b=d+D0TwKKR4tVo7EU7Jp8X/efQoNyhZ5HlQC06cZiXadf74GJeZD6f5V3lBN0uLriD1
-         Jzpso1KFQdJolrWIwsWndLtUyC8ISGxbcudC8dqRZDeKEQfqyJQZAtmrf1rFi9RL/JTV
-         ECcySkBH/4Sxl824Y+QyeQsugWwMM1tiqjz7Lq7k38R6+3F5KchoHfHb5YoIOsI8SZT+
-         7PJT49VpsNHvWF8AqfcjdIgUron1iV8Rt7NiV1MKYuz6tlOwv2JIF3Zzaib8UIp2zuge
-         q0zUGD1rePb3pOHaaMWRp7DTi59W5YrVoUiL/nGcvymZWwk8OoLn5dlGM/EiK94Legc5
-         Z8+Q==
-X-Gm-Message-State: AB4q+uENGcdXZDLOW3Z942xmmAmMY95JOiQmUkL7+tAZ1Y/+dpRw7eAw
-	HobkU0dn5VBclEqA/k9xisnZYvObBFRzeS0Omf8X8UCzVfLQ5WcMdzy6MKM4mLeb
-X-Gm-Gg: AZFdTZd3mkm/TNBFOvhIBcvf0OlCZSW7lRn7s1RBgykoZZGuYAn3qfnuUCeHNFA/XVp
-	s8xBcZmFz2w28UL1+paERQB0fwiNowPYJUKPA4RZM0me/Y6iTfforxp4hKMEwPHo3XnJyja6qnS
-	wGofGbZwZPxJy70Y3oYDSF3s58Yyeysape2gZE/WWRUG9nKncAUja80txwtukJ9dFm3zfRM4aKH
-	um7gtQO/R45vfXMliarQ5gD/Ad7s5GJNIaxEiOsTRefnXmf/Vst59RfgZhsZG9ppU9+boK8cfCM
-	1z2QsxL10G+/XuyJBBJmO/C32RnGlcDRP0iZly5K4YTnR/86n4oXKduKnGaL3PVHvXdn9P8NQdh
-	GDPzIR/CrnZncwBNMvGyNh2iW3xlidThqScBYQLK05TbGtnPGR8L+DNBmJqUSzD7ibyiIb7nlWW
-	i0PBx5bpULwOw6ozdRjUd/LgMQXg0cqBR/8KlgoSqU3PdQ8TiNlAoRQJ8K2IlyLiIGrjOhUKWsW
-	H3JkfUpN8WAMl3HUYM28QDG3HKTFOYXVwURdnqOvSnlcq8ugOi8G9addM5btIL/vVHoIehQiU03
-	dgnBNcY8exjDnBZj+gS4c/Vqapv8gUyMc049cy+H4M5meSUCLCqLETU906RfRxoTLZJLhKftFAW
-	OCSeyvcVbkNyD
-X-Received: by 2002:a05:600c:8715:b0:4bd:46dd:e650 with SMTP id 5b1f17b1804b1-4bdb24ec33cmr86604005e9.1.1797795131809;
-        Sun, 20 Dec 2026 11:32:11 -0800 (PST)
+        bh=6OtbmPszfqno0AMLZ9jXm5F1Sp5cedXItutieJxVfcY=;
+        b=wJ3Fokgs6j2OzoIyTIagn5qs3VLFnebqpddJqIKrjOCSVpXk3ktwDCn+ej3k46CMlJ
+         vfWM4adsabSpFz68Ti8h9lh+n99ijOuKA3ByAroBgZhx83dbMrC+ovfgez++bvdd6q3+
+         GdSde27j7P4AB/rbVoXcoQ2LAjIHZueCodEpe0NVDQXmmc3I9euO2faR3ZMRTlo262lS
+         cv0NM48m0Hpb+2+k/hEYG/SW+uDMCfn0oFsnEteOOP6JD17EXqE1+8M5RiNFEkmKMeiO
+         LdlalRX8i3v0zFfDTwMVWsWcrzTJ0VIrTBL7TUeUgkQBP8idtYNTUM8Nw/jaU8rVJ6Cf
+         KjtQ==
+X-Gm-Message-State: AB4q+uH+WOYc7ANNL4wN1NGfU1tMXYVqdVD6Lkzosr10Xx8IxUoTwvPS
+	8QCQXOuiItWS7JAckcMF9/91qNDSi6olxq4h0s1yqrJgoXP/64gooB9FsWdBK+/V
+X-Gm-Gg: AZFdTZfCyoX3pZt7WhTH7sKcYBt9fnSA27RY34XqhI40J4oHPA1Ltajh+lPQ212jWHL
+	+keSqZaSVn9CVikXRLjSVUZnYoO1wU99lT/H3NoOYFcugTaaf6HX2ZXMGklDEq/AxVLS4RR3KN5
+	E18x0UQQzOBapz2YaWJT+0/ZQf5e15OG+k5vuOU7aQF5ShKvs/TDt9HasE+gEVaEuZ9uluPB60D
+	OJxUByIWzCk6WD3AMsfJYcBUYwAwdCNWpbD8rrreEOMssQ30phkx7hwfXZjrz6ImuxAoMnFaaUe
+	ZLOcnHZj7MUnaR+2bbcBLzw9YMOrPFYWzX48bsdyG5FAcGc709XYe+uKdwpt4lCUdfW9b/VrGcR
+	8dhxbyeP7f4vUKApgvWO04Eodi5hrlupaepxh3GBwIevC7Q9H5mXemm+FCp7SoJNyPSYFs8giqv
+	vQP4mvzThwelid0ri06/+avw5aHOyVaCtlT23c8jlUQXREkBSLVcL6JKlW4uGOgi763YUHIrB+z
+	fuuii+THKxNsVwqfP22NSDVENfYBRgLNajB1XR/ysHrl/g/jejzeB8DYKf19IhxpItzGlZwuaDg
+	ZTRH8D3I+QEbOFfChCGECSI9TvUH1icNb39hxsDsQ1VNCsQuGfqOTcPDadS19kXzbbRUsZWkwow
+	Uj6eHDMYfrrOz
+X-Received: by 2002:a05:600d:1b:b0:4bd:b2e4:98a1 with SMTP id 5b1f17b1804b1-4bdb2e49a36mr64200525e9.14.1797795132926;
+        Sun, 20 Dec 2026 11:32:12 -0800 (PST)
 Received: from gentoo ([185.119.3.4])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdc3a3fc58sm5793265e9.13.2026.12.20.11.32.10
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdc3a3fc58sm5793265e9.13.2026.12.20.11.32.11
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 11:32:11 -0800 (PST)
+        Sun, 20 Dec 2026 11:32:12 -0800 (PST)
 From: Alexander Shiyan <eagle.alexander923@gmail.com>
 To: barebox@lists.infradead.org
 Cc: Alexander Shiyan <eagle.alexander923@gmail.com>
-Subject: [PATCH 1/4] RISC-V: boot: make the entry point buildable with clang
-Date: Sun, 20 Dec 2026 22:32:01 +0300
-Message-ID: <20261220193204.4120775-2-eagle.alexander923@gmail.com>
+Subject: [PATCH 2/4] RISC-V: make ENTRY_FUNCTION buildable with clang
+Date: Sun, 20 Dec 2026 22:32:02 +0300
+Message-ID: <20261220193204.4120775-3-eagle.alexander923@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261220193204.4120775-1-eagle.alexander923@gmail.com>
 References: <20261220193204.4120775-1-eagle.alexander923@gmail.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261220_113213_909145_DBF3C442 
-X-CRM114-Status: GOOD (  12.70  )
+X-CRM114-CacheID: sfid-20261220_113215_031770_A5520B05 
+X-CRM114-Status: GOOD (  19.33  )
 X-Spam-Score: -1.9 (-)
 X-Spam-Report: Spam detection software, running on the system "bombadil.infradead.org",
  has NOT identified this incoming email as spam.  The original
@@ -126,9 +126,9 @@ X-Spam-Report: Spam detection software, running on the system "bombadil.infradea
  similar future email.  If you have any questions, see
  the administrator of that system for details.
  
- Content preview:  barebox_riscv_entry() is marked __naked, but its body contains
-    C: a local variable, a call to riscv_set_flags() and a call to barebox_pbl_start().
-    clang rejects this with "non-ASM statement in naked f [...] 
+ Content preview:  ENTRY_FUNCTION emits a naked function whose body contains
+   C statements: the image header asm block followed by a call to the board specific
+    __<name>(). clang rejects C inside a naked function, so ever [...] 
  
  Content analysis details:   (-1.9 points, 5.0 required)
  
@@ -151,7 +151,7 @@ X-Spam-Report: Spam detection software, running on the system "bombadil.infradea
                              [eagle.alexander923(at)gmail.com]
  -0.0 RCVD_IN_DNSWL_NONE     RBL: Sender listed at https://www.dnswl.org/, no
                              trust
-                             [2a00:1450:4864:20:0:0:0:430 listed in]
+                             [2a00:1450:4864:20:0:0:0:330 listed in]
                              [list.dnswl.org]
  -0.0 DMARC_PASS             DMARC pass policy
 X-BeenThere: barebox@lists.infradead.org
@@ -167,99 +167,306 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/barebox>,
  <mailto:barebox-request@lists.infradead.org?subject=subscribe>
 Sender: "barebox" <barebox-bounces@lists.infradead.org>
 X-Rspamd-Server: mx1
-X-Rspamd-Queue-Id: 297E1205BD2
+X-Rspamd-Queue-Id: 3BD4E205CF5
 X-Spamd-Result: default: False [-11.41 / 15.00];
 	KNOWN_LIST_ID(-5.00)[barebox.lists.infradead.org];
-	BAYES_HAM(-3.00)[99.99%];
+	BAYES_HAM(-3.00)[100.00%];
 	DWL_DNSWL_MED(-2.00)[infradead.org:dkim];
-	R_MISSING_CHARSET(0.50)[];
-	RCVD_DKIM_ARC_DNSWL_MED(-0.50)[];
 	DMARC_POLICY_ALLOW(-0.50)[gmail.com,none];
-	R_DKIM_ALLOW(-0.20)[lists.infradead.org:s=bombadil.20210309,gmail.com:s=20260707];
+	RCVD_DKIM_ARC_DNSWL_MED(-0.50)[];
+	R_MISSING_CHARSET(0.50)[];
 	R_SPF_ALLOW(-0.20)[+mx:c];
-	MAILLIST(-0.20)[mailman];
 	RCVD_IN_DNSWL_MED(-0.20)[2607:7c80:54:3::133:from];
+	MAILLIST(-0.20)[mailman];
+	R_DKIM_ALLOW(-0.20)[lists.infradead.org:s=bombadil.20210309,gmail.com:s=20260707];
 	MIME_GOOD(-0.10)[text/plain];
 	HAS_LIST_UNSUB(-0.01)[];
-	RECEIVED_HELO_LOCALHOST(0.00)[];
-	ARC_SIGNED(0.00)[pengutronix.de:s=20260414:i=1];
+	RCVD_COUNT_THREE(0.00)[4];
+	DWL_DNSWL_NONE(0.00)[gmail.com:dkim];
+	RCVD_TLS_LAST(0.00)[];
 	RCPT_COUNT_TWO(0.00)[2];
+	TO_DN_SOME(0.00)[];
+	RECEIVED_HELO_LOCALHOST(0.00)[];
+	FREEMAIL_FROM(0.00)[gmail.com];
+	TAGGED_FROM(0.00)[lore=pengutronix.de];
 	ARC_NA(0.00)[];
 	MIME_TRACE(0.00)[0:+];
-	TO_DN_SOME(0.00)[];
-	RCVD_IN_DNSWL_NONE(0.00)[2a00:1450:4864:20::430:received];
-	RCVD_COUNT_THREE(0.00)[4];
-	FROM_HAS_DN(0.00)[];
-	FREEMAIL_FROM(0.00)[gmail.com];
-	RECEIVED_SPAMHAUS_PBL(0.00)[185.119.3.4:received];
-	TAGGED_FROM(0.00)[lore=pengutronix.de];
-	PREVIOUSLY_DELIVERED(0.00)[barebox@lists.infradead.org];
-	TAGGED_RCPT(0.00)[];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	MID_RHS_MATCH_FROM(0.00)[];
-	NEURAL_HAM(-0.00)[-1.000];
-	RCVD_TLS_LAST(0.00)[];
-	ASN(0.00)[asn:7247, ipnet:2607:7c80:54::/48, country:US];
-	FORGED_RECIPIENTS_MAILLIST(0.00)[];
-	FROM_NEQ_ENVFROM(0.00)[eaglealexander923@gmail.com,barebox-bounces@lists.infradead.org];
-	DWL_DNSWL_NONE(0.00)[gmail.com:dkim];
-	FREEMAIL_CC(0.00)[gmail.com];
 	DKIM_TRACE(0.00)[lists.infradead.org:+,gmail.com:+];
+	RCVD_IN_DNSWL_NONE(0.00)[2a00:1450:4864:20::330:received];
+	RECEIVED_SPAMHAUS_PBL(0.00)[185.119.3.4:received];
+	MID_RHS_MATCH_FROM(0.00)[];
+	PREVIOUSLY_DELIVERED(0.00)[barebox@lists.infradead.org];
+	FROM_HAS_DN(0.00)[];
+	FROM_NEQ_ENVFROM(0.00)[eaglealexander923@gmail.com,barebox-bounces@lists.infradead.org];
+	FREEMAIL_CC(0.00)[gmail.com];
+	NEURAL_HAM(-0.00)[-1.000];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	FORGED_RECIPIENTS_MAILLIST(0.00)[];
+	TAGGED_RCPT(0.00)[];
+	ARC_SIGNED(0.00)[pengutronix.de:s=20260414:i=1];
+	ASN(0.00)[asn:7247, ipnet:2607:7c80:54::/48, country:US];
 	FORGED_SENDER_MAILLIST(0.00)[]
 X-Rspamd-Action: no action
-X-Stat-Signature: f3e8xzh6rtoan1utztafkmpbat7yyubp
+X-Stat-Signature: sy564pdf9nuobbhxhn8udfwcxb3urmq7
 
-barebox_riscv_entry() is marked __naked, but its body contains C: a
-local variable, a call to riscv_set_flags() and a call to
-barebox_pbl_start(). clang rejects this with "non-ASM statement in naked
-function is not supported", so no RISC-V image built with LLVM=1.
+ENTRY_FUNCTION emits a naked function whose body contains C statements:
+the image header asm block followed by a call to the board specific
+__<name>(). clang rejects C inside a naked function, so every RISC-V
+board fails to build with LLVM=1.
 
-Move the C part into a separate function and reduce the naked entry
-point to the stack setup and a tail call, which both compilers accept.
-The stub sets the stack pointer from the memory region pair in a0/a1
-before any C code runs, so the C part starts with a valid stack.
+Split the macro the way ARM64 does it: the naked stub now contains
+nothing but assembly and tail-calls into <name>_c, a normal C function.
+The image header macro is turned into a string literal so that the
+header, the stack setup and the tail call form a single asm statement;
+a separate asm statement would let the compiler insert padding into the
+middle of the header.
 
-The generated code is equivalent: the stack is still set to
-membase + memsize before barebox_pbl_start() is reached.
+The board code runs with the stack the previous stage handed over, but
+not every previous stage provides a usable one, and erizo starts from
+ROM at power-on. Add ENTRY_FUNCTION_WITHSTACK, which sets the stack
+pointer to the top of the memory region the board was given before
+jumping into C, and use it for all boards that start barebox themselves.
+The stack top is written as <dram base> + <size>, with the same constants
+that barebox_riscv_{machine,supervisor}_entry() is called with, so the
+value cannot drift away from the memory layout. ENTRY_FUNCTION is kept
+for callers that know a stack is already set up.
+
+All seven board configurations build with both gcc and clang, and the
+generated entry stubs are identical apart from the C function name.
 
 Signed-off-by: Alexander Shiyan <eagle.alexander923@gmail.com>
 ---
- arch/riscv/boot/entry.c | 20 ++++++++++++++++----
- 1 file changed, 16 insertions(+), 4 deletions(-)
+ arch/riscv/boards/allwinner-d1/lowlevel.c   |  2 +-
+ arch/riscv/boards/beaglev/lowlevel.c        |  7 +++-
+ arch/riscv/boards/erizo/lowlevel.c          |  7 +++-
+ arch/riscv/boards/hifive/lowlevel.c         | 12 ++++--
+ arch/riscv/boards/litex-linux/lowlevel.c    |  7 +++-
+ arch/riscv/include/asm/barebox-riscv-head.h | 39 +++++++++++--------
+ arch/riscv/include/asm/barebox-riscv.h      | 43 ++++++++++++++++-----
+ 7 files changed, 79 insertions(+), 38 deletions(-)
 
-diff --git a/arch/riscv/boot/entry.c b/arch/riscv/boot/entry.c
-index f5a536fc78..407b8a4146 100644
---- a/arch/riscv/boot/entry.c
-+++ b/arch/riscv/boot/entry.c
-@@ -19,13 +19,25 @@
-  * -> maximum end of barebox binary
-  */
+diff --git a/arch/riscv/boards/allwinner-d1/lowlevel.c b/arch/riscv/boards/allwinner-d1/lowlevel.c
+index 2b07a81edb..dd052eebb4 100644
+--- a/arch/riscv/boards/allwinner-d1/lowlevel.c
++++ b/arch/riscv/boards/allwinner-d1/lowlevel.c
+@@ -6,7 +6,7 @@
  
-+static noinline __noreturn __used void
-+barebox_riscv_entry_c(unsigned long membase, unsigned long memsize,
-+		      void *boarddata, unsigned int flags)
-+{
-+	riscv_set_flags(flags);
-+	barebox_pbl_start(membase, memsize, boarddata);
-+}
-+
-+/*
-+ * The stack top is the end of the memory region the board handed to us.
-+ * It has to be set up before any C code runs, so the stub below contains
-+ * nothing but assembly and tail-calls into the C part above.
-+ */
- void __noreturn __naked barebox_riscv_entry(unsigned long membase,
- 					    unsigned long memsize, void *boarddata,
- 					    unsigned flags)
+ #define DRAM_BASE	0x40000000
+ 
+-ENTRY_FUNCTION(start_allwinner_d1, a0, a1, a2)
++ENTRY_FUNCTION_WITHSTACK(start_allwinner_d1, DRAM_BASE + SZ_1G, a0, a1, a2)
  {
--	unsigned long stack_top = riscv_mem_stack_top(membase, membase + memsize);
--	asm volatile ("move sp, %0" : : "r"(stack_top));
--	riscv_set_flags(flags);
--	barebox_pbl_start(membase, memsize, boarddata);
-+	__asm__ __volatile__(
-+		"add sp, a0, a1\n"
-+		"j barebox_riscv_entry_c\n");
+ 	barebox_riscv_supervisor_entry(DRAM_BASE, SZ_1G, a0, (void *)a1);
  }
+diff --git a/arch/riscv/boards/beaglev/lowlevel.c b/arch/riscv/boards/beaglev/lowlevel.c
+index db884dc762..360bd93a51 100644
+--- a/arch/riscv/boards/beaglev/lowlevel.c
++++ b/arch/riscv/boards/beaglev/lowlevel.c
+@@ -5,7 +5,10 @@
+ #include <asm/barebox-riscv.h>
+ #include <asm/riscv_nmon.h>
+ 
+-ENTRY_FUNCTION(start_beaglev_starlight, a0, a1, a2)
++#define BEAGLEV_DRAM_BASE	0x84000000
++
++ENTRY_FUNCTION_WITHSTACK(start_beaglev_starlight,
++			  BEAGLEV_DRAM_BASE + SZ_512M, a0, a1, a2)
+ {
+ 	extern char __dtb_z_jh7100_beaglev_starlight_start[];
+ 	void *fdt;
+@@ -16,5 +19,5 @@ ENTRY_FUNCTION(start_beaglev_starlight, a0, a1, a2)
+ 
+ 	fdt = __dtb_z_jh7100_beaglev_starlight_start + get_runtime_offset();
+ 
+-	barebox_riscv_supervisor_entry(0x84000000, SZ_512M, a0, fdt);
++	barebox_riscv_supervisor_entry(BEAGLEV_DRAM_BASE, SZ_512M, a0, fdt);
+ }
+diff --git a/arch/riscv/boards/erizo/lowlevel.c b/arch/riscv/boards/erizo/lowlevel.c
+index ab06634bdb..542271d969 100644
+--- a/arch/riscv/boards/erizo/lowlevel.c
++++ b/arch/riscv/boards/erizo/lowlevel.c
+@@ -5,7 +5,10 @@
+ #include <debug_ll.h>
+ #include <asm/riscv_nmon.h>
+ 
+-ENTRY_FUNCTION(start_erizo_generic, a0, a1, a2)
++#define ERIZO_DRAM_BASE	0x80000000
++
++ENTRY_FUNCTION_WITHSTACK(start_erizo_generic, ERIZO_DRAM_BASE + SZ_8M,
++			  a0, a1, a2)
+ {
+ 	extern char __dtb_z_erizo_generic_start[];
+ 	void *fdt;
+@@ -18,5 +21,5 @@ ENTRY_FUNCTION(start_erizo_generic, a0, a1, a2)
+ 
+ 	fdt = __dtb_z_erizo_generic_start + get_runtime_offset();
+ 
+-	barebox_riscv_machine_entry(0x80000000, SZ_8M, fdt);
++	barebox_riscv_machine_entry(ERIZO_DRAM_BASE, SZ_8M, fdt);
+ }
+diff --git a/arch/riscv/boards/hifive/lowlevel.c b/arch/riscv/boards/hifive/lowlevel.c
+index 5e8969bef1..5c55e7ed1a 100644
+--- a/arch/riscv/boards/hifive/lowlevel.c
++++ b/arch/riscv/boards/hifive/lowlevel.c
+@@ -4,21 +4,25 @@
+ #include <asm/barebox-riscv.h>
+ #include <debug_ll.h>
+ 
+-static __always_inline void start_hifive(unsigned long hartid, void *fdt)
++#define HIFIVE_DRAM_BASE	0x80000000
++
++static __always_inline __noreturn void start_hifive(unsigned long hartid, void *fdt)
+ {
+ 	putc_ll('>');
+ 
+-	barebox_riscv_supervisor_entry(0x80000000, SZ_128M, hartid, fdt);
++	barebox_riscv_supervisor_entry(HIFIVE_DRAM_BASE, SZ_128M, hartid, fdt);
+ }
+ 
+-ENTRY_FUNCTION(start_hifive_unmatched, a0, a1, a2)
++ENTRY_FUNCTION_WITHSTACK(start_hifive_unmatched,
++			  HIFIVE_DRAM_BASE + SZ_128M, a0, a1, a2)
+ {
+ 	extern char __dtb_z_hifive_unmatched_a00_start[];
+ 
+ 	start_hifive(a0, __dtb_z_hifive_unmatched_a00_start + get_runtime_offset());
+ }
+ 
+-ENTRY_FUNCTION(start_hifive_unleashed, a0, a1, a2)
++ENTRY_FUNCTION_WITHSTACK(start_hifive_unleashed,
++			  HIFIVE_DRAM_BASE + SZ_128M, a0, a1, a2)
+ {
+ 	extern char __dtb_z_hifive_unleashed_a00_start[];
+ 
+diff --git a/arch/riscv/boards/litex-linux/lowlevel.c b/arch/riscv/boards/litex-linux/lowlevel.c
+index 6be3d62e64..0ec6b6a0f1 100644
+--- a/arch/riscv/boards/litex-linux/lowlevel.c
++++ b/arch/riscv/boards/litex-linux/lowlevel.c
+@@ -5,7 +5,10 @@
+ #include <debug_ll.h>
+ #include <asm/riscv_nmon.h>
+ 
+-ENTRY_FUNCTION(start_litex_linux, a0, a1, a2)
++#define LITEX_DRAM_BASE	0x40000000
++
++ENTRY_FUNCTION_WITHSTACK(start_litex_linux, LITEX_DRAM_BASE + SZ_256M,
++			  a0, a1, a2)
+ {
+ 	extern char __dtb_z_litex_linux_start[];
+ 	void *fdt;
+@@ -18,5 +21,5 @@ ENTRY_FUNCTION(start_litex_linux, a0, a1, a2)
+ 
+ 	fdt = __dtb_z_litex_linux_start + get_runtime_offset();
+ 
+-	barebox_riscv_machine_entry(0x40000000, SZ_256M, fdt);
++	barebox_riscv_machine_entry(LITEX_DRAM_BASE, SZ_256M, fdt);
+ }
+diff --git a/arch/riscv/include/asm/barebox-riscv-head.h b/arch/riscv/include/asm/barebox-riscv-head.h
+index 4d62c20d1b..3b88e8ec06 100644
+--- a/arch/riscv/include/asm/barebox-riscv-head.h
++++ b/arch/riscv/include/asm/barebox-riscv-head.h
+@@ -7,24 +7,29 @@
+ #include <linux/kernel.h>
+ #include <asm/image.h>
+ 
+-#define ____barebox_riscv_header(instr, load_offset, version, magic1, magic2)         \
+-	__asm__ __volatile__ (                                                        \
+-		instr "\n"                     /* code0 */                            \
+-		"j 1f\n"                       /* code1 */                            \
+-		".balign 8\n"                                                         \
++/*
++ * The image header is emitted as part of the entry stub's assembly, so
++ * this expands to a string literal rather than to a complete __asm__
++ * statement. Naked functions may not contain C statements, and a second
++ * asm statement of its own would let the compiler insert padding in the
++ * middle of the header.
++ */
++#define ____barebox_riscv_header(instr, load_offset, version, magic1, magic2) \
++		instr "\n"                     /* code0 */                      \
++		"j 1f\n"                       /* code1 */                      \
++		".balign 8\n"                                                 \
+ 		".dword " #load_offset "\n"    /* Image load offset from RAM start */ \
+-		".dword _barebox_image_size\n" /* Effective Image size */             \
+-		".dword 0\n"                   /* Kernel flags */                     \
+-		".word " #version "\n"         /* version */                          \
+-		".word 0\n"                    /* reserved */                         \
+-		".dword 0\n"                   /* reserved */                         \
+-		".asciz \"" magic1 "\"\n"      /* magic 1 */                          \
+-		".balign 8\n"                                                         \
+-		".ascii \"" magic2 "\"\n"      /* magic 2 */                          \
+-		".word 0\n"                    /* reserved (PE-COFF offset) */        \
+-		"1:\n"                                                                \
+-		"li fp, 0\n"                                                          \
+-	)
++		".dword _barebox_image_size\n" /* Effective Image size */       \
++		".dword 0\n"                   /* Kernel flags */               \
++		".word " #version "\n"         /* version */                    \
++		".word 0\n"                    /* reserved */                   \
++		".dword 0\n"                   /* reserved */                   \
++		".asciz \"" magic1 "\"\n"      /* magic 1 */                    \
++		".balign 8\n"                                                 \
++		".ascii \"" magic2 "\"\n"      /* magic 2 */                    \
++		".word 0\n"                    /* reserved (PE-COFF offset) */  \
++		"1:\n"                                                        \
++		"li fp, 0\n"
+ 
+ #define __barebox_riscv_header(instr, load_offset, version, magic1, magic2) \
+         ____barebox_riscv_header(instr, load_offset, version, magic1, magic2)
+diff --git a/arch/riscv/include/asm/barebox-riscv.h b/arch/riscv/include/asm/barebox-riscv.h
+index 9fdffb213e..eb48b016b0 100644
+--- a/arch/riscv/include/asm/barebox-riscv.h
++++ b/arch/riscv/include/asm/barebox-riscv.h
+@@ -82,18 +82,41 @@ static inline unsigned long riscv_mem_barebox_image(unsigned long membase,
+ 	return ALIGN_DOWN(endmem - size, SZ_1M);
+ }
+ 
+-#define ENTRY_FUNCTION(name, arg0, arg1, arg2)                          \
+-	void name (ulong r0, ulong r1, ulong r2);                       \
+-	static void __##name(ulong, ulong, ulong);                      \
+-	void __naked __noreturn __section(.text_head_entry_##name) name \
+-		(ulong a0, ulong a1, ulong a2)                          \
+-	{                                                               \
+-		__barebox_riscv_head();                                 \
+-		__##name(a0, a1, a2);                                   \
+-	}                                                               \
+-	static void __naked __noreturn noinline __##name                \
++/*
++ * The entry stub must contain nothing but assembly: clang rejects C
++ * statements inside a naked function. The board code lives in <name>_c,
++ * which is a normal C function and thus may use the stack.
++ *
++ * ENTRY_FUNCTION expects a usable stack from the previous stage.
++ * ENTRY_FUNCTION_WITHSTACK sets the stack pointer up itself, which is
++ * needed for boards that run from ROM at power-on.
++ */
++#define __ENTRY_FUNCTION_HEAD(name, sp_setup)				\
++	void __naked __noreturn __section(.text_head_entry_##name) name	\
++		(ulong a0, ulong a1, ulong a2)				\
++	{								\
++		__asm__ __volatile__(__barebox_riscv_head()		\
++				     sp_setup				\
++				     "j " #name "_c\n");		\
++	}
++
++#define __ENTRY_FUNCTION_BODY(name, arg0, arg1, arg2)			\
++	static noinline __noreturn __used void name##_c			\
+ 		(ulong arg0, ulong arg1, ulong arg2)
+ 
++#define ENTRY_FUNCTION_WITHSTACK(name, stack_top, arg0, arg1, arg2)	\
++	void name(ulong r0, ulong r1, ulong r2);				\
++	static noinline __noreturn __used void				\
++		name##_c(ulong, ulong, ulong);				\
++	__ENTRY_FUNCTION_HEAD(name, "li sp, " __stringify(stack_top) "\n")	\
++	__ENTRY_FUNCTION_BODY(name, arg0, arg1, arg2)
++
++#define ENTRY_FUNCTION(name, arg0, arg1, arg2)				\
++	void name(ulong r0, ulong r1, ulong r2);				\
++	static noinline __noreturn __used void				\
++		name##_c(ulong, ulong, ulong);				\
++	__ENTRY_FUNCTION_HEAD(name, "")					\
++	__ENTRY_FUNCTION_BODY(name, arg0, arg1, arg2)
+ 
+ #define barebox_image_size (__image_end - __image_start)
  
 -- 
 2.56.1
