@@ -1,124 +1,125 @@
-Delivery-date: Sun, 20 Dec 2026 21:26:03 +0100
-Received: from mx1.white.stw.pengutronix.de ([185.203.200.13])
+Delivery-date: Sun, 20 Dec 2026 21:26:08 +0100
+Received: from mx1.white.stw.pengutronix.de ([2a0a:edc0:0:b01:1d::107])
 	by lore.white.stw.pengutronix.de with esmtps  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.96)
 	(envelope-from <barebox-bounces+lore=pengutronix.de@lists.infradead.org>)
-	id 1xfNTn-0040v3-0b
+	id 1xfNTr-0040vP-34
 	for lore@lore.pengutronix.de;
-	Sun, 20 Dec 2026 21:26:03 +0100
+	Sun, 20 Dec 2026 21:26:08 +0100
 Received: from bombadil.infradead.org (bombadil.infradead.org [IPv6:2607:7c80:54:3::133])
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPS id 7518E205BC5
-	for <lore@pengutronix.de>; Sun, 20 Dec 2026 21:26:02 +0100 (CET)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPS id 6BFC6201E7D
+	for <lore@pengutronix.de>; Sun, 20 Dec 2026 21:26:07 +0100 (CET)
 Authentication-Results: mx1.white.stw.pengutronix.de;
-	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=vKqtQKjN;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=TT9c21S6;
+	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=yJmEcOio;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=a5x8xkry;
 	spf=pass (mx1.white.stw.pengutronix.de: domain of "barebox-bounces+lore=pengutronix.de@lists.infradead.org" designates 2607:7c80:54:3::133 as permitted sender) smtp.mailfrom="barebox-bounces+lore=pengutronix.de@lists.infradead.org";
 	dmarc=pass (policy=none) header.from=gmail.com
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797798362; a=rsa-sha256;
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797798367; a=rsa-sha256;
 	cv=none;
-	b=XIkWIPPof82fBlcXZxH8jf1uJB+P9loy4MBUR1fIr5WZhFg3822ZTl/ePViFmP6lGhnArh
-	FWdE/F4vRUw66xs5/CtYTgeTbigtxEaRnviJ1SL0myKmYbKC5CYSIyXCluvm3Y3sTihI5J
-	Ky8wWArM0wQZ0vzhQqVZxxlCo/UVch7eId7cXPAI7/VDW/paV9Ljgg9nYuYIcOkBuJYplH
-	1XFJFQZ4Nhej0LZEb6SwK5bH0t0eO/ZymtFWGFmfmYlk0Dr3Fhuuj6GdmiKH1NAHGnXC68
-	bsRmQONyyB0eCLu6M5atnwjb5abesf+CP9JsOlkoffp+qJBAUHkeZ1rGFfe0lw==
+	b=W+7E9tRoedKOQurUjfstO+s2hrseKXqW4o7A4074bBKlNubrQTTHkttOANDVQx37Jxgiey
+	50P4i4P7pM8o/lreoAcM4WyaHX7rJxqCPbfVFscxyndnlcoYoKt1s7aljOq1nLnOsjEF8w
+	xodsrazqbA8to0tOWpNb65z0ajOJ1Vb+SqkI/A3JofHhHnSvToMRvXmj0MOOlkyONNJAA6
+	Gb+w/k6jz1Dk/VuYLub+Q/NLWcL7KFGKrEE+zmOAJ8tJAWO3wt9r019rxH7BT4ph+Xnozh
+	AiiT2V62oUX6lAkE/Luim0JajWsohmNWZi4EzzdzBzRlqNAOUyxB40AkIU1pWA==
 ARC-Authentication-Results: i=1;
 	mx1.white.stw.pengutronix.de;
-	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=vKqtQKjN;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=TT9c21S6;
+	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=yJmEcOio;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=a5x8xkry;
 	spf=pass (mx1.white.stw.pengutronix.de: domain of "barebox-bounces+lore=pengutronix.de@lists.infradead.org" designates 2607:7c80:54:3::133 as permitted sender) smtp.mailfrom="barebox-bounces+lore=pengutronix.de@lists.infradead.org";
 	dmarc=pass (policy=none) header.from=gmail.com
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797798362;
+	s=20260414; t=1797798367;
 	h=from:from:sender:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:list-id:list-help:
 	 list-unsubscribe:list-subscribe:list-post:dkim-signature;
-	bh=NbZgBJWFYf45TME0CQKcE72MAn1kAXoSi1TPh1ZjRhg=;
-	b=eoXzpzpO6oRndTqov555GtVaAledWqrAN8Rnp8cYXkDojfV5bp8ZY+8q9+JuuiomBCW0rF
-	vEj1VyF/4PVgLnehNlbiSF9JPwU/LmK/dG8jJEeVfu4sz7y0jMfk42/ZUtpeX6z1Uv4H3F
-	nwPYPjXucZmy2bLrZYtPLo7WXCQJJatwlqJw5iV3L4hA/PohZH9pPOEFdnElz09KuPGNrC
-	ODgYQ6LbEbvfhv9aedVIviC8Cc3PmrK4bkPMXxTCkywtOASmLfs3iAxHO1qSHL7dlaVE3v
-	7gt7R7wfCSRGNpMQDY/smLZQ+mPfXKXLhefDVo0EcSZA6kAYX57bks3dQJfm5g==
+	bh=9i0czvnCbrr82cykf6dihzBvh6g0ZOFLOrC4gDa3Sqw=;
+	b=decAnrUK5LwdFARqBn0+gXOzGltJlVdDbsUlIzbzJG+fUOy59SDfeOTdUb7RmO2DtIXbI/
+	0DSCeRcAP7zNSaEgGuP//xxndgtxhS8WA7sERFgrS1WBkhWyd10bizL9L21wKWtJCTBCTH
+	FdsG3nr0d9a6Uwr1Y8fAP/K46HTHNEyuPCYhQHvsGNOw2zfzvq7D+mBXje4+9t28k8ruzy
+	HclsKxGQEecnlQOt4vOJSKyLuVGojf8Dg+7MsWhNlFQPZGWXG7v1k5W0fifoQ1+rqU9gRL
+	PWTJY3i8+CiVNSk7nNF96XqOzz+dDY29n7IIbZWRa7DWaGN9US8jKjz7jCBcsQ==
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=NbZgBJWFYf45TME0CQKcE72MAn1kAXoSi1TPh1ZjRhg=; b=vKqtQKjNHs6fCB
-	fC7DpVFCl+B8aNOwncaMV1WPUrMrHamE1OYAT1fJt06ZzIAtNzquE+GmzqLIpooyUwBd0vMbm7txF
-	Ro/JL8N/bem3qDGYlvmo8UvEkXSq/lzgxFsurynQ2ZBEvtqWTH5SdYdLsj8OW6Y20ET69CBu83gAe
-	A0I3NWqtuAIWaPhgKgM37GFnAG4oOPRTniYWEpY9XC2T2L9cQ+w1gbg89Ly4i2Ovr82HULz8Z0WGI
-	o4FIw5EffVqIyRtnWXvuqBRBKHIL9vd4btZzcq7SZCYo0YIe6+uEHMVKUgKpWRRffXKXjhh94I3X3
-	bKbclgVQ70vUTtKmwmxA==;
+	List-Owner; bh=9i0czvnCbrr82cykf6dihzBvh6g0ZOFLOrC4gDa3Sqw=; b=yJmEcOioe9IeYb
+	umsGm35v7X48eYx0c+2TWacmbTaMTz/ZsprCqOP1rBu67EM/bFcKd2aJPsiEkKTVLLqslMEkMj7sK
+	XjGhKBjPSNI2B0DdW87I6JYlj6PLwhHL4Jd8y5kODQrRta/IDpXR+Qztiean76g0e8Cpu1/jOWwqs
+	qrLn7zMdlA8kpdLNUknnUXteIMZsw+3iYWhBjsaWxuKCwRQkWi4+nH9PYuj054E2ld2J2uKDTCZxr
+	iBtKiyYFb4nuoybHLLbJ4mQ/1kIFOm4UvuVSOLWPJsCtufGXZ3p8ocK94lbFjmNCuGKJghcaP/Vk5
+	AaRSyqwe89Jz3ZwYjmsQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfMeW-00000006jNu-3X4B;
-	Sun, 20 Dec 2026 19:33:04 +0000
-Received: from mail-wr1-x433.google.com ([2a00:1450:4864:20::433])
+	id 1xfMeL-00000006jC7-2wtJ;
+	Sun, 20 Dec 2026 19:32:53 +0000
+Received: from mail-wr1-x42f.google.com ([2a00:1450:4864:20::42f])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfMeU-00000006jJd-1DXg
+	id 1xfMeJ-00000006jAX-0jrp
 	for barebox@lists.infradead.org;
-	Sun, 20 Dec 2026 19:33:03 +0000
-Received: by mail-wr1-x433.google.com with SMTP id ffacd0b85a97d-4ed8035ab61so1511739f8f.1
-        for <barebox@lists.infradead.org>; Sun, 20 Dec 2026 11:33:01 -0800 (PST)
+	Sun, 20 Dec 2026 19:32:52 +0000
+Received: by mail-wr1-x42f.google.com with SMTP id ffacd0b85a97d-4ee39ea767aso1501063f8f.1
+        for <barebox@lists.infradead.org>; Sun, 20 Dec 2026 11:32:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797795181; x=1798399981; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1797795169; x=1798399969; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=NbZgBJWFYf45TME0CQKcE72MAn1kAXoSi1TPh1ZjRhg=;
-        b=TT9c21S6L52ybtQfH+DzqcXlLsCDRKJGnQKeY3JG2tYIUwXJrn2S1GTwesJLzA/h9L
-         CUs7qpUV4Y49WcpQ6AiCWDbRRyb2+mwTmELWT9vAZaQHJz+GvHdSuE7YcW6NtAFQhhJ6
-         a9J/WxPCvaq5xdYP/tR41gkwBeuQG3094sB1Y7XNoowsc1MyVDL522zRDSqKlGW6ZliQ
-         6I2LihQZqse+aeg6pBafGeuSMzZ1sR14KBwSmofQhZsA3SkOWRAyIWr+F8t2j1h24NCN
-         nHdZTWC++aNC4jLakYTA0eg9CvyyMwjhXYpGOzTi2U0w21ZT3t7dGFbgqJ2bxAHMxLn+
-         tsfQ==
+        bh=9i0czvnCbrr82cykf6dihzBvh6g0ZOFLOrC4gDa3Sqw=;
+        b=a5x8xkryatVH4b9WpHXhpgx6QXXQxR0/ElC3dsjuZudn/JR4s1ALM0r4TWi/OO60jP
+         2z5O0g0gTX/DAHNowWZt4oOa34OLq0MKWQ0r4yeRjm/zSdaTR5rc0TN4UCjjBZXOyOT6
+         85ii31AMOc08ScxikLZLx/WYtTdkeJ5R9eGuf17HGOGUdLeXMxHA/lhAi65Ivbh9gQM/
+         8ldvtuze8j8Th79VjR/sdwjYRWi/cuX91iZAcrFhc0GcKOrMMVaErAXMwT6vXuXNMsh0
+         9xf7+Zg/8gEw5Anmb+oKoD437heKJWTdM3bimmtEEY//ShJWtlYTVPkdzjqg9l5Hb4gv
+         giXA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797795181; x=1798399981;
+        d=1e100.net; s=20260707; t=1797795169; x=1798399969;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=NbZgBJWFYf45TME0CQKcE72MAn1kAXoSi1TPh1ZjRhg=;
-        b=g1HeoiQ3B1ZJB4wHRzgRM74SIGEvciEJJlnoWcqbPbpAZkNurLN/CyoNBeaycUFgc2
-         +3mbKmnro30dEj5cVo1BrBWgOuMLTBZKZGQwsBQTlJqHjjXQ8qy/2aNR5nwfWuU90bVo
-         USn/Zm3Qla3Qif/v6TcpBSds4k8LuFqJ2fCvTzsTb9J9xnRK6tLZjMLzbyy8gvZ3XN6Q
-         AE46pvL+JNAoBTuwjF5Vhv0MGyefqbKs9WeoakCJDYC6+kGOWA5WYBclFpH3B7qBiijK
-         6F5lQBdDf/R7jpRpJ9jGa0Njp0sSPlI4hLzu0HDNidReDgnqU9+m0Bka79LXb2CagsOO
-         sw6w==
-X-Gm-Message-State: AB4q+uE2fYUd57IC7tXKQ/cj5wykeKCStTaaCXaSQcypM4w4v71mPAwU
-	7OB7cdU87haoSJ3VPJ+8ucPmdEjzzMKusu0gxqP223G4GbeR4ZUIvddX0CPxtWgR
-X-Gm-Gg: AZFdTZf2ADTjJZ2PvhfW3C76UHOht6yU3cbdLUh+mjK+b9sgU2uOEYgZ3aHxeGuslbl
-	JlIj2w2dy9CKr18+dDPZU8iOW64sTDpnjME9T/3Qzg/AWnDUuyt4pup8y2jDpG2DsZkawSTh5Q3
-	Q/Q8cqVAfnrxhXK4Avz167u73F8MMCzc4I/4hG5UR4lBx5i+TMh12DiRrXKNX2XioWrIbxfvH+b
-	JLnon1WpOOCJsttAuUadbKsyKSu5eggjeVup7SpEOUOEMDehBtjlnbgq2OMnRsEBE5uCz5U5YMI
-	GMoelmfsdh6coORrgFdz1PtKuChbhJlksntwGqlr8turzXMvrypN8Q6Qc3mXO83TzaHoQfMQKMK
-	Gh2yGphXatWIxW2uOGUQHkEQwAEtmZibwMWO1ZEp8dfB9E0z7Tt9jJGh8QrYoNgC90S+qrI/l9K
-	rqvH1uZHQuXTrrNl4ML/jI2DunEViZ7mcpJgh50uXO8ZXepD1+yZVSr56aACpjS/3vFkrN4w30S
-	PdInx/oJDs3D74qmVuhJ5+Yz0SLwTn89abnsN8fUvZiNmEstY+qDXyZhjrk6okiD38mnL4dk7JO
-	pMwIFKPzRGfKrWrJGw76lW29y3j5SFdnzoucuRmJdhYnSfbIK6RKgY98IdnT3rSUK1LxeFjMl0N
-	1eccsM4Q76oad
-X-Received: by 2002:a05:6000:26c7:b0:4ef:920c:a6e3 with SMTP id ffacd0b85a97d-4ef920ca786mr5015212f8f.10.1797795180618;
-        Sun, 20 Dec 2026 11:33:00 -0800 (PST)
+        bh=9i0czvnCbrr82cykf6dihzBvh6g0ZOFLOrC4gDa3Sqw=;
+        b=e11jo2uLk/dTvCGgy1VJ1aF3CzKMhO4XOCOARfgHc4fwplOP27RMljnTxsBZvd1BI+
+         sRZXDaOK4TSr/XAL5bOc/i6YHImSSGLydjhYlCXB+NeULJCxFwKZ84kIDw24rHyMMj5z
+         EKmS0Rzumcog9l6Stabd/ZXGLUcSKnpl1X/6iu2b0vbFKKdQ59TWRE//TOCqRdbtZW4n
+         XF2YVzwo59jTBhDa1FML/Emgbs7Jqv8pWAxxW3IdPfzhVIX8uS/6+w5ww9/zN1UiBiqY
+         MVq7gEcOd+h1vN6ioRgkU2I6okj5AHoZ3zI9jLex2R/EzvwcA/aX3zk/ldxJ09SVr/M1
+         NCTQ==
+X-Gm-Message-State: AB4q+uFl4un8Pbg3VAcTwwIQRGDMNFD6DLTEPUglpsN6th3PwpKtr1zV
+	sRfuySbgi+C4kI4uu7cTHtYGlfveMfAYv3KcXemV9HBnZDzaO4G1asf8tatmClWs
+X-Gm-Gg: AZFdTZcT52ht2Skv6ahKwaFaxewMv4NAvnwFd5gLMWEQbXo5pa8L3QqT3w5epz+P7hJ
+	iDbwfH5738l9B9Sod2aK8/AdodwPqr8l+8Mbs8IYFtT7Yqo9XXDrWFhLzhM78N/3P80OChihaC5
+	E4ty4J/i6NbP0GDGBzrn9h4tIaW1W2sU2wNSTI4SKJUCeEUuZMw37Lm4Qf0wHMOhyto43jnskLx
+	evHhX7OGEQvHTDhGM0wz7qfTiY7yy6uOwwfzYAVEsCpAfkaDUXwPeV4qOuwDa10fHdNf5sjAUAU
+	QlTt8JPp/242wG2atx5O64HyUAjUl2RyWxjsCsR1J07sJ1OSj/7SCKZvfHpJATY/1aTAvBUontE
+	ixaMANKnfYEzJ80spf2jEmnycv4nG8zQ6tKj+IOWT09Ehc6aEMLTjJd8mRYpA08v+UFmte7h1Js
+	QtD9QVBmg87tHcxCXAG8MwawYCpHPtx+m4Km8Xv92AbV78SPTm70fHkXauNQbKoHtyL4B7OcoOW
+	MHL5BMjXibu8YVIQCRPUfq4QNwa+Njm4eIqunBigRev1qr7a0ZiJx77CMDpFyEjx14sQSe1MfOR
+	AIagjpNRQhDjRh8whJg1karJDb+FhcrbRB3O3CRxSs83GB4VvKjbgGEGqIWOI2ikvBNSpLi2tfT
+	es3+XtZMJKdfk
+X-Received: by 2002:a05:6000:2008:b0:4ec:278:9e1f with SMTP id ffacd0b85a97d-4eef68d11f2mr8891624f8f.12.1797795169219;
+        Sun, 20 Dec 2026 11:32:49 -0800 (PST)
 Received: from gentoo ([185.119.3.4])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee1419f78sm12319372f8f.31.2026.12.20.11.32.58
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee1419f78sm12319372f8f.31.2026.12.20.11.32.47
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 11:32:59 -0800 (PST)
+        Sun, 20 Dec 2026 11:32:48 -0800 (PST)
 From: Alexander Shiyan <eagle.alexander923@gmail.com>
 To: barebox@lists.infradead.org
 Cc: Alexander Shiyan <eagle.alexander923@gmail.com>
-Subject: [PATCH 07/12] RISC-V: fix misplaced noinline and two spacing issues
-Date: Sun, 20 Dec 2026 22:32:37 +0300
-Message-ID: <20261220193242.4121126-8-eagle.alexander923@gmail.com>
+Subject: [PATCH 01/12] RISC-V: select ARCH_RV64I for SOC_SIFIVE
+Date: Sun, 20 Dec 2026 22:32:31 +0300
+Message-ID: <20261220193242.4121126-2-eagle.alexander923@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261220193242.4121126-1-eagle.alexander923@gmail.com>
 References: <20261220193242.4121126-1-eagle.alexander923@gmail.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261220_113302_379428_1F76F376 
-X-CRM114-Status: GOOD (  11.40  )
+X-CRM114-CacheID: sfid-20261220_113251_243557_77F31A31 
+X-CRM114-Status: UNSURE (   7.99  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -1.9 (-)
 X-Spam-Report: Spam detection software, running on the system "bombadil.infradead.org",
  has NOT identified this incoming email as spam.  The original
@@ -126,10 +127,10 @@ X-Spam-Report: Spam detection software, running on the system "bombadil.infradea
  similar future email.  If you have any questions, see
  the administrator of that system for details.
  
- Content preview:  Three small style defects are left in the RISC-V boot and
-   cpu code: - board-dt-2nd.c: "inline keyword should sit between storage class
-    and type". Put noinline after the storage class, as done elsewhere, e.g.
-   arch/arm/cpu/board-dt-2nd.c. - uncompress.c: "(void*)barebo [...] 
+ Content preview:  SOC_SIFIVE is the only selector of CPU_SIFIVE and its sole
+    board, BOARD_HIFIVE, already depends on ARCH_RV64I. Nothing else provides
+    a device tree or an image for this SoC on RV32, so enabling SOC_SIF [...]
+    
  
  Content analysis details:   (-1.9 points, 5.0 required)
  
@@ -137,7 +138,7 @@ X-Spam-Report: Spam detection software, running on the system "bombadil.infradea
  ---- ---------------------- --------------------------------------------------
  -0.0 RCVD_IN_DNSWL_NONE     RBL: Sender listed at https://www.dnswl.org/, no
                              trust
-                             [2a00:1450:4864:20:0:0:0:433 listed in]
+                             [2a00:1450:4864:20:0:0:0:42f listed in]
                              [list.dnswl.org]
  -0.0 SPF_PASS               SPF: sender matches SPF record
   0.0 SPF_HELO_NONE          SPF: HELO does not publish an SPF Record
@@ -168,105 +169,74 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/barebox>,
  <mailto:barebox-request@lists.infradead.org?subject=subscribe>
 Sender: "barebox" <barebox-bounces@lists.infradead.org>
 X-Rspamd-Server: mx1
-X-Rspamd-Queue-Id: 7518E205BC5
+X-Rspamd-Queue-Id: 6BFC6201E7D
 X-Spamd-Result: default: False [-11.41 / 15.00];
 	KNOWN_LIST_ID(-5.00)[barebox.lists.infradead.org];
-	BAYES_HAM(-3.00)[100.00%];
+	BAYES_HAM(-3.00)[99.99%];
 	DWL_DNSWL_MED(-2.00)[infradead.org:dkim];
 	DMARC_POLICY_ALLOW(-0.50)[gmail.com,none];
 	RCVD_DKIM_ARC_DNSWL_MED(-0.50)[];
 	R_MISSING_CHARSET(0.50)[];
-	R_SPF_ALLOW(-0.20)[+mx:c];
 	RCVD_IN_DNSWL_MED(-0.20)[2607:7c80:54:3::133:from];
+	R_SPF_ALLOW(-0.20)[+mx:c];
 	MAILLIST(-0.20)[mailman];
 	R_DKIM_ALLOW(-0.20)[lists.infradead.org:s=bombadil.20210309,gmail.com:s=20260707];
 	MIME_GOOD(-0.10)[text/plain];
 	HAS_LIST_UNSUB(-0.01)[];
-	RCVD_COUNT_THREE(0.00)[4];
-	ARC_SIGNED(0.00)[pengutronix.de:s=20260414:i=1];
-	RCVD_TLS_LAST(0.00)[];
-	RCPT_COUNT_TWO(0.00)[2];
-	TO_DN_SOME(0.00)[];
-	RECEIVED_HELO_LOCALHOST(0.00)[];
-	FREEMAIL_FROM(0.00)[gmail.com];
-	TAGGED_FROM(0.00)[lore=pengutronix.de];
-	ARC_NA(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	DKIM_TRACE(0.00)[lists.infradead.org:+,gmail.com:+];
-	RCVD_IN_DNSWL_NONE(0.00)[2a00:1450:4864:20::433:received];
-	RECEIVED_SPAMHAUS_PBL(0.00)[185.119.3.4:received];
-	MID_RHS_MATCH_FROM(0.00)[];
 	PREVIOUSLY_DELIVERED(0.00)[barebox@lists.infradead.org];
-	FROM_HAS_DN(0.00)[];
-	FROM_NEQ_ENVFROM(0.00)[eaglealexander923@gmail.com,barebox-bounces@lists.infradead.org];
-	FREEMAIL_CC(0.00)[gmail.com];
-	NEURAL_HAM(-0.00)[-1.000];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	FORGED_RECIPIENTS_MAILLIST(0.00)[];
-	TAGGED_RCPT(0.00)[];
+	RCVD_COUNT_THREE(0.00)[4];
+	RCPT_COUNT_TWO(0.00)[2];
+	RECEIVED_HELO_LOCALHOST(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	TO_DN_SOME(0.00)[];
+	RCVD_IN_DNSWL_NONE(0.00)[2a00:1450:4864:20::42f:received];
+	ARC_NA(0.00)[];
 	DWL_DNSWL_NONE(0.00)[gmail.com:dkim];
+	FREEMAIL_FROM(0.00)[gmail.com];
+	RCVD_TLS_LAST(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	FREEMAIL_CC(0.00)[gmail.com];
+	MID_RHS_MATCH_FROM(0.00)[];
+	TAGGED_RCPT(0.00)[];
+	NEURAL_HAM(-0.00)[-1.000];
+	RECEIVED_SPAMHAUS_PBL(0.00)[185.119.3.4:received];
+	TAGGED_FROM(0.00)[lore=pengutronix.de];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	ARC_SIGNED(0.00)[pengutronix.de:s=20260414:i=1];
+	FROM_NEQ_ENVFROM(0.00)[eaglealexander923@gmail.com,barebox-bounces@lists.infradead.org];
 	ASN(0.00)[asn:7247, ipnet:2607:7c80:54::/48, country:US];
-	FORGED_SENDER_MAILLIST(0.00)[]
+	FORGED_SENDER_MAILLIST(0.00)[];
+	FORGED_RECIPIENTS_MAILLIST(0.00)[];
+	DKIM_TRACE(0.00)[lists.infradead.org:+,gmail.com:+]
 X-Rspamd-Action: no action
-X-Stat-Signature: 9b5azbbdxgcxcmiejqd6hmupmnwoi83k
+X-Stat-Signature: y5jjtdhbpu6b1p9deybp9psj7376sdb1
 
-Three small style defects are left in the RISC-V boot and cpu code:
+SOC_SIFIVE is the only selector of CPU_SIFIVE and its sole board,
+BOARD_HIFIVE, already depends on ARCH_RV64I. Nothing else provides a
+device tree or an image for this SoC on RV32, so enabling SOC_SIFIVE in
+a 32-bit build yields a SoC without any board and an empty images/
+directory.
 
-  - board-dt-2nd.c: "inline keyword should sit between storage class and
-    type". Put noinline after the storage class, as done elsewhere, e.g.
-    arch/arm/cpu/board-dt-2nd.c.
-  - uncompress.c: "(void*)barebox_base" is missing the space before the
-    asterisk.
-  - interrupts.c: "switch(" is missing the space before the parenthesis.
-
-No functional change.
+Make the dependency explicit, matching SOC_STARFIVE and
+SOC_ALLWINNER_SUN20I which are also RV64 only.
 
 Signed-off-by: Alexander Shiyan <eagle.alexander923@gmail.com>
 ---
- arch/riscv/boot/board-dt-2nd.c | 2 +-
- arch/riscv/boot/uncompress.c   | 2 +-
- arch/riscv/cpu/interrupts.c    | 2 +-
- 3 files changed, 3 insertions(+), 3 deletions(-)
+ arch/riscv/Kconfig.socs | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/arch/riscv/boot/board-dt-2nd.c b/arch/riscv/boot/board-dt-2nd.c
-index a5e82257e2..93f92533fd 100644
---- a/arch/riscv/boot/board-dt-2nd.c
-+++ b/arch/riscv/boot/board-dt-2nd.c
-@@ -40,7 +40,7 @@ static const struct fdt_device_id console_ids[] = {
- 	{ /* sentinel */ }
- };
+diff --git a/arch/riscv/Kconfig.socs b/arch/riscv/Kconfig.socs
+index 0d9984dd28..0f9cc44392 100644
+--- a/arch/riscv/Kconfig.socs
++++ b/arch/riscv/Kconfig.socs
+@@ -50,6 +50,7 @@ config CPU_SIFIVE
  
--static void noinline __noreturn start_dt_2nd_nonnaked(unsigned long hartid,
-+static noinline void __noreturn start_dt_2nd_nonnaked(unsigned long hartid,
- 						      unsigned long _fdt)
- {
- 	unsigned long membase, memsize, endmem, endfdt, barebox_size;
-diff --git a/arch/riscv/boot/uncompress.c b/arch/riscv/boot/uncompress.c
-index addef4c201..2d9d7ea101 100644
---- a/arch/riscv/boot/uncompress.c
-+++ b/arch/riscv/boot/uncompress.c
-@@ -94,7 +94,7 @@ void __noreturn barebox_pbl_start(unsigned long membase, unsigned long memsize,
- 	pr_debug("uncompressing barebox binary at 0x%p (size 0x%08x) to 0x%08lx (uncompressed size: 0x%08x, in memory: 0x%08x)\n",
- 			pg_start, pg_len, barebox_base, uncompressed_len, barebox_size);
- 
--	pbl_barebox_uncompress((void*)barebox_base, pg_start, pg_len);
-+	pbl_barebox_uncompress((void *)barebox_base, pg_start, pg_len);
- 
- 	sync_caches_for_execution();
- 
-diff --git a/arch/riscv/cpu/interrupts.c b/arch/riscv/cpu/interrupts.c
-index 0bb56d441d..9bb88a572d 100644
---- a/arch/riscv/cpu/interrupts.c
-+++ b/arch/riscv/cpu/interrupts.c
-@@ -125,7 +125,7 @@ unsigned long handle_trap(struct pt_regs *regs)
- 		goto skip;
- 
- 	if (regs->cause == 2) { /* illegal instruction */
--		switch(*(u32 *)regs->epc) {
-+		switch (*(u32 *)regs->epc) {
- 		case 0x0000100f: /* fence.i */
- 			goto skip;
- 		default:
+ config SOC_SIFIVE
+ 	bool "SiFive SoCs"
++	depends on ARCH_RV64I
+ 	select CPU_SIFIVE
+ 	select RISCV_S_MODE
+ 	select CLK_SIFIVE
 -- 
 2.56.1
 
