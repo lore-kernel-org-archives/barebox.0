@@ -1,238 +1,201 @@
-Delivery-date: Mon, 21 Dec 2026 13:40:52 +0100
-Received: from mx1.white.stw.pengutronix.de ([185.203.200.13])
+Delivery-date: Mon, 21 Dec 2026 13:51:29 +0100
+Received: from mx1.white.stw.pengutronix.de ([2a0a:edc0:0:b01:1d::107])
 	by lore.white.stw.pengutronix.de with esmtps  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.96)
 	(envelope-from <barebox-bounces+lore=pengutronix.de@lists.infradead.org>)
-	id 1xfchA-004EWM-0y
+	id 1xfcrQ-004EhY-34
 	for lore@lore.pengutronix.de;
-	Mon, 21 Dec 2026 13:40:52 +0100
+	Mon, 21 Dec 2026 13:51:29 +0100
 Received: from bombadil.infradead.org (bombadil.infradead.org [IPv6:2607:7c80:54:3::133])
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPS id B953C2021DB
-	for <lore@pengutronix.de>; Mon, 21 Dec 2026 13:40:51 +0100 (CET)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPS id 29C1D205A65
+	for <lore@pengutronix.de>; Mon, 21 Dec 2026 13:51:28 +0100 (CET)
 Authentication-Results: mx1.white.stw.pengutronix.de;
-	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=rOrFz65C;
-	dkim=pass header.d=ametek.com header.s=pphost header.b=MKgfgy8y;
-	dkim=pass header.d=ametek.com header.s=selector1 header.b="livl4uj/";
+	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b="eamx/iSz";
+	dkim=pass header.d=t2datacom.onmicrosoft.com header.s=selector1-t2datacom-onmicrosoft-com header.b=MSBQYkyd;
 	arc=pass ("microsoft.com:s=arcselector10001:i=1");
 	spf=pass (mx1.white.stw.pengutronix.de: domain of "barebox-bounces+lore=pengutronix.de@lists.infradead.org" designates 2607:7c80:54:3::133 as permitted sender) smtp.mailfrom="barebox-bounces+lore=pengutronix.de@lists.infradead.org";
-	dmarc=pass (policy=reject) header.from=ametek.com
-ARC-Seal: i=2; s=20260414; d=pengutronix.de; t=1797856852; a=rsa-sha256;
+	dmarc=fail reason="SPF not aligned (relaxed), DKIM not aligned (relaxed)" header.from=t2data.com (policy=none)
+ARC-Seal: i=2; s=20260414; d=pengutronix.de; t=1797857488; a=rsa-sha256;
 	cv=pass;
-	b=S57DKZVkeuhJkGDskVV7BJlyv3b2FNGGlHMvBX5UY5fgLyjILOtr3d/TFx0iSBTqao9y32
-	KqTQ/544MzPgfcc04qC4iX0bknVnNV03HMLLQL4JqhliFYSqRpzvmISDK/s/0EmI32Pep2
-	R4/kH0dNS/LKfHeRN8/l6KVrmhmR+yx/H1qCp48R/BBRZG9mQDVEm3TZD48NS/J6ayFDhI
-	S5Did4GuKZwKZPQark1kXMWC+jHPwYmGAordHYJpy8hwJh/86PAj/CiRKmhuLAhQLoQbe0
-	bA7Zb7iL/IbITGgSCs2NrREf5hF4SIJTb/a/K5Ljawd7BzCyFXROfDs1Vbqp6g==
+	b=NTJonQSAVur8ZcSsxeQzZQQ1/F53c1vtyJVke++eHcdlkN3rnn/ij8q8R2hBfk8/t1K1eI
+	96jfwIc8vwlHzLJpwtI8QzNcRk6usskWGM1TCZjapKhhOKluBKhJ1KopLCAgqBoc6si1xq
+	9byNKzLsPK3jD4WcHteiyR6FSWWHE2t0N9ttutiEacA4fjAgvTrCQrHtAdzNfCIXoU5euT
+	qtSR5sSouuw3tZKcslZ/2H9v3ZRDbg9aYySB+zd61runLaSgRzJ6e9KGfiD5Svoda4RITR
+	nhKiDpiKuZG/iHtooMgX3xs8VZDnzaYua+DQUvweTJ44dU1bQ40WTXn03oiO6w==
 ARC-Authentication-Results: i=2;
 	mx1.white.stw.pengutronix.de;
-	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b=rOrFz65C;
-	dkim=pass header.d=ametek.com header.s=pphost header.b=MKgfgy8y;
-	dkim=pass header.d=ametek.com header.s=selector1 header.b="livl4uj/";
+	dkim=pass header.d=lists.infradead.org header.s=bombadil.20210309 header.b="eamx/iSz";
+	dkim=pass header.d=t2datacom.onmicrosoft.com header.s=selector1-t2datacom-onmicrosoft-com header.b=MSBQYkyd;
 	arc=pass ("microsoft.com:s=arcselector10001:i=1");
 	spf=pass (mx1.white.stw.pengutronix.de: domain of "barebox-bounces+lore=pengutronix.de@lists.infradead.org" designates 2607:7c80:54:3::133 as permitted sender) smtp.mailfrom="barebox-bounces+lore=pengutronix.de@lists.infradead.org";
-	dmarc=pass (policy=reject) header.from=ametek.com
+	dmarc=fail reason="SPF not aligned (relaxed), DKIM not aligned (relaxed)" header.from=t2data.com (policy=none)
 ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797856852;
+	s=20260414; t=1797857488;
 	h=from:from:sender:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:mime-version:mime-version:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:list-id:list-help:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:list-id:list-help:
 	 list-unsubscribe:list-subscribe:list-post:dkim-signature;
-	bh=xx/UsMgifPBznYb9OBLUbkV+nbtYNhMhDlxdJB+xNiw=;
-	b=L0RvGhmU5jhhtL0MQdfT9TEW7XOdguOoqcEQV1CLHuyUqHfkZsTQahL+dItgzK5XcdNXj1
-	k3TSwZIb8xSWS9UadA81h6c94J34K666x2oIP4tjL02hcgUb0ABpONxerlcCuwxk0/F1my
-	CSU5o9/DJ+UzgemREiuTDe4nhWxRgQS3pPEtPF1V0OBtWWVAFZ+zYrb8202YBvm1jdgxD6
-	ybPCb530EJcjlKpXEGMyObSLOKkGIqCBhA3jR1U4Uxfxi8R7SutyYqinHn/sqSPHsOD5cW
-	NcdI+2UNuVEmhx1M1zWBQVPuAzFzEzvytoYLvxCYFcDPxUUQttc9S8TqcDbSdw==
+	bh=pXah5lQ++Tj4XpoFOrg3JGQ9kd3w+0x4ixoQ+vIm0uk=;
+	b=XeAqEwt7uWV2AG0/sqlg0kOFhMgIqzlwYI7q7Bzdr24wGOZgM7CjTa6g/EFwTIDAUbVRCn
+	2Kdn61NtkL0Mbv1FddgivLy8E0h7Q+bAs3KZR8mt+FgGGbhvHsjBteJtx4sAI3GH6YGILJ
+	k6fiu8RBQ/xbeLiXSzJ6Nw79omHUmNBIeFZ/L5+f+GGpv4aW2XN9OAT2QFavETAInN7Ymj
+	ABw4QQmnnZrJdvY4iM8xtlaPOjYaClhGQ87JFS3t1R0RiYO128pplxyP3CagWX85Gmj1Rl
+	ITwKvfl5stmEBZbTPjcPlqzpJS2MfO60ILe2qgpwtgzHidxYge4WL/HChAvmoQ==
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:Message-ID:Date:Subject:To:From:
-	Reply-To:Cc:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	Content-Transfer-Encoding:Content-Type:In-Reply-To:From:Cc:References:To:
+	Subject:Date:Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=xx/UsMgifPBznYb9OBLUbkV+nbtYNhMhDlxdJB+xNiw=; b=rOrFz65CQR0jjpq9RzShFnDCMY
-	jZ78wzwVwJ2cComsSmqO0F57H/jXAsDo+z0bjkHzCaFJjQypmDYQYjxtdphik09ry4xl1F+2s6L1m
-	BRzLqIsCcoCNW9E/NYTe0j7mQhDv28GlmfZwr5esrhuiEm0wMsLpsHAVfJ4htFaeRJzek62OziGLv
-	PECU7+wd/DucBbpk5n0P2VXoxPjoDahmJVSNMSbZd1MGL0PN6JEiyQO1pAe3N7tq/cSuFE06M1Ozt
-	/W2MdH5f6cvoWSgntT0ACl3nK8ZANjnIm4Eod0Qurz5MIity0VN0N4cIqBnRDtORWxy4VEg125ItU
-	KQBCSVUQ==;
+	bh=pXah5lQ++Tj4XpoFOrg3JGQ9kd3w+0x4ixoQ+vIm0uk=; b=eamx/iSziOGDKMj9rjHF21j2+t
+	PR85MLqJ0zM0x8NUD09E5O3AR/wvFD6ZptRMcvkwAb9Jmn8uW3IILmFrG8BMZrgMkEttqQz3jue99
+	f4L7lE9K01U5Qww+lKjUbmWU+0HYR+L6v6GxRxRQ4momnO1YQv/zR9pZDVlFw6dbPe28Ue19Bnosw
+	uQePn2N3+QV6m1DYVxrDhjyX/spA6YXrocJTfjl97AzSxL3Iw6vfpk+3opS2pFFavqnDAiVsHAIa9
+	7wPoibthNdE8KtMCPJG54YFvuiFX+LtXVHcdfzUb1+LSHsmRP1Z4eHH5wp8SX7I7lDxXZRsJFHBx1
+	/wn/SYgw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfcfw-000000080U2-0Jb0;
-	Mon, 21 Dec 2026 12:39:36 +0000
-Received: from mx0a-001ec801.pphosted.com ([148.163.144.146])
+	id 1xfcqI-000000081NR-1Riw;
+	Mon, 21 Dec 2026 12:50:18 +0000
+Received: from mail-westeuropeazlp170100001.outbound.protection.outlook.com ([2a01:111:f403:c201::1] helo=AM0PR83CU005.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfcft-000000080SU-1uwO
+	id 1xfcqE-000000081MP-2pIo
 	for barebox@lists.infradead.org;
-	Mon, 21 Dec 2026 12:39:34 +0000
-Received: from pps.filterd (m0163884.ppops.net [127.0.0.1])
-	by mx0a-001ec801.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BLBSw6t2558387
-	for <barebox@lists.infradead.org>; Mon, 21 Dec 2026 07:39:32 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ametek.com; h=
-	content-transfer-encoding:content-type:date:from:message-id
-	:mime-version:subject:to; s=pphost; bh=xx/UsMgifPBznYb9OBLUbkV+n
-	btYNhMhDlxdJB+xNiw=; b=MKgfgy8y0bk/vGeV0dCkZFfmdnacPpFL5GmexwyGc
-	Pa5UJ6ToGoSvwaQ6mBBPhmLmQ7h5zLW7OIR5w5NEHNSoYtd0l812d80SyLsrQ/AZ
-	Su79O0eDCDZz3Ycs/GWylM24NEfi5tu/HzSXryhozKn2VUXG9qy1yHc87SOhh/Eg
-	mOjG7KQmoaOoMI7AL96L/Di6eh8iJBiUaQK6kFRK0Qi1EpHfzfyO/Zd5vcMYdGFI
-	i4zoguoiNijT8Db9kf9lUGrjGMS8KtuhVgCqJpbkVNnjMmx6bp7Q6FMTkPEpkDmk
-	dkZfWvzmxFUqiaQOz4UCjjLqkyHLIQEZ+vZ82Cp+9YvMQ==
-Received: from sn4pr0501cu005.outbound.protection.outlook.com (mail-southcentralusazon11011060.outbound.protection.outlook.com [40.93.194.60])
-	by mx0a-001ec801.pphosted.com (PPS) with ESMTPS id 4jnmpm5gr9-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT)
-	for <barebox@lists.infradead.org>; Mon, 21 Dec 2026 07:39:31 -0500 (EST)
+	Mon, 21 Dec 2026 12:50:16 +0000
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=PPyt3OR9+BX6fA+4CFWZkq7FoSRc/I8YdKczi5wWuaBfkr09JEECQw6iMO87ZBMgtzA2i5Ntqk1E6RmeK01um8UjKihgMjK248/FHooyPf/Cxg5whmKQ0Ou+2u1or6wiX2ARrf4oJr48vRMq4gwKUMbYYkMVmzuGf0RjvabEq01utUUUN3nSHbGOPWwFPogvgROZOIDhrEETkwtGfZxEyNr4nORevqb1eqXv7RKri7XCFsG9wf3Ppstay3VFX3pAhRyfvZj6ll4JguNiL7WoYXignAyCLRpCoajg+oYKAqCnA1VBPQauPzCK8ykEsJC8hBkihldLx+EasigI5hi/+w==
+ b=sAWBczSNmjjE3xuXDulQsFQylNyBiSdboDno50fWvTXQO951p1F4lbxFhmMRxzKCWyf3L5BIJkJlXGSjFDhCN8lP9kn6fhLBFt/bXhsMCE/y13RYvN8jZNpxXO+rflgUg5uuioZHXTeW8gFcQJOAQB4FBpbiR+yMNxK4tlpozHltpo6zXURuO8cGgxwGjY+XRUjkayVAIdGH/SLuju6i7qMzhyemTZrKJJELPHz0pqDBXrbD6OpAXhUTZJFni2tO/GU89ttiNskwJTIIBk96LZTPugeHH2eo9UomuBqEutZiQ4aU0lYvQsm625UJ5Kfh37uMkkEv0infoDcP6PANwA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=xx/UsMgifPBznYb9OBLUbkV+nbtYNhMhDlxdJB+xNiw=;
- b=fWm0ITL6mn3Su/gdUw65us6X3dWrtof2+3u4k1nv5dqYQX9PG0+N7AQxp5vQScKuYq0q/vXdVHFuTMhIZXXnVzvwHsGxEstBwwaTkxfeBv5RZ4cUnlFBiM8PZLOjmb0luKzJ3wgTqyXqOeIjOLzrOxCMMjtcQSlnuJ6BdLpaASkoQnpu4CN7g4UFotmiaF7Hb65eyBWMwF41+FkVOIiA7TQoKzvJmKtNbsVgXt1CDwoo3mBR+oX1UYgSk/+h8D4RhwxvNiA0ezUTEkjdtmzcp6iG3L/dnyNW5fYN0o9KmHKhg8ZetJpk87HUHUlLzmOQHQu5+qVfDm4MzZwIlgG1QQ==
+ bh=pXah5lQ++Tj4XpoFOrg3JGQ9kd3w+0x4ixoQ+vIm0uk=;
+ b=meLcHzincxa4vTitFCxkO13kd8+PNJanrrFjMYqUiw8jnP5hJszvC32DGBAX3WnnT7qUHBAQK1y2oZi8ZkUDVgnwn/FWH+s0Vc/n2nXCswnHwhI9Rm/TgIq5jEJgfFpR1F334HJNUfpUctQKn9+hqgDwIkWo5bfyaBMo9/cMwNz9lobGEysk02Rmc44zO5kTUD9feDUD+ff+3Rv1BdcAuSLIPB5OziVAaRPdrbP2plHKyJzKahIBcikbs3+EYT4bs+IfrEA9jqsCE/Ca7IrcVfOGVJ3tLHPD4ieGiORHzj+mvk8X71Zb3nX+Tqf9GXl3wyEaKJpbLjGBIWHOrxQ1jA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=ametek.com; dmarc=pass action=none header.from=ametek.com;
- dkim=pass header.d=ametek.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ametek.com;
- s=selector1;
+ smtp.mailfrom=t2data.com; dmarc=pass action=none header.from=t2data.com;
+ dkim=pass header.d=t2data.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=t2datacom.onmicrosoft.com; s=selector1-t2datacom-onmicrosoft-com;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=xx/UsMgifPBznYb9OBLUbkV+nbtYNhMhDlxdJB+xNiw=;
- b=livl4uj/kn5pn+P9gJJ6hqeMy7JdrTPOGYribfpYqlkIDx3ZJuleFEvLSNCtGUY7IOciUy3OjAIIJKkAuVCA0L9N01tyvo37p5ElybJNV0JIXgqrlraLdw5RANcEzbHJ9SdtcrSlOi/rI4pTzYV8JpYjbChAPG1Q4QXD/iwAgCE=
-Received: from MN2PR07MB6416.namprd07.prod.outlook.com (2603:10b6:208:118::26)
- by DS0PR07MB11021.namprd07.prod.outlook.com (2603:10b6:8:1fd::22) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Mon, 21 Dec
- 2026 12:39:28 +0000
-Received: from MN2PR07MB6416.namprd07.prod.outlook.com
- ([fe80::3a4a:671f:5b70:3986]) by MN2PR07MB6416.namprd07.prod.outlook.com
- ([fe80::3a4a:671f:5b70:3986%5]) with mapi id 15.21.0731.011; Mon, 21 Dec 2026
- 12:39:28 +0000
-From: Renaud Barbier <Renaud.Barbier@ametek.com>
-To: Barebox List <barebox@lists.infradead.org>
-Subject: LS1021A secure boot
-Thread-Topic: LS1021A secure boot
-Thread-Index: Ad2RSAW6qSF4FabpRmaOFmvtAg3NBw==
-Date: Mon, 21 Dec 2026 12:39:27 +0000
-Message-ID: <MN2PR07MB6416BA8C79BE2960A2C755A3EC592@MN2PR07MB6416.namprd07.prod.outlook.com>
-Accept-Language: en-GB, en-US
-Content-Language: en-GB
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: MN2PR07MB6416:EE_|DS0PR07MB11021:EE_
-x-ms-office365-filtering-correlation-id: 567d3949-26a9-440b-697b-08df5f5f73d5
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;ARA:13230040|1800799024|376014|23010399003|366016|38070700021|11063799006|56012099006|18002099003|10067099003;
-x-microsoft-antispam-message-info: VRK2sjNhFNBYfA4vdQMNwoaEk0YEp597QScaKvYrscl9+jzGpBKzi9FMhbdctfpx51VKWhMOZH4H+VhQPAO2JgOXcoP0fDOytHeoTZ8Or755lDMmVzu4qreZxoNNqzC275QqTNudbrB7EqxB2xwSbicRWhLEYHej+e/xXULrsKxGkPLmv20iIEOSLdNGs+eDyOyJz7xm8v/cu+N3yC9XhZ0SNWpdyzPJZXTwWR7hVYXM3rJnXZfHx2/ID8G+wKjRy8TjnTHY4Hi7uWauwlMf2gGC4szlxWhekHW6q3X0oZsHee8j+zstojuEIby/+RC4z/UEHeAHNiHN8AaQ4akbVye2UWsXtmdbWrfHvuS90PkdQbVtNMyNEGSluZaV2MOPYq0yaQk6R2OVpBiHL7dwFQs6Cvxz61JRPiAluowwV5wEVJ08+Lw6Gk/d17Lr4xBJJNbJWcYfMkwUWP4jsX+Vmrgz8wOjORVcEKVpmJuT0QNeWANdz+YGKnOuvf7ooHOsU8t8SDtQW4eSD9VYlVXcyhwjvCQ8EDhSGVBMQrxUKoS7+gS+fgD+sRWxt21RW9hDtZOf9X7upWNqnaYtDsST/rc29pYIsxWaeScZp02i/5+5bLSY9fp2g25Q7t4IcqhSzv85e2TY1uYFL+DsjTuZ3aFVK/E/JtrSa9oxgYkQJMOOuzCzkaAEGsjRPzT8fY4bxcWCg2GWId83bpMSvpXxw0HWaKSZWPeEZ/n2xbB2LE4=
-x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MN2PR07MB6416.namprd07.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(376014)(23010399003)(366016)(38070700021)(11063799006)(56012099006)(18002099003)(10067099003);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?iso-8859-1?Q?i3gxZjU+j6ECdGFZvmK9A5jJ3bDEps9BZcurRoj94LPYnsg/G5qyhP2+lw?=
- =?iso-8859-1?Q?G2BC9XO3m0YuTUfsuiSESJPu+VAiKEkD0LbAUreyw/8FN2E8DAbRM8erTS?=
- =?iso-8859-1?Q?f3f/+BLIBRVmdooCz6bAOUVnTHdaOX8msIOqSHfug4jgx1gO81in0vzu6o?=
- =?iso-8859-1?Q?SZsVRPuDspSihd8Wxjf4SDjVX1mrV/36NNB6p3a8V9ZOk7eHZ/ivW6zYqG?=
- =?iso-8859-1?Q?RyxJobHY/IO0hsjpcdK4MjAHc2MO9g39exs5QEUcojwCwBf25vaTJG5ROX?=
- =?iso-8859-1?Q?xYzKY0CKXOzZpCmt/VCkodbifGGTzahmaKsLltrB+HrDoE4Txv6Atb10sF?=
- =?iso-8859-1?Q?nePipWWQGNLvLHP5CoJYcZ7242MooLgnf//5w67VpBFEUX/SIshYQjIaxf?=
- =?iso-8859-1?Q?xa4h6KXrprLmcLz2dcfiX/oyJYmHHbuOgK6EqcNGDE7gfxlLrlIZ6gGvUT?=
- =?iso-8859-1?Q?sCus3pSY/+axBRxeyfHWl39J5MP9He4Unu0MhMtcyqHfveCne37UHl+QnU?=
- =?iso-8859-1?Q?dV8CYLyj4/8azAaX9Q75dE8VMYPgFimwsrNAS9BwLRbi3cL0HFVg3DXaon?=
- =?iso-8859-1?Q?Mc9c3MfJ3H3gkhkQmZQKRgxA6nMuGV7PrIi2Tl4twRw/aufAMbvK8veMS+?=
- =?iso-8859-1?Q?uop67wh+6Ggd6fCDVKVW5PkeJEHDub36+5KvZ7hUNyS3pGjMIEbsKkFFI3?=
- =?iso-8859-1?Q?CagkSM5aFqZV0d7ELleIk0nbypbd435hnNIahPcEtoLoE67ZsaQdKUsopB?=
- =?iso-8859-1?Q?+1i+qAchYb5o1sBgbliyLKRudHK3c7dlvFzBlJnIaEd5ddNOkSLKsD9Ga7?=
- =?iso-8859-1?Q?deUXw5D10N8HHLeLwyYBjgSxd/9DldwZaVumsrOYh6YazwbiMxtkUwp3hC?=
- =?iso-8859-1?Q?OcqSqVWHplyWAdMnicYrshkyo4yt61kbBkSmg5OyvHVstMkYRzzmEhnvfX?=
- =?iso-8859-1?Q?nlfnR9FiUol2MVfKogmLr4N7ZE6YYgv6jO3smMeYSybn7+i/KOd7Kkeqyj?=
- =?iso-8859-1?Q?2tw6C1XpOBM09oiYAlgwofkgyVQsgzSyYMY5J1/LKu/KU2aLUjCTtWnvsY?=
- =?iso-8859-1?Q?1eUk4W+hGhtfG7Clx9YEEODuzQH5wmC0VntcWBRKLpp74vHfJFgwY/N1So?=
- =?iso-8859-1?Q?0ccG/DXbtoz9Gr5JhFc5DvWR8bHjULYW6ZLRjVlw/SXkjT6Rammv/iglgb?=
- =?iso-8859-1?Q?Z/h4Q662gpzsuZPTWYKdUtjZJCcVBrg23yYfxIVYfpi0BEgtZLKWrTVYbg?=
- =?iso-8859-1?Q?awUodnobMQgsYeQlPISYucDbi+ITjT2h1J6vzT5sJ9WAFlS+Jv1bbop0sN?=
- =?iso-8859-1?Q?WJsIJe9UR8Y7Lk+Ni61tSCSHXyvZxAbhfHFQ59P4K3yJPJ2EbYJZjISWUF?=
- =?iso-8859-1?Q?G0ojfupzyBL+heJxJrqhl+9FNAxZbfET1Xy5/wpiaJBy4Z4frwyMR4Jwu6?=
- =?iso-8859-1?Q?O5zqn60xEuvgaoy9o29ayDwa9kLX5/e/EiJbSf6U4y/fG2xN7cN55SkgcA?=
- =?iso-8859-1?Q?8CjIKSN582rj1UUjN8BSPqiIoWqETz/6vA3ImMLC4z7pmQemow7xWfTfJQ?=
- =?iso-8859-1?Q?N2LSWq6OFpdWoOOxleQqMH6YCrhKUMUteKufmlu/RLJHeyO/egOIfSkPE1?=
- =?iso-8859-1?Q?PjNuw5eCqTYJbMQxvBUeOSUvo2Ntr1hs/IiB2JirFCQrwGpgYRkpg05Rna?=
- =?iso-8859-1?Q?/SfnBGZIWKDNo77D6U09oaxvKyS3Chq11/LAOHt07assaVhYL/UhB44lfl?=
- =?iso-8859-1?Q?t8Xlq09QWhIoqyy5f2VIpnff1eDL9SOaTyGpOPsvMHewoUywHbxPFWAqBv?=
- =?iso-8859-1?Q?fgLWrSNigQ=3D=3D?=
-Content-Type: text/plain; charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
+ bh=pXah5lQ++Tj4XpoFOrg3JGQ9kd3w+0x4ixoQ+vIm0uk=;
+ b=MSBQYkyd2HmsJnCNNPpmpk3DavI4xf7Pgu58aB7mkAeUHgGwxdKZpE+5WZ8QgejKCCO7FtiiM5T2t+i8GEn6ji2/JtdBjaO75nnwpPKXZ//5KDoklaa8daHgSnLhyDQYXi8TlbgqOk7wCKoqMsOZBfX86I4qpFAXCoAO1Qeqv2A=
+Received: from PAXP251MB0394.EURP251.PROD.OUTLOOK.COM (2603:10a6:102:1dc::12)
+ by VI6PPFA87B724A6.EURP251.PROD.OUTLOOK.COM with HTTP via P2P; Mon, 21 Dec
+ 2026 12:50:06 +0000
+Received: from PAXP251MB0394.EURP251.PROD.OUTLOOK.COM
+ ([fe80::c8e9:257a:7136:fdc2]) by PAXP251MB0394.EURP251.PROD.OUTLOOK.COM
+ ([fe80::c8e9:257a:7136:fdc2%3]) with mapi id 15.21.0731.011; Mon, 21 Dec 2026
+ 12:50:06 +0000
+Message-ID: <857a8eaf-cb0e-43c2-b208-d2132d36a270@t2data.com>
+Date: Mon, 21 Dec 2026 13:49:41 +0100
+User-Agent: Mozilla Thunderbird
+Subject: Re: LS1021A secure boot
+To: Renaud Barbier <Renaud.Barbier@ametek.com>
+References: <MN2PR07MB6416BA8C79BE2960A2C755A3EC592@MN2PR07MB6416.namprd07.prod.outlook.com>
+Content-Language: en-US
+Cc: Barebox List <barebox@lists.infradead.org>
+From: Christian Melki <christian.melki@t2data.com>
+In-Reply-To: <MN2PR07MB6416BA8C79BE2960A2C755A3EC592@MN2PR07MB6416.namprd07.prod.outlook.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: GVZP280CA0062.SWEP280.PROD.OUTLOOK.COM
+ (2603:10a6:150:270::14) To PAXP251MB0394.EURP251.PROD.OUTLOOK.COM
+ (2603:10a6:102:1dc::12)
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked: mflbjNoRaYUP9dki5Bokh2WC7sdbIkspeEMCh3n1mpNkf6htLhoMWj8lb/mKSbOaMJfxPUOI0dMZF9GjSsloX3n7NZnbWjqI+UyR5dpsiL6EQ+aD0HeKCo0MGs5TGsQ6aqZC3G/J7ClClR94QFSNJsbQ3cql7spIqXVga1XgmvBYE2iPV7JaWCBLnZAdS5Frmkk2kqH7lZoSwfNl0HKDhhDYDkAKPp/n9jGy2Vu6Cg7HPW734i+EfqjP0RrBnWHvcJeSD7BhjUNPFrMqsk2cbFbXeVtBZpp/9bHhIz1QylaTOTfr87A1A1ptFaPmaB4E9lVkcw/MKoRCAgo1Hu9e8Q==
-X-OriginatorOrg: ametek.com
+X-MS-TrafficTypeDiagnostic: PAXP251MB0394:EE_|VI6PPFA87B724A6:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: a02e78fb-c519-49d1-9e7b-85809230d394
+request-id: aa7eb6e8-11a0-4bab-6570-08df5f60f062
+X-MS-Office365-Filtering-Correlation-Id: aa7eb6e8-11a0-4bab-6570-08df5f60f062
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|1800799024|366016|23010399003|22082099003|18002099003|10067099003|261022075727099003|261102123227099003|261022105027099003|261026121527099003|261021121427099003|261026140227099003|261028144727099003|6133799003|15056099003|56012099006;
+X-Microsoft-Antispam-Message-Info: FODP7JFbE9RBGrG0BSPGacQes669BQPYEDmieeNxq4JlKIU6jLamTnWj49PFe7210nl7XuerbmDRMXdwwoPMVoF0Os+BcMuy69r+Vy5ssoegNLS1vV9Ypt1/9ZJbBxz9Q4XoHUrV7TOFtPwszFTdOEAS27UBWCnCIU2jS4hXbvOoMgdIIyepv6kuXhhLXhg543bGecp5GjReFN98nzQ8IzY6M/wqJ/FXIq34t2rU1isvmBMBWPZIMlA9EK+kfvGDYPwOoEtRhNPSZtgbLMStl/F+CpwBv3uI3J47JSGUpLuxe4Tv0rzfQesSQsiWtJzbcUpPy5XqJxvpIGZ5o6VY8MDbyV5F7AC5bs6Ed4kg2pfs8AlUzId3QzClthzKhFgsVoiTf0a+iiRfU9aTe9n9FvHnflQtN+mPvXgdOQr6hspaiEVDc3TV6NmBSXiL/X0SwoduLNydc/GAqt3An7iJRttqUSsRIj++daNYmTTnH/hzDOnn5JHJQWgGqQdClJMnDwERI1iVaMuTcRqN2bvGQ9ILUhgsK4R+Glj2xz5G972UYsMID1s25kTVkuKqSDo207+uOM23xnM4/kSm1lSiHWN6dHo6tw/zvTXqV4UYCPAs0TNaWsp/f42YNTjhfbBikBqvwhRKx2/g+d1YUbamWcfIBpvj2lZFIrwG7nwkSt4=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(366016)(23010399003)(22082099003)(18002099003)(10067099003)(261022075727099003)(261102123227099003)(261022105027099003)(261026121527099003)(261021121427099003)(261026140227099003)(261028144727099003)(6133799003)(15056099003)(56012099006);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?V2VhbU4wWFZmaFYvemc2MXpPUDMxUHJIcGE3YW16am0vRlRrTFdMVlVmRTFv?=
+ =?utf-8?B?d0dtWXl1bGpNQzM3VVRqd1c4NUUyOEtyUEFLYTRzL3N6SG1nTjdKc3ZnemM2?=
+ =?utf-8?B?UHRIN2thenVZaFNmaFJXcWlFcHNZZWg0bjB2dDJJOVFlT1ZWM3NWYXk2VWJS?=
+ =?utf-8?B?YURKTW12NVZxSitZSTYzUG4yUzVHZFdyRldwZU9yOFBPK3BEZStmNVhyRDBM?=
+ =?utf-8?B?OVdRVExhWmFKdjZESHpRMHgwR0hYNlowOTIwV3VGWStMYjdxcGxsZ3VSZEs0?=
+ =?utf-8?B?cXpRZWIwZnBoYnhQNjJFRVIwQjJ3c3pKRGp3cFo4djlZaURKcDZoMFM1ZHRL?=
+ =?utf-8?B?dXBGOUN0U2UxUU43QkR3NnArYnJHUDZYcDRzYy84T1d4ZERqMnZ0ZUh6Wlp1?=
+ =?utf-8?B?cUZpejJLRkpUY0w4bm90enZPWHJFeWR4M293VXBLc01UbXBlNkRuaElLcnh5?=
+ =?utf-8?B?MldpZENmWnhua1RSZlBxbklHSFdKZzFiY0RFV0trTkZkeVlvRytsSXhYcGtn?=
+ =?utf-8?B?RXA2dFhjRGpuNktUYTVkTUt3TGpxajJ1RXhjanJQMGVTUGtxaVVoZzhRQTBj?=
+ =?utf-8?B?cTBibThkaHVHM2lXbVRGbzhENmFsMTR0TTF2dEQxTjJ0Nm0rL2JyaTBaSFd0?=
+ =?utf-8?B?em1SOTNiMktodnB4ZFJmSEVrb3dqcEZQbC9vVnUrTnJnWVM0SW5Uc1A2bGVJ?=
+ =?utf-8?B?dXZVNkY2TGowUWFJMndYUEpUYXdVTmlWVVF2NXZxbHYvaEN2aHNHSTBiaXl0?=
+ =?utf-8?B?WDVoWG5BRVJRSnE2UldaVEo2Zi9Ra2VxK09yMTBxMjYxbVJlcGdTZU05Q001?=
+ =?utf-8?B?L2R1UG5rb0p4QVhIR0xUSHNrQ1hjUVpRSjZhYnhIRzQ1ZDlKUkI2T0xDcUxH?=
+ =?utf-8?B?ZVphcFNBU0tWRU5FMUN5L2tHUkdSZUUrd253blVxZERidWVYWDRmQmpnNW9N?=
+ =?utf-8?B?c0luMnFJN1pHaTlhV00xRUc3akVZZGVpbE1JR0U0Z29UZ3FXa2MxTzh1TUVS?=
+ =?utf-8?B?N1NZeld0RmlTYU5CVjl4THM5cjJiZlJKZzJUeVZpb3o0OFkxOWdpS0ZQQkM5?=
+ =?utf-8?B?OVpLT29NNkxMbnpORytvZjRENHg2VWtHb3drczVUcXJKd29qTURwMUJMaUxy?=
+ =?utf-8?B?bDJ4SHlmeUJOZTZTTVNrRlNtOXFYd0oyOE1wRzVmR05mTVNFOGFoMlJGMm9B?=
+ =?utf-8?B?Q3F1eGRQb0VTRU1Lc3ZsRVIrQnltSCt6Q2c4RXVRUFEybW1QT0hLSmJ2Sk5s?=
+ =?utf-8?B?YnNyTXZtbG1VM2lhUVBDcTJLUENFMXdDekRQbEJsVVVFZHMzZmJ6RlpDK3dB?=
+ =?utf-8?B?RHVRTmg4ZjRCdW1SVU1PWTRYQzhIRzd1NWtkS0drdktuWmpBbEc3WnFVVWxD?=
+ =?utf-8?B?S2lxSXgxYXFMaXUxL1pwejZyMHpiR0puSk9jTXBuZTNHM2hQU2IwMnhwaGoy?=
+ =?utf-8?B?bGtBcHRicnZmbk9nRUNLZ0VhdlFaeGNYQUpST2txbUhyaTVFMzUrT2VVWXF4?=
+ =?utf-8?B?UHBnMlk5N3ByU1lNeitpUk5wSlkxVGdQNVZxRjFnSlFzditLd01FMWN5UUJo?=
+ =?utf-8?B?eUtWdTRGWTBYSlgwZHdudXE0SFlGQjZpd0dmYUFsWEpMOTRpbWo5UWRGb0pS?=
+ =?utf-8?B?R1FlbHRLUWtVSzl0eHNrRitCUFVyNG5oNlJiRzYva1FBWWx5YUhEMFFvZ0Zq?=
+ =?utf-8?B?UHpRL0EzZ3dLRW12WUJYdlJqVGFBZE5vYjMwNW14czdjdnlnVmJIbDhkWTBQ?=
+ =?utf-8?B?dUN6dEl6R0xmV0JiK3d1S2hybk1sMm5tZ0R0UkxxVlNJeTA0MUMrQmlnS3ZB?=
+ =?utf-8?B?M0V1cEFCUWV5Q2Zld1Nzd2xFcG96QmUzZ2l6eHJXUGFCcmRObVpKNmtZd2hi?=
+ =?utf-8?B?TmxnQWg2dGljbytRUFpkbHJkNDhsMzlLbUJMUUo2K3pVdTAvTjBJL2NLTTgw?=
+ =?utf-8?B?bmJOWDJCN29tUDFxOUFVeWF2UFROSWJ3eGxHVFMxSHo4cjVzMisrU1owUEtL?=
+ =?utf-8?B?ZGQ1RmNVWlA1MGZxRTZhbEtjdm9YK0t4aVJ6Q0NaejJhRG9ndXpVZ0xGYmNK?=
+ =?utf-8?B?bkt4dk5TaTZtWjFrYWI0bXNKV1pjclorSXk5cGN3TmZJanBxdkhtMTNEWjRi?=
+ =?utf-8?B?WTdBckpHS0NmWGhWYUpmWjM2TjRIQkdSWlBHRWd3K2gxQ2xMMHZjTTh1MFZv?=
+ =?utf-8?B?VWdDTEk0SU54dENBSnlHVnNsQ3E0ZDU5cU1PSkpVZW1RdkMyMy9SYm96VENH?=
+ =?utf-8?B?UjBhS3RSOUxwSWFBNkJNWndTR0lieGlpbkhQVlhkTFFvMEpCU3ZFWnFwb0Zz?=
+ =?utf-8?B?WG40T2txUDFDOVdWZzdYbG54K1VUUkJISlRxcnhOdlpWaDdPR0RKZXFFMWY0?=
+ =?utf-8?Q?GcJEyxikb6zBZUZ4=3D?=
+X-OriginatorOrg: t2data.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: aa7eb6e8-11a0-4bab-6570-08df5f60f062
+X-MS-Exchange-CrossTenant-AuthSource: PAXP251MB0394.EURP251.PROD.OUTLOOK.COM
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: MN2PR07MB6416.namprd07.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 567d3949-26a9-440b-697b-08df5f5f73d5
-X-MS-Exchange-CrossTenant-originalarrivaltime: 21 Dec 2026 12:39:27.9233
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 12:50:06.6018
  (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 31a88536-e2ab-44b5-837e-5110158247ab
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: jBOkPDtJ55kOabfDQbS1OKYNWqKld+BHU3naj4Ptmn4jm5s+cQoy8EF6NEZO3nqTGnFNqmwtUoXb4/tzHpVWJXeyjHroT8ExiJaizYpP4js=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR07MB11021
-X-Proofpoint-GUID: 1fVWfklbQjhwk1yrlAO7G4DqUh66lUTl
-X-Authority-Analysis: v=2.4 cv=OfoNnRTY c=1 sm=1 tr=0 ts=6b291e04 cx=c_pps
- a=kwi3Ow37oS+QRMqxGNLpqg==:117 a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19
- a=lCpzRmAYbLLaTzLvsPZ7Mbvzbb8=:19 a=xqWC_Br6kY4A:10 a=8nJEP1OIZ-IA:10
- a=pUM-KoujPXoA:10 a=m3P6IW4lH-wA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=nxKGlp_yvOrowMGCFGNG:22 a=UmU36L3flJO2J9_xgPQD:22 a=LpXnpPx8AAAA:8
- a=ZtD5gZMtLbhK26EH2UQA:9 a=wPNLvfGTeEIA:10
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAzMSBTYWx0ZWRfX9B+D6jFleYT4
- 7NrHmOILIJXOWEKS5Si95KXcBH0SYGcm+os3LtzwvsCeGaz9wzM8+PWxfd9kp3U3a17MoD0fp2s
- oJv9sGeS7xtNu7dNWTwpzseWlaB2V4w=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAzMSBTYWx0ZWRfXwju5Da20nwPt
- 0kyQ3n9F8T9AtwMDF0on8EoAtM+yE7sA4Q8vc6GkPCnpyUlTqsurDlh0PQn3wxPO96Y+aE7lMwB
- jpOqj/RlY64Xa1zTZvR6WCCDDtYNELmxafYXzPdaKA/0tW8XM7jcV8cqKs1fHFomAQCfbiqpDot
- E4e2lJgk4soIWUo8eTa7OeO91Kh7pdj67OWO3h6Eh0fLxRIUUvy1TAwLSx5ITQ6NNSYgQjcNRXf
- 2lRCStH9yoBqvDGXGbkXJXcXwbc7ZkTP3mCSVV2iAnjiFfp7+PG5cUaX1CBoUqFVW16WYoowYyL
- YPwyxqETrhIhWHzzN5UcP2/6E3cqtF/6XM25Uph89YKkhcAaAfN+UZHsj5+RGOceUnr2C+pPl7C
- 3/9/0Oy4WF4FeVTIKvTLmWEJt8lSBujMKCPg3O0HPGYZDQOzYvuXzf514haEgHL3So9we+sUg5e
- WSKYtRBO3lDJOrgqLug==
-X-Proofpoint-ORIG-GUID: 1fVWfklbQjhwk1yrlAO7G4DqUh66lUTl
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-21_04,2026-12-18_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 malwarescore=0 bulkscore=0 spamscore=0 lowpriorityscore=0
- phishscore=0 adultscore=0 clxscore=1015 impostorscore=0 suspectscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612210031
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 27928da5-aacd-4ba1-9566-c748a6863e6c
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: gEaMXBHwOv3sk1zz4HoTJ2tb/ReG47wKOisTB0/7CF2uNa8fSAeeq8xHai0NZpH3Dln785u3vWAKfRIFW3lcXswRC0YRVUiCa5qqmxfvpIo=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI6PPFA87B724A6
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261221_043933_521262_C6057E4D 
-X-CRM114-Status: UNSURE (   7.94  )
+X-CRM114-CacheID: sfid-20261221_045014_728016_981B28FB 
+X-CRM114-Status: UNSURE (   7.58  )
 X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.8 (--)
+X-Spam-Score: -1.9 (-)
 X-Spam-Report: Spam detection software, running on the system "bombadil.infradead.org",
  has NOT identified this incoming email as spam.  The original
  message has been attached to this so you can view it or label
  similar future email.  If you have any questions, see
  the administrator of that system for details.
  
- Content preview:  We are looking into using secure boot on the LS1021A. What
-    is present/not present in barebox that could allow the use of secure boot
-    on the LS1021A? Cheers, Renaud Barbier Software Engineer renaud.barbier@ametek.com
-    
+ Content preview:  Hello Renaud. Not sure I understand. The CPU doesn't usually
+    care much what the application thinks about secure boot? Isn't the LS family
+    just a normal PPC QorIQ with an ARM instead? Trivial secure boot is just
+   wri [...] 
  
- Content analysis details:   (-2.8 points, 5.0 required)
+ Content analysis details:   (-1.9 points, 5.0 required)
  
   pts rule name              description
  ---- ---------------------- --------------------------------------------------
-  0.0 T_SPF_TEMPERROR        SPF: test of record failed (temperror)
-  0.0 SPF_HELO_NONE          SPF: HELO does not publish an SPF Record
- -0.1 DKIM_VALID_EF          Message has a valid DKIM or DK signature from
-                             envelope-from domain
+ -0.0 RCVD_IN_DNSWL_NONE     RBL: Sender listed at https://www.dnswl.org/, no
+                             trust
+                             [2a01:111:f403:c201:0:0:0:1 listed in]
+                             [list.dnswl.org]
+ -0.0 SPF_PASS               SPF: sender matches SPF record
+ -0.0 SPF_HELO_PASS          SPF: HELO matches SPF record
  -0.1 DKIM_VALID             Message has at least one valid DKIM or DK signature
   0.1 DKIM_SIGNED            Message has a DKIM or DK signature, not necessarily valid
- -0.1 DKIM_VALID_AU          Message has a valid DKIM or DK signature from author's
-                             domain
  -1.9 BAYES_00               BODY: Bayes spam probability is 0 to 1%
                              [score: 0.0000]
  -0.0 DMARC_PASS             DMARC pass policy
- -0.7 RCVD_IN_DNSWL_LOW      RBL: Sender listed at https://www.dnswl.org/, low
-                             trust
-                             [148.163.144.146 listed in list.dnswl.org]
 X-BeenThere: barebox@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -246,60 +209,76 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/barebox>,
  <mailto:barebox-request@lists.infradead.org?subject=subscribe>
 Sender: "barebox" <barebox-bounces@lists.infradead.org>
 X-Rspamd-Server: mx1
-X-Rspamd-Queue-Id: B953C2021DB
-X-Spamd-Result: default: False [-11.94 / 15.00];
+X-Rspamd-Queue-Id: 29C1D205A65
+X-Spamd-Result: default: False [-12.22 / 15.00];
 	KNOWN_LIST_ID(-5.00)[barebox.lists.infradead.org];
+	BAYES_HAM(-2.91)[99.63%];
 	DWL_DNSWL_MED(-2.00)[infradead.org:dkim];
-	BAYES_HAM(-1.93)[94.61%];
 	ARC_ALLOW(-1.00)[microsoft.com:s=arcselector10001:i=1];
-	DMARC_POLICY_ALLOW(-0.50)[ametek.com,reject];
 	RCVD_DKIM_ARC_DNSWL_MED(-0.50)[];
-	R_DKIM_ALLOW(-0.20)[lists.infradead.org:s=bombadil.20210309,ametek.com:s=pphost,ametek.com:s=selector1];
+	R_DKIM_ALLOW(-0.20)[lists.infradead.org:s=bombadil.20210309,t2datacom.onmicrosoft.com:s=selector1-t2datacom-onmicrosoft-com];
+	RCVD_IN_DNSWL_MED(-0.20)[2607:7c80:54:3::133:from];
 	MAILLIST(-0.20)[mailman];
 	R_SPF_ALLOW(-0.20)[+mx:c];
-	RCVD_IN_DNSWL_MED(-0.20)[2607:7c80:54:3::133:from];
-	RCVD_IN_DNSWL_LOW(-0.10)[148.163.144.146:received];
+	DMARC_POLICY_SOFTFAIL(0.10)[t2data.com : SPF not aligned (relaxed), DKIM not aligned (relaxed),none];
 	MIME_GOOD(-0.10)[text/plain];
 	HAS_LIST_UNSUB(-0.01)[];
-	TO_DN_ALL(0.00)[];
-	RCVD_TLS_LAST(0.00)[];
-	RCPT_COUNT_ONE(0.00)[1];
+	RCVD_COUNT_THREE(0.00)[4];
+	RCPT_COUNT_TWO(0.00)[2];
+	FORGED_RECIPIENTS(0.00)[m:Renaud.Barbier@ametek.com,m:barebox@lists.infradead.org,s:lore@pengutronix.de];
+	FORWARDED(0.00)[barebox@lists.infradead.org];
+	ARC_SIGNED(0.00)[pengutronix.de:s=20260414:i=2];
 	MIME_TRACE(0.00)[0:+];
 	RECEIVED_HELO_LOCALHOST(0.00)[];
-	ARC_SIGNED(0.00)[pengutronix.de:s=20260414:i=2];
-	TAGGED_FROM(0.00)[lore=pengutronix.de];
-	FROM_NEQ_ENVFROM(0.00)[Renaud.Barbier@ametek.com,barebox-bounces@lists.infradead.org];
-	DKIM_TRACE(0.00)[lists.infradead.org:+,ametek.com:+];
-	RCVD_COUNT_FIVE(0.00)[6];
-	FORGED_SENDER_MAILLIST(0.00)[];
-	NEURAL_HAM(-0.00)[-1.000];
+	FORGED_SENDER(0.00)[christian.melki@t2data.com,barebox-bounces@lists.infradead.org];
 	FROM_HAS_DN(0.00)[];
+	RCVD_TLS_LAST(0.00)[];
+	TO_DN_ALL(0.00)[];
+	FORGED_RECIPIENTS_FORWARDING(0.00)[];
+	FROM_NEQ_ENVFROM(0.00)[christian.melki@t2data.com,barebox-bounces@lists.infradead.org];
+	MID_RHS_MATCH_FROM(0.00)[];
+	NEURAL_HAM(-0.00)[-1.000];
+	FORGED_SENDER_FORWARDING(0.00)[];
 	ASN(0.00)[asn:7247, ipnet:2607:7c80:54::/48, country:US];
-	RCVD_IN_DNSWL_NONE(0.00)[40.93.194.60:received];
-	MISSING_XM_UA(0.00)[];
+	DKIM_TRACE(0.00)[lists.infradead.org:+,t2datacom.onmicrosoft.com:+];
 	FORGED_RECIPIENTS_MAILLIST(0.00)[];
-	PREVIOUSLY_DELIVERED(0.00)[barebox@lists.infradead.org]
+	TAGGED_FROM(0.00)[lore=pengutronix.de];
+	RCVD_IN_DNSWL_NONE(0.00)[2a01:111:f403:c201::1:received];
+	FORGED_SENDER_MAILLIST(0.00)[]
 X-Rspamd-Action: no action
-X-Stat-Signature: peyq7bx4ug66qxtfwrja4ygxucy7r3z4
+X-Stat-Signature: u8imy9uzftpzqwg8cgj7yj7h98w8krdr
 
-We are looking into using secure boot on the LS1021A.
-What is present/not present in barebox that could allow the use of secure b=
-oot on the LS1021A?
+Hello Renaud.
 
-Cheers,
+Not sure I understand.
+The CPU doesn't usually care much what the application thinks about secure boot?
+Isn't the LS family just a normal PPC QorIQ with an ARM instead?
+Trivial secure boot is just write your configuration and pubkey hashes in OTP and sign the binary and off you go.
+I haven't looked into the LS-family, but suspect it's pretty much the old Freescale stuff with a bit of rework?
+That "old" secure boot is pretty straight forward.
 
-Renaud Barbier
-Software Engineer
-renaud.barbier@ametek.com
+Regards,
+Christian
 
-
-
-Abaco Systems | AMETEK
-Abaco Systems Ltd, registered in England and Wales (02151516) at 2 New Star=
- Road, Leicester, Leicestershire, LE4 9JD, UK. =A0
-VAT Reg No GB 927 559 189
-
-
+On 12/21/26 1:39 PM, Renaud Barbier wrote:
+> We are looking into using secure boot on the LS1021A.
+> What is present/not present in barebox that could allow the use of secure boot on the LS1021A?
+> 
+> Cheers,
+> 
+> Renaud Barbier
+> Software Engineer
+> renaud.barbier@ametek.com
+> 
+> 
+> 
+> Abaco Systems | AMETEK
+> Abaco Systems Ltd, registered in England and Wales (02151516) at 2 New Star Road, Leicester, Leicestershire, LE4 9JD, UK.
+> VAT Reg No GB 927 559 189
+> 
+> 
+> 
+> 
 
 
 
